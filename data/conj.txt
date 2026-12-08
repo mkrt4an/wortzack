@@ -1,0 +1,100 @@
+sein|bin|bist|ist|sind|seid|sind
+haben|habe|hast|hat|haben|habt|haben
+werden|werde|wirst|wird|werden|werdet|werden
+können|kann|kannst|kann|können|könnt|können
+müssen|muss|musst|muss|müssen|müsst|müssen
+wollen|will|willst|will|wollen|wollt|wollen
+sollen|soll|sollst|soll|sollen|sollt|sollen
+dürfen|darf|darfst|darf|dürfen|dürft|dürfen
+mögen|mag|magst|mag|mögen|mögt|mögen
+machen|mache|machst|macht|machen|macht|machen
+gehen|gehe|gehst|geht|gehen|geht|gehen
+kommen|komme|kommst|kommt|kommen|kommt|kommen
+sagen|sage|sagst|sagt|sagen|sagt|sagen
+geben|gebe|gibst|gibt|geben|gebt|geben
+sehen|sehe|siehst|sieht|sehen|seht|sehen
+wissen|weiß|weißt|weiß|wissen|wisst|wissen
+kennen|kenne|kennst|kennt|kennen|kennt|kennen
+nehmen|nehme|nimmst|nimmt|nehmen|nehmt|nehmen
+finden|finde|findest|findet|finden|findet|finden
+stehen|stehe|stehst|steht|stehen|steht|stehen
+liegen|liege|liegst|liegt|liegen|liegt|liegen
+bleiben|bleibe|bleibst|bleibt|bleiben|bleibt|bleiben
+lassen|lasse|lässt|lässt|lassen|lasst|lassen
+heißen|heiße|heißt|heißt|heißen|heißt|heißen
+denken|denke|denkst|denkt|denken|denkt|denken
+fahren|fahre|fährst|fährt|fahren|fahrt|fahren
+sprechen|spreche|sprichst|spricht|sprechen|sprecht|sprechen
+bringen|bringe|bringst|bringt|bringen|bringt|bringen
+leben|lebe|lebst|lebt|leben|lebt|leben
+wohnen|wohne|wohnst|wohnt|wohnen|wohnt|wohnen
+arbeiten|arbeite|arbeitest|arbeitet|arbeiten|arbeitet|arbeiten
+lernen|lerne|lernst|lernt|lernen|lernt|lernen
+fragen|frage|fragst|fragt|fragen|fragt|fragen
+brauchen|brauche|brauchst|braucht|brauchen|braucht|brauchen
+spielen|spiele|spielst|spielt|spielen|spielt|spielen
+kaufen|kaufe|kaufst|kauft|kaufen|kauft|kaufen
+bezahlen|bezahle|bezahlst|bezahlt|bezahlen|bezahlt|bezahlen
+suchen|suche|suchst|sucht|suchen|sucht|suchen
+essen|esse|isst|isst|essen|esst|essen
+trinken|trinke|trinkst|trinkt|trinken|trinkt|trinken
+schlafen|schlafe|schläfst|schläft|schlafen|schlaft|schlafen
+lesen|lese|liest|liest|lesen|lest|lesen
+schreiben|schreibe|schreibst|schreibt|schreiben|schreibt|schreiben
+hören|höre|hörst|hört|hören|hört|hören
+verstehen|verstehe|verstehst|versteht|verstehen|versteht|verstehen
+helfen|helfe|hilfst|hilft|helfen|helft|helfen
+beginnen|beginne|beginnst|beginnt|beginnen|beginnt|beginnen
+treffen|treffe|triffst|trifft|treffen|trefft|treffen
+anrufen|rufe an|rufst an|ruft an|rufen an|ruft an|rufen an
+aufstehen|stehe auf|stehst auf|steht auf|stehen auf|steht auf|stehen auf
+schwimmen|schwimme|schwimmst|schwimmt|schwimmen|schwimmt|schwimmen
+laufen|laufe|läufst|läuft|laufen|lauft|laufen
+tragen|trage|trägst|trägt|tragen|tragt|tragen
+halten|halte|hältst|hält|halten|haltet|halten
+waschen|wasche|wäschst|wäscht|waschen|wascht|waschen
+fallen|falle|fällst|fällt|fallen|fallt|fallen
+einladen|lade ein|lädst ein|lädt ein|laden ein|ladet ein|laden ein
+fernsehen|sehe fern|siehst fern|sieht fern|sehen fern|seht fern|sehen fern
+einkaufen|kaufe ein|kaufst ein|kauft ein|kaufen ein|kauft ein|kaufen ein
+aufmachen|mache auf|machst auf|macht auf|machen auf|macht auf|machen auf
+zumachen|mache zu|machst zu|macht zu|machen zu|macht zu|machen zu
+anfangen|fange an|fängst an|fängt an|fangen an|fangt an|fangen an
+mitkommen|komme mit|kommst mit|kommt mit|kommen mit|kommt mit|kommen mit
+ankommen|komme an|kommst an|kommt an|kommen an|kommt an|kommen an
+abfahren|fahre ab|fährst ab|fährt ab|fahren ab|fahrt ab|fahren ab
+einsteigen|steige ein|steigst ein|steigt ein|steigen ein|steigt ein|steigen ein
+aussteigen|steige aus|steigst aus|steigt aus|steigen aus|steigt aus|steigen aus
+umziehen|ziehe um|ziehst um|zieht um|ziehen um|zieht um|ziehen um
+aufräumen|räume auf|räumst auf|räumt auf|räumen auf|räumt auf|räumen auf
+kochen|koche|kochst|kocht|kochen|kocht|kochen
+putzen|putze|putzt|putzt|putzen|putzt|putzen
+öffnen|öffne|öffnest|öffnet|öffnen|öffnet|öffnen
+schließen|schließe|schließt|schließt|schließen|schließt|schließen
+warten|warte|wartest|wartet|warten|wartet|warten
+antworten|antworte|antwortest|antwortet|antworten|antwortet|antworten
+erzählen|erzähle|erzählst|erzählt|erzählen|erzählt|erzählen
+erklären|erkläre|erklärst|erklärt|erklären|erklärt|erklären
+bestellen|bestelle|bestellst|bestellt|bestellen|bestellt|bestellen
+besuchen|besuche|besuchst|besucht|besuchen|besucht|besuchen
+bekommen|bekomme|bekommst|bekommt|bekommen|bekommt|bekommen
+vergessen|vergesse|vergisst|vergisst|vergessen|vergesst|vergessen
+verlieren|verliere|verlierst|verliert|verlieren|verliert|verlieren
+gewinnen|gewinne|gewinnst|gewinnt|gewinnen|gewinnt|gewinnen
+verkaufen|verkaufe|verkaufst|verkauft|verkaufen|verkauft|verkaufen
+mieten|miete|mietest|mietet|mieten|mietet|mieten
+reisen|reise|reist|reist|reisen|reist|reisen
+fliegen|fliege|fliegst|fliegt|fliegen|fliegt|fliegen
+sitzen|sitze|sitzt|sitzt|sitzen|sitzt|sitzen
+stellen|stelle|stellst|stellt|stellen|stellt|stellen
+legen|lege|legst|legt|legen|legt|legen
+zeigen|zeige|zeigst|zeigt|zeigen|zeigt|zeigen
+lieben|liebe|liebst|liebt|lieben|liebt|lieben
+lachen|lache|lachst|lacht|lachen|lacht|lachen
+tanzen|tanze|tanzt|tanzt|tanzen|tanzt|tanzen
+singen|singe|singst|singt|singen|singt|singen
+glauben|glaube|glaubst|glaubt|glauben|glaubt|glauben
+hoffen|hoffe|hoffst|hofft|hoffen|hofft|hoffen
+studieren|studiere|studierst|studiert|studieren|studiert|studieren
+gefallen|gefalle|gefällst|gefällt|gefallen|gefallt|gefallen
+weinen|weine|weinst|weint|weinen|weint|weinen
