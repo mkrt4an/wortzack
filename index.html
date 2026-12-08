@@ -1084,6 +1084,58 @@
         color: var(--ink);
         resize: vertical;
       }
+      body.inround main {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding-bottom: max(14px, env(safe-area-inset-bottom));
+      }
+      body.inround #view {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .card.q {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .card.q > .mid,
+      .card.q > .push {
+        margin-top: auto;
+      }
+      .card.q .opts button {
+        min-height: 52px;
+      }
+      .card.q .acts button {
+        min-height: 48px;
+      }
+      button.back {
+        width: 46px;
+        height: 46px;
+        flex: none;
+        padding: 0;
+        font-size: 1.6rem;
+        line-height: 1;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--accent);
+      }
+      .card.q .top {
+        gap: 10px;
+        margin: 2px 0 6px;
+      }
+      .card.q .top button.star {
+        width: 46px;
+        height: 46px;
+        font-size: 1.7rem;
+        padding: 0;
+      }
+      .card.q > .crumb {
+        margin: 0 0 8px;
+      }
     </style>
   </head>
   <body>
@@ -4900,7 +4952,30 @@
         d.setAttribute("aria-hidden", "true");
         return d;
       }
+      function roundCrumb() {
+        const sec = round.sec;
+        const leave = (to) => () => {
+          round = null;
+          go(to);
+        };
+        const last =
+          round.kind === "fav"
+            ? "Избранное"
+            : round.kind === "err"
+              ? "Повторение ошибок"
+              : "Блок " + blockName(round.block) + " · " + MODES[round.mode];
+        return el(
+          "div",
+          { className: "crumb" },
+          btn(POS[0].name, leave("pos:verb"), "link"),
+          el("span", { className: "sepc", textContent: "›" }),
+          btn(SECS[sec], leave(sec), "link"),
+          el("span", { className: "sepc", textContent: "›" }),
+          el("b", { textContent: last }),
+        );
+      }
       const header = (v) => [
+        roundCrumb(),
         el(
           "div",
           { className: "top" },
@@ -4911,7 +4986,7 @@
                 round = null;
                 render();
               },
-              "link",
+              "back",
             ),
             { title: "К блокам" },
           ),
@@ -5470,6 +5545,7 @@
           const card = el(
             "div",
             { className: "card" },
+            roundCrumb(),
             el("div", { className: "score", textContent: good + " из " + round.results.length }),
             el("div", { className: "mute cap", textContent: SECS[rs] + " · " + label }),
           );
@@ -6103,6 +6179,7 @@
         const learnPage = tab === "home" || String(tab).startsWith("pos:");
         const inRound = !!round && tab !== "stats" && tab !== "set" && !learnPage;
         $("tabs").hidden = inRound;
+        document.body && document.body.classList && document.body.classList.toggle("inround", inRound);
         const cur = tab === "stats" ? "stats" : tab === "set" ? "set" : "learn";
         for (const k of ["learn", "stats", "set"]) {
           const b = $("tab-" + k);
@@ -6114,6 +6191,23 @@
         else if (tab === "home") renderHome(view);
         else if (learnPage) renderTopics(view, tab.slice(4));
         else renderQuiz(view);
+        if (inRound) dockActions(view);
+      }
+      // round screens: question in the middle, answer buttons at the bottom (thumb zone)
+      function dockActions(view) {
+        if (!view.querySelector) return;
+        const card = view.querySelector(".card");
+        if (!card || !card.children) return;
+        card.classList.add("q");
+        const kids = card.children;
+        let target = null;
+        if (card.querySelector(".score")) target = card.querySelector(".acts");
+        else if (!(round && round.mode === "type" && !round.result)) {
+          // typing: keep the field near the keyboard
+          target = kids[3] || null;
+          if (kids[2] && target) kids[2].classList.add("mid");
+        }
+        if (target) target.classList.add("push");
       }
       function go(t) {
         if (round && round.sec !== t) round = null;
