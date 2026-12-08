@@ -72,6 +72,7 @@ button.chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
 .favs{margin-top:16px}
 .auto{display:flex;gap:8px;align-items:center;margin:12px 0;font-size:.95rem;cursor:pointer}
 .auto input{width:18px;height:18px;margin:0;padding:0;accent-color:var(--accent)}
+.dcard{margin-top:6px}.dcard .acts{margin:10px 0}.dbox{width:100%;box-sizing:border-box;min-height:110px;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);resize:vertical}
 </style>
 </head>
 <body>
@@ -940,7 +941,8 @@ function advance(){
   setTimeout(()=>{if(round===r&&r.i===i&&r.result)next()},r.result.exact===false?2000:700);
 }
 
-let db=null, uid=null, rounds={}, round=null, tab="home", statSec="inf", loaded=false, saving=false;
+let db=null, uid=null, rounds={}, round=null, tab="home", statSec="inf", loaded=false, saving=false, local=false;
+const LSKEY="wortzack.rounds.v1";
 const dirty=new Set();
 const $=id=>document.getElementById(id);
 function el(tag,props,...kids){const e=document.createElement(tag);Object.assign(e,props||{});for(const k of kids)if(k!=null&&k!==false)e.append(k);return e}
@@ -1062,7 +1064,12 @@ function favItems(sec){
 }
 const favList=sec=>shuffle(favItems(sec)).slice(0,FAV_ROUND);
 
+function saveLocal(){
+  try{localStorage.setItem(LSKEY,JSON.stringify(rounds));dirty.clear();setStatus("Статистика сохраняется.")}
+  catch(e){setStatus("Не удалось сохранить ответ в браузере. Сделайте экспорт данных в настройках.")}
+}
 async function flush(){
+  if(local)return saveLocal();
   if(!db||!uid||saving)return;
   saving=true;
   while(dirty.size){
@@ -1461,7 +1468,39 @@ function renderTopics(view,id){
       el("div",{className:"b"},el("div",{className:"n",textContent:SECS[k]}),el("div",{className:"m",textContent:TOPIC_SUB[k]+" · пройдено "+Math.round(f*100)+"%"}),bar(f)),el("span",{className:"chv",textContent:"›"})));
   });
 }
-function renderSettings(view){view.append(el("div",{className:"h1",textContent:"Настройки"}),toggles())}
+function exportData(){return JSON.stringify({app:"wortzack",v:1,rounds},null,0)}
+function importData(text){
+  let o;try{o=JSON.parse(text)}catch(e){return -1}
+  const src=o&&typeof o==="object"?(o.rounds&&typeof o.rounds==="object"?o.rounds:o):null;if(!src)return -1;
+  let n=0;
+  for(const [id,r] of Object.entries(src)){
+    if(!r||typeof r!=="object"||!(Array.isArray(r.answers)||r.section==="fav"))continue;
+    rounds[id]=r;dirty.add(id);n++;
+  }
+  if(n)flush();
+  return n;
+}
+function dataCard(){
+  const ta=el("textarea",{className:"dbox",rows:5,placeholder:"Здесь появятся ваши данные или вставьте их для загрузки",spellcheck:false});
+  const msg=el("div",{className:"m",textContent:""});
+  const say=t=>{msg.textContent=t};
+  const ex=btn("Экспорт",()=>{
+    ta.value=exportData();ta.focus();ta.select&&ta.select();
+    let ok=false;try{navigator.clipboard.writeText(ta.value).then(()=>say("Скопировано. Сохраните текст в заметки или отправьте себе.")).catch(()=>say("Скопируйте текст из поля и сохраните его."));ok=true}catch(e){}
+    if(!ok)say("Скопируйте текст из поля и сохраните его.");
+  });
+  const im=btn("Загрузить из поля",()=>{
+    const n=importData(ta.value.trim());
+    if(n<0)return say("Не похоже на данные Wortzack: проверьте, что вставили весь текст.");
+    if(!n)return say("В тексте нет записей для загрузки.");
+    say("Загружено записей: "+n+".");
+    if(typeof render==="function")setTimeout(render,600);
+  });
+  return el("div",{className:"card dcard"},
+    el("div",{className:"m",textContent:local?"Прогресс хранится в этом браузере. Чтобы перенести его на другое устройство или не потерять при очистке браузера, сделайте экспорт и загрузите текст там.":"Прогресс хранится в облаке. Экспорт нужен для резервной копии или переноса."}),
+    el("div",{className:"acts"},ex,im),ta,msg);
+}
+function renderSettings(view){view.append(el("div",{className:"h1",textContent:"Настройки"}),toggles(),el("div",{className:"sec",textContent:"Данные"}),dataCard())}
 
 function setStatus(t){const e=$("status");const msg=t==="Статистика сохраняется."?"":t;e.textContent=msg;e.hidden=!msg;e.className="fb mid"}
 function render(){
@@ -1487,10 +1526,19 @@ async function init(){
   render();
   const none="Статистика здесь не сохраняется: после закрытия страницы ответы пропадут.";
   try{
-    if(!window.claude)return ready(none);
-    db=await window.claude.use("db");const user=await window.claude.use("user");
-    uid=user?await user.id():null;
-    if(!db||!uid)return ready(none);
+    if(window.claude){
+      db=await window.claude.use("db");const user=await window.claude.use("user");
+      uid=user?await user.id():null;
+    }
+    if(!db||!uid){
+      // outside Claude (or no database): keep the statistics in this browser
+      try{
+        localStorage.setItem(LSKEY+".test","1");localStorage.removeItem(LSKEY+".test");
+        let saved={};try{saved=JSON.parse(localStorage.getItem(LSKEY)||"{}")||{}}catch(e){}
+        if(saved&&typeof saved==="object")rounds=saved;
+        local=true;return ready("Статистика сохраняется.");
+      }catch(e){return ready(none)}
+    }
     const timer=setTimeout(()=>ready("Не получается загрузить статистику. Она может быть неполной."),10000);
     db.collection("data/users/"+uid).onSnapshot(snap=>{
       snap.docs.forEach(d=>{if(!rounds[d.id]||!round||d.id!==round.id)if(!dirty.has(d.id))rounds[d.id]=JSON.parse(JSON.stringify(d.data()))});
