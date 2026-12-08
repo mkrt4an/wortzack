@@ -1111,347 +1111,3016 @@
         ><span>Настройки</span>
       </button>
     </nav>
-    <script>
-      const RAW = `sein|быть|to be|Ich bin müde.
-haben|иметь|to have|Ich habe einen Hund.
-werden|становиться|to become|Es wird kalt.
-können|мочь, уметь|can|Ich kann schwimmen.
-müssen|быть должным (необходимость)|must, have to|Ich muss heute arbeiten.
-wollen|хотеть|to want|Wir wollen nach Italien fahren.
-sollen|следует (по требованию)|should, be supposed to|Du sollst mehr schlafen.
-dürfen|иметь разрешение|may, be allowed to|Hier darf man nicht rauchen.
-mögen|любить, нравиться|to like|Ich mag Kaffee.
-machen|делать|to do, make|Was machst du heute?
-gehen|идти|to go|Ich gehe nach Hause.
-kommen|приходить|to come|Woher kommst du?
-sagen|сказать|to say|Sag mir die Wahrheit.
-geben|давать|to give|Gib mir bitte das Salz.
-sehen|видеть|to see|Ich sehe dich nicht.
-wissen|знать (факт)|to know (a fact)|Ich weiß es nicht.
-kennen|быть знакомым|to know (be familiar)|Kennst du Anna?
-nehmen|брать|to take|Ich nehme den Bus.
-finden|находить|to find|Ich finde meinen Schlüssel nicht.
-stehen|стоять|to stand|Das Auto steht vor dem Haus.
-liegen|лежать|to lie|Das Buch liegt auf dem Tisch.
-bleiben|оставаться|to stay|Ich bleibe heute zu Hause.
-lassen|оставлять, позволять|to leave, let|Lass die Tür offen.
-heißen|называться|to be called|Ich heiße Peter.
-denken|думать|to think|Ich denke an dich.
-fahren|ехать|to drive, go|Er fährt mit dem Zug.
-sprechen|говорить|to speak|Sprechen Sie Englisch?
-bringen|приносить|to bring|Bringst du Brot mit?
-leben|жить (существовать)|to live|Meine Eltern leben in Spanien.
-wohnen|проживать (иметь жильё)|to reside, live|Ich wohne in Berlin.
-arbeiten|работать|to work|Sie arbeitet bei einer Bank.
-lernen|учить(ся)|to learn|Ich lerne Deutsch.
-fragen|спрашивать|to ask|Darf ich etwas fragen?
-brauchen|нуждаться|to need|Ich brauche Hilfe.
-spielen|играть|to play|Die Kinder spielen im Park.
-kaufen|покупать|to buy|Ich kaufe Milch.
-bezahlen|платить|to pay|Kann ich mit Karte bezahlen?
-suchen|искать|to look for|Ich suche eine Wohnung.
-essen|есть (кушать)|to eat|Er isst einen Apfel.
-trinken|пить|to drink|Wir trinken Tee.
-schlafen|спать|to sleep|Das Baby schläft.
-lesen|читать|to read|Sie liest die Zeitung.
-schreiben|писать|to write|Ich schreibe eine E-Mail.
-hören|слышать, слушать|to hear, listen|Ich höre gern Musik.
-verstehen|понимать|to understand|Ich verstehe das nicht.
-helfen|помогать (+ Dativ)|to help|Kannst du mir helfen?
-beginnen|начинать|to begin|Der Kurs beginnt um neun Uhr.
-treffen|встречать|to meet|Ich treffe heute Freunde.
-anrufen|звонить|to call|Ich rufe dich morgen an.
-aufstehen|вставать|to get up|Ich stehe um sieben Uhr auf.
-schwimmen|плавать|to swim|Wir schwimmen im See.
-laufen|бегать, идти пешком|to run, walk|Er läuft jeden Morgen.
-tragen|носить|to carry, wear|Sie trägt eine Brille.
-halten|держать, останавливаться|to hold, stop|Der Bus hält hier.
-waschen|мыть, стирать|to wash|Er wäscht das Auto.
-fallen|падать|to fall|Im Herbst fallen die Blätter.
-einladen|приглашать|to invite|Ich lade dich zum Essen ein.
-fernsehen|смотреть телевизор|to watch TV|Abends sehe ich fern.
-einkaufen|делать покупки|to go shopping|Ich kaufe am Samstag ein.
-aufmachen|открывать (окно, дверь)|to open|Mach bitte das Fenster auf.
-zumachen|закрывать (окно, дверь)|to close|Mach die Tür zu.
-anfangen|начинать(ся)|to start|Der Film fängt um acht an.
-mitkommen|идти вместе|to come along|Kommst du mit?
-ankommen|прибывать|to arrive|Der Zug kommt um zehn an.
-abfahren|отправляться|to depart|Der Bus fährt gleich ab.
-einsteigen|садиться (в транспорт)|to get on|Bitte steigen Sie ein.
-aussteigen|выходить (из транспорта)|to get off|Ich steige hier aus.
-umziehen|переезжать|to move (house)|Wir ziehen nächsten Monat um.
-aufräumen|убирать, наводить порядок|to tidy up|Ich räume mein Zimmer auf.
-kochen|готовить|to cook|Er kocht eine Suppe.
-putzen|чистить, убирать|to clean|Ich putze das Bad.
-öffnen|открывать (банк, магазин)|to open|Die Bank öffnet um neun Uhr.
-schließen|закрывать (магазин, банк)|to close|Das Geschäft schließt um 20 Uhr.
-warten|ждать|to wait|Ich warte auf den Bus.
-antworten|отвечать|to answer|Er antwortet nicht.
-erzählen|рассказывать|to tell|Erzähl mir von deinem Urlaub.
-erklären|объяснять|to explain|Die Lehrerin erklärt die Grammatik.
-bestellen|заказывать|to order|Ich bestelle eine Pizza.
-besuchen|навещать, посещать|to visit|Wir besuchen unsere Oma.
-bekommen|получать|to get, receive|Ich bekomme morgen ein Paket.
-vergessen|забывать|to forget|Vergiss deinen Pass nicht.
-verlieren|терять, проигрывать|to lose|Ich verliere oft meine Schlüssel.
-gewinnen|выигрывать|to win|Unser Team gewinnt.
-verkaufen|продавать|to sell|Er verkauft sein Fahrrad.
-mieten|арендовать|to rent|Wir mieten eine Wohnung.
-reisen|путешествовать|to travel|Sie reist gern.
-fliegen|летать|to fly|Wir fliegen nach Spanien.
-sitzen|сидеть|to sit|Ich sitze am Fenster.
-stellen|ставить|to put (upright)|Ich stelle die Flasche auf den Tisch.
-legen|класть|to put, lay|Leg das Buch auf den Tisch.
-zeigen|показывать|to show|Kannst du mir den Weg zeigen?
-lieben|любить|to love|Ich liebe meine Familie.
-lachen|смеяться|to laugh|Die Kinder lachen.
-tanzen|танцевать|to dance|Wir tanzen die ganze Nacht.
-singen|петь|to sing|Sie singt sehr schön.
-glauben|верить, полагать|to believe|Ich glaube, er kommt später.
-hoffen|надеяться|to hope|Ich hoffe, es geht dir gut.
-studieren|учиться в вузе|to study|Er studiert in München.
-gefallen|нравиться (+ Dativ)|to please, to like|Das Kleid gefällt mir.
-weinen|плакать|to cry|Das Baby weint.
-holen|сходить за, принести (что-то)|to fetch, get|Ich hole Brot vom Bäcker.
-abholen|забирать (кого-то, что-то)|to pick up|Ich hole dich vom Bahnhof ab.
-mitbringen|принести с собой|to bring along|Ich bringe meinen Bruder zur Party mit.
-schicken|посылать, отправлять|to send|Ich schicke dir eine Nachricht.
-schenken|дарить|to give (as a gift)|Wir schenken ihr ein Buch.
-leihen|одалживать (дать или взять взаймы)|to lend, borrow|Kannst du mir zehn Euro leihen?
-rufen|звать, кричать|to call, shout|Die Mutter ruft die Kinder.
-anbieten|предлагать|to offer|Darf ich Ihnen einen Kaffee anbieten?
-kosten|стоить|to cost|Was kostet das Ticket?
-verdienen|зарабатывать|to earn|Sie verdient gut.
-telefonieren|разговаривать по телефону|to phone|Ich telefoniere mit meiner Mutter.
-zuhören|слушать (внимательно, + Dativ)|to listen to|Hörst du mir zu?
-wiederholen|повторять|to repeat|Können Sie das bitte wiederholen?
-vorbereiten|подготавливать (урок, встречу)|to prepare|Sie bereitet den Unterricht vor.
-benutzen|использовать, пользоваться|to use|Darf ich dein Handy benutzen?
-buchen|бронировать|to book|Wir buchen ein Hotel.
-planen|планировать|to plan|Wir planen eine Reise.
-versuchen|пробовать, пытаться|to try|Ich versuche es noch einmal.
-ausfüllen|заполнять (анкету, форму)|to fill in|Bitte füllen Sie das Formular aus.
-unterschreiben|подписывать|to sign|Hier müssen Sie unterschreiben.
-feiern|праздновать|to celebrate|Wir feiern meinen Geburtstag.
-gratulieren|поздравлять (+ Dativ)|to congratulate|Ich gratuliere dir zum Geburtstag.
-übernachten|ночевать|to stay overnight|Wir übernachten im Hotel.
-fotografieren|фотографировать|to photograph|Hier darf man nicht fotografieren.
-rauchen|курить|to smoke|Rauchst du?
-funktionieren|работать (о приборе), функционировать|to work, function|Der Computer funktioniert nicht.
-reparieren|ремонтировать, чинить|to repair|Er repariert das Fahrrad.
-bauen|строить|to build|Sie bauen ein Haus.
-bedeuten|значить, означать|to mean|Was bedeutet das Wort?
-aussehen|выглядеть|to look (like)|Du siehst müde aus.
-passieren|происходить, случаться|to happen|Was passiert hier?
-verpassen|пропускать, опоздать (на транспорт)|to miss|Ich verpasse den Bus.
-zurückkommen|возвращаться|to come back|Wann kommst du zurück?
-aufhören|прекращать, переставать|to stop|Hör bitte auf!
-teilnehmen|участвовать|to take part|Ich nehme am Kurs teil.
-schneiden|резать|to cut|Sie schneidet das Brot.
-sparen|экономить, копить|to save|Wir sparen für den Urlaub.
-erlauben|разрешать|to allow|Mein Chef erlaubt das nicht.
-fehlen|не хватать, отсутствовать (+ Dativ)|to be missing|Mir fehlt die Zeit.
-gehören|принадлежать (+ Dativ)|to belong to|Das Auto gehört meinem Vater.
-sich freuen|радоваться|to be glad|Ich freue mich auf den Urlaub.
-sich setzen|садиться|to sit down|Setzen Sie sich bitte.
-sich fühlen|чувствовать себя|to feel|Ich fühle mich heute gut.
-sich interessieren|интересоваться (für + Akk.)|to be interested|Ich interessiere mich für Musik.
-sich erinnern|помнить, вспоминать (an + Akk.)|to remember|Ich erinnere mich an den Tag.
-sich beeilen|торопиться, спешить|to hurry|Beeil dich, wir sind spät dran!
-sich ärgern|злиться, сердиться|to be annoyed|Ich ärgere mich über den Lärm.
-sich entscheiden|решаться, выбирать|to decide|Ich kann mich nicht entscheiden.
-passen|подходить (по размеру, по времени)|to fit, suit|Die Jacke passt mir nicht.
-schmecken|быть вкусным (+ Dativ)|to taste|Die Suppe schmeckt gut.`;
-      const CONJ_RAW = `sein|bin|bist|ist|sind|seid|sind
-haben|habe|hast|hat|haben|habt|haben
-werden|werde|wirst|wird|werden|werdet|werden
-können|kann|kannst|kann|können|könnt|können
-müssen|muss|musst|muss|müssen|müsst|müssen
-wollen|will|willst|will|wollen|wollt|wollen
-sollen|soll|sollst|soll|sollen|sollt|sollen
-dürfen|darf|darfst|darf|dürfen|dürft|dürfen
-mögen|mag|magst|mag|mögen|mögt|mögen
-machen|mache|machst|macht|machen|macht|machen
-gehen|gehe|gehst|geht|gehen|geht|gehen
-kommen|komme|kommst|kommt|kommen|kommt|kommen
-sagen|sage|sagst|sagt|sagen|sagt|sagen
-geben|gebe|gibst|gibt|geben|gebt|geben
-sehen|sehe|siehst|sieht|sehen|seht|sehen
-wissen|weiß|weißt|weiß|wissen|wisst|wissen
-kennen|kenne|kennst|kennt|kennen|kennt|kennen
-nehmen|nehme|nimmst|nimmt|nehmen|nehmt|nehmen
-finden|finde|findest|findet|finden|findet|finden
-stehen|stehe|stehst|steht|stehen|steht|stehen
-liegen|liege|liegst|liegt|liegen|liegt|liegen
-bleiben|bleibe|bleibst|bleibt|bleiben|bleibt|bleiben
-lassen|lasse|lässt|lässt|lassen|lasst|lassen
-heißen|heiße|heißt|heißt|heißen|heißt|heißen
-denken|denke|denkst|denkt|denken|denkt|denken
-fahren|fahre|fährst|fährt|fahren|fahrt|fahren
-sprechen|spreche|sprichst|spricht|sprechen|sprecht|sprechen
-bringen|bringe|bringst|bringt|bringen|bringt|bringen
-leben|lebe|lebst|lebt|leben|lebt|leben
-wohnen|wohne|wohnst|wohnt|wohnen|wohnt|wohnen
-arbeiten|arbeite|arbeitest|arbeitet|arbeiten|arbeitet|arbeiten
-lernen|lerne|lernst|lernt|lernen|lernt|lernen
-fragen|frage|fragst|fragt|fragen|fragt|fragen
-brauchen|brauche|brauchst|braucht|brauchen|braucht|brauchen
-spielen|spiele|spielst|spielt|spielen|spielt|spielen
-kaufen|kaufe|kaufst|kauft|kaufen|kauft|kaufen
-bezahlen|bezahle|bezahlst|bezahlt|bezahlen|bezahlt|bezahlen
-suchen|suche|suchst|sucht|suchen|sucht|suchen
-essen|esse|isst|isst|essen|esst|essen
-trinken|trinke|trinkst|trinkt|trinken|trinkt|trinken
-schlafen|schlafe|schläfst|schläft|schlafen|schlaft|schlafen
-lesen|lese|liest|liest|lesen|lest|lesen
-schreiben|schreibe|schreibst|schreibt|schreiben|schreibt|schreiben
-hören|höre|hörst|hört|hören|hört|hören
-verstehen|verstehe|verstehst|versteht|verstehen|versteht|verstehen
-helfen|helfe|hilfst|hilft|helfen|helft|helfen
-beginnen|beginne|beginnst|beginnt|beginnen|beginnt|beginnen
-treffen|treffe|triffst|trifft|treffen|trefft|treffen
-anrufen|rufe an|rufst an|ruft an|rufen an|ruft an|rufen an
-aufstehen|stehe auf|stehst auf|steht auf|stehen auf|steht auf|stehen auf
-schwimmen|schwimme|schwimmst|schwimmt|schwimmen|schwimmt|schwimmen
-laufen|laufe|läufst|läuft|laufen|lauft|laufen
-tragen|trage|trägst|trägt|tragen|tragt|tragen
-halten|halte|hältst|hält|halten|haltet|halten
-waschen|wasche|wäschst|wäscht|waschen|wascht|waschen
-fallen|falle|fällst|fällt|fallen|fallt|fallen
-einladen|lade ein|lädst ein|lädt ein|laden ein|ladet ein|laden ein
-fernsehen|sehe fern|siehst fern|sieht fern|sehen fern|seht fern|sehen fern
-einkaufen|kaufe ein|kaufst ein|kauft ein|kaufen ein|kauft ein|kaufen ein
-aufmachen|mache auf|machst auf|macht auf|machen auf|macht auf|machen auf
-zumachen|mache zu|machst zu|macht zu|machen zu|macht zu|machen zu
-anfangen|fange an|fängst an|fängt an|fangen an|fangt an|fangen an
-mitkommen|komme mit|kommst mit|kommt mit|kommen mit|kommt mit|kommen mit
-ankommen|komme an|kommst an|kommt an|kommen an|kommt an|kommen an
-abfahren|fahre ab|fährst ab|fährt ab|fahren ab|fahrt ab|fahren ab
-einsteigen|steige ein|steigst ein|steigt ein|steigen ein|steigt ein|steigen ein
-aussteigen|steige aus|steigst aus|steigt aus|steigen aus|steigt aus|steigen aus
-umziehen|ziehe um|ziehst um|zieht um|ziehen um|zieht um|ziehen um
-aufräumen|räume auf|räumst auf|räumt auf|räumen auf|räumt auf|räumen auf
-kochen|koche|kochst|kocht|kochen|kocht|kochen
-putzen|putze|putzt|putzt|putzen|putzt|putzen
-öffnen|öffne|öffnest|öffnet|öffnen|öffnet|öffnen
-schließen|schließe|schließt|schließt|schließen|schließt|schließen
-warten|warte|wartest|wartet|warten|wartet|warten
-antworten|antworte|antwortest|antwortet|antworten|antwortet|antworten
-erzählen|erzähle|erzählst|erzählt|erzählen|erzählt|erzählen
-erklären|erkläre|erklärst|erklärt|erklären|erklärt|erklären
-bestellen|bestelle|bestellst|bestellt|bestellen|bestellt|bestellen
-besuchen|besuche|besuchst|besucht|besuchen|besucht|besuchen
-bekommen|bekomme|bekommst|bekommt|bekommen|bekommt|bekommen
-vergessen|vergesse|vergisst|vergisst|vergessen|vergesst|vergessen
-verlieren|verliere|verlierst|verliert|verlieren|verliert|verlieren
-gewinnen|gewinne|gewinnst|gewinnt|gewinnen|gewinnt|gewinnen
-verkaufen|verkaufe|verkaufst|verkauft|verkaufen|verkauft|verkaufen
-mieten|miete|mietest|mietet|mieten|mietet|mieten
-reisen|reise|reist|reist|reisen|reist|reisen
-fliegen|fliege|fliegst|fliegt|fliegen|fliegt|fliegen
-sitzen|sitze|sitzt|sitzt|sitzen|sitzt|sitzen
-stellen|stelle|stellst|stellt|stellen|stellt|stellen
-legen|lege|legst|legt|legen|legt|legen
-zeigen|zeige|zeigst|zeigt|zeigen|zeigt|zeigen
-lieben|liebe|liebst|liebt|lieben|liebt|lieben
-lachen|lache|lachst|lacht|lachen|lacht|lachen
-tanzen|tanze|tanzt|tanzt|tanzen|tanzt|tanzen
-singen|singe|singst|singt|singen|singt|singen
-glauben|glaube|glaubst|glaubt|glauben|glaubt|glauben
-hoffen|hoffe|hoffst|hofft|hoffen|hofft|hoffen
-studieren|studiere|studierst|studiert|studieren|studiert|studieren
-gefallen|gefalle|gefällst|gefällt|gefallen|gefallt|gefallen
-weinen|weine|weinst|weint|weinen|weint|weinen
-holen|hole|holst|holt|holen|holt|holen
-abholen|hole ab|holst ab|holt ab|holen ab|holt ab|holen ab
-mitbringen|bringe mit|bringst mit|bringt mit|bringen mit|bringt mit|bringen mit
-schicken|schicke|schickst|schickt|schicken|schickt|schicken
-schenken|schenke|schenkst|schenkt|schenken|schenkt|schenken
-leihen|leihe|leihst|leiht|leihen|leiht|leihen
-rufen|rufe|rufst|ruft|rufen|ruft|rufen
-anbieten|biete an|bietest an|bietet an|bieten an|bietet an|bieten an
-kosten|koste|kostest|kostet|kosten|kostet|kosten
-verdienen|verdiene|verdienst|verdient|verdienen|verdient|verdienen
-telefonieren|telefoniere|telefonierst|telefoniert|telefonieren|telefoniert|telefonieren
-zuhören|höre zu|hörst zu|hört zu|hören zu|hört zu|hören zu
-wiederholen|wiederhole|wiederholst|wiederholt|wiederholen|wiederholt|wiederholen
-vorbereiten|bereite vor|bereitest vor|bereitet vor|bereiten vor|bereitet vor|bereiten vor
-benutzen|benutze|benutzt|benutzt|benutzen|benutzt|benutzen
-buchen|buche|buchst|bucht|buchen|bucht|buchen
-planen|plane|planst|plant|planen|plant|planen
-versuchen|versuche|versuchst|versucht|versuchen|versucht|versuchen
-ausfüllen|fülle aus|füllst aus|füllt aus|füllen aus|füllt aus|füllen aus
-unterschreiben|unterschreibe|unterschreibst|unterschreibt|unterschreiben|unterschreibt|unterschreiben
-feiern|feiere|feierst|feiert|feiern|feiert|feiern
-gratulieren|gratuliere|gratulierst|gratuliert|gratulieren|gratuliert|gratulieren
-übernachten|übernachte|übernachtest|übernachtet|übernachten|übernachtet|übernachten
-fotografieren|fotografiere|fotografierst|fotografiert|fotografieren|fotografiert|fotografieren
-rauchen|rauche|rauchst|raucht|rauchen|raucht|rauchen
-funktionieren|funktioniere|funktionierst|funktioniert|funktionieren|funktioniert|funktionieren
-reparieren|repariere|reparierst|repariert|reparieren|repariert|reparieren
-bauen|baue|baust|baut|bauen|baut|bauen
-bedeuten|bedeute|bedeutest|bedeutet|bedeuten|bedeutet|bedeuten
-aussehen|sehe aus|siehst aus|sieht aus|sehen aus|seht aus|sehen aus
-passieren|passiere|passierst|passiert|passieren|passiert|passieren
-verpassen|verpasse|verpasst|verpasst|verpassen|verpasst|verpassen
-zurückkommen|komme zurück|kommst zurück|kommt zurück|kommen zurück|kommt zurück|kommen zurück
-aufhören|höre auf|hörst auf|hört auf|hören auf|hört auf|hören auf
-teilnehmen|nehme teil|nimmst teil|nimmt teil|nehmen teil|nehmt teil|nehmen teil
-schneiden|schneide|schneidest|schneidet|schneiden|schneidet|schneiden
-sparen|spare|sparst|spart|sparen|spart|sparen
-erlauben|erlaube|erlaubst|erlaubt|erlauben|erlaubt|erlauben
-fehlen|fehle|fehlst|fehlt|fehlen|fehlt|fehlen
-gehören|gehöre|gehörst|gehört|gehören|gehört|gehören
-sich freuen|freue mich|freust dich|freut sich|freuen uns|freut euch|freuen sich
-sich setzen|setze mich|setzt dich|setzt sich|setzen uns|setzt euch|setzen sich
-sich fühlen|fühle mich|fühlst dich|fühlt sich|fühlen uns|fühlt euch|fühlen sich
-sich interessieren|interessiere mich|interessierst dich|interessiert sich|interessieren uns|interessiert euch|interessieren sich
-sich erinnern|erinnere mich|erinnerst dich|erinnert sich|erinnern uns|erinnert euch|erinnern sich
-sich beeilen|beeile mich|beeilst dich|beeilt sich|beeilen uns|beeilt euch|beeilen sich
-sich ärgern|ärgere mich|ärgerst dich|ärgert sich|ärgern uns|ärgert euch|ärgern sich
-sich entscheiden|entscheide mich|entscheidest dich|entscheidet sich|entscheiden uns|entscheidet euch|entscheiden sich
-passen|passe|passt|passt|passen|passt|passen
-schmecken|schmecke|schmeckst|schmeckt|schmecken|schmeckt|schmecken`;
-      const VERBS = RAW.split("\n").map((l, i) => {
-        const [de, ru, en, ex] = l.split("|");
-        return { n: i + 1, de, ru, en, ex };
-      });
-      const CONJ = {};
-      CONJ_RAW.split("\n").forEach((l) => {
-        const a = l.split("|");
-        CONJ[a[0]] = a.slice(1);
-      });
-      const ALT = {
-        aufmachen: ["öffnen"],
-        öffnen: ["aufmachen"],
-        zumachen: ["schließen"],
-        schließen: ["zumachen"],
-        beginnen: ["anfangen"],
-        anfangen: ["beginnen"],
-        leben: ["wohnen"],
-        wohnen: ["leben"],
-        mögen: ["lieben", "gefallen"],
-        lieben: ["mögen"],
-        gefallen: ["mögen"],
-        aufräumen: ["putzen"],
-        putzen: ["aufräumen"],
-      };
+    <script type="application/json" id="verbs-data">
       [
-        ["lernen", "studieren"],
-        ["kaufen", "einkaufen"],
-        ["kommen", "ankommen"],
-        ["gehen", "laufen"],
-        ["fahren", "abfahren"],
-        ["waschen", "putzen"],
-        ["putzen", "aufräumen"],
-        ["holen", "abholen"],
-        ["bringen", "mitbringen"],
-        ["hören", "zuhören"],
-        ["telefonieren", "anrufen"],
-      ].forEach(([a, b]) => {
-        ALT[a] = [...new Set([...(ALT[a] || []), b])];
-        ALT[b] = [...new Set([...(ALT[b] || []), a])];
-      });
+        {
+          "de": "sein",
+          "ru": "быть",
+          "en": "to be",
+          "pic": "😊",
+          "example": {
+            "de": "Ich bin müde.",
+            "ru": "Я устал."
+          },
+          "present": ["bin", "bist", "ist", "sind", "seid", "sind"],
+          "perfekt": {
+            "aux": "ist",
+            "participle": "gewesen",
+            "reason": "exception",
+            "example": {
+              "de": "Er ist schon einmal in Berlin gewesen.",
+              "ru": "Он уже однажды был в Берлине."
+            }
+          }
+        },
+        {
+          "de": "haben",
+          "ru": "иметь",
+          "en": "to have",
+          "pic": "🎁",
+          "example": {
+            "de": "Ich habe einen Hund.",
+            "ru": "У меня есть собака."
+          },
+          "present": ["habe", "hast", "hat", "haben", "habt", "haben"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gehabt",
+            "example": {
+              "de": "Sie hat gestern keine Zeit gehabt.",
+              "ru": "Вчера у неё не было времени."
+            }
+          }
+        },
+        {
+          "de": "werden",
+          "ru": "становиться",
+          "en": "to become",
+          "pic": "🦋",
+          "example": {
+            "de": "Es wird kalt.",
+            "ru": "Становится холодно."
+          },
+          "present": ["werde", "wirst", "wird", "werden", "werdet", "werden"],
+          "perfekt": {
+            "aux": "ist",
+            "participle": "geworden",
+            "reason": "exception",
+            "example": {
+              "de": "Es ist spät geworden.",
+              "ru": "Стало поздно."
+            }
+          }
+        },
+        {
+          "de": "können",
+          "ru": "мочь, уметь",
+          "en": "can",
+          "pic": "💪",
+          "example": {
+            "de": "Ich kann schwimmen.",
+            "ru": "Я умею плавать."
+          },
+          "present": ["kann", "kannst", "kann", "können", "könnt", "können"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gekonnt",
+            "example": {
+              "de": "Er hat das nie gekonnt.",
+              "ru": "Он этого никогда не умел."
+            }
+          }
+        },
+        {
+          "de": "müssen",
+          "ru": "быть должным (необходимость)",
+          "en": "must, have to",
+          "pic": "⏰",
+          "example": {
+            "de": "Ich muss heute arbeiten.",
+            "ru": "Сегодня мне нужно работать."
+          },
+          "present": ["muss", "musst", "muss", "müssen", "müsst", "müssen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gemusst",
+            "example": {
+              "de": "Er hat gestern zum Arzt gemusst.",
+              "ru": "Вчера ему нужно было к врачу."
+            }
+          }
+        },
+        {
+          "de": "wollen",
+          "ru": "хотеть",
+          "en": "to want",
+          "pic": "🌟",
+          "example": {
+            "de": "Wir wollen nach Italien fahren.",
+            "ru": "Мы хотим поехать в Италию."
+          },
+          "present": ["will", "willst", "will", "wollen", "wollt", "wollen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gewollt",
+            "example": {
+              "de": "Das hat sie nicht gewollt.",
+              "ru": "Этого она не хотела."
+            }
+          }
+        },
+        {
+          "de": "sollen",
+          "ru": "следует (по требованию)",
+          "en": "should, be supposed to",
+          "pic": "📝",
+          "example": {
+            "de": "Du sollst mehr schlafen.",
+            "ru": "Тебе следует больше спать."
+          },
+          "present": ["soll", "sollst", "soll", "sollen", "sollt", "sollen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gesollt",
+            "example": {
+              "de": "Das hat er nicht gesollt.",
+              "ru": "Этого ему делать не следовало."
+            }
+          }
+        },
+        {
+          "de": "dürfen",
+          "ru": "иметь разрешение",
+          "en": "may, be allowed to",
+          "pic": "🟢",
+          "example": {
+            "de": "Hier darf man nicht rauchen.",
+            "ru": "Здесь нельзя курить."
+          },
+          "present": ["darf", "darfst", "darf", "dürfen", "dürft", "dürfen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gedurft",
+            "example": {
+              "de": "Das hat er nie gedurft.",
+              "ru": "Ему никогда этого не разрешали."
+            }
+          }
+        },
+        {
+          "de": "mögen",
+          "ru": "любить, нравиться",
+          "en": "to like",
+          "pic": "🥰",
+          "example": {
+            "de": "Ich mag Kaffee.",
+            "ru": "Я люблю кофе."
+          },
+          "present": ["mag", "magst", "mag", "mögen", "mögt", "mögen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gemocht",
+            "example": {
+              "de": "Sie hat Kaffee nie gemocht.",
+              "ru": "Она никогда не любила кофе."
+            }
+          },
+          "synonyms": ["lieben", "gefallen"]
+        },
+        {
+          "de": "machen",
+          "ru": "делать",
+          "en": "to do, make",
+          "pic": "🛠️",
+          "example": {
+            "de": "Was machst du heute?",
+            "ru": "Что ты делаешь сегодня?"
+          },
+          "present": ["mache", "machst", "macht", "machen", "macht", "machen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gemacht",
+            "example": {
+              "de": "Er hat die Hausaufgaben gemacht.",
+              "ru": "Он сделал домашнее задание."
+            }
+          }
+        },
+        {
+          "de": "gehen",
+          "ru": "идти",
+          "en": "to go",
+          "pic": "🚶",
+          "example": {
+            "de": "Ich gehe nach Hause.",
+            "ru": "Я иду домой."
+          },
+          "present": ["gehe", "gehst", "geht", "gehen", "geht", "gehen"],
+          "perfekt": {
+            "aux": "ist",
+            "participle": "gegangen",
+            "reason": "motion",
+            "example": {
+              "de": "Sie ist schon nach Hause gegangen.",
+              "ru": "Она уже ушла домой."
+            }
+          },
+          "synonyms": ["laufen"]
+        },
+        {
+          "de": "kommen",
+          "ru": "приходить",
+          "en": "to come",
+          "pic": "👋",
+          "example": {
+            "de": "Woher kommst du?",
+            "ru": "Откуда ты?"
+          },
+          "present": ["komme", "kommst", "kommt", "kommen", "kommt", "kommen"],
+          "perfekt": {
+            "aux": "ist",
+            "participle": "gekommen",
+            "reason": "motion",
+            "example": {
+              "de": "Er ist zu spät gekommen.",
+              "ru": "Он пришёл слишком поздно."
+            }
+          },
+          "synonyms": ["ankommen"]
+        },
+        {
+          "de": "sagen",
+          "ru": "сказать",
+          "en": "to say",
+          "pic": "💬",
+          "example": {
+            "de": "Sag mir die Wahrheit.",
+            "ru": "Скажи мне правду."
+          },
+          "present": ["sage", "sagst", "sagt", "sagen", "sagt", "sagen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gesagt",
+            "example": {
+              "de": "Sie hat nichts gesagt.",
+              "ru": "Она ничего не сказала."
+            }
+          }
+        },
+        {
+          "de": "geben",
+          "ru": "давать",
+          "en": "to give",
+          "pic": "🤲",
+          "example": {
+            "de": "Gib mir bitte das Salz.",
+            "ru": "Дай мне, пожалуйста, соль."
+          },
+          "present": ["gebe", "gibst", "gibt", "geben", "gebt", "geben"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gegeben",
+            "example": {
+              "de": "Er hat mir den Schlüssel gegeben.",
+              "ru": "Он дал мне ключ."
+            }
+          }
+        },
+        {
+          "de": "sehen",
+          "ru": "видеть",
+          "en": "to see",
+          "pic": "👀",
+          "example": {
+            "de": "Ich sehe dich nicht.",
+            "ru": "Я тебя не вижу."
+          },
+          "present": ["sehe", "siehst", "sieht", "sehen", "seht", "sehen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gesehen",
+            "example": {
+              "de": "Sie hat den Film schon gesehen.",
+              "ru": "Она уже видела этот фильм."
+            }
+          }
+        },
+        {
+          "de": "wissen",
+          "ru": "знать (факт)",
+          "en": "to know (a fact)",
+          "pic": "🧠",
+          "example": {
+            "de": "Ich weiß es nicht.",
+            "ru": "Я этого не знаю."
+          },
+          "present": ["weiß", "weißt", "weiß", "wissen", "wisst", "wissen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gewusst",
+            "example": {
+              "de": "Er hat die Antwort nicht gewusst.",
+              "ru": "Он не знал ответа."
+            }
+          }
+        },
+        {
+          "de": "kennen",
+          "ru": "быть знакомым",
+          "en": "to know (be familiar)",
+          "pic": "🙋",
+          "example": {
+            "de": "Kennst du Anna?",
+            "ru": "Ты знаешь Анну?"
+          },
+          "present": ["kenne", "kennst", "kennt", "kennen", "kennt", "kennen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gekannt",
+            "example": {
+              "de": "Sie hat ihn schon lange gekannt.",
+              "ru": "Она давно его знала."
+            }
+          }
+        },
+        {
+          "de": "nehmen",
+          "ru": "брать",
+          "en": "to take",
+          "pic": "✋",
+          "example": {
+            "de": "Ich nehme den Bus.",
+            "ru": "Я еду на автобусе."
+          },
+          "present": ["nehme", "nimmst", "nimmt", "nehmen", "nehmt", "nehmen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "genommen",
+            "example": {
+              "de": "Er hat ein Taxi genommen.",
+              "ru": "Он взял такси."
+            }
+          }
+        },
+        {
+          "de": "finden",
+          "ru": "находить",
+          "en": "to find",
+          "pic": "✨🔍",
+          "example": {
+            "de": "Ich finde meinen Schlüssel nicht.",
+            "ru": "Я не могу найти свой ключ."
+          },
+          "present": ["finde", "findest", "findet", "finden", "findet", "finden"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gefunden",
+            "example": {
+              "de": "Sie hat die Tasche gefunden.",
+              "ru": "Она нашла сумку."
+            }
+          }
+        },
+        {
+          "de": "stehen",
+          "ru": "стоять",
+          "en": "to stand",
+          "pic": "🧍",
+          "example": {
+            "de": "Das Auto steht vor dem Haus.",
+            "ru": "Машина стоит перед домом."
+          },
+          "present": ["stehe", "stehst", "steht", "stehen", "steht", "stehen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gestanden",
+            "alsoAux": "ist",
+            "example": {
+              "de": "Das Auto hat vor dem Haus gestanden.",
+              "ru": "Машина стояла перед домом."
+            }
+          }
+        },
+        {
+          "de": "liegen",
+          "ru": "лежать",
+          "en": "to lie",
+          "pic": "🛌",
+          "example": {
+            "de": "Das Buch liegt auf dem Tisch.",
+            "ru": "Книга лежит на столе."
+          },
+          "present": ["liege", "liegst", "liegt", "liegen", "liegt", "liegen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gelegen",
+            "alsoAux": "ist",
+            "example": {
+              "de": "Das Buch hat auf dem Tisch gelegen.",
+              "ru": "Книга лежала на столе."
+            }
+          }
+        },
+        {
+          "de": "bleiben",
+          "ru": "оставаться",
+          "en": "to stay",
+          "pic": "🏠",
+          "example": {
+            "de": "Ich bleibe heute zu Hause.",
+            "ru": "Сегодня я остаюсь дома."
+          },
+          "present": ["bleibe", "bleibst", "bleibt", "bleiben", "bleibt", "bleiben"],
+          "perfekt": {
+            "aux": "ist",
+            "participle": "geblieben",
+            "reason": "exception",
+            "example": {
+              "de": "Er ist zu Hause geblieben.",
+              "ru": "Он остался дома."
+            }
+          }
+        },
+        {
+          "de": "lassen",
+          "ru": "оставлять, позволять",
+          "en": "to leave, let",
+          "pic": "🙌",
+          "example": {
+            "de": "Lass die Tür offen.",
+            "ru": "Оставь дверь открытой."
+          },
+          "present": ["lasse", "lässt", "lässt", "lassen", "lasst", "lassen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gelassen",
+            "example": {
+              "de": "Sie hat den Schlüssel im Auto gelassen.",
+              "ru": "Она оставила ключ в машине."
+            }
+          }
+        },
+        {
+          "de": "heißen",
+          "ru": "называться",
+          "en": "to be called",
+          "pic": "🏷️",
+          "example": {
+            "de": "Ich heiße Peter.",
+            "ru": "Меня зовут Петер."
+          },
+          "present": ["heiße", "heißt", "heißt", "heißen", "heißt", "heißen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "geheißen",
+            "example": {
+              "de": "Der Hund hat Max geheißen.",
+              "ru": "Собаку звали Макс."
+            }
+          }
+        },
+        {
+          "de": "denken",
+          "ru": "думать",
+          "en": "to think",
+          "pic": "🤔",
+          "example": {
+            "de": "Ich denke an dich.",
+            "ru": "Я думаю о тебе."
+          },
+          "present": ["denke", "denkst", "denkt", "denken", "denkt", "denken"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gedacht",
+            "example": {
+              "de": "Er hat an seine Familie gedacht.",
+              "ru": "Он думал о своей семье."
+            }
+          }
+        },
+        {
+          "de": "fahren",
+          "ru": "ехать",
+          "en": "to drive, go",
+          "pic": "🚗",
+          "example": {
+            "de": "Er fährt mit dem Zug.",
+            "ru": "Он едет на поезде."
+          },
+          "present": ["fahre", "fährst", "fährt", "fahren", "fahrt", "fahren"],
+          "perfekt": {
+            "aux": "ist",
+            "participle": "gefahren",
+            "reason": "motion",
+            "example": {
+              "de": "Sie ist mit dem Bus gefahren.",
+              "ru": "Она ехала на автобусе."
+            }
+          },
+          "synonyms": ["abfahren"]
+        },
+        {
+          "de": "sprechen",
+          "ru": "говорить",
+          "en": "to speak",
+          "pic": "🗣️",
+          "example": {
+            "de": "Sprechen Sie Englisch?",
+            "ru": "Вы говорите по-английски?"
+          },
+          "present": ["spreche", "sprichst", "spricht", "sprechen", "sprecht", "sprechen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gesprochen",
+            "example": {
+              "de": "Er hat lange mit ihr gesprochen.",
+              "ru": "Он долго говорил с ней."
+            }
+          }
+        },
+        {
+          "de": "bringen",
+          "ru": "приносить",
+          "en": "to bring",
+          "pic": "📦",
+          "example": {
+            "de": "Bringst du Brot mit?",
+            "ru": "Ты принесёшь хлеб?"
+          },
+          "present": ["bringe", "bringst", "bringt", "bringen", "bringt", "bringen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gebracht",
+            "example": {
+              "de": "Sie hat Brot gebracht.",
+              "ru": "Она принесла хлеб."
+            }
+          },
+          "synonyms": ["mitbringen"]
+        },
+        {
+          "de": "leben",
+          "ru": "жить (существовать)",
+          "en": "to live",
+          "pic": "🌱",
+          "example": {
+            "de": "Meine Eltern leben in Spanien.",
+            "ru": "Мои родители живут в Испании."
+          },
+          "present": ["lebe", "lebst", "lebt", "leben", "lebt", "leben"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gelebt",
+            "example": {
+              "de": "Er hat lange in Spanien gelebt.",
+              "ru": "Он долго жил в Испании."
+            }
+          },
+          "synonyms": ["wohnen"]
+        },
+        {
+          "de": "wohnen",
+          "ru": "проживать (иметь жильё)",
+          "en": "to reside, live",
+          "pic": "🏡",
+          "example": {
+            "de": "Ich wohne in Berlin.",
+            "ru": "Я живу в Берлине."
+          },
+          "present": ["wohne", "wohnst", "wohnt", "wohnen", "wohnt", "wohnen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gewohnt",
+            "example": {
+              "de": "Sie hat in München gewohnt.",
+              "ru": "Она жила в Мюнхене."
+            }
+          },
+          "synonyms": ["leben"]
+        },
+        {
+          "de": "arbeiten",
+          "ru": "работать",
+          "en": "to work",
+          "pic": "💼",
+          "example": {
+            "de": "Sie arbeitet bei einer Bank.",
+            "ru": "Она работает в банке."
+          },
+          "present": ["arbeite", "arbeitest", "arbeitet", "arbeiten", "arbeitet", "arbeiten"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gearbeitet",
+            "example": {
+              "de": "Er hat gestern lange gearbeitet.",
+              "ru": "Вчера он долго работал."
+            }
+          }
+        },
+        {
+          "de": "lernen",
+          "ru": "учить(ся)",
+          "en": "to learn",
+          "pic": "📚",
+          "example": {
+            "de": "Ich lerne Deutsch.",
+            "ru": "Я учу немецкий."
+          },
+          "present": ["lerne", "lernst", "lernt", "lernen", "lernt", "lernen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gelernt",
+            "example": {
+              "de": "Sie hat viel gelernt.",
+              "ru": "Она много училась."
+            }
+          },
+          "synonyms": ["studieren"]
+        },
+        {
+          "de": "fragen",
+          "ru": "спрашивать",
+          "en": "to ask",
+          "pic": "❓",
+          "example": {
+            "de": "Darf ich etwas fragen?",
+            "ru": "Можно кое-что спросить?"
+          },
+          "present": ["frage", "fragst", "fragt", "fragen", "fragt", "fragen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gefragt",
+            "example": {
+              "de": "Er hat nach dem Weg gefragt.",
+              "ru": "Он спросил дорогу."
+            }
+          }
+        },
+        {
+          "de": "brauchen",
+          "ru": "нуждаться",
+          "en": "to need",
+          "pic": "🧰",
+          "example": {
+            "de": "Ich brauche Hilfe.",
+            "ru": "Мне нужна помощь."
+          },
+          "present": ["brauche", "brauchst", "braucht", "brauchen", "braucht", "brauchen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gebraucht",
+            "example": {
+              "de": "Sie hat Hilfe gebraucht.",
+              "ru": "Ей была нужна помощь."
+            }
+          }
+        },
+        {
+          "de": "spielen",
+          "ru": "играть",
+          "en": "to play",
+          "pic": "🎲",
+          "example": {
+            "de": "Die Kinder spielen im Park.",
+            "ru": "Дети играют в парке."
+          },
+          "present": ["spiele", "spielst", "spielt", "spielen", "spielt", "spielen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gespielt",
+            "example": {
+              "de": "Er hat Fußball gespielt.",
+              "ru": "Он играл в футбол."
+            }
+          }
+        },
+        {
+          "de": "kaufen",
+          "ru": "покупать",
+          "en": "to buy",
+          "pic": "🛒",
+          "example": {
+            "de": "Ich kaufe Milch.",
+            "ru": "Я покупаю молоко."
+          },
+          "present": ["kaufe", "kaufst", "kauft", "kaufen", "kauft", "kaufen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gekauft",
+            "example": {
+              "de": "Sie hat ein Brot gekauft.",
+              "ru": "Она купила хлеб."
+            }
+          },
+          "synonyms": ["einkaufen"]
+        },
+        {
+          "de": "bezahlen",
+          "ru": "платить",
+          "en": "to pay",
+          "pic": "💳",
+          "example": {
+            "de": "Kann ich mit Karte bezahlen?",
+            "ru": "Можно заплатить картой?"
+          },
+          "present": ["bezahle", "bezahlst", "bezahlt", "bezahlen", "bezahlt", "bezahlen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "bezahlt",
+            "example": {
+              "de": "Er hat die Rechnung bezahlt.",
+              "ru": "Он оплатил счёт."
+            }
+          }
+        },
+        {
+          "de": "suchen",
+          "ru": "искать",
+          "en": "to look for",
+          "pic": "🔎",
+          "example": {
+            "de": "Ich suche eine Wohnung.",
+            "ru": "Я ищу квартиру."
+          },
+          "present": ["suche", "suchst", "sucht", "suchen", "sucht", "suchen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gesucht",
+            "example": {
+              "de": "Sie hat lange einen Job gesucht.",
+              "ru": "Она долго искала работу."
+            }
+          }
+        },
+        {
+          "de": "essen",
+          "ru": "есть (кушать)",
+          "en": "to eat",
+          "pic": "🍎",
+          "example": {
+            "de": "Er isst einen Apfel.",
+            "ru": "Он ест яблоко."
+          },
+          "present": ["esse", "isst", "isst", "essen", "esst", "essen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gegessen",
+            "example": {
+              "de": "Er hat nichts gegessen.",
+              "ru": "Он ничего не ел."
+            }
+          }
+        },
+        {
+          "de": "trinken",
+          "ru": "пить",
+          "en": "to drink",
+          "pic": "🧃",
+          "example": {
+            "de": "Wir trinken Tee.",
+            "ru": "Мы пьём чай."
+          },
+          "present": ["trinke", "trinkst", "trinkt", "trinken", "trinkt", "trinken"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "getrunken",
+            "example": {
+              "de": "Sie hat Tee getrunken.",
+              "ru": "Она пила чай."
+            }
+          }
+        },
+        {
+          "de": "schlafen",
+          "ru": "спать",
+          "en": "to sleep",
+          "pic": "😴",
+          "example": {
+            "de": "Das Baby schläft.",
+            "ru": "Ребёнок спит."
+          },
+          "present": ["schlafe", "schläfst", "schläft", "schlafen", "schlaft", "schlafen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "geschlafen",
+            "example": {
+              "de": "Er hat gut geschlafen.",
+              "ru": "Он хорошо спал."
+            }
+          }
+        },
+        {
+          "de": "lesen",
+          "ru": "читать",
+          "en": "to read",
+          "pic": "📖",
+          "example": {
+            "de": "Sie liest die Zeitung.",
+            "ru": "Она читает газету."
+          },
+          "present": ["lese", "liest", "liest", "lesen", "lest", "lesen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gelesen",
+            "example": {
+              "de": "Sie hat das Buch gelesen.",
+              "ru": "Она прочитала книгу."
+            }
+          }
+        },
+        {
+          "de": "schreiben",
+          "ru": "писать",
+          "en": "to write",
+          "pic": "✏️",
+          "example": {
+            "de": "Ich schreibe eine E-Mail.",
+            "ru": "Я пишу электронное письмо."
+          },
+          "present": ["schreibe", "schreibst", "schreibt", "schreiben", "schreibt", "schreiben"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "geschrieben",
+            "example": {
+              "de": "Er hat eine Karte geschrieben.",
+              "ru": "Он написал открытку."
+            }
+          }
+        },
+        {
+          "de": "hören",
+          "ru": "слышать, слушать",
+          "en": "to hear, listen",
+          "pic": "👂",
+          "example": {
+            "de": "Ich höre gern Musik.",
+            "ru": "Я люблю слушать музыку."
+          },
+          "present": ["höre", "hörst", "hört", "hören", "hört", "hören"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gehört",
+            "example": {
+              "de": "Sie hat ein Geräusch gehört.",
+              "ru": "Она услышала шум."
+            }
+          },
+          "synonyms": ["zuhören"]
+        },
+        {
+          "de": "verstehen",
+          "ru": "понимать",
+          "en": "to understand",
+          "pic": "💡",
+          "example": {
+            "de": "Ich verstehe das nicht.",
+            "ru": "Я этого не понимаю."
+          },
+          "present": ["verstehe", "verstehst", "versteht", "verstehen", "versteht", "verstehen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "verstanden",
+            "example": {
+              "de": "Er hat die Frage nicht verstanden.",
+              "ru": "Он не понял вопрос."
+            }
+          }
+        },
+        {
+          "de": "helfen",
+          "ru": "помогать (+ Dativ)",
+          "en": "to help",
+          "pic": "🤝",
+          "example": {
+            "de": "Kannst du mir helfen?",
+            "ru": "Можешь мне помочь?"
+          },
+          "present": ["helfe", "hilfst", "hilft", "helfen", "helft", "helfen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "geholfen",
+            "example": {
+              "de": "Sie hat mir sehr geholfen.",
+              "ru": "Она мне очень помогла."
+            }
+          }
+        },
+        {
+          "de": "beginnen",
+          "ru": "начинать",
+          "en": "to begin",
+          "pic": "🏁",
+          "example": {
+            "de": "Der Kurs beginnt um neun Uhr.",
+            "ru": "Курс начинается в девять часов."
+          },
+          "present": ["beginne", "beginnst", "beginnt", "beginnen", "beginnt", "beginnen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "begonnen",
+            "example": {
+              "de": "Der Film hat um acht begonnen.",
+              "ru": "Фильм начался в восемь."
+            }
+          },
+          "synonyms": ["anfangen"]
+        },
+        {
+          "de": "treffen",
+          "ru": "встречать",
+          "en": "to meet",
+          "pic": "👫",
+          "example": {
+            "de": "Ich treffe heute Freunde.",
+            "ru": "Сегодня я встречаюсь с друзьями."
+          },
+          "present": ["treffe", "triffst", "trifft", "treffen", "trefft", "treffen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "getroffen",
+            "example": {
+              "de": "Er hat gestern seine Freunde getroffen.",
+              "ru": "Вчера он встретил своих друзей."
+            }
+          }
+        },
+        {
+          "de": "anrufen",
+          "ru": "звонить",
+          "en": "to call",
+          "pic": "📞",
+          "example": {
+            "de": "Ich rufe dich morgen an.",
+            "ru": "Я позвоню тебе завтра."
+          },
+          "present": ["rufe an", "rufst an", "ruft an", "rufen an", "ruft an", "rufen an"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "angerufen",
+            "example": {
+              "de": "Sie hat ihre Mutter angerufen.",
+              "ru": "Она позвонила маме."
+            }
+          },
+          "synonyms": ["telefonieren"]
+        },
+        {
+          "de": "aufstehen",
+          "ru": "вставать",
+          "en": "to get up",
+          "pic": "🌅",
+          "example": {
+            "de": "Ich stehe um sieben Uhr auf.",
+            "ru": "Я встаю в семь часов."
+          },
+          "present": ["stehe auf", "stehst auf", "steht auf", "stehen auf", "steht auf", "stehen auf"],
+          "perfekt": {
+            "aux": "ist",
+            "participle": "aufgestanden",
+            "reason": "change",
+            "example": {
+              "de": "Er ist früh aufgestanden.",
+              "ru": "Он рано встал."
+            }
+          }
+        },
+        {
+          "de": "schwimmen",
+          "ru": "плавать",
+          "en": "to swim",
+          "pic": "🏊",
+          "example": {
+            "de": "Wir schwimmen im See.",
+            "ru": "Мы плаваем в озере."
+          },
+          "present": ["schwimme", "schwimmst", "schwimmt", "schwimmen", "schwimmt", "schwimmen"],
+          "perfekt": {
+            "aux": "ist",
+            "participle": "geschwommen",
+            "reason": "motion",
+            "alsoAux": "hat",
+            "note": "плавание как занятие тоже с haben",
+            "example": {
+              "de": "Sie ist über den See geschwommen.",
+              "ru": "Она переплыла озеро."
+            }
+          }
+        },
+        {
+          "de": "laufen",
+          "ru": "бегать, идти пешком",
+          "en": "to run, walk",
+          "pic": "🏃",
+          "example": {
+            "de": "Er läuft jeden Morgen.",
+            "ru": "Он бегает каждое утро."
+          },
+          "present": ["laufe", "läufst", "läuft", "laufen", "lauft", "laufen"],
+          "perfekt": {
+            "aux": "ist",
+            "participle": "gelaufen",
+            "reason": "motion",
+            "example": {
+              "de": "Er ist nach Hause gelaufen.",
+              "ru": "Он пошёл домой пешком."
+            }
+          },
+          "synonyms": ["gehen"]
+        },
+        {
+          "de": "tragen",
+          "ru": "носить",
+          "en": "to carry, wear",
+          "pic": "🎒",
+          "example": {
+            "de": "Sie trägt eine Brille.",
+            "ru": "Она носит очки."
+          },
+          "present": ["trage", "trägst", "trägt", "tragen", "tragt", "tragen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "getragen",
+            "example": {
+              "de": "Er hat eine Jacke getragen.",
+              "ru": "Он был в куртке."
+            }
+          }
+        },
+        {
+          "de": "halten",
+          "ru": "держать, останавливаться",
+          "en": "to hold, stop",
+          "pic": "🚏",
+          "example": {
+            "de": "Der Bus hält hier.",
+            "ru": "Автобус останавливается здесь."
+          },
+          "present": ["halte", "hältst", "hält", "halten", "haltet", "halten"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gehalten",
+            "example": {
+              "de": "Der Bus hat vor dem Haus gehalten.",
+              "ru": "Автобус остановился перед домом."
+            }
+          }
+        },
+        {
+          "de": "waschen",
+          "ru": "мыть, стирать",
+          "en": "to wash",
+          "pic": "🧼",
+          "example": {
+            "de": "Er wäscht das Auto.",
+            "ru": "Он моет машину."
+          },
+          "present": ["wasche", "wäschst", "wäscht", "waschen", "wascht", "waschen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gewaschen",
+            "example": {
+              "de": "Sie hat die Wäsche gewaschen.",
+              "ru": "Она постирала бельё."
+            }
+          },
+          "synonyms": ["putzen"]
+        },
+        {
+          "de": "fallen",
+          "ru": "падать",
+          "en": "to fall",
+          "pic": "🍂",
+          "example": {
+            "de": "Im Herbst fallen die Blätter.",
+            "ru": "Осенью падают листья."
+          },
+          "present": ["falle", "fällst", "fällt", "fallen", "fallt", "fallen"],
+          "perfekt": {
+            "aux": "ist",
+            "participle": "gefallen",
+            "reason": "change",
+            "example": {
+              "de": "Das Glas ist vom Tisch gefallen.",
+              "ru": "Стакан упал со стола."
+            }
+          }
+        },
+        {
+          "de": "einladen",
+          "ru": "приглашать",
+          "en": "to invite",
+          "pic": "💌",
+          "example": {
+            "de": "Ich lade dich zum Essen ein.",
+            "ru": "Я приглашаю тебя на ужин."
+          },
+          "present": ["lade ein", "lädst ein", "lädt ein", "laden ein", "ladet ein", "laden ein"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "eingeladen",
+            "example": {
+              "de": "Er hat uns zur Party eingeladen.",
+              "ru": "Он пригласил нас на вечеринку."
+            }
+          }
+        },
+        {
+          "de": "fernsehen",
+          "ru": "смотреть телевизор",
+          "en": "to watch TV",
+          "pic": "📺",
+          "example": {
+            "de": "Abends sehe ich fern.",
+            "ru": "Вечером я смотрю телевизор."
+          },
+          "present": ["sehe fern", "siehst fern", "sieht fern", "sehen fern", "seht fern", "sehen fern"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "ferngesehen",
+            "example": {
+              "de": "Sie hat den ganzen Abend ferngesehen.",
+              "ru": "Она весь вечер смотрела телевизор."
+            }
+          }
+        },
+        {
+          "de": "einkaufen",
+          "ru": "делать покупки",
+          "en": "to go shopping",
+          "pic": "🛍️",
+          "example": {
+            "de": "Ich kaufe am Samstag ein.",
+            "ru": "В субботу я делаю покупки."
+          },
+          "present": ["kaufe ein", "kaufst ein", "kauft ein", "kaufen ein", "kauft ein", "kaufen ein"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "eingekauft",
+            "example": {
+              "de": "Er hat im Supermarkt eingekauft.",
+              "ru": "Он сделал покупки в супермаркете."
+            }
+          },
+          "synonyms": ["kaufen"]
+        },
+        {
+          "de": "aufmachen",
+          "ru": "открывать (окно, дверь)",
+          "en": "to open",
+          "pic": "📂",
+          "example": {
+            "de": "Mach bitte das Fenster auf.",
+            "ru": "Открой, пожалуйста, окно."
+          },
+          "present": ["mache auf", "machst auf", "macht auf", "machen auf", "macht auf", "machen auf"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "aufgemacht",
+            "example": {
+              "de": "Sie hat die Tür aufgemacht.",
+              "ru": "Она открыла дверь."
+            }
+          },
+          "synonyms": ["öffnen"]
+        },
+        {
+          "de": "zumachen",
+          "ru": "закрывать (окно, дверь)",
+          "en": "to close",
+          "pic": "📁",
+          "example": {
+            "de": "Mach die Tür zu.",
+            "ru": "Закрой дверь."
+          },
+          "present": ["mache zu", "machst zu", "macht zu", "machen zu", "macht zu", "machen zu"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "zugemacht",
+            "example": {
+              "de": "Er hat das Fenster zugemacht.",
+              "ru": "Он закрыл окно."
+            }
+          },
+          "synonyms": ["schließen"]
+        },
+        {
+          "de": "anfangen",
+          "ru": "начинать(ся)",
+          "en": "to start",
+          "pic": "🚀",
+          "example": {
+            "de": "Der Film fängt um acht an.",
+            "ru": "Фильм начинается в восемь."
+          },
+          "present": ["fange an", "fängst an", "fängt an", "fangen an", "fangt an", "fangen an"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "angefangen",
+            "example": {
+              "de": "Der Kurs hat gestern angefangen.",
+              "ru": "Курс начался вчера."
+            }
+          },
+          "synonyms": ["beginnen"]
+        },
+        {
+          "de": "mitkommen",
+          "ru": "идти вместе",
+          "en": "to come along",
+          "pic": "👭",
+          "example": {
+            "de": "Kommst du mit?",
+            "ru": "Ты пойдёшь с нами?"
+          },
+          "present": ["komme mit", "kommst mit", "kommt mit", "kommen mit", "kommt mit", "kommen mit"],
+          "perfekt": {
+            "aux": "ist",
+            "participle": "mitgekommen",
+            "reason": "motion",
+            "example": {
+              "de": "Sie ist ins Kino mitgekommen.",
+              "ru": "Она пошла с нами в кино."
+            }
+          }
+        },
+        {
+          "de": "ankommen",
+          "ru": "прибывать",
+          "en": "to arrive",
+          "pic": "🛬",
+          "example": {
+            "de": "Der Zug kommt um zehn an.",
+            "ru": "Поезд прибывает в десять."
+          },
+          "present": ["komme an", "kommst an", "kommt an", "kommen an", "kommt an", "kommen an"],
+          "perfekt": {
+            "aux": "ist",
+            "participle": "angekommen",
+            "reason": "motion",
+            "example": {
+              "de": "Er ist pünktlich angekommen.",
+              "ru": "Он прибыл вовремя."
+            }
+          },
+          "synonyms": ["kommen"]
+        },
+        {
+          "de": "abfahren",
+          "ru": "отправляться",
+          "en": "to depart",
+          "pic": "🚂",
+          "example": {
+            "de": "Der Bus fährt gleich ab.",
+            "ru": "Автобус сейчас отправляется."
+          },
+          "present": ["fahre ab", "fährst ab", "fährt ab", "fahren ab", "fahrt ab", "fahren ab"],
+          "perfekt": {
+            "aux": "ist",
+            "participle": "abgefahren",
+            "reason": "motion",
+            "example": {
+              "de": "Der Zug ist schon abgefahren.",
+              "ru": "Поезд уже ушёл."
+            }
+          },
+          "synonyms": ["fahren"]
+        },
+        {
+          "de": "einsteigen",
+          "ru": "садиться (в транспорт)",
+          "en": "to get on",
+          "pic": "🚪🚌",
+          "example": {
+            "de": "Bitte steigen Sie ein.",
+            "ru": "Пожалуйста, садитесь."
+          },
+          "present": ["steige ein", "steigst ein", "steigt ein", "steigen ein", "steigt ein", "steigen ein"],
+          "perfekt": {
+            "aux": "ist",
+            "participle": "eingestiegen",
+            "reason": "motion",
+            "example": {
+              "de": "Sie ist in den Bus eingestiegen.",
+              "ru": "Она села в автобус."
+            }
+          }
+        },
+        {
+          "de": "aussteigen",
+          "ru": "выходить (из транспорта)",
+          "en": "to get off",
+          "pic": "🚌👋",
+          "example": {
+            "de": "Ich steige hier aus.",
+            "ru": "Я выхожу здесь."
+          },
+          "present": ["steige aus", "steigst aus", "steigt aus", "steigen aus", "steigt aus", "steigen aus"],
+          "perfekt": {
+            "aux": "ist",
+            "participle": "ausgestiegen",
+            "reason": "motion",
+            "example": {
+              "de": "Er ist an der Haltestelle ausgestiegen.",
+              "ru": "Он вышел на остановке."
+            }
+          }
+        },
+        {
+          "de": "umziehen",
+          "ru": "переезжать",
+          "en": "to move (house)",
+          "pic": "🚚",
+          "example": {
+            "de": "Wir ziehen nächsten Monat um.",
+            "ru": "В следующем месяце мы переезжаем."
+          },
+          "present": ["ziehe um", "ziehst um", "zieht um", "ziehen um", "zieht um", "ziehen um"],
+          "perfekt": {
+            "aux": "ist",
+            "participle": "umgezogen",
+            "reason": "motion",
+            "example": {
+              "de": "Sie ist nach Berlin umgezogen.",
+              "ru": "Она переехала в Берлин."
+            }
+          }
+        },
+        {
+          "de": "aufräumen",
+          "ru": "убирать, наводить порядок",
+          "en": "to tidy up",
+          "pic": "🧹",
+          "example": {
+            "de": "Ich räume mein Zimmer auf.",
+            "ru": "Я убираю свою комнату."
+          },
+          "present": ["räume auf", "räumst auf", "räumt auf", "räumen auf", "räumt auf", "räumen auf"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "aufgeräumt",
+            "example": {
+              "de": "Sie hat das Zimmer aufgeräumt.",
+              "ru": "Она убрала комнату."
+            }
+          },
+          "synonyms": ["putzen"]
+        },
+        {
+          "de": "kochen",
+          "ru": "готовить",
+          "en": "to cook",
+          "pic": "🍳",
+          "example": {
+            "de": "Er kocht eine Suppe.",
+            "ru": "Он варит суп."
+          },
+          "present": ["koche", "kochst", "kocht", "kochen", "kocht", "kochen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gekocht",
+            "example": {
+              "de": "Er hat Nudeln gekocht.",
+              "ru": "Он сварил макароны."
+            }
+          }
+        },
+        {
+          "de": "putzen",
+          "ru": "чистить, убирать",
+          "en": "to clean",
+          "pic": "🧽",
+          "example": {
+            "de": "Ich putze das Bad.",
+            "ru": "Я убираю ванную."
+          },
+          "present": ["putze", "putzt", "putzt", "putzen", "putzt", "putzen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "geputzt",
+            "example": {
+              "de": "Sie hat das Bad geputzt.",
+              "ru": "Она вымыла ванную."
+            }
+          },
+          "synonyms": ["aufräumen", "waschen"]
+        },
+        {
+          "de": "öffnen",
+          "ru": "открывать (банк, магазин)",
+          "en": "to open",
+          "pic": "🔓",
+          "example": {
+            "de": "Die Bank öffnet um neun Uhr.",
+            "ru": "Банк открывается в девять часов."
+          },
+          "present": ["öffne", "öffnest", "öffnet", "öffnen", "öffnet", "öffnen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "geöffnet",
+            "example": {
+              "de": "Das Geschäft hat um acht geöffnet.",
+              "ru": "Магазин открылся в восемь."
+            }
+          },
+          "synonyms": ["aufmachen"]
+        },
+        {
+          "de": "schließen",
+          "ru": "закрывать (магазин, банк)",
+          "en": "to close",
+          "pic": "🔒",
+          "example": {
+            "de": "Das Geschäft schließt um 20 Uhr.",
+            "ru": "Магазин закрывается в 20 часов."
+          },
+          "present": ["schließe", "schließt", "schließt", "schließen", "schließt", "schließen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "geschlossen",
+            "example": {
+              "de": "Die Bank hat früh geschlossen.",
+              "ru": "Банк закрылся рано."
+            }
+          },
+          "synonyms": ["zumachen"]
+        },
+        {
+          "de": "warten",
+          "ru": "ждать",
+          "en": "to wait",
+          "pic": "⏳",
+          "example": {
+            "de": "Ich warte auf den Bus.",
+            "ru": "Я жду автобус."
+          },
+          "present": ["warte", "wartest", "wartet", "warten", "wartet", "warten"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gewartet",
+            "example": {
+              "de": "Er hat lange gewartet.",
+              "ru": "Он долго ждал."
+            }
+          }
+        },
+        {
+          "de": "antworten",
+          "ru": "отвечать",
+          "en": "to answer",
+          "pic": "📩",
+          "example": {
+            "de": "Er antwortet nicht.",
+            "ru": "Он не отвечает."
+          },
+          "present": ["antworte", "antwortest", "antwortet", "antworten", "antwortet", "antworten"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "geantwortet",
+            "example": {
+              "de": "Sie hat sofort geantwortet.",
+              "ru": "Она ответила сразу."
+            }
+          }
+        },
+        {
+          "de": "erzählen",
+          "ru": "рассказывать",
+          "en": "to tell",
+          "pic": "📖🗣️",
+          "example": {
+            "de": "Erzähl mir von deinem Urlaub.",
+            "ru": "Расскажи мне о своём отпуске."
+          },
+          "present": ["erzähle", "erzählst", "erzählt", "erzählen", "erzählt", "erzählen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "erzählt",
+            "example": {
+              "de": "Er hat eine Geschichte erzählt.",
+              "ru": "Он рассказал историю."
+            }
+          }
+        },
+        {
+          "de": "erklären",
+          "ru": "объяснять",
+          "en": "to explain",
+          "pic": "🏫",
+          "example": {
+            "de": "Die Lehrerin erklärt die Grammatik.",
+            "ru": "Учительница объясняет грамматику."
+          },
+          "present": ["erkläre", "erklärst", "erklärt", "erklären", "erklärt", "erklären"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "erklärt",
+            "example": {
+              "de": "Sie hat mir alles erklärt.",
+              "ru": "Она мне всё объяснила."
+            }
+          }
+        },
+        {
+          "de": "bestellen",
+          "ru": "заказывать",
+          "en": "to order",
+          "pic": "🍕",
+          "example": {
+            "de": "Ich bestelle eine Pizza.",
+            "ru": "Я заказываю пиццу."
+          },
+          "present": ["bestelle", "bestellst", "bestellt", "bestellen", "bestellt", "bestellen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "bestellt",
+            "example": {
+              "de": "Er hat einen Kaffee bestellt.",
+              "ru": "Он заказал кофе."
+            }
+          }
+        },
+        {
+          "de": "besuchen",
+          "ru": "навещать, посещать",
+          "en": "to visit",
+          "pic": "👵",
+          "example": {
+            "de": "Wir besuchen unsere Oma.",
+            "ru": "Мы навещаем бабушку."
+          },
+          "present": ["besuche", "besuchst", "besucht", "besuchen", "besucht", "besuchen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "besucht",
+            "example": {
+              "de": "Sie hat ihre Oma besucht.",
+              "ru": "Она навестила бабушку."
+            }
+          }
+        },
+        {
+          "de": "bekommen",
+          "ru": "получать",
+          "en": "to get, receive",
+          "pic": "📬",
+          "example": {
+            "de": "Ich bekomme morgen ein Paket.",
+            "ru": "Завтра я получу посылку."
+          },
+          "present": ["bekomme", "bekommst", "bekommt", "bekommen", "bekommt", "bekommen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "bekommen",
+            "example": {
+              "de": "Er hat eine Einladung bekommen.",
+              "ru": "Он получил приглашение."
+            }
+          }
+        },
+        {
+          "de": "vergessen",
+          "ru": "забывать",
+          "en": "to forget",
+          "pic": "🙈",
+          "example": {
+            "de": "Vergiss deinen Pass nicht.",
+            "ru": "Не забудь паспорт."
+          },
+          "present": ["vergesse", "vergisst", "vergisst", "vergessen", "vergesst", "vergessen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "vergessen",
+            "example": {
+              "de": "Er hat sein Handy vergessen.",
+              "ru": "Он забыл свой телефон."
+            }
+          }
+        },
+        {
+          "de": "verlieren",
+          "ru": "терять, проигрывать",
+          "en": "to lose",
+          "pic": "😅🔑",
+          "example": {
+            "de": "Ich verliere oft meine Schlüssel.",
+            "ru": "Я часто теряю ключи."
+          },
+          "present": ["verliere", "verlierst", "verliert", "verlieren", "verliert", "verlieren"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "verloren",
+            "example": {
+              "de": "Sie hat ihren Schlüssel verloren.",
+              "ru": "Она потеряла свой ключ."
+            }
+          }
+        },
+        {
+          "de": "gewinnen",
+          "ru": "выигрывать",
+          "en": "to win",
+          "pic": "🏆",
+          "example": {
+            "de": "Unser Team gewinnt.",
+            "ru": "Наша команда выигрывает."
+          },
+          "present": ["gewinne", "gewinnst", "gewinnt", "gewinnen", "gewinnt", "gewinnen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gewonnen",
+            "example": {
+              "de": "Er hat das Spiel gewonnen.",
+              "ru": "Он выиграл игру."
+            }
+          }
+        },
+        {
+          "de": "verkaufen",
+          "ru": "продавать",
+          "en": "to sell",
+          "pic": "💰",
+          "example": {
+            "de": "Er verkauft sein Fahrrad.",
+            "ru": "Он продаёт свой велосипед."
+          },
+          "present": ["verkaufe", "verkaufst", "verkauft", "verkaufen", "verkauft", "verkaufen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "verkauft",
+            "example": {
+              "de": "Sie hat ihr Auto verkauft.",
+              "ru": "Она продала свою машину."
+            }
+          }
+        },
+        {
+          "de": "mieten",
+          "ru": "арендовать",
+          "en": "to rent",
+          "pic": "🔑",
+          "example": {
+            "de": "Wir mieten eine Wohnung.",
+            "ru": "Мы снимаем квартиру."
+          },
+          "present": ["miete", "mietest", "mietet", "mieten", "mietet", "mieten"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gemietet",
+            "example": {
+              "de": "Er hat ein Zimmer gemietet.",
+              "ru": "Он снял комнату."
+            }
+          }
+        },
+        {
+          "de": "reisen",
+          "ru": "путешествовать",
+          "en": "to travel",
+          "pic": "🧳",
+          "example": {
+            "de": "Sie reist gern.",
+            "ru": "Она любит путешествовать."
+          },
+          "present": ["reise", "reist", "reist", "reisen", "reist", "reisen"],
+          "perfekt": {
+            "aux": "ist",
+            "participle": "gereist",
+            "reason": "motion",
+            "example": {
+              "de": "Er ist durch Italien gereist.",
+              "ru": "Он путешествовал по Италии."
+            }
+          }
+        },
+        {
+          "de": "fliegen",
+          "ru": "летать",
+          "en": "to fly",
+          "pic": "✈️",
+          "example": {
+            "de": "Wir fliegen nach Spanien.",
+            "ru": "Мы летим в Испанию."
+          },
+          "present": ["fliege", "fliegst", "fliegt", "fliegen", "fliegt", "fliegen"],
+          "perfekt": {
+            "aux": "ist",
+            "participle": "geflogen",
+            "reason": "motion",
+            "example": {
+              "de": "Sie ist nach Rom geflogen.",
+              "ru": "Она полетела в Рим."
+            }
+          }
+        },
+        {
+          "de": "sitzen",
+          "ru": "сидеть",
+          "en": "to sit",
+          "pic": "🪑",
+          "example": {
+            "de": "Ich sitze am Fenster.",
+            "ru": "Я сижу у окна."
+          },
+          "present": ["sitze", "sitzt", "sitzt", "sitzen", "sitzt", "sitzen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gesessen",
+            "alsoAux": "ist",
+            "example": {
+              "de": "Er hat im Garten gesessen.",
+              "ru": "Он сидел в саду."
+            }
+          }
+        },
+        {
+          "de": "stellen",
+          "ru": "ставить",
+          "en": "to put (upright)",
+          "pic": "🍾",
+          "example": {
+            "de": "Ich stelle die Flasche auf den Tisch.",
+            "ru": "Я ставлю бутылку на стол."
+          },
+          "present": ["stelle", "stellst", "stellt", "stellen", "stellt", "stellen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gestellt",
+            "example": {
+              "de": "Sie hat die Vase auf den Tisch gestellt.",
+              "ru": "Она поставила вазу на стол."
+            }
+          }
+        },
+        {
+          "de": "legen",
+          "ru": "класть",
+          "en": "to put, lay",
+          "pic": "📥",
+          "example": {
+            "de": "Leg das Buch auf den Tisch.",
+            "ru": "Положи книгу на стол."
+          },
+          "present": ["lege", "legst", "legt", "legen", "legt", "legen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gelegt",
+            "example": {
+              "de": "Er hat die Jacke aufs Bett gelegt.",
+              "ru": "Он положил куртку на кровать."
+            }
+          }
+        },
+        {
+          "de": "zeigen",
+          "ru": "показывать",
+          "en": "to show",
+          "pic": "👉",
+          "example": {
+            "de": "Kannst du mir den Weg zeigen?",
+            "ru": "Можешь показать мне дорогу?"
+          },
+          "present": ["zeige", "zeigst", "zeigt", "zeigen", "zeigt", "zeigen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gezeigt",
+            "example": {
+              "de": "Sie hat mir ihre Fotos gezeigt.",
+              "ru": "Она показала мне свои фото."
+            }
+          }
+        },
+        {
+          "de": "lieben",
+          "ru": "любить",
+          "en": "to love",
+          "pic": "❤️",
+          "example": {
+            "de": "Ich liebe meine Familie.",
+            "ru": "Я люблю свою семью."
+          },
+          "present": ["liebe", "liebst", "liebt", "lieben", "liebt", "lieben"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "geliebt",
+            "example": {
+              "de": "Er hat sie sehr geliebt.",
+              "ru": "Он очень её любил."
+            }
+          },
+          "synonyms": ["mögen"]
+        },
+        {
+          "de": "lachen",
+          "ru": "смеяться",
+          "en": "to laugh",
+          "pic": "😂",
+          "example": {
+            "de": "Die Kinder lachen.",
+            "ru": "Дети смеются."
+          },
+          "present": ["lache", "lachst", "lacht", "lachen", "lacht", "lachen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gelacht",
+            "example": {
+              "de": "Sie hat laut gelacht.",
+              "ru": "Она громко смеялась."
+            }
+          }
+        },
+        {
+          "de": "tanzen",
+          "ru": "танцевать",
+          "en": "to dance",
+          "pic": "💃",
+          "example": {
+            "de": "Wir tanzen die ganze Nacht.",
+            "ru": "Мы танцуем всю ночь."
+          },
+          "present": ["tanze", "tanzt", "tanzt", "tanzen", "tanzt", "tanzen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "getanzt",
+            "example": {
+              "de": "Er hat mit ihr getanzt.",
+              "ru": "Он танцевал с ней."
+            }
+          }
+        },
+        {
+          "de": "singen",
+          "ru": "петь",
+          "en": "to sing",
+          "pic": "🎤",
+          "example": {
+            "de": "Sie singt sehr schön.",
+            "ru": "Она очень красиво поёт."
+          },
+          "present": ["singe", "singst", "singt", "singen", "singt", "singen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gesungen",
+            "example": {
+              "de": "Er hat ein Lied gesungen.",
+              "ru": "Он спел песню."
+            }
+          }
+        },
+        {
+          "de": "glauben",
+          "ru": "верить, полагать",
+          "en": "to believe",
+          "pic": "🙏",
+          "example": {
+            "de": "Ich glaube, er kommt später.",
+            "ru": "Я думаю, он придёт позже."
+          },
+          "present": ["glaube", "glaubst", "glaubt", "glauben", "glaubt", "glauben"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "geglaubt",
+            "example": {
+              "de": "Sie hat ihm nicht geglaubt.",
+              "ru": "Она ему не поверила."
+            }
+          }
+        },
+        {
+          "de": "hoffen",
+          "ru": "надеяться",
+          "en": "to hope",
+          "pic": "🤞",
+          "example": {
+            "de": "Ich hoffe, es geht dir gut.",
+            "ru": "Надеюсь, у тебя всё хорошо."
+          },
+          "present": ["hoffe", "hoffst", "hofft", "hoffen", "hofft", "hoffen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gehofft",
+            "example": {
+              "de": "Er hat auf gutes Wetter gehofft.",
+              "ru": "Он надеялся на хорошую погоду."
+            }
+          }
+        },
+        {
+          "de": "studieren",
+          "ru": "учиться в вузе",
+          "en": "to study",
+          "pic": "🎓",
+          "example": {
+            "de": "Er studiert in München.",
+            "ru": "Он учится в университете в Мюнхене."
+          },
+          "present": ["studiere", "studierst", "studiert", "studieren", "studiert", "studieren"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "studiert",
+            "example": {
+              "de": "Sie hat Medizin studiert.",
+              "ru": "Она изучала медицину."
+            }
+          },
+          "synonyms": ["lernen"]
+        },
+        {
+          "de": "gefallen",
+          "ru": "нравиться (+ Dativ)",
+          "en": "to please, to like",
+          "pic": "👍",
+          "example": {
+            "de": "Das Kleid gefällt mir.",
+            "ru": "Мне нравится это платье."
+          },
+          "present": ["gefalle", "gefällst", "gefällt", "gefallen", "gefallt", "gefallen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gefallen",
+            "example": {
+              "de": "Der Film hat mir gut gefallen.",
+              "ru": "Фильм мне очень понравился."
+            }
+          },
+          "synonyms": ["mögen"]
+        },
+        {
+          "de": "weinen",
+          "ru": "плакать",
+          "en": "to cry",
+          "pic": "😢",
+          "example": {
+            "de": "Das Baby weint.",
+            "ru": "Ребёнок плачет."
+          },
+          "present": ["weine", "weinst", "weint", "weinen", "weint", "weinen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "geweint",
+            "example": {
+              "de": "Das Baby hat die ganze Nacht geweint.",
+              "ru": "Ребёнок плакал всю ночь."
+            }
+          }
+        },
+        {
+          "de": "holen",
+          "ru": "сходить за, принести (что-то)",
+          "en": "to fetch, get",
+          "pic": "🧺",
+          "example": {
+            "de": "Ich hole Brot vom Bäcker.",
+            "ru": "Я принесу хлеб из пекарни."
+          },
+          "present": ["hole", "holst", "holt", "holen", "holt", "holen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "geholt",
+            "example": {
+              "de": "Sie hat Wasser geholt.",
+              "ru": "Она принесла воды."
+            }
+          },
+          "synonyms": ["abholen"]
+        },
+        {
+          "de": "abholen",
+          "ru": "забирать (кого-то, что-то)",
+          "en": "to pick up",
+          "pic": "🚕",
+          "example": {
+            "de": "Ich hole dich vom Bahnhof ab.",
+            "ru": "Я заберу тебя с вокзала."
+          },
+          "present": ["hole ab", "holst ab", "holt ab", "holen ab", "holt ab", "holen ab"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "abgeholt",
+            "example": {
+              "de": "Er hat das Paket abgeholt.",
+              "ru": "Он забрал посылку."
+            }
+          },
+          "synonyms": ["holen"]
+        },
+        {
+          "de": "mitbringen",
+          "ru": "принести с собой",
+          "en": "to bring along",
+          "pic": "🍰",
+          "example": {
+            "de": "Ich bringe meinen Bruder zur Party mit.",
+            "ru": "Я приведу брата на вечеринку."
+          },
+          "present": ["bringe mit", "bringst mit", "bringt mit", "bringen mit", "bringt mit", "bringen mit"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "mitgebracht",
+            "example": {
+              "de": "Sie hat Blumen mitgebracht.",
+              "ru": "Она принесла цветы."
+            }
+          },
+          "synonyms": ["bringen"]
+        },
+        {
+          "de": "schicken",
+          "ru": "посылать, отправлять",
+          "en": "to send",
+          "pic": "✉️",
+          "example": {
+            "de": "Ich schicke dir eine Nachricht.",
+            "ru": "Я пришлю тебе сообщение."
+          },
+          "present": ["schicke", "schickst", "schickt", "schicken", "schickt", "schicken"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "geschickt",
+            "example": {
+              "de": "Er hat mir ein Foto geschickt.",
+              "ru": "Он прислал мне фото."
+            }
+          }
+        },
+        {
+          "de": "schenken",
+          "ru": "дарить",
+          "en": "to give (as a gift)",
+          "pic": "🎀",
+          "example": {
+            "de": "Wir schenken ihr ein Buch.",
+            "ru": "Мы дарим ей книгу."
+          },
+          "present": ["schenke", "schenkst", "schenkt", "schenken", "schenkt", "schenken"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "geschenkt",
+            "example": {
+              "de": "Er hat mir Blumen geschenkt.",
+              "ru": "Он подарил мне цветы."
+            }
+          }
+        },
+        {
+          "de": "leihen",
+          "ru": "одалживать (дать или взять взаймы)",
+          "en": "to lend, borrow",
+          "pic": "🔄",
+          "example": {
+            "de": "Kannst du mir zehn Euro leihen?",
+            "ru": "Можешь одолжить мне десять евро?"
+          },
+          "present": ["leihe", "leihst", "leiht", "leihen", "leiht", "leihen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "geliehen",
+            "example": {
+              "de": "Er hat mir sein Auto geliehen.",
+              "ru": "Он одолжил мне свою машину."
+            }
+          }
+        },
+        {
+          "de": "rufen",
+          "ru": "звать, кричать",
+          "en": "to call, shout",
+          "pic": "📣",
+          "example": {
+            "de": "Die Mutter ruft die Kinder.",
+            "ru": "Мама зовёт детей."
+          },
+          "present": ["rufe", "rufst", "ruft", "rufen", "ruft", "rufen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gerufen",
+            "example": {
+              "de": "Er hat laut gerufen.",
+              "ru": "Он громко крикнул."
+            }
+          }
+        },
+        {
+          "de": "anbieten",
+          "ru": "предлагать",
+          "en": "to offer",
+          "pic": "🍪",
+          "example": {
+            "de": "Darf ich Ihnen einen Kaffee anbieten?",
+            "ru": "Можно предложить вам кофе?"
+          },
+          "present": ["biete an", "bietest an", "bietet an", "bieten an", "bietet an", "bieten an"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "angeboten",
+            "example": {
+              "de": "Sie hat mir ihre Hilfe angeboten.",
+              "ru": "Она предложила мне свою помощь."
+            }
+          }
+        },
+        {
+          "de": "kosten",
+          "ru": "стоить",
+          "en": "to cost",
+          "pic": "💶",
+          "example": {
+            "de": "Was kostet das Ticket?",
+            "ru": "Сколько стоит билет?"
+          },
+          "present": ["koste", "kostest", "kostet", "kosten", "kostet", "kosten"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gekostet",
+            "example": {
+              "de": "Das Hotel hat viel gekostet.",
+              "ru": "Отель стоил дорого."
+            }
+          }
+        },
+        {
+          "de": "verdienen",
+          "ru": "зарабатывать",
+          "en": "to earn",
+          "pic": "🪙",
+          "example": {
+            "de": "Sie verdient gut.",
+            "ru": "Она хорошо зарабатывает."
+          },
+          "present": ["verdiene", "verdienst", "verdient", "verdienen", "verdient", "verdienen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "verdient",
+            "example": {
+              "de": "Er hat im Sommer viel Geld verdient.",
+              "ru": "Летом он заработал много денег."
+            }
+          }
+        },
+        {
+          "de": "telefonieren",
+          "ru": "разговаривать по телефону",
+          "en": "to phone",
+          "pic": "📱",
+          "example": {
+            "de": "Ich telefoniere mit meiner Mutter.",
+            "ru": "Я разговариваю по телефону с мамой."
+          },
+          "present": [
+            "telefoniere",
+            "telefonierst",
+            "telefoniert",
+            "telefonieren",
+            "telefoniert",
+            "telefonieren"
+          ],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "telefoniert",
+            "example": {
+              "de": "Sie hat lange telefoniert.",
+              "ru": "Она долго говорила по телефону."
+            }
+          },
+          "synonyms": ["anrufen"]
+        },
+        {
+          "de": "zuhören",
+          "ru": "слушать (внимательно, + Dativ)",
+          "en": "to listen to",
+          "pic": "🎧",
+          "example": {
+            "de": "Hörst du mir zu?",
+            "ru": "Ты меня слушаешь?"
+          },
+          "present": ["höre zu", "hörst zu", "hört zu", "hören zu", "hört zu", "hören zu"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "zugehört",
+            "example": {
+              "de": "Er hat nicht zugehört.",
+              "ru": "Он не слушал."
+            }
+          },
+          "synonyms": ["hören"]
+        },
+        {
+          "de": "wiederholen",
+          "ru": "повторять",
+          "en": "to repeat",
+          "pic": "🔁",
+          "example": {
+            "de": "Können Sie das bitte wiederholen?",
+            "ru": "Вы можете это повторить, пожалуйста?"
+          },
+          "present": ["wiederhole", "wiederholst", "wiederholt", "wiederholen", "wiederholt", "wiederholen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "wiederholt",
+            "example": {
+              "de": "Sie hat die Wörter wiederholt.",
+              "ru": "Она повторила слова."
+            }
+          }
+        },
+        {
+          "de": "vorbereiten",
+          "ru": "подготавливать (урок, встречу)",
+          "en": "to prepare",
+          "pic": "📋",
+          "example": {
+            "de": "Sie bereitet den Unterricht vor.",
+            "ru": "Она готовит урок."
+          },
+          "present": [
+            "bereite vor",
+            "bereitest vor",
+            "bereitet vor",
+            "bereiten vor",
+            "bereitet vor",
+            "bereiten vor"
+          ],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "vorbereitet",
+            "example": {
+              "de": "Er hat die Präsentation vorbereitet.",
+              "ru": "Он подготовил презентацию."
+            }
+          }
+        },
+        {
+          "de": "benutzen",
+          "ru": "использовать, пользоваться",
+          "en": "to use",
+          "pic": "🔧",
+          "example": {
+            "de": "Darf ich dein Handy benutzen?",
+            "ru": "Можно воспользоваться твоим телефоном?"
+          },
+          "present": ["benutze", "benutzt", "benutzt", "benutzen", "benutzt", "benutzen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "benutzt",
+            "example": {
+              "de": "Sie hat den Computer benutzt.",
+              "ru": "Она пользовалась компьютером."
+            }
+          }
+        },
+        {
+          "de": "buchen",
+          "ru": "бронировать",
+          "en": "to book",
+          "pic": "🗓️",
+          "example": {
+            "de": "Wir buchen ein Hotel.",
+            "ru": "Мы бронируем отель."
+          },
+          "present": ["buche", "buchst", "bucht", "buchen", "bucht", "buchen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gebucht",
+            "example": {
+              "de": "Er hat einen Flug gebucht.",
+              "ru": "Он забронировал рейс."
+            }
+          }
+        },
+        {
+          "de": "planen",
+          "ru": "планировать",
+          "en": "to plan",
+          "pic": "🗺️",
+          "example": {
+            "de": "Wir planen eine Reise.",
+            "ru": "Мы планируем поездку."
+          },
+          "present": ["plane", "planst", "plant", "planen", "plant", "planen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "geplant",
+            "example": {
+              "de": "Sie hat die Party geplant.",
+              "ru": "Она спланировала вечеринку."
+            }
+          }
+        },
+        {
+          "de": "versuchen",
+          "ru": "пробовать, пытаться",
+          "en": "to try",
+          "pic": "🎯",
+          "example": {
+            "de": "Ich versuche es noch einmal.",
+            "ru": "Я попробую ещё раз."
+          },
+          "present": ["versuche", "versuchst", "versucht", "versuchen", "versucht", "versuchen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "versucht",
+            "example": {
+              "de": "Er hat es versucht.",
+              "ru": "Он попытался."
+            }
+          }
+        },
+        {
+          "de": "ausfüllen",
+          "ru": "заполнять (анкету, форму)",
+          "en": "to fill in",
+          "pic": "🧾",
+          "example": {
+            "de": "Bitte füllen Sie das Formular aus.",
+            "ru": "Пожалуйста, заполните форму."
+          },
+          "present": ["fülle aus", "füllst aus", "füllt aus", "füllen aus", "füllt aus", "füllen aus"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "ausgefüllt",
+            "example": {
+              "de": "Sie hat den Antrag ausgefüllt.",
+              "ru": "Она заполнила заявление."
+            }
+          }
+        },
+        {
+          "de": "unterschreiben",
+          "ru": "подписывать",
+          "en": "to sign",
+          "pic": "✍️",
+          "example": {
+            "de": "Hier müssen Sie unterschreiben.",
+            "ru": "Здесь вам нужно расписаться."
+          },
+          "present": [
+            "unterschreibe",
+            "unterschreibst",
+            "unterschreibt",
+            "unterschreiben",
+            "unterschreibt",
+            "unterschreiben"
+          ],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "unterschrieben",
+            "example": {
+              "de": "Er hat den Vertrag unterschrieben.",
+              "ru": "Он подписал договор."
+            }
+          }
+        },
+        {
+          "de": "feiern",
+          "ru": "праздновать",
+          "en": "to celebrate",
+          "pic": "🎉",
+          "example": {
+            "de": "Wir feiern meinen Geburtstag.",
+            "ru": "Мы празднуем мой день рождения."
+          },
+          "present": ["feiere", "feierst", "feiert", "feiern", "feiert", "feiern"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gefeiert",
+            "example": {
+              "de": "Sie hat bis spät gefeiert.",
+              "ru": "Она праздновала допоздна."
+            }
+          }
+        },
+        {
+          "de": "gratulieren",
+          "ru": "поздравлять (+ Dativ)",
+          "en": "to congratulate",
+          "pic": "🥳",
+          "example": {
+            "de": "Ich gratuliere dir zum Geburtstag.",
+            "ru": "Поздравляю тебя с днём рождения."
+          },
+          "present": ["gratuliere", "gratulierst", "gratuliert", "gratulieren", "gratuliert", "gratulieren"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gratuliert",
+            "example": {
+              "de": "Er hat mir gratuliert.",
+              "ru": "Он меня поздравил."
+            }
+          }
+        },
+        {
+          "de": "übernachten",
+          "ru": "ночевать",
+          "en": "to stay overnight",
+          "pic": "🌙",
+          "example": {
+            "de": "Wir übernachten im Hotel.",
+            "ru": "Мы ночуем в отеле."
+          },
+          "present": [
+            "übernachte",
+            "übernachtest",
+            "übernachtet",
+            "übernachten",
+            "übernachtet",
+            "übernachten"
+          ],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "übernachtet",
+            "example": {
+              "de": "Sie hat bei Freunden übernachtet.",
+              "ru": "Она ночевала у друзей."
+            }
+          }
+        },
+        {
+          "de": "fotografieren",
+          "ru": "фотографировать",
+          "en": "to photograph",
+          "pic": "📷",
+          "example": {
+            "de": "Hier darf man nicht fotografieren.",
+            "ru": "Здесь нельзя фотографировать."
+          },
+          "present": [
+            "fotografiere",
+            "fotografierst",
+            "fotografiert",
+            "fotografieren",
+            "fotografiert",
+            "fotografieren"
+          ],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "fotografiert",
+            "example": {
+              "de": "Er hat die Kinder fotografiert.",
+              "ru": "Он сфотографировал детей."
+            }
+          }
+        },
+        {
+          "de": "rauchen",
+          "ru": "курить",
+          "en": "to smoke",
+          "pic": "💨",
+          "example": {
+            "de": "Rauchst du?",
+            "ru": "Ты куришь?"
+          },
+          "present": ["rauche", "rauchst", "raucht", "rauchen", "raucht", "rauchen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "geraucht",
+            "example": {
+              "de": "Sie hat früher geraucht.",
+              "ru": "Раньше она курила."
+            }
+          }
+        },
+        {
+          "de": "funktionieren",
+          "ru": "работать (о приборе), функционировать",
+          "en": "to work, function",
+          "pic": "⚙️",
+          "example": {
+            "de": "Der Computer funktioniert nicht.",
+            "ru": "Компьютер не работает."
+          },
+          "present": [
+            "funktioniere",
+            "funktionierst",
+            "funktioniert",
+            "funktionieren",
+            "funktioniert",
+            "funktionieren"
+          ],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "funktioniert",
+            "example": {
+              "de": "Das Handy hat wieder funktioniert.",
+              "ru": "Телефон снова заработал."
+            }
+          }
+        },
+        {
+          "de": "reparieren",
+          "ru": "ремонтировать, чинить",
+          "en": "to repair",
+          "pic": "🔨",
+          "example": {
+            "de": "Er repariert das Fahrrad.",
+            "ru": "Он ремонтирует велосипед."
+          },
+          "present": ["repariere", "reparierst", "repariert", "reparieren", "repariert", "reparieren"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "repariert",
+            "example": {
+              "de": "Sie hat die Waschmaschine repariert.",
+              "ru": "Она починила стиральную машину."
+            }
+          }
+        },
+        {
+          "de": "bauen",
+          "ru": "строить",
+          "en": "to build",
+          "pic": "🧱",
+          "example": {
+            "de": "Sie bauen ein Haus.",
+            "ru": "Они строят дом."
+          },
+          "present": ["baue", "baust", "baut", "bauen", "baut", "bauen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gebaut",
+            "example": {
+              "de": "Er hat ein Vogelhaus gebaut.",
+              "ru": "Он построил скворечник."
+            }
+          }
+        },
+        {
+          "de": "bedeuten",
+          "ru": "значить, означать",
+          "en": "to mean",
+          "pic": "🔤",
+          "example": {
+            "de": "Was bedeutet das Wort?",
+            "ru": "Что значит это слово?"
+          },
+          "present": ["bedeute", "bedeutest", "bedeutet", "bedeuten", "bedeutet", "bedeuten"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "bedeutet",
+            "example": {
+              "de": "Das hat nichts bedeutet.",
+              "ru": "Это ничего не значило."
+            }
+          }
+        },
+        {
+          "de": "aussehen",
+          "ru": "выглядеть",
+          "en": "to look (like)",
+          "pic": "😎",
+          "example": {
+            "de": "Du siehst müde aus.",
+            "ru": "Ты выглядишь усталым."
+          },
+          "present": ["sehe aus", "siehst aus", "sieht aus", "sehen aus", "seht aus", "sehen aus"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "ausgesehen",
+            "example": {
+              "de": "Er hat gut ausgesehen.",
+              "ru": "Он хорошо выглядел."
+            }
+          }
+        },
+        {
+          "de": "passieren",
+          "ru": "происходить, случаться",
+          "en": "to happen",
+          "pic": "🎈",
+          "example": {
+            "de": "Was passiert hier?",
+            "ru": "Что здесь происходит?"
+          },
+          "present": ["passiere", "passierst", "passiert", "passieren", "passiert", "passieren"],
+          "perfekt": {
+            "aux": "ist",
+            "participle": "passiert",
+            "reason": "event",
+            "example": {
+              "de": "Ein Unfall ist passiert.",
+              "ru": "Произошла авария."
+            }
+          }
+        },
+        {
+          "de": "verpassen",
+          "ru": "пропускать, опоздать (на транспорт)",
+          "en": "to miss",
+          "pic": "🚌💨",
+          "example": {
+            "de": "Ich verpasse den Bus.",
+            "ru": "Я опаздываю на автобус."
+          },
+          "present": ["verpasse", "verpasst", "verpasst", "verpassen", "verpasst", "verpassen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "verpasst",
+            "example": {
+              "de": "Er hat den Zug verpasst.",
+              "ru": "Он опоздал на поезд."
+            }
+          }
+        },
+        {
+          "de": "zurückkommen",
+          "ru": "возвращаться",
+          "en": "to come back",
+          "pic": "🔙",
+          "example": {
+            "de": "Wann kommst du zurück?",
+            "ru": "Когда ты вернёшься?"
+          },
+          "present": [
+            "komme zurück",
+            "kommst zurück",
+            "kommt zurück",
+            "kommen zurück",
+            "kommt zurück",
+            "kommen zurück"
+          ],
+          "perfekt": {
+            "aux": "ist",
+            "participle": "zurückgekommen",
+            "reason": "motion",
+            "example": {
+              "de": "Sie ist gestern zurückgekommen.",
+              "ru": "Она вернулась вчера."
+            }
+          }
+        },
+        {
+          "de": "aufhören",
+          "ru": "прекращать, переставать",
+          "en": "to stop",
+          "pic": "🛑",
+          "example": {
+            "de": "Hör bitte auf!",
+            "ru": "Прекрати, пожалуйста!"
+          },
+          "present": ["höre auf", "hörst auf", "hört auf", "hören auf", "hört auf", "hören auf"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "aufgehört",
+            "example": {
+              "de": "Es hat aufgehört zu regnen.",
+              "ru": "Дождь перестал."
+            }
+          }
+        },
+        {
+          "de": "teilnehmen",
+          "ru": "участвовать",
+          "en": "to take part",
+          "pic": "🧑‍🤝‍🧑",
+          "example": {
+            "de": "Ich nehme am Kurs teil.",
+            "ru": "Я участвую в курсе."
+          },
+          "present": ["nehme teil", "nimmst teil", "nimmt teil", "nehmen teil", "nehmt teil", "nehmen teil"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "teilgenommen",
+            "example": {
+              "de": "Er hat am Wettbewerb teilgenommen.",
+              "ru": "Он участвовал в соревновании."
+            }
+          }
+        },
+        {
+          "de": "schneiden",
+          "ru": "резать",
+          "en": "to cut",
+          "pic": "✂️",
+          "example": {
+            "de": "Sie schneidet das Brot.",
+            "ru": "Она режет хлеб."
+          },
+          "present": ["schneide", "schneidest", "schneidet", "schneiden", "schneidet", "schneiden"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "geschnitten",
+            "example": {
+              "de": "Er hat den Kuchen geschnitten.",
+              "ru": "Он разрезал пирог."
+            }
+          }
+        },
+        {
+          "de": "sparen",
+          "ru": "экономить, копить",
+          "en": "to save",
+          "pic": "🐷",
+          "example": {
+            "de": "Wir sparen für den Urlaub.",
+            "ru": "Мы копим на отпуск."
+          },
+          "present": ["spare", "sparst", "spart", "sparen", "spart", "sparen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gespart",
+            "example": {
+              "de": "Sie hat viel Geld gespart.",
+              "ru": "Она сэкономила много денег."
+            }
+          }
+        },
+        {
+          "de": "erlauben",
+          "ru": "разрешать",
+          "en": "to allow",
+          "pic": "👌",
+          "example": {
+            "de": "Mein Chef erlaubt das nicht.",
+            "ru": "Мой начальник этого не разрешает."
+          },
+          "present": ["erlaube", "erlaubst", "erlaubt", "erlauben", "erlaubt", "erlauben"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "erlaubt",
+            "example": {
+              "de": "Sie hat es mir erlaubt.",
+              "ru": "Она мне это разрешила."
+            }
+          }
+        },
+        {
+          "de": "fehlen",
+          "ru": "не хватать, отсутствовать (+ Dativ)",
+          "en": "to be missing",
+          "pic": "🧩",
+          "example": {
+            "de": "Mir fehlt die Zeit.",
+            "ru": "Мне не хватает времени."
+          },
+          "present": ["fehle", "fehlst", "fehlt", "fehlen", "fehlt", "fehlen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gefehlt",
+            "example": {
+              "de": "Er hat gestern in der Schule gefehlt.",
+              "ru": "Вчера он отсутствовал в школе."
+            }
+          }
+        },
+        {
+          "de": "gehören",
+          "ru": "принадлежать (+ Dativ)",
+          "en": "to belong to",
+          "pic": "🔖",
+          "example": {
+            "de": "Das Auto gehört meinem Vater.",
+            "ru": "Машина принадлежит моему отцу."
+          },
+          "present": ["gehöre", "gehörst", "gehört", "gehören", "gehört", "gehören"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gehört",
+            "example": {
+              "de": "Das Buch hat ihr gehört.",
+              "ru": "Книга принадлежала ей."
+            }
+          }
+        },
+        {
+          "de": "sich freuen",
+          "ru": "радоваться",
+          "en": "to be glad",
+          "pic": "😄",
+          "example": {
+            "de": "Ich freue mich auf den Urlaub.",
+            "ru": "Я радуюсь предстоящему отпуску."
+          },
+          "present": ["freue mich", "freust dich", "freut sich", "freuen uns", "freut euch", "freuen sich"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gefreut",
+            "example": {
+              "de": "Sie hat sich über das Geschenk gefreut.",
+              "ru": "Она обрадовалась подарку."
+            }
+          }
+        },
+        {
+          "de": "sich setzen",
+          "ru": "садиться",
+          "en": "to sit down",
+          "pic": "💺",
+          "example": {
+            "de": "Setzen Sie sich bitte.",
+            "ru": "Присаживайтесь, пожалуйста."
+          },
+          "present": ["setze mich", "setzt dich", "setzt sich", "setzen uns", "setzt euch", "setzen sich"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gesetzt",
+            "example": {
+              "de": "Er hat sich auf den Stuhl gesetzt.",
+              "ru": "Он сел на стул."
+            }
+          }
+        },
+        {
+          "de": "sich fühlen",
+          "ru": "чувствовать себя",
+          "en": "to feel",
+          "pic": "💗",
+          "example": {
+            "de": "Ich fühle mich heute gut.",
+            "ru": "Сегодня я чувствую себя хорошо."
+          },
+          "present": ["fühle mich", "fühlst dich", "fühlt sich", "fühlen uns", "fühlt euch", "fühlen sich"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gefühlt",
+            "example": {
+              "de": "Er hat sich allein gefühlt.",
+              "ru": "Он чувствовал себя одиноко."
+            }
+          }
+        },
+        {
+          "de": "sich interessieren",
+          "ru": "интересоваться (für + Akk.)",
+          "en": "to be interested",
+          "pic": "🧐",
+          "example": {
+            "de": "Ich interessiere mich für Musik.",
+            "ru": "Я интересуюсь музыкой."
+          },
+          "present": [
+            "interessiere mich",
+            "interessierst dich",
+            "interessiert sich",
+            "interessieren uns",
+            "interessiert euch",
+            "interessieren sich"
+          ],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "interessiert",
+            "example": {
+              "de": "Sie hat sich für den Job interessiert.",
+              "ru": "Её заинтересовала эта работа."
+            }
+          }
+        },
+        {
+          "de": "sich erinnern",
+          "ru": "помнить, вспоминать (an + Akk.)",
+          "en": "to remember",
+          "pic": "💭",
+          "example": {
+            "de": "Ich erinnere mich an den Tag.",
+            "ru": "Я помню тот день."
+          },
+          "present": [
+            "erinnere mich",
+            "erinnerst dich",
+            "erinnert sich",
+            "erinnern uns",
+            "erinnert euch",
+            "erinnern sich"
+          ],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "erinnert",
+            "example": {
+              "de": "Er hat sich nicht erinnert.",
+              "ru": "Он не вспомнил."
+            }
+          }
+        },
+        {
+          "de": "sich beeilen",
+          "ru": "торопиться, спешить",
+          "en": "to hurry",
+          "pic": "⏩",
+          "example": {
+            "de": "Beeil dich, wir sind spät dran!",
+            "ru": "Поторопись, мы опаздываем!"
+          },
+          "present": [
+            "beeile mich",
+            "beeilst dich",
+            "beeilt sich",
+            "beeilen uns",
+            "beeilt euch",
+            "beeilen sich"
+          ],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "beeilt",
+            "example": {
+              "de": "Sie hat sich beeilt.",
+              "ru": "Она поторопилась."
+            }
+          }
+        },
+        {
+          "de": "sich ärgern",
+          "ru": "злиться, сердиться",
+          "en": "to be annoyed",
+          "pic": "😤",
+          "example": {
+            "de": "Ich ärgere mich über den Lärm.",
+            "ru": "Я злюсь из-за шума."
+          },
+          "present": [
+            "ärgere mich",
+            "ärgerst dich",
+            "ärgert sich",
+            "ärgern uns",
+            "ärgert euch",
+            "ärgern sich"
+          ],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "geärgert",
+            "example": {
+              "de": "Er hat sich sehr geärgert.",
+              "ru": "Он очень разозлился."
+            }
+          }
+        },
+        {
+          "de": "sich entscheiden",
+          "ru": "решаться, выбирать",
+          "en": "to decide",
+          "pic": "⚖️",
+          "example": {
+            "de": "Ich kann mich nicht entscheiden.",
+            "ru": "Я не могу решиться."
+          },
+          "present": [
+            "entscheide mich",
+            "entscheidest dich",
+            "entscheidet sich",
+            "entscheiden uns",
+            "entscheidet euch",
+            "entscheiden sich"
+          ],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "entschieden",
+            "example": {
+              "de": "Sie hat sich für das rote Kleid entschieden.",
+              "ru": "Она выбрала красное платье."
+            }
+          }
+        },
+        {
+          "de": "passen",
+          "ru": "подходить (по размеру, по времени)",
+          "en": "to fit, suit",
+          "pic": "👟",
+          "example": {
+            "de": "Die Jacke passt mir nicht.",
+            "ru": "Куртка мне не подходит по размеру."
+          },
+          "present": ["passe", "passt", "passt", "passen", "passt", "passen"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "gepasst",
+            "example": {
+              "de": "Der Termin hat gut gepasst.",
+              "ru": "Время встречи подошло."
+            }
+          }
+        },
+        {
+          "de": "schmecken",
+          "ru": "быть вкусным (+ Dativ)",
+          "en": "to taste",
+          "pic": "😋",
+          "example": {
+            "de": "Die Suppe schmeckt gut.",
+            "ru": "Суп вкусный."
+          },
+          "present": ["schmecke", "schmeckst", "schmeckt", "schmecken", "schmeckt", "schmecken"],
+          "perfekt": {
+            "aux": "hat",
+            "participle": "geschmeckt",
+            "example": {
+              "de": "Das Essen hat mir geschmeckt.",
+              "ru": "Еда мне понравилась."
+            }
+          }
+        }
+      ]
+    </script>
+    <script>
+      // ---- word data: one record per verb in <script id="verbs-data"> above
+      const VERB_DATA = JSON.parse(document.getElementById("verbs-data").textContent);
+      // a verb's number n is its position in the list (1-based); statistics are stored by it
+      const VERBS = VERB_DATA.map((d, i) => ({ n: i + 1, de: d.de, ru: d.ru, en: d.en, ex: d.example.de }));
+      const byVerb = (f) => Object.fromEntries(VERB_DATA.map((d) => [d.de, f(d)]));
+      const CONJ = byVerb((d) => d.present);
+      const PIC = byVerb((d) => d.pic);
+      const EXS = byVerb((d) => ({
+        pru: d.example.ru,
+        fde: d.perfekt.example.de,
+        fru: d.perfekt.example.ru,
+      }));
+      // close synonyms: typing one of them is not counted as a mistake
+      const ALT = Object.fromEntries(VERB_DATA.filter((d) => d.synonyms).map((d) => [d.de, d.synonyms]));
       const PERSONS = [
         ["ich", "я"],
         ["du", "ты"],
@@ -1474,316 +4143,6 @@ schmecken|schmecke|schmeckst|schmeckt|schmecken|schmeckt|schmecken`;
         [2, 3],
         [4, 5],
       ];
-      const PIC_RAW = `sein|😊
-haben|🎁
-werden|🦋
-können|💪
-müssen|⏰
-wollen|🌟
-sollen|📝
-dürfen|🟢
-mögen|🥰
-machen|🛠️
-gehen|🚶
-kommen|👋
-sagen|💬
-geben|🤲
-sehen|👀
-wissen|🧠
-kennen|🙋
-nehmen|✋
-finden|✨🔍
-stehen|🧍
-liegen|🛌
-bleiben|🏠
-lassen|🙌
-heißen|🏷️
-denken|🤔
-fahren|🚗
-sprechen|🗣️
-bringen|📦
-leben|🌱
-wohnen|🏡
-arbeiten|💼
-lernen|📚
-fragen|❓
-brauchen|🧰
-spielen|🎲
-kaufen|🛒
-bezahlen|💳
-suchen|🔎
-essen|🍎
-trinken|🧃
-schlafen|😴
-lesen|📖
-schreiben|✏️
-hören|👂
-verstehen|💡
-helfen|🤝
-beginnen|🏁
-treffen|👫
-anrufen|📞
-aufstehen|🌅
-schwimmen|🏊
-laufen|🏃
-tragen|🎒
-halten|🚏
-waschen|🧼
-fallen|🍂
-einladen|💌
-fernsehen|📺
-einkaufen|🛍️
-aufmachen|📂
-zumachen|📁
-anfangen|🚀
-mitkommen|👭
-ankommen|🛬
-abfahren|🚂
-einsteigen|🚪🚌
-aussteigen|🚌👋
-umziehen|🚚
-aufräumen|🧹
-kochen|🍳
-putzen|🧽
-öffnen|🔓
-schließen|🔒
-warten|⏳
-antworten|📩
-erzählen|📖🗣️
-erklären|🏫
-bestellen|🍕
-besuchen|👵
-bekommen|📬
-vergessen|🙈
-verlieren|😅🔑
-gewinnen|🏆
-verkaufen|💰
-mieten|🔑
-reisen|🧳
-fliegen|✈️
-sitzen|🪑
-stellen|🍾
-legen|📥
-zeigen|👉
-lieben|❤️
-lachen|😂
-tanzen|💃
-singen|🎤
-glauben|🙏
-hoffen|🤞
-studieren|🎓
-gefallen|👍
-weinen|😢
-holen|🧺
-abholen|🚕
-mitbringen|🍰
-schicken|✉️
-schenken|🎀
-leihen|🔄
-rufen|📣
-anbieten|🍪
-kosten|💶
-verdienen|🪙
-telefonieren|📱
-zuhören|🎧
-wiederholen|🔁
-vorbereiten|📋
-benutzen|🔧
-buchen|🗓️
-planen|🗺️
-versuchen|🎯
-ausfüllen|🧾
-unterschreiben|✍️
-feiern|🎉
-gratulieren|🥳
-übernachten|🌙
-fotografieren|📷
-rauchen|💨
-funktionieren|⚙️
-reparieren|🔨
-bauen|🧱
-bedeuten|🔤
-aussehen|😎
-passieren|🎈
-verpassen|🚌💨
-zurückkommen|🔙
-aufhören|🛑
-teilnehmen|🧑‍🤝‍🧑
-schneiden|✂️
-sparen|🐷
-erlauben|👌
-fehlen|🧩
-gehören|🔖
-sich freuen|😄
-sich setzen|💺
-sich fühlen|💗
-sich interessieren|🧐
-sich erinnern|💭
-sich beeilen|⏩
-sich ärgern|😤
-sich entscheiden|⚖️
-passen|👟
-schmecken|😋`;
-      const PIC = {};
-      PIC_RAW.split("\n").forEach((l) => {
-        const a = l.split("|");
-        PIC[a[0]] = a[1];
-      });
-      const EX_RAW = `sein|Я устал.|Er ist schon einmal in Berlin gewesen.|Он уже однажды был в Берлине.
-haben|У меня есть собака.|Sie hat gestern keine Zeit gehabt.|Вчера у неё не было времени.
-werden|Становится холодно.|Es ist spät geworden.|Стало поздно.
-können|Я умею плавать.|Er hat das nie gekonnt.|Он этого никогда не умел.
-müssen|Сегодня мне нужно работать.|Er hat gestern zum Arzt gemusst.|Вчера ему нужно было к врачу.
-wollen|Мы хотим поехать в Италию.|Das hat sie nicht gewollt.|Этого она не хотела.
-sollen|Тебе следует больше спать.|Das hat er nicht gesollt.|Этого ему делать не следовало.
-dürfen|Здесь нельзя курить.|Das hat er nie gedurft.|Ему никогда этого не разрешали.
-mögen|Я люблю кофе.|Sie hat Kaffee nie gemocht.|Она никогда не любила кофе.
-machen|Что ты делаешь сегодня?|Er hat die Hausaufgaben gemacht.|Он сделал домашнее задание.
-gehen|Я иду домой.|Sie ist schon nach Hause gegangen.|Она уже ушла домой.
-kommen|Откуда ты?|Er ist zu spät gekommen.|Он пришёл слишком поздно.
-sagen|Скажи мне правду.|Sie hat nichts gesagt.|Она ничего не сказала.
-geben|Дай мне, пожалуйста, соль.|Er hat mir den Schlüssel gegeben.|Он дал мне ключ.
-sehen|Я тебя не вижу.|Sie hat den Film schon gesehen.|Она уже видела этот фильм.
-wissen|Я этого не знаю.|Er hat die Antwort nicht gewusst.|Он не знал ответа.
-kennen|Ты знаешь Анну?|Sie hat ihn schon lange gekannt.|Она давно его знала.
-nehmen|Я еду на автобусе.|Er hat ein Taxi genommen.|Он взял такси.
-finden|Я не могу найти свой ключ.|Sie hat die Tasche gefunden.|Она нашла сумку.
-stehen|Машина стоит перед домом.|Das Auto hat vor dem Haus gestanden.|Машина стояла перед домом.
-liegen|Книга лежит на столе.|Das Buch hat auf dem Tisch gelegen.|Книга лежала на столе.
-bleiben|Сегодня я остаюсь дома.|Er ist zu Hause geblieben.|Он остался дома.
-lassen|Оставь дверь открытой.|Sie hat den Schlüssel im Auto gelassen.|Она оставила ключ в машине.
-heißen|Меня зовут Петер.|Der Hund hat Max geheißen.|Собаку звали Макс.
-denken|Я думаю о тебе.|Er hat an seine Familie gedacht.|Он думал о своей семье.
-fahren|Он едет на поезде.|Sie ist mit dem Bus gefahren.|Она ехала на автобусе.
-sprechen|Вы говорите по-английски?|Er hat lange mit ihr gesprochen.|Он долго говорил с ней.
-bringen|Ты принесёшь хлеб?|Sie hat Brot gebracht.|Она принесла хлеб.
-leben|Мои родители живут в Испании.|Er hat lange in Spanien gelebt.|Он долго жил в Испании.
-wohnen|Я живу в Берлине.|Sie hat in München gewohnt.|Она жила в Мюнхене.
-arbeiten|Она работает в банке.|Er hat gestern lange gearbeitet.|Вчера он долго работал.
-lernen|Я учу немецкий.|Sie hat viel gelernt.|Она много училась.
-fragen|Можно кое-что спросить?|Er hat nach dem Weg gefragt.|Он спросил дорогу.
-brauchen|Мне нужна помощь.|Sie hat Hilfe gebraucht.|Ей была нужна помощь.
-spielen|Дети играют в парке.|Er hat Fußball gespielt.|Он играл в футбол.
-kaufen|Я покупаю молоко.|Sie hat ein Brot gekauft.|Она купила хлеб.
-bezahlen|Можно заплатить картой?|Er hat die Rechnung bezahlt.|Он оплатил счёт.
-suchen|Я ищу квартиру.|Sie hat lange einen Job gesucht.|Она долго искала работу.
-essen|Он ест яблоко.|Er hat nichts gegessen.|Он ничего не ел.
-trinken|Мы пьём чай.|Sie hat Tee getrunken.|Она пила чай.
-schlafen|Ребёнок спит.|Er hat gut geschlafen.|Он хорошо спал.
-lesen|Она читает газету.|Sie hat das Buch gelesen.|Она прочитала книгу.
-schreiben|Я пишу электронное письмо.|Er hat eine Karte geschrieben.|Он написал открытку.
-hören|Я люблю слушать музыку.|Sie hat ein Geräusch gehört.|Она услышала шум.
-verstehen|Я этого не понимаю.|Er hat die Frage nicht verstanden.|Он не понял вопрос.
-helfen|Можешь мне помочь?|Sie hat mir sehr geholfen.|Она мне очень помогла.
-beginnen|Курс начинается в девять часов.|Der Film hat um acht begonnen.|Фильм начался в восемь.
-treffen|Сегодня я встречаюсь с друзьями.|Er hat gestern seine Freunde getroffen.|Вчера он встретил своих друзей.
-anrufen|Я позвоню тебе завтра.|Sie hat ihre Mutter angerufen.|Она позвонила маме.
-aufstehen|Я встаю в семь часов.|Er ist früh aufgestanden.|Он рано встал.
-schwimmen|Мы плаваем в озере.|Sie ist über den See geschwommen.|Она переплыла озеро.
-laufen|Он бегает каждое утро.|Er ist nach Hause gelaufen.|Он пошёл домой пешком.
-tragen|Она носит очки.|Er hat eine Jacke getragen.|Он был в куртке.
-halten|Автобус останавливается здесь.|Der Bus hat vor dem Haus gehalten.|Автобус остановился перед домом.
-waschen|Он моет машину.|Sie hat die Wäsche gewaschen.|Она постирала бельё.
-fallen|Осенью падают листья.|Das Glas ist vom Tisch gefallen.|Стакан упал со стола.
-einladen|Я приглашаю тебя на ужин.|Er hat uns zur Party eingeladen.|Он пригласил нас на вечеринку.
-fernsehen|Вечером я смотрю телевизор.|Sie hat den ganzen Abend ferngesehen.|Она весь вечер смотрела телевизор.
-einkaufen|В субботу я делаю покупки.|Er hat im Supermarkt eingekauft.|Он сделал покупки в супермаркете.
-aufmachen|Открой, пожалуйста, окно.|Sie hat die Tür aufgemacht.|Она открыла дверь.
-zumachen|Закрой дверь.|Er hat das Fenster zugemacht.|Он закрыл окно.
-anfangen|Фильм начинается в восемь.|Der Kurs hat gestern angefangen.|Курс начался вчера.
-mitkommen|Ты пойдёшь с нами?|Sie ist ins Kino mitgekommen.|Она пошла с нами в кино.
-ankommen|Поезд прибывает в десять.|Er ist pünktlich angekommen.|Он прибыл вовремя.
-abfahren|Автобус сейчас отправляется.|Der Zug ist schon abgefahren.|Поезд уже ушёл.
-einsteigen|Пожалуйста, садитесь.|Sie ist in den Bus eingestiegen.|Она села в автобус.
-aussteigen|Я выхожу здесь.|Er ist an der Haltestelle ausgestiegen.|Он вышел на остановке.
-umziehen|В следующем месяце мы переезжаем.|Sie ist nach Berlin umgezogen.|Она переехала в Берлин.
-aufräumen|Я убираю свою комнату.|Sie hat das Zimmer aufgeräumt.|Она убрала комнату.
-kochen|Он варит суп.|Er hat Nudeln gekocht.|Он сварил макароны.
-putzen|Я убираю ванную.|Sie hat das Bad geputzt.|Она вымыла ванную.
-öffnen|Банк открывается в девять часов.|Das Geschäft hat um acht geöffnet.|Магазин открылся в восемь.
-schließen|Магазин закрывается в 20 часов.|Die Bank hat früh geschlossen.|Банк закрылся рано.
-warten|Я жду автобус.|Er hat lange gewartet.|Он долго ждал.
-antworten|Он не отвечает.|Sie hat sofort geantwortet.|Она ответила сразу.
-erzählen|Расскажи мне о своём отпуске.|Er hat eine Geschichte erzählt.|Он рассказал историю.
-erklären|Учительница объясняет грамматику.|Sie hat mir alles erklärt.|Она мне всё объяснила.
-bestellen|Я заказываю пиццу.|Er hat einen Kaffee bestellt.|Он заказал кофе.
-besuchen|Мы навещаем бабушку.|Sie hat ihre Oma besucht.|Она навестила бабушку.
-bekommen|Завтра я получу посылку.|Er hat eine Einladung bekommen.|Он получил приглашение.
-vergessen|Не забудь паспорт.|Er hat sein Handy vergessen.|Он забыл свой телефон.
-verlieren|Я часто теряю ключи.|Sie hat ihren Schlüssel verloren.|Она потеряла свой ключ.
-gewinnen|Наша команда выигрывает.|Er hat das Spiel gewonnen.|Он выиграл игру.
-verkaufen|Он продаёт свой велосипед.|Sie hat ihr Auto verkauft.|Она продала свою машину.
-mieten|Мы снимаем квартиру.|Er hat ein Zimmer gemietet.|Он снял комнату.
-reisen|Она любит путешествовать.|Er ist durch Italien gereist.|Он путешествовал по Италии.
-fliegen|Мы летим в Испанию.|Sie ist nach Rom geflogen.|Она полетела в Рим.
-sitzen|Я сижу у окна.|Er hat im Garten gesessen.|Он сидел в саду.
-stellen|Я ставлю бутылку на стол.|Sie hat die Vase auf den Tisch gestellt.|Она поставила вазу на стол.
-legen|Положи книгу на стол.|Er hat die Jacke aufs Bett gelegt.|Он положил куртку на кровать.
-zeigen|Можешь показать мне дорогу?|Sie hat mir ihre Fotos gezeigt.|Она показала мне свои фото.
-lieben|Я люблю свою семью.|Er hat sie sehr geliebt.|Он очень её любил.
-lachen|Дети смеются.|Sie hat laut gelacht.|Она громко смеялась.
-tanzen|Мы танцуем всю ночь.|Er hat mit ihr getanzt.|Он танцевал с ней.
-singen|Она очень красиво поёт.|Er hat ein Lied gesungen.|Он спел песню.
-glauben|Я думаю, он придёт позже.|Sie hat ihm nicht geglaubt.|Она ему не поверила.
-hoffen|Надеюсь, у тебя всё хорошо.|Er hat auf gutes Wetter gehofft.|Он надеялся на хорошую погоду.
-studieren|Он учится в университете в Мюнхене.|Sie hat Medizin studiert.|Она изучала медицину.
-gefallen|Мне нравится это платье.|Der Film hat mir gut gefallen.|Фильм мне очень понравился.
-weinen|Ребёнок плачет.|Das Baby hat die ganze Nacht geweint.|Ребёнок плакал всю ночь.
-holen|Я принесу хлеб из пекарни.|Sie hat Wasser geholt.|Она принесла воды.
-abholen|Я заберу тебя с вокзала.|Er hat das Paket abgeholt.|Он забрал посылку.
-mitbringen|Я приведу брата на вечеринку.|Sie hat Blumen mitgebracht.|Она принесла цветы.
-schicken|Я пришлю тебе сообщение.|Er hat mir ein Foto geschickt.|Он прислал мне фото.
-schenken|Мы дарим ей книгу.|Er hat mir Blumen geschenkt.|Он подарил мне цветы.
-leihen|Можешь одолжить мне десять евро?|Er hat mir sein Auto geliehen.|Он одолжил мне свою машину.
-rufen|Мама зовёт детей.|Er hat laut gerufen.|Он громко крикнул.
-anbieten|Можно предложить вам кофе?|Sie hat mir ihre Hilfe angeboten.|Она предложила мне свою помощь.
-kosten|Сколько стоит билет?|Das Hotel hat viel gekostet.|Отель стоил дорого.
-verdienen|Она хорошо зарабатывает.|Er hat im Sommer viel Geld verdient.|Летом он заработал много денег.
-telefonieren|Я разговариваю по телефону с мамой.|Sie hat lange telefoniert.|Она долго говорила по телефону.
-zuhören|Ты меня слушаешь?|Er hat nicht zugehört.|Он не слушал.
-wiederholen|Вы можете это повторить, пожалуйста?|Sie hat die Wörter wiederholt.|Она повторила слова.
-vorbereiten|Она готовит урок.|Er hat die Präsentation vorbereitet.|Он подготовил презентацию.
-benutzen|Можно воспользоваться твоим телефоном?|Sie hat den Computer benutzt.|Она пользовалась компьютером.
-buchen|Мы бронируем отель.|Er hat einen Flug gebucht.|Он забронировал рейс.
-planen|Мы планируем поездку.|Sie hat die Party geplant.|Она спланировала вечеринку.
-versuchen|Я попробую ещё раз.|Er hat es versucht.|Он попытался.
-ausfüllen|Пожалуйста, заполните форму.|Sie hat den Antrag ausgefüllt.|Она заполнила заявление.
-unterschreiben|Здесь вам нужно расписаться.|Er hat den Vertrag unterschrieben.|Он подписал договор.
-feiern|Мы празднуем мой день рождения.|Sie hat bis spät gefeiert.|Она праздновала допоздна.
-gratulieren|Поздравляю тебя с днём рождения.|Er hat mir gratuliert.|Он меня поздравил.
-übernachten|Мы ночуем в отеле.|Sie hat bei Freunden übernachtet.|Она ночевала у друзей.
-fotografieren|Здесь нельзя фотографировать.|Er hat die Kinder fotografiert.|Он сфотографировал детей.
-rauchen|Ты куришь?|Sie hat früher geraucht.|Раньше она курила.
-funktionieren|Компьютер не работает.|Das Handy hat wieder funktioniert.|Телефон снова заработал.
-reparieren|Он ремонтирует велосипед.|Sie hat die Waschmaschine repariert.|Она починила стиральную машину.
-bauen|Они строят дом.|Er hat ein Vogelhaus gebaut.|Он построил скворечник.
-bedeuten|Что значит это слово?|Das hat nichts bedeutet.|Это ничего не значило.
-aussehen|Ты выглядишь усталым.|Er hat gut ausgesehen.|Он хорошо выглядел.
-passieren|Что здесь происходит?|Ein Unfall ist passiert.|Произошла авария.
-verpassen|Я опаздываю на автобус.|Er hat den Zug verpasst.|Он опоздал на поезд.
-zurückkommen|Когда ты вернёшься?|Sie ist gestern zurückgekommen.|Она вернулась вчера.
-aufhören|Прекрати, пожалуйста!|Es hat aufgehört zu regnen.|Дождь перестал.
-teilnehmen|Я участвую в курсе.|Er hat am Wettbewerb teilgenommen.|Он участвовал в соревновании.
-schneiden|Она режет хлеб.|Er hat den Kuchen geschnitten.|Он разрезал пирог.
-sparen|Мы копим на отпуск.|Sie hat viel Geld gespart.|Она сэкономила много денег.
-erlauben|Мой начальник этого не разрешает.|Sie hat es mir erlaubt.|Она мне это разрешила.
-fehlen|Мне не хватает времени.|Er hat gestern in der Schule gefehlt.|Вчера он отсутствовал в школе.
-gehören|Машина принадлежит моему отцу.|Das Buch hat ihr gehört.|Книга принадлежала ей.
-sich freuen|Я радуюсь предстоящему отпуску.|Sie hat sich über das Geschenk gefreut.|Она обрадовалась подарку.
-sich setzen|Присаживайтесь, пожалуйста.|Er hat sich auf den Stuhl gesetzt.|Он сел на стул.
-sich fühlen|Сегодня я чувствую себя хорошо.|Er hat sich allein gefühlt.|Он чувствовал себя одиноко.
-sich interessieren|Я интересуюсь музыкой.|Sie hat sich für den Job interessiert.|Её заинтересовала эта работа.
-sich erinnern|Я помню тот день.|Er hat sich nicht erinnert.|Он не вспомнил.
-sich beeilen|Поторопись, мы опаздываем!|Sie hat sich beeilt.|Она поторопилась.
-sich ärgern|Я злюсь из-за шума.|Er hat sich sehr geärgert.|Он очень разозлился.
-sich entscheiden|Я не могу решиться.|Sie hat sich für das rote Kleid entschieden.|Она выбрала красное платье.
-passen|Куртка мне не подходит по размеру.|Der Termin hat gut gepasst.|Время встречи подошло.
-schmecken|Суп вкусный.|Das Essen hat mir geschmeckt.|Еда мне понравилась.`;
-      const EXS = {};
-      EX_RAW.split("\n").forEach((l) => {
-        const a = l.split("|");
-        EXS[a[0]] = { pru: a[1], fde: a[2], fru: a[3] };
-      });
       // every question is an item: key (stats), vn (verb number), q/sub (prompt), de (answer), show (answer with pronoun), ex (line under the answer)
       const ITEMS = {
         inf: VERBS.map((v) => ({
@@ -1828,192 +4187,22 @@ schmecken|Суп вкусный.|Das Essen hat mir geschmeckt.|Еда мне п�
           }),
         );
       });
-      const PERF_RAW = `sein|ist|gewesen
-haben|hat|gehabt
-werden|ist|geworden
-können|hat|gekonnt
-müssen|hat|gemusst
-wollen|hat|gewollt
-sollen|hat|gesollt
-dürfen|hat|gedurft
-mögen|hat|gemocht
-machen|hat|gemacht
-gehen|ist|gegangen
-kommen|ist|gekommen
-sagen|hat|gesagt
-geben|hat|gegeben
-sehen|hat|gesehen
-wissen|hat|gewusst
-kennen|hat|gekannt
-nehmen|hat|genommen
-finden|hat|gefunden
-stehen|hat|gestanden
-liegen|hat|gelegen
-bleiben|ist|geblieben
-lassen|hat|gelassen
-heißen|hat|geheißen
-denken|hat|gedacht
-fahren|ist|gefahren
-sprechen|hat|gesprochen
-bringen|hat|gebracht
-leben|hat|gelebt
-wohnen|hat|gewohnt
-arbeiten|hat|gearbeitet
-lernen|hat|gelernt
-fragen|hat|gefragt
-brauchen|hat|gebraucht
-spielen|hat|gespielt
-kaufen|hat|gekauft
-bezahlen|hat|bezahlt
-suchen|hat|gesucht
-essen|hat|gegessen
-trinken|hat|getrunken
-schlafen|hat|geschlafen
-lesen|hat|gelesen
-schreiben|hat|geschrieben
-hören|hat|gehört
-verstehen|hat|verstanden
-helfen|hat|geholfen
-beginnen|hat|begonnen
-treffen|hat|getroffen
-anrufen|hat|angerufen
-aufstehen|ist|aufgestanden
-schwimmen|ist|geschwommen
-laufen|ist|gelaufen
-tragen|hat|getragen
-halten|hat|gehalten
-waschen|hat|gewaschen
-fallen|ist|gefallen
-einladen|hat|eingeladen
-fernsehen|hat|ferngesehen
-einkaufen|hat|eingekauft
-aufmachen|hat|aufgemacht
-zumachen|hat|zugemacht
-anfangen|hat|angefangen
-mitkommen|ist|mitgekommen
-ankommen|ist|angekommen
-abfahren|ist|abgefahren
-einsteigen|ist|eingestiegen
-aussteigen|ist|ausgestiegen
-umziehen|ist|umgezogen
-aufräumen|hat|aufgeräumt
-kochen|hat|gekocht
-putzen|hat|geputzt
-öffnen|hat|geöffnet
-schließen|hat|geschlossen
-warten|hat|gewartet
-antworten|hat|geantwortet
-erzählen|hat|erzählt
-erklären|hat|erklärt
-bestellen|hat|bestellt
-besuchen|hat|besucht
-bekommen|hat|bekommen
-vergessen|hat|vergessen
-verlieren|hat|verloren
-gewinnen|hat|gewonnen
-verkaufen|hat|verkauft
-mieten|hat|gemietet
-reisen|ist|gereist
-fliegen|ist|geflogen
-sitzen|hat|gesessen
-stellen|hat|gestellt
-legen|hat|gelegt
-zeigen|hat|gezeigt
-lieben|hat|geliebt
-lachen|hat|gelacht
-tanzen|hat|getanzt
-singen|hat|gesungen
-glauben|hat|geglaubt
-hoffen|hat|gehofft
-studieren|hat|studiert
-gefallen|hat|gefallen
-weinen|hat|geweint
-holen|hat|geholt
-abholen|hat|abgeholt
-mitbringen|hat|mitgebracht
-schicken|hat|geschickt
-schenken|hat|geschenkt
-leihen|hat|geliehen
-rufen|hat|gerufen
-anbieten|hat|angeboten
-kosten|hat|gekostet
-verdienen|hat|verdient
-telefonieren|hat|telefoniert
-zuhören|hat|zugehört
-wiederholen|hat|wiederholt
-vorbereiten|hat|vorbereitet
-benutzen|hat|benutzt
-buchen|hat|gebucht
-planen|hat|geplant
-versuchen|hat|versucht
-ausfüllen|hat|ausgefüllt
-unterschreiben|hat|unterschrieben
-feiern|hat|gefeiert
-gratulieren|hat|gratuliert
-übernachten|hat|übernachtet
-fotografieren|hat|fotografiert
-rauchen|hat|geraucht
-funktionieren|hat|funktioniert
-reparieren|hat|repariert
-bauen|hat|gebaut
-bedeuten|hat|bedeutet
-aussehen|hat|ausgesehen
-passieren|ist|passiert
-verpassen|hat|verpasst
-zurückkommen|ist|zurückgekommen
-aufhören|hat|aufgehört
-teilnehmen|hat|teilgenommen
-schneiden|hat|geschnitten
-sparen|hat|gespart
-erlauben|hat|erlaubt
-fehlen|hat|gefehlt
-gehören|hat|gehört
-sich freuen|hat|gefreut|sich
-sich setzen|hat|gesetzt|sich
-sich fühlen|hat|gefühlt|sich
-sich interessieren|hat|interessiert|sich
-sich erinnern|hat|erinnert|sich
-sich beeilen|hat|beeilt|sich
-sich ärgern|hat|geärgert|sich
-sich entscheiden|hat|entschieden|sich
-passen|hat|gepasst
-schmecken|hat|geschmeckt`;
-      const SEIN_MOVE = [
-        "zurückkommen",
-        "gehen",
-        "kommen",
-        "fahren",
-        "laufen",
-        "schwimmen",
-        "fliegen",
-        "reisen",
-        "ankommen",
-        "abfahren",
-        "einsteigen",
-        "aussteigen",
-        "umziehen",
-        "mitkommen",
-      ];
-      const SEIN_CHANGE = ["aufstehen", "fallen"],
-        SEIN_EXC = ["sein", "werden", "bleiben"],
-        SOUTH = ["stehen", "sitzen", "liegen"];
-      PERF_RAW.split("\n").forEach((l) => {
-        const [inf, aux, part, refl] = l.split("|");
+      // why the verb takes sein in Perfekt (perfekt.reason in the data)
+      const SEIN_REASON = {
+        motion: "движение, поэтому sein",
+        change: "изменение состояния, поэтому sein",
+        exception: "исключение: всегда sein",
+        event: "происшествие, поэтому sein",
+      };
+      VERB_DATA.forEach((d, i) => {
+        const v = VERBS[i];
+        const { aux, participle: part, reason, alsoAux, note } = d.perfekt;
+        const refl = d.de.startsWith("sich ");
         const mid = refl ? "sich " : "";
-        const v = VERBS.find((x) => x.de === inf);
-        if (!v) throw new Error("perfekt: " + inf);
         const why =
           aux === "ist"
-            ? inf === "passieren"
-              ? "происшествие, поэтому sein"
-              : SEIN_EXC.includes(inf)
-                ? "исключение: всегда sein"
-                : inf === "schwimmen"
-                  ? "движение, поэтому sein; плавание как занятие тоже с haben"
-                  : SEIN_MOVE.includes(inf)
-                    ? "движение, поэтому sein"
-                    : "изменение состояния, поэтому sein"
-            : SOUTH.includes(inf)
+            ? SEIN_REASON[reason] + (note ? "; " + note : "")
+            : alsoAux === "ist"
               ? "haben; на юге и в Австрии часто sein"
               : "haben, как у большинства глаголов";
         ITEMS.perf.push({
@@ -2043,7 +4232,7 @@ schmecken|hat|geschmeckt`;
           sru: EXS[v.de].fru,
           pic: PIC[v.de] || "🙂",
           alt: [],
-          also: SOUTH.includes(inf) ? ["ist " + mid + part] : inf === "schwimmen" ? ["hat " + part] : [],
+          also: alsoAux ? [alsoAux + " " + mid + part] : [],
         });
       });
       const BYKEY = { inf: {}, per: {}, perf: {} };

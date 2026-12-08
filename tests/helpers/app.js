@@ -7,8 +7,19 @@ const path = require("node:path");
 
 const HTML_PATH = path.join(__dirname, "..", "..", "index.html");
 
-function appSource({ unlock }) {
-  const html = fs.readFileSync(HTML_PATH, "utf8");
+function readHtml() {
+  return fs.readFileSync(HTML_PATH, "utf8");
+}
+
+/** JSON data blocks: <script type="application/json" id="...">, by id */
+function dataBlocks(html) {
+  const blocks = {};
+  for (const m of html.matchAll(/<script type="application\/json" id="([^"]+)">([\s\S]*?)<\/script>/g))
+    blocks[m[1]] = m[2];
+  return blocks;
+}
+
+function appSource(html, { unlock }) {
   const match = html.match(/<script>([\s\S]*?)<\/script>/);
   if (!match) throw new Error("index.html: inline <script> not found");
   let js = match[1];
@@ -99,7 +110,9 @@ function walk(node, out = []) {
  * @param {object|null} [opts.storage]  localStorage stand-in; null = no storage at all
  */
 async function loadApp({ unlock = true, storage = new MemoryStorage() } = {}) {
+  const html = readHtml();
   const ids = {};
+  for (const [id, text] of Object.entries(dataBlocks(html))) ids[id] = FakeElement.text(text);
   const view = new FakeElement("div");
   ids.view = view;
   globalThis.window = {};
@@ -113,7 +126,7 @@ async function loadApp({ unlock = true, storage = new MemoryStorage() } = {}) {
   else delete globalThis.localStorage;
 
   // eval inside the function body sees the app's top-level const/let
-  const run = new Function(appSource({ unlock }) + "\n;return (code) => eval(code);")();
+  const run = new Function(appSource(html, { unlock }) + "\n;return (code) => eval(code);")();
   const scope = new Proxy(
     {},
     {
@@ -173,4 +186,4 @@ function playRound(app, { typed = (item) => item.de, limit = Infinity } = {}) {
   }
 }
 
-module.exports = { loadApp, playRound, MemoryStorage, brokenStorage, walk };
+module.exports = { readHtml, dataBlocks, loadApp, playRound, MemoryStorage, brokenStorage, walk };

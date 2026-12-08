@@ -2,9 +2,62 @@
 // Built-in word data: every item is complete and every question gets 4 distinct options.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadApp } = require("./helpers/app");
+const { loadApp, readHtml, dataBlocks } = require("./helpers/app");
 
 const SECTIONS = ["inf", "per", "perf"];
+
+// ---- the verbs-data block itself
+const VERB_DATA = JSON.parse(dataBlocks(readHtml())["verbs-data"]);
+const nonEmpty = (x) => typeof x === "string" && x.trim() === x && x.length > 0;
+const keysOf = (o) => Object.keys(o).sort();
+
+test("verbs-data: every record has the expected shape", () => {
+  for (const v of VERB_DATA) {
+    const where = v.de;
+    const extra = keysOf(v).filter(
+      (k) => !["de", "ru", "en", "pic", "example", "present", "perfekt", "synonyms"].includes(k),
+    );
+    assert.deepEqual(extra, [], `${where}: unknown fields`);
+    for (const f of ["de", "ru", "en", "pic"]) assert.ok(nonEmpty(v[f]), `${where}: ${f}`);
+    assert.deepEqual(keysOf(v.example), ["de", "ru"], `${where}: example`);
+    assert.ok(nonEmpty(v.example.de) && nonEmpty(v.example.ru), `${where}: example text`);
+    assert.equal(v.present.length, 6, `${where}: six present forms`);
+    assert.ok(v.present.every(nonEmpty), `${where}: present forms`);
+
+    const p = v.perfekt;
+    const extraP = keysOf(p).filter(
+      (k) => !["aux", "participle", "reason", "alsoAux", "note", "example"].includes(k),
+    );
+    assert.deepEqual(extraP, [], `${where}: unknown perfekt fields`);
+    assert.ok(["hat", "ist"].includes(p.aux), `${where}: aux`);
+    assert.ok(nonEmpty(p.participle), `${where}: participle`);
+    if (p.aux === "ist")
+      assert.ok(["motion", "change", "exception", "event"].includes(p.reason), `${where}: reason for sein`);
+    else assert.equal(p.reason, undefined, `${where}: reason only for sein`);
+    if (p.alsoAux !== undefined) assert.notEqual(p.alsoAux, p.aux, `${where}: alsoAux differs from aux`);
+    assert.ok(nonEmpty(p.example.de) && nonEmpty(p.example.ru), `${where}: perfekt example`);
+    assert.ok(p.example.de.includes(p.participle), `${where}: perfekt example uses the participle`);
+  }
+});
+
+test("verbs-data: infinitives are unique, synonyms exist and go both ways", () => {
+  const names = VERB_DATA.map((v) => v.de);
+  assert.equal(new Set(names).size, names.length, "duplicate infinitive");
+  const byName = Object.fromEntries(VERB_DATA.map((v) => [v.de, v]));
+  for (const v of VERB_DATA)
+    for (const s of v.synonyms || []) {
+      assert.ok(byName[s], `${v.de}: synonym ${s} is not in the list`);
+      assert.ok((byName[s].synonyms || []).includes(v.de), `${s} should list ${v.de} back`);
+    }
+});
+
+test("verbs-data: reflexive verbs keep sich in every form", () => {
+  for (const v of VERB_DATA.filter((x) => x.de.startsWith("sich ")))
+    assert.ok(
+      v.present.every((f) => / (mich|dich|sich|uns|euch)$/.test(f)),
+      `${v.de}: ${v.present}`,
+    );
+});
 
 test("item counts", async () => {
   const { scope: s } = await loadApp();

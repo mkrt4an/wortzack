@@ -11,9 +11,38 @@
 
 ## Структура
 
-- `index.html` — весь тренажёр (данные встроены в файл).
-- `data/` — исходные списки: спряжения, примеры, дополнительные глаголы A2.
+- `index.html` — весь тренажёр. Слова лежат в нём же, в блоке `<script type="application/json" id="verbs-data">`: одна запись на глагол (см. ниже). Это единственный источник данных.
 - `tests/` — тесты на `node:test` с заглушкой DOM (`tests/helpers/app.js`).
+
+## Данные
+
+Запись глагола:
+
+```json
+{
+  "de": "gehen",
+  "ru": "идти",
+  "en": "to go",
+  "pic": "🚶",
+  "example": { "de": "Ich gehe nach Hause.", "ru": "Я иду домой." },
+  "present": ["gehe", "gehst", "geht", "gehen", "geht", "gehen"],
+  "perfekt": {
+    "aux": "ist",
+    "participle": "gegangen",
+    "reason": "motion",
+    "example": { "de": "Sie ist schon nach Hause gegangen.", "ru": "Она уже ушла домой." }
+  },
+  "synonyms": ["laufen"]
+}
+```
+
+- `present` — формы ich, du, er/sie/es, wir, ihr, sie.
+- `perfekt.reason` — только для `ist`: `motion`, `change`, `exception`, `event`.
+- `perfekt.alsoAux` — второй допустимый вспомогательный глагол (stehen: на юге `ist`), `perfekt.note` — уточнение к объяснению.
+- `synonyms` — близкие по смыслу глаголы: такой ответ не засчитывается ошибкой, а просит попробовать ещё раз. Связь должна быть в обе стороны.
+- Номер глагола — его позиция в списке, по нему хранится статистика: новые глаголы добавлять только в конец.
+
+`tests/data.test.js` проверяет структуру каждой записи.
 
 ## Запуск
 
