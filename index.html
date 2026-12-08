@@ -1,94 +1,1118 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wortzack</title>
-<meta name="claude:search" content="Wortzack is a trainer for learning German words at A1-A2 level, currently 150 verbs with Russian and English translations. You work through blocks of 10 words with flashcards, multiple-choice tests, typing and an optional spelling mode, three passes per block, and see your statistics. Clean mobile layout with bottom tabs; similar to a vocabulary flashcard app.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* layout: one narrow column; tabs, then an index card or the statistics */
-:root{--bg:#eef0f4;--card:#fff;--ink:#1b2340;--mute:#5d6580;--line:#d5d9e4;--accent:#2f4bb5;--on-accent:#fff;--good:#1e7a4c;--good-bg:#def2e6;--bad:#b3352b;--bad-bg:#fbe3e0;--mid:#8a6200;--mid-bg:#fbefc8;--serif:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141d;--card:#1b1f2c;--ink:#e7e9f2;--mute:#9ca3bb;--line:#30364a;--accent:#8ea2f5;--on-accent:#101428;--good:#74d3a0;--good-bg:#163628;--bad:#ff9a8f;--bad-bg:#44201e;--mid:#efcd6a;--mid-bg:#3d3214;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#12141d;--card:#1b1f2c;--ink:#e7e9f2;--mute:#9ca3bb;--line:#30364a;--accent:#8ea2f5;--on-accent:#101428;--good:#74d3a0;--good-bg:#163628;--bad:#ff9a8f;--bad-bg:#44201e;--mid:#efcd6a;--mid-bg:#3d3214;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
-main{max-width:640px;margin:0 auto;padding:12px 12px 96px}
-h1{font:700 1.5rem/1.2 var(--serif);margin:0 0 12px}
-h2{font:700 1.1rem var(--serif);margin:24px 0 8px}
-button{font:500 .95rem var(--sans);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:8px 14px;cursor:pointer}
-button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-button:disabled{opacity:.5;cursor:default}
-button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.tabs[hidden]{display:none}.tabs{display:flex;gap:0;margin-bottom:12px;border-bottom:1px solid var(--line)}.tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;margin-bottom:-1px;padding:10px 4px;color:var(--mute);display:inline-flex;align-items:center;justify-content:center;gap:5px}.tabs button.ico{flex:0 0 44px;padding:10px 0}.tabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.tabs svg.lk{width:14px;height:14px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.small{font-size:.8rem;margin:10px 2px 0}.sett{margin-bottom:10px;padding:8px 16px}
-.lockcard{text-align:center;padding:36px 16px}.lockico{font-size:2.4rem;margin-bottom:6px}.lockcard h2{margin:0 0 6px}.tabs button{white-space:nowrap}.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}.tabs button[aria-expanded="true"]{color:var(--ink);border-bottom-color:var(--accent)}
-.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;padding:14px 16px}
-.mute{color:var(--mute);font-size:.9rem}
-.ru{font:700 1.6rem/1.2 var(--serif);margin:0}
-input{width:100%;font:500 1.4rem var(--serif);padding:8px 12px;margin:6px 0 8px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
-.fb{margin:10px 0;padding:10px 12px;border-radius:6px}.fb span{font-size:.9rem}
-.fb.good{background:var(--good-bg);color:var(--good)}.fb.bad{background:var(--bad-bg);color:var(--bad)}.fb.mid{background:var(--mid-bg);color:var(--mid)}
-.top{display:flex;align-items:center;gap:6px;margin:-4px 0 6px}.cnt{font-variant-numeric:tabular-nums}.qrow{display:flex;align-items:center;gap:12px;margin:4px 0 10px}.blocks button.cooling{opacity:.45;border-style:dashed}.blocks button.cooling small{font-weight:600}.cools{gap:6px;margin-top:6px}.exfoot{margin:14px -4px 0;border-top:1px solid var(--line)}.exfoot button{width:100%;display:flex;align-items:center;justify-content:space-between;border:0;background:none;color:var(--ink);font-size:.92rem;padding:12px 4px 4px;border-radius:0}.exfoot svg{transition:transform .15s;color:var(--mute)}.exfoot .open svg{transform:rotate(180deg)}.exfoot .exbox{margin:6px 4px 4px}button.link{border:none;background:transparent;color:var(--accent);padding:6px 4px;font-size:.9rem}.acts{display:flex;gap:8px;margin-top:12px}.acts button{flex:1;height:46px;padding:0 12px}.acts button:not(.primary):not(.link){border-color:var(--accent);color:var(--accent)}.acts.sub{margin-top:2px}.acts.sub button{height:38px}.keys{display:flex;gap:8px;margin:2px 0 4px}.keys button{flex:1;height:50px;padding:0;font:500 1.5rem var(--serif);border-radius:10px}.more{margin:0;border-top:1px solid var(--line);padding:0}.lst>.more:first-child{border-top:0}.more summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;list-style:none;padding:12px 0;color:var(--ink);font-size:.95rem}.more summary::-webkit-details-marker{display:none}.more summary::after{content:"›";color:var(--mute);margin-left:10px;font-size:1.2rem;transition:transform .15s}.more[open] summary::after{transform:rotate(90deg)}.more summary span+span{margin-left:auto;color:var(--mute)}.more>div{padding-bottom:10px}.more .chips{margin:8px 0}.exbox{margin:10px 0;padding:10px 12px;border-radius:6px;background:var(--bg);border-left:3px solid var(--accent)}.exde{font:600 1.1rem/1.35 var(--serif);color:var(--ink)}.exru{margin-top:4px;color:var(--mute)}
-.fb b{font:700 1.3rem var(--serif);display:block}
-.bar{height:4px;background:var(--line);border-radius:2px;margin:0;overflow:hidden;flex:1}
-.bar i{display:block;height:100%;background:var(--accent)}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
-.num{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px}
-.num b{display:block;font:700 1.6rem var(--serif);font-variant-numeric:tabular-nums}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px}
-.cell{font-size:.85rem;padding:5px 6px;border-radius:4px;border:1px solid var(--line);overflow-wrap:anywhere}
-.cell.good{background:var(--good-bg);color:var(--good)}.cell.bad{background:var(--bad-bg);color:var(--bad)}.cell.mid{background:var(--mid-bg);color:var(--mid)}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.9rem}
-td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-#status[hidden]{display:none}#status.fb{margin:10px 0 0;padding:8px 12px;font-size:.85rem}
-.opts{display:grid;gap:8px;margin:10px 0}
-.opts button{text-align:left;font:500 1.2rem var(--serif);padding:12px}
-.opts button:disabled{opacity:1}
-.opts button.good{background:var(--good-bg);color:var(--good);border-color:var(--good)}
-.opts button.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
-.modes{margin:0 0 10px}
-.blocks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 10px}
-.blocks button{padding:6px 0;line-height:1.25;font-size:.82rem;white-space:nowrap;background:linear-gradient(to top,var(--good-bg) var(--fill,0%),var(--card) var(--fill,0%))}.unf{display:block;color:var(--mid);font-size:.8rem}.stage .row{flex:none;flex-wrap:nowrap;gap:2px}.stage.open{flex-wrap:wrap}.stage.open .row{flex:1 0 100%}.stage.open .row .primary{flex:1}
-.blocks small{display:block;color:var(--mute);font-size:.75rem}
-.blocks button.done{background:var(--good-bg);border-color:var(--good)}
-.blocks button[aria-pressed="true"]{outline:3px solid var(--accent)}
-.stage{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
-.stage span{flex:1}
-.dots{letter-spacing:3px;color:var(--accent)}.bnav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:4px 0 max(8px,env(safe-area-inset-bottom));z-index:5}.bnav[hidden]{display:none}.bnav button{flex:1;max-width:210px;border:0;background:none;border-radius:0;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--mute);font-size:.72rem;padding:6px 0}.bnav button.on{color:var(--accent);font-weight:600}.bnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.crumb{display:flex;align-items:center;gap:2px;font-size:.88rem;color:var(--mute);margin:0 0 8px}.crumb b{color:var(--ink);font-weight:600;margin-left:4px}.crumb button.link{padding:4px 2px;font-size:.88rem}.crumb .sepc{margin:0 2px}.h1{font:700 1.6rem/1.2 var(--serif);margin:2px 2px 12px}.cont{padding:14px 16px}.cont .cap{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:left}.cont .t{font:600 1.05rem var(--serif);margin-top:4px}.cont .s{color:var(--mute);font-size:.88rem;margin:2px 0 10px}.pb{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.pb i{display:block;height:100%;background:var(--good)}.cont button.primary{width:100%;height:46px;margin-top:12px}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;align-items:stretch;gap:6px;min-height:118px;text-align:left;color:var(--ink)}.tile .e{font-size:1.7rem;line-height:1}.tile .n{font:600 1rem var(--serif)}.tile .m{font-size:.78rem;color:var(--mute)}.tile.off,.row2.off{opacity:.6;background:transparent;border-style:dashed;cursor:default}.row2{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px;width:100%;text-align:left;color:var(--ink)}.row2 .e{font-size:1.5rem;width:44px;height:44px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none}.row2 .b{flex:1;min-width:0}.row2 .n{font:600 1.05rem var(--serif)}.row2 .m{font-size:.8rem;color:var(--mute);margin:1px 0 6px}.row2.off .m{margin:1px 0 0}.row2 .chv{font-size:1.3rem;color:var(--mute)}.score{font:700 2.6rem/1.1 var(--serif);text-align:center;margin:10px 0 2px}.cap{text-align:center;font-size:.9rem}.cap.good{color:var(--good);margin-top:4px}.errs{margin:0 0 14px}.err{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.err:first-child{border-top:0}.err span:first-child{color:var(--mute);font-size:.9rem}.err span+span{text-align:right;font-family:var(--serif)}.err s{color:var(--bad);margin-right:8px;opacity:.85}.err b{font-weight:700}.acts.col{flex-direction:column;margin-top:14px}.acts.col button{flex:none;height:46px}.acts.col .link{height:40px}.lst .stage .dots{flex:none;letter-spacing:2px}.lst .stage>span:first-child{white-space:nowrap}.sec{font:600 .74rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:16px 2px 6px}.sec i{font-style:normal;text-transform:none;letter-spacing:0;font-weight:400}.card.lst{border-top:1px solid var(--line);padding:2px 14px}.lst .stage{padding:10px 0}.lst .stage:first-child{border-top:0}.stage>button,.stage .row .primary{min-width:116px;height:40px;padding:0 10px}.stage>.row button.link{height:34px}
-.seg{margin:0 0 12px}.segc{display:flex;gap:2px;padding:3px;margin:0 0 12px;border-radius:10px;background:color-mix(in srgb,var(--ink) 8%,transparent)}.segc svg.lk{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-right:4px;vertical-align:-1px}.segc button:disabled{opacity:.55}.segc button{flex:1;border:0;background:none;border-radius:8px;padding:7px 4px;color:var(--mute)}.segc button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}.nums3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.nums3 .num{padding:10px 12px}.nums3 .num b small{font:500 .8rem var(--sans);color:var(--mute)}.nums3 .num span{font-size:.8rem}.pbar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line);margin:14px 0 8px}.pbar i{display:block;height:100%}.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--mute)}.legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:5px}.foot{font-size:.8rem;margin:10px 2px 0}
-.pic{flex:none;min-width:3.4rem;width:max-content;height:3.4rem;padding:0 .7rem;border-radius:1.7rem;background:var(--bg);display:flex;align-items:center;justify-content:center;font:2rem/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;overflow:hidden;white-space:nowrap}
-.pic.two{font-size:1.4rem}
-.toggles{display:block}.setts{margin-bottom:16px}.setts .card.lst{margin-bottom:0}.setts .sec:first-child{margin-top:4px}.auto{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}.card.lst>.auto:first-child,.card.lst>div:first-child>.auto{border-top:0}.auto span{flex:1;order:1}.auto small{display:block;font-size:.78rem}.auto input[type=checkbox]{order:2;appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;margin:0;border-radius:13px;background:var(--line);position:relative;cursor:pointer;transition:background .15s}.auto input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}.auto input[type=checkbox]:checked{background:var(--accent)}.auto input[type=checkbox]:checked::after{left:21px}.cools{padding:0 0 12px}
-.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.pers{display:grid;grid-template-columns:minmax(90px,1.2fr) repeat(6,1fr);gap:3px;align-items:stretch;font-size:.8rem;min-width:560px}
-.pers .cell{padding:3px 4px}
-.wordrow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-button.star{font-size:1.5rem;line-height:1;padding:2px 8px;border:none;background:transparent;color:var(--accent)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
-button.chip{padding:4px 10px;font:500 1rem var(--serif)}
-button.chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
-.favs{margin-top:16px}
-.auto{display:flex;gap:8px;align-items:center;margin:12px 0;font-size:.95rem;cursor:pointer}
-.auto input{width:18px;height:18px;margin:0;padding:0;accent-color:var(--accent)}
-.dcard{margin-top:6px}.dcard .acts{margin:10px 0}.dbox{width:100%;box-sizing:border-box;min-height:110px;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);resize:vertical}
-</style>
-</head>
-<body>
-<main>
-<h1 class="sr">Немецкие глаголы</h1>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wortzack</title>
+    <meta
+      name="claude:search"
+      content="Wortzack is a trainer for learning German words at A1-A2 level, currently 150 verbs with Russian and English translations. You work through blocks of 10 words with flashcards, multiple-choice tests, typing and an optional spelling mode, three passes per block, and see your statistics. Clean mobile layout with bottom tabs; similar to a vocabulary flashcard app."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* layout: one narrow column; tabs, then an index card or the statistics */
+      :root {
+        --bg: #eef0f4;
+        --card: #fff;
+        --ink: #1b2340;
+        --mute: #5d6580;
+        --line: #d5d9e4;
+        --accent: #2f4bb5;
+        --on-accent: #fff;
+        --good: #1e7a4c;
+        --good-bg: #def2e6;
+        --bad: #b3352b;
+        --bad-bg: #fbe3e0;
+        --mid: #8a6200;
+        --mid-bg: #fbefc8;
+        --serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #12141d;
+          --card: #1b1f2c;
+          --ink: #e7e9f2;
+          --mute: #9ca3bb;
+          --line: #30364a;
+          --accent: #8ea2f5;
+          --on-accent: #101428;
+          --good: #74d3a0;
+          --good-bg: #163628;
+          --bad: #ff9a8f;
+          --bad-bg: #44201e;
+          --mid: #efcd6a;
+          --mid-bg: #3d3214;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #12141d;
+        --card: #1b1f2c;
+        --ink: #e7e9f2;
+        --mute: #9ca3bb;
+        --line: #30364a;
+        --accent: #8ea2f5;
+        --on-accent: #101428;
+        --good: #74d3a0;
+        --good-bg: #163628;
+        --bad: #ff9a8f;
+        --bad-bg: #44201e;
+        --mid: #efcd6a;
+        --mid-bg: #3d3214;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 16px/1.5 var(--sans);
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 12px 12px 96px;
+      }
+      h1 {
+        font: 700 1.5rem/1.2 var(--serif);
+        margin: 0 0 12px;
+      }
+      h2 {
+        font: 700 1.1rem var(--serif);
+        margin: 24px 0 8px;
+      }
+      button {
+        font: 500 0.95rem var(--sans);
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        border-radius: 6px;
+        padding: 8px 14px;
+        cursor: pointer;
+      }
+      button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--on-accent);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .tabs[hidden] {
+        display: none;
+      }
+      .tabs {
+        display: flex;
+        gap: 0;
+        margin-bottom: 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      .tabs button {
+        flex: 1;
+        background: none;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        border-radius: 0;
+        margin-bottom: -1px;
+        padding: 10px 4px;
+        color: var(--mute);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+      }
+      .tabs button.ico {
+        flex: 0 0 44px;
+        padding: 10px 0;
+      }
+      .tabs svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .tabs svg.lk {
+        width: 14px;
+        height: 14px;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+      .small {
+        font-size: 0.8rem;
+        margin: 10px 2px 0;
+      }
+      .sett {
+        margin-bottom: 10px;
+        padding: 8px 16px;
+      }
+      .lockcard {
+        text-align: center;
+        padding: 36px 16px;
+      }
+      .lockico {
+        font-size: 2.4rem;
+        margin-bottom: 6px;
+      }
+      .lockcard h2 {
+        margin: 0 0 6px;
+      }
+      .tabs button {
+        white-space: nowrap;
+      }
+      .tabs button[aria-selected="true"] {
+        color: var(--ink);
+        border-bottom-color: var(--accent);
+        font-weight: 600;
+      }
+      .tabs button[aria-expanded="true"] {
+        color: var(--ink);
+        border-bottom-color: var(--accent);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-top: 4px solid var(--accent);
+        border-radius: 8px;
+        padding: 14px 16px;
+      }
+      .mute {
+        color: var(--mute);
+        font-size: 0.9rem;
+      }
+      .ru {
+        font: 700 1.6rem/1.2 var(--serif);
+        margin: 0;
+      }
+      input {
+        width: 100%;
+        font: 500 1.4rem var(--serif);
+        padding: 8px 12px;
+        margin: 6px 0 8px;
+        border: 2px solid var(--line);
+        border-radius: 6px;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      .fb {
+        margin: 10px 0;
+        padding: 10px 12px;
+        border-radius: 6px;
+      }
+      .fb span {
+        font-size: 0.9rem;
+      }
+      .fb.good {
+        background: var(--good-bg);
+        color: var(--good);
+      }
+      .fb.bad {
+        background: var(--bad-bg);
+        color: var(--bad);
+      }
+      .fb.mid {
+        background: var(--mid-bg);
+        color: var(--mid);
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: -4px 0 6px;
+      }
+      .cnt {
+        font-variant-numeric: tabular-nums;
+      }
+      .qrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 4px 0 10px;
+      }
+      .blocks button.cooling {
+        opacity: 0.45;
+        border-style: dashed;
+      }
+      .blocks button.cooling small {
+        font-weight: 600;
+      }
+      .cools {
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .exfoot {
+        margin: 14px -4px 0;
+        border-top: 1px solid var(--line);
+      }
+      .exfoot button {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 0;
+        background: none;
+        color: var(--ink);
+        font-size: 0.92rem;
+        padding: 12px 4px 4px;
+        border-radius: 0;
+      }
+      .exfoot svg {
+        transition: transform 0.15s;
+        color: var(--mute);
+      }
+      .exfoot .open svg {
+        transform: rotate(180deg);
+      }
+      .exfoot .exbox {
+        margin: 6px 4px 4px;
+      }
+      button.link {
+        border: none;
+        background: transparent;
+        color: var(--accent);
+        padding: 6px 4px;
+        font-size: 0.9rem;
+      }
+      .acts {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .acts button {
+        flex: 1;
+        height: 46px;
+        padding: 0 12px;
+      }
+      .acts button:not(.primary):not(.link) {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .acts.sub {
+        margin-top: 2px;
+      }
+      .acts.sub button {
+        height: 38px;
+      }
+      .keys {
+        display: flex;
+        gap: 8px;
+        margin: 2px 0 4px;
+      }
+      .keys button {
+        flex: 1;
+        height: 50px;
+        padding: 0;
+        font: 500 1.5rem var(--serif);
+        border-radius: 10px;
+      }
+      .more {
+        margin: 0;
+        border-top: 1px solid var(--line);
+        padding: 0;
+      }
+      .lst > .more:first-child {
+        border-top: 0;
+      }
+      .more summary {
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        list-style: none;
+        padding: 12px 0;
+        color: var(--ink);
+        font-size: 0.95rem;
+      }
+      .more summary::-webkit-details-marker {
+        display: none;
+      }
+      .more summary::after {
+        content: "›";
+        color: var(--mute);
+        margin-left: 10px;
+        font-size: 1.2rem;
+        transition: transform 0.15s;
+      }
+      .more[open] summary::after {
+        transform: rotate(90deg);
+      }
+      .more summary span + span {
+        margin-left: auto;
+        color: var(--mute);
+      }
+      .more > div {
+        padding-bottom: 10px;
+      }
+      .more .chips {
+        margin: 8px 0;
+      }
+      .exbox {
+        margin: 10px 0;
+        padding: 10px 12px;
+        border-radius: 6px;
+        background: var(--bg);
+        border-left: 3px solid var(--accent);
+      }
+      .exde {
+        font: 600 1.1rem/1.35 var(--serif);
+        color: var(--ink);
+      }
+      .exru {
+        margin-top: 4px;
+        color: var(--mute);
+      }
+      .fb b {
+        font: 700 1.3rem var(--serif);
+        display: block;
+      }
+      .bar {
+        height: 4px;
+        background: var(--line);
+        border-radius: 2px;
+        margin: 0;
+        overflow: hidden;
+        flex: 1;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: var(--accent);
+      }
+      .nums {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 8px;
+      }
+      .num {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 10px;
+      }
+      .num b {
+        display: block;
+        font: 700 1.6rem var(--serif);
+        font-variant-numeric: tabular-nums;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+        gap: 4px;
+      }
+      .cell {
+        font-size: 0.85rem;
+        padding: 5px 6px;
+        border-radius: 4px;
+        border: 1px solid var(--line);
+        overflow-wrap: anywhere;
+      }
+      .cell.good {
+        background: var(--good-bg);
+        color: var(--good);
+      }
+      .cell.bad {
+        background: var(--bad-bg);
+        color: var(--bad);
+      }
+      .cell.mid {
+        background: var(--mid-bg);
+        color: var(--mid);
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+      td,
+      th {
+        text-align: left;
+        padding: 6px 8px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      #status[hidden] {
+        display: none;
+      }
+      #status.fb {
+        margin: 10px 0 0;
+        padding: 8px 12px;
+        font-size: 0.85rem;
+      }
+      .opts {
+        display: grid;
+        gap: 8px;
+        margin: 10px 0;
+      }
+      .opts button {
+        text-align: left;
+        font: 500 1.2rem var(--serif);
+        padding: 12px;
+      }
+      .opts button:disabled {
+        opacity: 1;
+      }
+      .opts button.good {
+        background: var(--good-bg);
+        color: var(--good);
+        border-color: var(--good);
+      }
+      .opts button.bad {
+        background: var(--bad-bg);
+        color: var(--bad);
+        border-color: var(--bad);
+      }
+      .modes {
+        margin: 0 0 10px;
+      }
+      .blocks {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+        margin: 0 0 10px;
+      }
+      .blocks button {
+        padding: 6px 0;
+        line-height: 1.25;
+        font-size: 0.82rem;
+        white-space: nowrap;
+        background: linear-gradient(to top, var(--good-bg) var(--fill, 0%), var(--card) var(--fill, 0%));
+      }
+      .unf {
+        display: block;
+        color: var(--mid);
+        font-size: 0.8rem;
+      }
+      .stage .row {
+        flex: none;
+        flex-wrap: nowrap;
+        gap: 2px;
+      }
+      .stage.open {
+        flex-wrap: wrap;
+      }
+      .stage.open .row {
+        flex: 1 0 100%;
+      }
+      .stage.open .row .primary {
+        flex: 1;
+      }
+      .blocks small {
+        display: block;
+        color: var(--mute);
+        font-size: 0.75rem;
+      }
+      .blocks button.done {
+        background: var(--good-bg);
+        border-color: var(--good);
+      }
+      .blocks button[aria-pressed="true"] {
+        outline: 3px solid var(--accent);
+      }
+      .stage {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 0;
+        border-top: 1px solid var(--line);
+      }
+      .stage span {
+        flex: 1;
+      }
+      .dots {
+        letter-spacing: 3px;
+        color: var(--accent);
+      }
+      .bnav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        justify-content: center;
+        background: var(--card);
+        border-top: 1px solid var(--line);
+        padding: 4px 0 max(8px, env(safe-area-inset-bottom));
+        z-index: 5;
+      }
+      .bnav[hidden] {
+        display: none;
+      }
+      .bnav button {
+        flex: 1;
+        max-width: 210px;
+        border: 0;
+        background: none;
+        border-radius: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        color: var(--mute);
+        font-size: 0.72rem;
+        padding: 6px 0;
+      }
+      .bnav button.on {
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .bnav svg {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .crumb {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        font-size: 0.88rem;
+        color: var(--mute);
+        margin: 0 0 8px;
+      }
+      .crumb b {
+        color: var(--ink);
+        font-weight: 600;
+        margin-left: 4px;
+      }
+      .crumb button.link {
+        padding: 4px 2px;
+        font-size: 0.88rem;
+      }
+      .crumb .sepc {
+        margin: 0 2px;
+      }
+      .h1 {
+        font: 700 1.6rem/1.2 var(--serif);
+        margin: 2px 2px 12px;
+      }
+      .cont {
+        padding: 14px 16px;
+      }
+      .cont .cap {
+        font-size: 0.74rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--mute);
+        text-align: left;
+      }
+      .cont .t {
+        font: 600 1.05rem var(--serif);
+        margin-top: 4px;
+      }
+      .cont .s {
+        color: var(--mute);
+        font-size: 0.88rem;
+        margin: 2px 0 10px;
+      }
+      .pb {
+        height: 6px;
+        background: var(--line);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .pb i {
+        display: block;
+        height: 100%;
+        background: var(--good);
+      }
+      .cont button.primary {
+        width: 100%;
+        height: 46px;
+        margin-top: 12px;
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .tile {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        min-height: 118px;
+        text-align: left;
+        color: var(--ink);
+      }
+      .tile .e {
+        font-size: 1.7rem;
+        line-height: 1;
+      }
+      .tile .n {
+        font: 600 1rem var(--serif);
+      }
+      .tile .m {
+        font-size: 0.78rem;
+        color: var(--mute);
+      }
+      .tile.off,
+      .row2.off {
+        opacity: 0.6;
+        background: transparent;
+        border-style: dashed;
+        cursor: default;
+      }
+      .row2 {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px;
+        margin-bottom: 10px;
+        width: 100%;
+        text-align: left;
+        color: var(--ink);
+      }
+      .row2 .e {
+        font-size: 1.5rem;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+      }
+      .row2 .b {
+        flex: 1;
+        min-width: 0;
+      }
+      .row2 .n {
+        font: 600 1.05rem var(--serif);
+      }
+      .row2 .m {
+        font-size: 0.8rem;
+        color: var(--mute);
+        margin: 1px 0 6px;
+      }
+      .row2.off .m {
+        margin: 1px 0 0;
+      }
+      .row2 .chv {
+        font-size: 1.3rem;
+        color: var(--mute);
+      }
+      .score {
+        font: 700 2.6rem/1.1 var(--serif);
+        text-align: center;
+        margin: 10px 0 2px;
+      }
+      .cap {
+        text-align: center;
+        font-size: 0.9rem;
+      }
+      .cap.good {
+        color: var(--good);
+        margin-top: 4px;
+      }
+      .errs {
+        margin: 0 0 14px;
+      }
+      .err {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        padding: 9px 0;
+        border-top: 1px solid var(--line);
+      }
+      .err:first-child {
+        border-top: 0;
+      }
+      .err span:first-child {
+        color: var(--mute);
+        font-size: 0.9rem;
+      }
+      .err span + span {
+        text-align: right;
+        font-family: var(--serif);
+      }
+      .err s {
+        color: var(--bad);
+        margin-right: 8px;
+        opacity: 0.85;
+      }
+      .err b {
+        font-weight: 700;
+      }
+      .acts.col {
+        flex-direction: column;
+        margin-top: 14px;
+      }
+      .acts.col button {
+        flex: none;
+        height: 46px;
+      }
+      .acts.col .link {
+        height: 40px;
+      }
+      .lst .stage .dots {
+        flex: none;
+        letter-spacing: 2px;
+      }
+      .lst .stage > span:first-child {
+        white-space: nowrap;
+      }
+      .sec {
+        font: 600 0.74rem var(--sans);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--mute);
+        margin: 16px 2px 6px;
+      }
+      .sec i {
+        font-style: normal;
+        text-transform: none;
+        letter-spacing: 0;
+        font-weight: 400;
+      }
+      .card.lst {
+        border-top: 1px solid var(--line);
+        padding: 2px 14px;
+      }
+      .lst .stage {
+        padding: 10px 0;
+      }
+      .lst .stage:first-child {
+        border-top: 0;
+      }
+      .stage > button,
+      .stage .row .primary {
+        min-width: 116px;
+        height: 40px;
+        padding: 0 10px;
+      }
+      .stage > .row button.link {
+        height: 34px;
+      }
+      .seg {
+        margin: 0 0 12px;
+      }
+      .segc {
+        display: flex;
+        gap: 2px;
+        padding: 3px;
+        margin: 0 0 12px;
+        border-radius: 10px;
+        background: color-mix(in srgb, var(--ink) 8%, transparent);
+      }
+      .segc svg.lk {
+        width: 13px;
+        height: 13px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        margin-right: 4px;
+        vertical-align: -1px;
+      }
+      .segc button:disabled {
+        opacity: 0.55;
+      }
+      .segc button {
+        flex: 1;
+        border: 0;
+        background: none;
+        border-radius: 8px;
+        padding: 7px 4px;
+        color: var(--mute);
+      }
+      .segc button[aria-pressed="true"] {
+        background: var(--card);
+        color: var(--ink);
+        font-weight: 600;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+      }
+      .nums3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .nums3 .num {
+        padding: 10px 12px;
+      }
+      .nums3 .num b small {
+        font: 500 0.8rem var(--sans);
+        color: var(--mute);
+      }
+      .nums3 .num span {
+        font-size: 0.8rem;
+      }
+      .pbar {
+        display: flex;
+        height: 8px;
+        border-radius: 4px;
+        overflow: hidden;
+        background: var(--line);
+        margin: 14px 0 8px;
+      }
+      .pbar i {
+        display: block;
+        height: 100%;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+        font-size: 0.8rem;
+        color: var(--mute);
+      }
+      .legend span::before {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--c);
+        margin-right: 5px;
+      }
+      .foot {
+        font-size: 0.8rem;
+        margin: 10px 2px 0;
+      }
+      .pic {
+        flex: none;
+        min-width: 3.4rem;
+        width: max-content;
+        height: 3.4rem;
+        padding: 0 0.7rem;
+        border-radius: 1.7rem;
+        background: var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font:
+          2rem/1 "Apple Color Emoji",
+          "Segoe UI Emoji",
+          "Noto Color Emoji",
+          sans-serif;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .pic.two {
+        font-size: 1.4rem;
+      }
+      .toggles {
+        display: block;
+      }
+      .setts {
+        margin-bottom: 16px;
+      }
+      .setts .card.lst {
+        margin-bottom: 0;
+      }
+      .setts .sec:first-child {
+        margin-top: 4px;
+      }
+      .auto {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+        cursor: pointer;
+      }
+      .card.lst > .auto:first-child,
+      .card.lst > div:first-child > .auto {
+        border-top: 0;
+      }
+      .auto span {
+        flex: 1;
+        order: 1;
+      }
+      .auto small {
+        display: block;
+        font-size: 0.78rem;
+      }
+      .auto input[type="checkbox"] {
+        order: 2;
+        appearance: none;
+        -webkit-appearance: none;
+        flex: none;
+        width: 44px;
+        height: 26px;
+        margin: 0;
+        border-radius: 13px;
+        background: var(--line);
+        position: relative;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .auto input[type="checkbox"]::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+        transition: left 0.15s;
+      }
+      .auto input[type="checkbox"]:checked {
+        background: var(--accent);
+      }
+      .auto input[type="checkbox"]:checked::after {
+        left: 21px;
+      }
+      .cools {
+        padding: 0 0 12px;
+      }
+      .seg button[aria-pressed="true"] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--bg);
+      }
+      .pers {
+        display: grid;
+        grid-template-columns: minmax(90px, 1.2fr) repeat(6, 1fr);
+        gap: 3px;
+        align-items: stretch;
+        font-size: 0.8rem;
+        min-width: 560px;
+      }
+      .pers .cell {
+        padding: 3px 4px;
+      }
+      .wordrow {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      button.star {
+        font-size: 1.5rem;
+        line-height: 1;
+        padding: 2px 8px;
+        border: none;
+        background: transparent;
+        color: var(--accent);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 8px 0 14px;
+      }
+      button.chip {
+        padding: 4px 10px;
+        font: 500 1rem var(--serif);
+      }
+      button.chip[aria-pressed="true"] {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .favs {
+        margin-top: 16px;
+      }
+      .auto {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin: 12px 0;
+        font-size: 0.95rem;
+        cursor: pointer;
+      }
+      .auto input {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        padding: 0;
+        accent-color: var(--accent);
+      }
+      .dcard {
+        margin-top: 6px;
+      }
+      .dcard .acts {
+        margin: 10px 0;
+      }
+      .dbox {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 110px;
+        font:
+          12px/1.4 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px;
+        background: var(--bg);
+        color: var(--ink);
+        resize: vertical;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 class="sr">Немецкие глаголы</h1>
 
-<div id="view"></div>
-<p id="status" hidden></p>
-</main>
-<nav class="bnav" id="tabs" aria-label="Разделы">
-<button id="tab-learn" class="on" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 6.5C6 5 9 5 12 7c3-2 6-2 8-.5V19c-2-1.5-5-1.5-8 .5-3-2-6-2-8-.5z"/><path d="M12 7v12.5"/></svg><span>Учить</span></button>
-<button id="tab-stats" aria-current="false"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-7"/></svg><span>Статистика</span></button>
-<button id="tab-set" aria-current="false"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Настройки</span></button>
-</nav>
-<script>
-const RAW = `sein|быть|to be|Ich bin müde.
+      <div id="view"></div>
+      <p id="status" hidden></p>
+    </main>
+    <nav class="bnav" id="tabs" aria-label="Разделы">
+      <button id="tab-learn" class="on" aria-current="page">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 6.5C6 5 9 5 12 7c3-2 6-2 8-.5V19c-2-1.5-5-1.5-8 .5-3-2-6-2-8-.5z" />
+          <path d="M12 7v12.5" /></svg
+        ><span>Учить</span>
+      </button>
+      <button id="tab-stats" aria-current="false">
+        <svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-7" /></svg><span>Статистика</span>
+      </button>
+      <button id="tab-set" aria-current="false">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
+          <circle cx="16" cy="7" r="2" />
+          <circle cx="8" cy="17" r="2" /></svg
+        ><span>Настройки</span>
+      </button>
+    </nav>
+    <script>
+      const RAW = `sein|быть|to be|Ich bin müde.
 haben|иметь|to have|Ich habe einen Hund.
 werden|становиться|to become|Es wird kalt.
 können|мочь, уметь|can|Ich kann schwimmen.
@@ -238,7 +1262,7 @@ sich ärgern|злиться, сердиться|to be annoyed|Ich ärgere mich �
 sich entscheiden|решаться, выбирать|to decide|Ich kann mich nicht entscheiden.
 passen|подходить (по размеру, по времени)|to fit, suit|Die Jacke passt mir nicht.
 schmecken|быть вкусным (+ Dativ)|to taste|Die Suppe schmeckt gut.`;
-const CONJ_RAW = `sein|bin|bist|ist|sind|seid|sind
+      const CONJ_RAW = `sein|bin|bist|ist|sind|seid|sind
 haben|habe|hast|hat|haben|habt|haben
 werden|werde|wirst|wird|werden|werdet|werden
 können|kann|kannst|kann|können|könnt|können
@@ -388,21 +1412,69 @@ sich ärgern|ärgere mich|ärgerst dich|ärgert sich|ärgern uns|ärgert euch|ä
 sich entscheiden|entscheide mich|entscheidest dich|entscheidet sich|entscheiden uns|entscheidet euch|entscheiden sich
 passen|passe|passt|passt|passen|passt|passen
 schmecken|schmecke|schmeckst|schmeckt|schmecken|schmeckt|schmecken`;
-const VERBS = RAW.split("\n").map((l,i)=>{const [de,ru,en,ex]=l.split("|");return {n:i+1,de,ru,en,ex}});
-const CONJ = {};CONJ_RAW.split("\n").forEach(l=>{const a=l.split("|");CONJ[a[0]]=a.slice(1)});
-const ALT = {aufmachen:["öffnen"],"öffnen":["aufmachen"],zumachen:["schließen"],"schließen":["zumachen"],beginnen:["anfangen"],anfangen:["beginnen"],leben:["wohnen"],wohnen:["leben"],"mögen":["lieben","gefallen"],lieben:["mögen"],gefallen:["mögen"],"aufräumen":["putzen"],putzen:["aufräumen"]};
-[["lernen","studieren"],["kaufen","einkaufen"],["kommen","ankommen"],["gehen","laufen"],["fahren","abfahren"],["waschen","putzen"],["putzen","aufräumen"],["holen","abholen"],["bringen","mitbringen"],["hören","zuhören"],["telefonieren","anrufen"]]
-  .forEach(([a,b])=>{ALT[a]=[...new Set([...(ALT[a]||[]),b])];ALT[b]=[...new Set([...(ALT[b]||[]),a])]});
-const PERSONS = [["ich","я"],["du","ты"],["er/sie/es","он, она, оно"],["wir","мы"],["ihr","вы"],["sie","они"]];
-const SECS = {inf:"Инфинитив",per:"Лица",perf:"Perfekt"};
-// разделы в разработке: поставить false, чтобы открыть
-const LOCKED = {per:true, perf:true};
-const ROUND = 10;
-const MODES = {cards:"Карточки",choice:"Тест",type:"Ввод",spell:"Правописание"};
-const CORE = ["cards","choice","type"];
-const PASSES = 3, BLOCKS = 15, FAV_ROUND = 20;
-const PAIRS = [[0,1],[2,3],[4,5]];
-const PIC_RAW = `sein|😊
+      const VERBS = RAW.split("\n").map((l, i) => {
+        const [de, ru, en, ex] = l.split("|");
+        return { n: i + 1, de, ru, en, ex };
+      });
+      const CONJ = {};
+      CONJ_RAW.split("\n").forEach((l) => {
+        const a = l.split("|");
+        CONJ[a[0]] = a.slice(1);
+      });
+      const ALT = {
+        aufmachen: ["öffnen"],
+        öffnen: ["aufmachen"],
+        zumachen: ["schließen"],
+        schließen: ["zumachen"],
+        beginnen: ["anfangen"],
+        anfangen: ["beginnen"],
+        leben: ["wohnen"],
+        wohnen: ["leben"],
+        mögen: ["lieben", "gefallen"],
+        lieben: ["mögen"],
+        gefallen: ["mögen"],
+        aufräumen: ["putzen"],
+        putzen: ["aufräumen"],
+      };
+      [
+        ["lernen", "studieren"],
+        ["kaufen", "einkaufen"],
+        ["kommen", "ankommen"],
+        ["gehen", "laufen"],
+        ["fahren", "abfahren"],
+        ["waschen", "putzen"],
+        ["putzen", "aufräumen"],
+        ["holen", "abholen"],
+        ["bringen", "mitbringen"],
+        ["hören", "zuhören"],
+        ["telefonieren", "anrufen"],
+      ].forEach(([a, b]) => {
+        ALT[a] = [...new Set([...(ALT[a] || []), b])];
+        ALT[b] = [...new Set([...(ALT[b] || []), a])];
+      });
+      const PERSONS = [
+        ["ich", "я"],
+        ["du", "ты"],
+        ["er/sie/es", "он, она, оно"],
+        ["wir", "мы"],
+        ["ihr", "вы"],
+        ["sie", "они"],
+      ];
+      const SECS = { inf: "Инфинитив", per: "Лица", perf: "Perfekt" };
+      // разделы в разработке: поставить false, чтобы открыть
+      const LOCKED = { per: true, perf: true };
+      const ROUND = 10;
+      const MODES = { cards: "Карточки", choice: "Тест", type: "Ввод", spell: "Правописание" };
+      const CORE = ["cards", "choice", "type"];
+      const PASSES = 3,
+        BLOCKS = 15,
+        FAV_ROUND = 20;
+      const PAIRS = [
+        [0, 1],
+        [2, 3],
+        [4, 5],
+      ];
+      const PIC_RAW = `sein|😊
 haben|🎁
 werden|🦋
 können|💪
@@ -552,8 +1624,12 @@ sich ärgern|😤
 sich entscheiden|⚖️
 passen|👟
 schmecken|😋`;
-const PIC = {};PIC_RAW.split("\n").forEach(l=>{const a=l.split("|");PIC[a[0]]=a[1]});
-const EX_RAW = `sein|Я устал.|Er ist schon einmal in Berlin gewesen.|Он уже однажды был в Берлине.
+      const PIC = {};
+      PIC_RAW.split("\n").forEach((l) => {
+        const a = l.split("|");
+        PIC[a[0]] = a[1];
+      });
+      const EX_RAW = `sein|Я устал.|Er ist schon einmal in Berlin gewesen.|Он уже однажды был в Берлине.
 haben|У меня есть собака.|Sie hat gestern keine Zeit gehabt.|Вчера у неё не было времени.
 werden|Становится холодно.|Es ist spät geworden.|Стало поздно.
 können|Я умею плавать.|Er hat das nie gekonnt.|Он этого никогда не умел.
@@ -703,15 +1779,56 @@ sich ärgern|Я злюсь из-за шума.|Er hat sich sehr geärgert.|Он 
 sich entscheiden|Я не могу решиться.|Sie hat sich für das rote Kleid entschieden.|Она выбрала красное платье.
 passen|Куртка мне не подходит по размеру.|Der Termin hat gut gepasst.|Время встречи подошло.
 schmecken|Суп вкусный.|Das Essen hat mir geschmeckt.|Еда мне понравилась.`;
-const EXS = {};EX_RAW.split("\n").forEach(l=>{const a=l.split("|");EXS[a[0]]={pru:a[1],fde:a[2],fru:a[3]}});
-// every question is an item: key (stats), vn (verb number), q/sub (prompt), de (answer), show (answer with pronoun), ex (line under the answer)
-const ITEMS = {inf:VERBS.map(v=>({...v,sec:"inf",key:v.n,vn:v.n,q:v.ru,sub:v.en,show:v.de,ex:"",sde:v.ex,sru:EXS[v.de].pru,pic:PIC[v.de]||"🙂",alt:ALT[v.de]||[]})),per:[],perf:[]};
-VERBS.forEach(v=>{
-  const f=CONJ[v.de];if(!f||f.length!==6)throw new Error("no forms for "+v.de);
-  const line=f.map((x,i)=>PERSONS[i][0]+" "+x).join(" · ");
-  f.forEach((x,p)=>ITEMS.per.push({sec:"per",n:v.n,vn:v.n,p,key:v.n*10+p,de:x,show:PERSONS[p][0]+" "+x,pic:PIC[v.de]||"🙂",ru:v.ru,en:v.en,q:PERSONS[p][0]+" · "+v.de,sub:PERSONS[p][1]+" · "+v.ru+" ("+v.en+")",ex:line,sde:v.ex,sru:EXS[v.de].pru,alt:[]}));
-});
-const PERF_RAW = `sein|ist|gewesen
+      const EXS = {};
+      EX_RAW.split("\n").forEach((l) => {
+        const a = l.split("|");
+        EXS[a[0]] = { pru: a[1], fde: a[2], fru: a[3] };
+      });
+      // every question is an item: key (stats), vn (verb number), q/sub (prompt), de (answer), show (answer with pronoun), ex (line under the answer)
+      const ITEMS = {
+        inf: VERBS.map((v) => ({
+          ...v,
+          sec: "inf",
+          key: v.n,
+          vn: v.n,
+          q: v.ru,
+          sub: v.en,
+          show: v.de,
+          ex: "",
+          sde: v.ex,
+          sru: EXS[v.de].pru,
+          pic: PIC[v.de] || "🙂",
+          alt: ALT[v.de] || [],
+        })),
+        per: [],
+        perf: [],
+      };
+      VERBS.forEach((v) => {
+        const f = CONJ[v.de];
+        if (!f || f.length !== 6) throw new Error("no forms for " + v.de);
+        const line = f.map((x, i) => PERSONS[i][0] + " " + x).join(" · ");
+        f.forEach((x, p) =>
+          ITEMS.per.push({
+            sec: "per",
+            n: v.n,
+            vn: v.n,
+            p,
+            key: v.n * 10 + p,
+            de: x,
+            show: PERSONS[p][0] + " " + x,
+            pic: PIC[v.de] || "🙂",
+            ru: v.ru,
+            en: v.en,
+            q: PERSONS[p][0] + " · " + v.de,
+            sub: PERSONS[p][1] + " · " + v.ru + " (" + v.en + ")",
+            ex: line,
+            sde: v.ex,
+            sru: EXS[v.de].pru,
+            alt: [],
+          }),
+        );
+      });
+      const PERF_RAW = `sein|ist|gewesen
 haben|hat|gehabt
 werden|ist|geworden
 können|hat|gekonnt
@@ -861,692 +1978,2020 @@ sich ärgern|hat|geärgert|sich
 sich entscheiden|hat|entschieden|sich
 passen|hat|gepasst
 schmecken|hat|geschmeckt`;
-const SEIN_MOVE=["zurückkommen","gehen","kommen","fahren","laufen","schwimmen","fliegen","reisen","ankommen","abfahren","einsteigen","aussteigen","umziehen","mitkommen"];
-const SEIN_CHANGE=["aufstehen","fallen"], SEIN_EXC=["sein","werden","bleiben"], SOUTH=["stehen","sitzen","liegen"];
-PERF_RAW.split("\n").forEach(l=>{
-  const [inf,aux,part,refl]=l.split("|");const mid=refl?"sich ":"";const v=VERBS.find(x=>x.de===inf);if(!v)throw new Error("perfekt: "+inf);
-  const why=aux==="ist"?(inf==="passieren"?"происшествие, поэтому sein":SEIN_EXC.includes(inf)?"исключение: всегда sein":inf==="schwimmen"?"движение, поэтому sein; плавание как занятие тоже с haben":SEIN_MOVE.includes(inf)?"движение, поэтому sein":"изменение состояния, поэтому sein")
-    :SOUTH.includes(inf)?"haben; на юге и в Австрии часто sein":"haben, как у большинства глаголов";
-  ITEMS.perf.push({sec:"perf",n:v.n,vn:v.n,key:v.n,aux,part,mid,de:aux+" "+mid+part,show:"er "+aux+" "+mid+part,ru:v.ru,en:v.en,q:"Perfekt: "+v.de,sub:v.ru+" ("+v.en+") · er/sie/es",
-    ex:"Hilfsverb: "+aux+" ("+why+"). Partizip II: "+part+"."+(refl?" Возвратное: нужно sich.":""),sde:EXS[v.de].fde,sru:EXS[v.de].fru,pic:PIC[v.de]||"🙂",alt:[],also:SOUTH.includes(inf)?["ist "+mid+part]:inf==="schwimmen"?["hat "+part]:[]});
-});
-const BYKEY = {inf:{},per:{},perf:{}};
-for(const s in ITEMS)ITEMS[s].forEach(it=>BYKEY[s][it.key]=it);
+      const SEIN_MOVE = [
+        "zurückkommen",
+        "gehen",
+        "kommen",
+        "fahren",
+        "laufen",
+        "schwimmen",
+        "fliegen",
+        "reisen",
+        "ankommen",
+        "abfahren",
+        "einsteigen",
+        "aussteigen",
+        "umziehen",
+        "mitkommen",
+      ];
+      const SEIN_CHANGE = ["aufstehen", "fallen"],
+        SEIN_EXC = ["sein", "werden", "bleiben"],
+        SOUTH = ["stehen", "sitzen", "liegen"];
+      PERF_RAW.split("\n").forEach((l) => {
+        const [inf, aux, part, refl] = l.split("|");
+        const mid = refl ? "sich " : "";
+        const v = VERBS.find((x) => x.de === inf);
+        if (!v) throw new Error("perfekt: " + inf);
+        const why =
+          aux === "ist"
+            ? inf === "passieren"
+              ? "происшествие, поэтому sein"
+              : SEIN_EXC.includes(inf)
+                ? "исключение: всегда sein"
+                : inf === "schwimmen"
+                  ? "движение, поэтому sein; плавание как занятие тоже с haben"
+                  : SEIN_MOVE.includes(inf)
+                    ? "движение, поэтому sein"
+                    : "изменение состояния, поэтому sein"
+            : SOUTH.includes(inf)
+              ? "haben; на юге и в Австрии часто sein"
+              : "haben, как у большинства глаголов";
+        ITEMS.perf.push({
+          sec: "perf",
+          n: v.n,
+          vn: v.n,
+          key: v.n,
+          aux,
+          part,
+          mid,
+          de: aux + " " + mid + part,
+          show: "er " + aux + " " + mid + part,
+          ru: v.ru,
+          en: v.en,
+          q: "Perfekt: " + v.de,
+          sub: v.ru + " (" + v.en + ") · er/sie/es",
+          ex:
+            "Hilfsverb: " +
+            aux +
+            " (" +
+            why +
+            "). Partizip II: " +
+            part +
+            "." +
+            (refl ? " Возвратное: нужно sich." : ""),
+          sde: EXS[v.de].fde,
+          sru: EXS[v.de].fru,
+          pic: PIC[v.de] || "🙂",
+          alt: [],
+          also: SOUTH.includes(inf) ? ["ist " + mid + part] : inf === "schwimmen" ? ["hat " + part] : [],
+        });
+      });
+      const BYKEY = { inf: {}, per: {}, perf: {} };
+      for (const s in ITEMS) ITEMS[s].forEach((it) => (BYKEY[s][it.key] = it));
 
-let updFavCard=()=>{};
-const selected={inf:null,per:null,perf:null};
-let auto=true;
-try{auto=localStorage.getItem("autoNext")!=="0"}catch(e){}
-function autoToggle(){
-  const box=el("input",{type:"checkbox",id:"auto",checked:auto});
-  box.onchange=()=>{auto=box.checked;try{localStorage.setItem("autoNext",auto?"1":"0")}catch(e){}};
-  return el("label",{className:"auto"},box,el("span",{textContent:"Сразу дальше, если ответ верный"}));
-}
-let pics=true;
-try{pics=localStorage.getItem("pics")!=="0"}catch(e){}
-function picToggle(){
-  const box=el("input",{type:"checkbox",id:"pics",checked:pics});
-  box.onchange=()=>{
-    pics=box.checked;try{localStorage.setItem("pics",pics?"1":"0")}catch(e){}
-    const a=$("answer"),t=a?a.value:"";render();
-    const b=$("answer");if(b&&t&&!(round&&round.result))b.value=t;
-  };
-  return el("label",{className:"auto"},box,el("span",{textContent:"Показывать картинки"}));
-}
-let showEn=false;
-try{showEn=localStorage.getItem("en")==="1"}catch(e){}
-function enToggle(){
-  const box=el("input",{type:"checkbox",id:"en",checked:showEn});
-  box.onchange=()=>{
-    showEn=box.checked;try{localStorage.setItem("en",showEn?"1":"0")}catch(e){}
-    const a=$("answer"),t=a?a.value:"";render();
-    const b=$("answer");if(b&&t&&!(round&&round.result))b.value=t;
-  };
-  return el("label",{className:"auto"},box,el("span",{textContent:"Показывать английский перевод"}));
-}
-// line under the Russian word: English only when switched on
-const subText=v=>v.sec==="inf"?(showEn?v.en:""):showEn?v.sub:v.sub.replace(" ("+v.en+")","");
-let showExBtn=false;
-try{showExBtn=localStorage.getItem("exbtn")==="1"}catch(e){}
-function exToggle(){
-  const box=el("input",{type:"checkbox",id:"exbtn",checked:showExBtn});
-  box.onchange=()=>{showExBtn=box.checked;try{localStorage.setItem("exbtn",showExBtn?"1":"0")}catch(e){}const a=$("answer"),t=a&&round&&!round.result?a.value:"";render();const b=$("answer");if(b&&t)b.value=t};
-  return el("label",{className:"auto"},box,el("span",{textContent:"Кнопка «Пример предложения»"}));
-}
-let showNum=false;
-try{showNum=localStorage.getItem("num")==="1"}catch(e){}
-function numToggle(){
-  const box=el("input",{type:"checkbox",id:"num",checked:showNum});
-  box.onchange=()=>{showNum=box.checked;try{localStorage.setItem("num",showNum?"1":"0")}catch(e){}render()};
-  return el("label",{className:"auto"},box,el("span",{},"Нумерация вариантов",el("small",{className:"mute",textContent:"Клавиши 1–4 работают всегда"})));
-}
-function coolSetting(){
-  const keep=()=>{const a=$("answer"),v=a&&round&&!round.result?a.value:"";render();const x=$("answer");if(x&&v)x.value=v};
-  const save=()=>{cool=coolOn?coolMin:0;try{localStorage.setItem("coolOn",coolOn?"1":"0");localStorage.setItem("cool",String(coolMin))}catch(e){}keep()};
-  const box=el("input",{type:"checkbox",id:"coolOn",checked:coolOn});
-  box.onchange=()=>{coolOn=box.checked;save()};
-  const wrap=el("div",{},el("label",{className:"auto"},box,el("span",{},"Охлаждение блоков",el("small",{className:"mute",textContent:"Перерыв между прогонами одного блока"}))));
-  if(coolOn){
-    const row=el("div",{className:"row cools"});
-    COOLS.forEach(([m,t])=>{const x=btn(t,()=>{coolMin=m;save()},"chip");x.setAttribute("aria-pressed",coolMin===m);row.append(x)});
-    wrap.append(row);
-  }
-  return wrap;
-}
-const toggles=()=>el("div",{className:"setts"},el("div",{className:"sec",textContent:"Тренировка"}),el("div",{className:"card lst"},autoToggle(),picToggle(),enToggle()),el("div",{className:"sec",textContent:"Тест и примеры"}),el("div",{className:"card lst"},numToggle(),exToggle()),el("div",{className:"sec",textContent:"Блоки"}),el("div",{className:"card lst"},coolSetting()));
-// short pause so the green answer is visible; longer when the spelling differs
-function advance(){
-  const r=round,i=r.i;
-  if(!auto||!r.result.ok)return;
-  setTimeout(()=>{if(round===r&&r.i===i&&r.result)next()},r.result.exact===false?2000:700);
-}
-
-let db=null, uid=null, rounds={}, round=null, tab="home", statSec="inf", loaded=false, saving=false, local=false;
-const LSKEY="wortzack.rounds.v1";
-const dirty=new Set();
-const $=id=>document.getElementById(id);
-function el(tag,props,...kids){const e=document.createElement(tag);Object.assign(e,props||{});for(const k of kids)if(k!=null&&k!==false)e.append(k);return e}
-const btn=(text,fn,cls)=>el("button",{type:"button",textContent:text,onclick:fn,className:cls||""});
-
-const norm=s=>s.trim().toLowerCase().replace(/\s+/g," ");
-const plain=s=>norm(s).replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");
-// in "Лица" a leading pronoun is allowed: "ich gehe" counts as "gehe"
-const strip=(v,t)=>v.sec!=="inf"?norm(t).replace(/^(ich|du|er\/sie\/es|er|sie|es|wir|ihr)\s+/,""):norm(t);
-
-function stats(sec){
-  const s={};ITEMS[sec].forEach(v=>s[v.key]={seen:0,ok:0,streak:0,last:0,lastOk:false,wrong:[]});
-  Object.values(rounds).filter(r=>r.section===sec&&Array.isArray(r.answers)).sort((a,b)=>a.at-b.at).forEach(r=>r.answers.forEach(a=>{
-    if(a.m==="spell")return;const x=s[a.n];if(!x)return;x.seen++;x.last=a.t||r.at;
-    x.lastOk=!!a.ok;if(a.ok){x.ok++;if((a.m||"type")==="type")x.streak=a.hint?0:x.streak+1}else{x.streak=0;x.wrong.push(String(a.a||"—"))}
-  }));
-  return s;
-}
-// good: 3 correct in a row without hint; bad: last answer wrong
-function state(x){
-  if(!x.seen)return "new";
-  if(x.streak>=3)return "good";
-  return x.lastOk?"mid":"bad";
-}
-const favSet=()=>new Set((rounds.favorites&&rounds.favorites.list)||[]);
-const favWords=()=>{const f=favSet();return VERBS.filter(v=>f.has(v.n))};
-function toggleFav(n){
-  const f=favSet();f.has(n)?f.delete(n):f.add(n);
-  rounds.favorites={section:"fav",list:[...f].sort((a,b)=>a-b)};
-  dirty.add("favorites");flush();
-}
-function starBtn(v){
-  const b=el("button",{type:"button",className:"star"});
-  const upd=()=>{const on=favSet().has(v.vn);b.textContent=on?"★":"☆";b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Убрать из избранного":"Добавить в избранное");b.title=b.getAttribute("aria-label")};
-  upd();b.onclick=()=>{toggleFav(v.vn);upd()};return b;
-}
-const blockVerbs=b=>VERBS.slice(b*ROUND,(b+1)*ROUND);
-const blockName=b=>(b*ROUND+1)+"–"+(b+1)*ROUND;
-const shuffle=l=>l.map(v=>[v,Math.random()]).sort((a,b)=>a[1]-b[1]).map(p=>p[0]);
-// a pass counts once every question of it has been answered
-function passes(sec,b,m){
-  return Math.min(PASSES,Object.values(rounds).filter(r=>r.section===sec&&r.block===b&&r.mode===m&&new Set(r.answers.map(a=>a.n)).size>=(r.size||ROUND)).length);
-}
-const total=(sec,b)=>CORE.reduce((n,m)=>n+passes(sec,b,m),0);
-const nextMode=(sec,b)=>CORE.find(m=>passes(sec,b,m)<PASSES);
-// unfinished rounds: saved with their question list, so they can be continued where they stopped
-const done=r=>new Set(r.answers.map(a=>a.n)).size;
-function openRounds(sec){
-  return Object.entries(rounds).filter(([id,r])=>r&&r.section===sec&&Array.isArray(r.answers)&&Array.isArray(r.list)&&!r.abandoned&&done(r)<r.size&&r.list.every(k=>BYKEY[sec][k]))
-    .sort((a,b)=>b[1].at-a[1].at).map(([id,r])=>({id,...r}));
-}
-const openFor=(sec,b,m)=>openRounds(sec).find(r=>r.kind==="block"&&r.block===b&&r.mode===m);
-// 0..1: finished passes of a block plus the finished part of unfinished ones
-function fill(sec,b){
-  const open=openRounds(sec);
-  return CORE.reduce((t,m)=>{
-    const n=passes(sec,b,m),o=open.find(r=>r.kind==="block"&&r.block===b&&r.mode===m);
-    return t+n+(o&&n<PASSES?done(o)/o.size:0);
-  },0)/(PASSES*CORE.length);
-}
-// rest between passes of one block (minutes; 0 = off)
-let coolOn=true,coolMin=5,cool=5;
-try{
-  const c=localStorage.getItem("cool"),o=localStorage.getItem("coolOn");
-  if(c!==null&&c!==""&&!isNaN(+c)){if(+c===0)coolOn=false;else coolMin=+c}
-  if(o==="0")coolOn=false;if(o==="1")coolOn=true;
-}catch(e){}
-cool=coolOn?coolMin:0;
-const COOLS=[[5,"5 мин"],[60,"1 ч"],[480,"8 ч"],[1440,"24 ч"]];
-function lastDone(sec,b){
-  let t=0;
-  for(const r of Object.values(rounds))if(r&&r.section===sec&&r.kind==="block"&&r.mode!=="spell"&&r.block===b&&Array.isArray(r.answers)&&r.answers.length&&done(r)>=r.size)t=Math.max(t,...r.answers.map(a=>a.t||0));
-  return t;
-}
-const cdLeft=(sec,b)=>cool?Math.max(0,lastDone(sec,b)+cool*60000-Date.now()):0;
-function fmtLeft(ms){
-  const s=Math.ceil(ms/1000);
-  if(s<3600)return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
-  let h=Math.floor(s/3600),m=Math.floor((s%3600)/60)+(s%60?1:0);if(m===60){h++;m=0}
-  return h+" ч "+m+" мин";
-}
-const fmtShort=ms=>{const t=Math.ceil(ms/1000);if(t<3600)return Math.floor(t/60)+":"+String(t%60).padStart(2,"0");let h=Math.floor(t/3600),m=Math.floor((t%3600)/60)+(t%60?1:0);if(m===60){h++;m=0}return h+"ч "+m+"м"};
-// live countdown on elements that show a rest; restore() runs when it ends
-let cdList=[];
-const cdTimer=setInterval(()=>cdList.forEach(c=>{
-  const l=cdLeft(c.sec,c.b);
-  if(l>0)c.el.textContent=c.text(l);else if(!c.done){c.done=true;c.restore()}
-}),1000);
-if(cdTimer&&cdTimer.unref)cdTimer.unref();
-function guard(button,sec,b){
-  const left=cdLeft(sec,b);
-  if(left>0){
-    const label=button.textContent;button.disabled=true;button.textContent="Через "+fmtLeft(left);
-    cdList.push({el:button,sec,b,text:l=>"Через "+fmtLeft(l),restore:()=>{button.disabled=false;button.textContent=label}});
-  }
-  return button;
-}
-function abandon(id){const r=rounds[id];if(!r)return;r.abandoned=true;dirty.add(id);flush()}
-function resume(id){
-  const r=rounds[id],sec=r.section;
-  const list=r.list.map(k=>BYKEY[sec][k]);
-  round={id,at:r.at,sec,list,mode:r.mode,block:r.block,kind:r.kind,i:Math.min(done(r),list.length),result:null,hint:false,ex:false,exSeen:false,open:false,options:null,
-    results:r.answers.map(a=>({v:BYKEY[sec][a.n],ok:!!a.ok,text:a.a||""}))};
-  render();
-}
-const firstOpen=sec=>{for(let b=0;b<BLOCKS;b++)if(nextMode(sec,b))return b;return 0};
-const badItems=sec=>{const s=stats(sec);return ITEMS[sec].filter(v=>state(s[v.key])==="bad")};
-// "Лица": pass 1 = ich+du, pass 2 = er+wir, pass 3 = ihr+sie, later passes pick two at random
-function persPair(k){return k<PASSES?PAIRS[k]:shuffle([0,1,2,3,4,5]).slice(0,2)}
-function blockItems(sec,b,m){
-  if(sec!=="per")return blockVerbs(b).map(v=>BYKEY[sec][v.n]);
-  const pair=persPair(passes("per",b,m));
-  return blockVerbs(b).flatMap(v=>pair.map(p=>BYKEY.per[v.n*10+p]));
-}
-function favItems(sec){
-  const fw=favWords();
-  if(sec!=="per")return fw.map(v=>BYKEY[sec][v.n]);
-  return fw.flatMap(v=>shuffle([0,1,2,3,4,5]).slice(0,2).map(p=>BYKEY.per[v.n*10+p]));
-}
-const favList=sec=>shuffle(favItems(sec)).slice(0,FAV_ROUND);
-
-function saveLocal(){
-  try{localStorage.setItem(LSKEY,JSON.stringify(rounds));dirty.clear();setStatus("Статистика сохраняется.")}
-  catch(e){setStatus("Не удалось сохранить ответ в браузере. Сделайте экспорт данных в настройках.")}
-}
-async function flush(){
-  if(local)return saveLocal();
-  if(!db||!uid||saving)return;
-  saving=true;
-  while(dirty.size){
-    const id=dirty.values().next().value;dirty.delete(id);
-    try{await db.collection("data/users/"+uid).doc(id).set(JSON.parse(JSON.stringify(rounds[id])));setStatus("Статистика сохраняется.")}
-    catch(e){dirty.add(id);setStatus("Не удалось сохранить ответ. Повторю после следующего ответа.");break}
-  }
-  saving=false;
-}
-
-function start(sec,list,mode,block,kind){
-  if(!list.length)return;
-  const at=Date.now();
-  openRounds(sec).filter(r=>r.mode===mode&&r.block===block&&r.kind===(kind||"block")).forEach(r=>abandon(r.id));
-  let rid="r_"+at,k=0;while(rounds[rid])rid="r_"+at+"_"+(++k);
-  round={id:rid,at,sec,list,mode,block,kind:kind||"block",i:0,result:null,hint:false,ex:false,exSeen:false,open:false,options:null,results:[]};
-  render();
-}
-function save(v,ok,text,why){
-  const rec=rounds[round.id]||(rounds[round.id]={section:round.sec,mode:round.mode,block:round.block,kind:round.kind,size:round.list.length,list:round.list.map(v=>v.key),at:round.at,answers:[]});
-  rec.answers.push({n:v.key,vn:v.vn,p:v.p,de:v.de,m:round.mode,a:text,ok,hint:round.hint||round.exSeen,t:Date.now(),...(why?{w:why}:{})});
-  round.results.push({v,ok,text});
-  dirty.add(round.id);flush();
-}
-function answer(text,skip){
-  const v=round.list[round.i];
-  if(round.result)return;
-  if(!skip){
-    if(!norm(text))return;
-    if(v.alt.some(a=>plain(a)===plain(text))){
-      const f=$("note");f.className="fb mid";f.textContent="По смыслу подходит, но здесь нужен другой глагол. Попробуй ещё.";return;
-    }
-  }
-  const t=skip?"":strip(v,text);
-  const ok=!skip&&(plain(t)===plain(v.de)||(v.also||[]).some(a=>plain(t)===plain(a)));
-  round.result={ok,exact:ok&&t===v.de,text:skip?"":text.trim()};
-  save(v,ok,round.result.text);render();advance();
-}
-function next(){round.i++;round.result=null;round.hint=false;round.ex=false;round.exSeen=false;round.open=false;round.options=null;render()}
-function grade(knew){save(round.list[round.i],knew,"");next()}
-function perfOptions(v){
-  const {aux,part:P}=v,flip=aux==="hat"?"ist":"hat",south=(v.also||[]).length>0;
-  const sep=/^(ein|an|auf|ab|aus|um|mit|zu|fern|teil|zurück)ge/,m=v.mid||"";
-  const endT=P.endsWith("t")?P.slice(0,-1)+"en":P.endsWith("en")?P.slice(0,-2)+"t":P+"t";
-  const geT=sep.test(P)?P.replace(sep,"$1"):P.startsWith("ge")?P.slice(2):"ge"+P;
-  const cand=[...new Set([...(south?[]:[flip+" "+m+P]),aux+" "+m+endT,aux+" "+m+geT,aux+" "+VERBS[v.n-1].de,...(south?[]:[flip+" "+m+endT,flip+" "+m+geT])])].filter(x=>x!==v.de&&!(v.also||[]).includes(x));
-  const first=cand.slice(0,1),rest=shuffle(cand.slice(1));
-  const pad=shuffle(ITEMS.perf.filter(o=>o.key!==v.key).map(o=>aux+" "+m+o.part)).filter(x=>x!==v.de&&!cand.includes(x));
-  const picks=[...first,...rest,...pad].slice(0,3);
-  return shuffle([v,...picks.map(x=>({key:"x"+x,de:x}))]);
-}
-function options(v){
-  if(v.sec==="perf")return perfOptions(v);
-  if(v.sec==="per"){
-    const forms=[...new Set(CONJ[VERBS[v.vn-1].de])].filter(x=>x!==v.de);
-    const more=shuffle(VERBS.filter(o=>o.n!==v.vn).map(o=>CONJ[o.de][v.p])).filter(x=>x!==v.de&&!forms.includes(x));
-    const picks=[...shuffle(forms),...more].slice(0,3);
-    return shuffle([v,...picks.map(x=>({key:"x"+x,de:x}))]);
-  }
-  const others=ITEMS.inf.filter(o=>o.key!==v.key&&!v.alt.includes(o.de)).sort(()=>Math.random()-.5).slice(0,3);
-  return [v,...others].sort(()=>Math.random()-.5);
-}
-function picEl(v){
-  const d=el("div",{className:"pic"+(Array.from(v.pic).filter(c=>c!=="\uFE0F").length>1?" two":""),textContent:v.pic});
-  d.setAttribute("aria-hidden","true");return d;
-}
-const header=v=>[
-  el("div",{className:"top"},
-    Object.assign(btn("←",()=>{round=null;render()},"link"),{title:"К блокам"}),
-    el("div",{className:"bar"},el("i",{style:"width:"+(round.i+(round.result?1:0))/round.list.length*100+"%"})),
-    el("span",{className:"mute cnt",textContent:(round.i+1)+"/"+round.list.length}),
-    starBtn(v)),
-  el("div",{className:"qrow"},pics&&v.pic?picEl(v):null,
-    el("div",{},el("div",{className:"ru",textContent:v.q}),subText(v)?el("div",{className:"mute",textContent:subText(v)}):null)),
-  null];
-const exBtn=()=>{const b=btn("Пример предложения",toggleEx,round.ex?"open":"");b.setAttribute("aria-expanded",!!round.ex);b.insertAdjacentHTML&&b.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>');return b};
-const exFoot=()=>{if(!showExBtn)return el("span");const f=el("div",{className:"exfoot"},exBtn());const v=round.list[round.i];if(round.ex&&v.sde)f.append(el("div",{className:"exbox"},el("div",{className:"exde",lang:"de",textContent:v.sde}),el("div",{className:"exru",textContent:v.sru})));return f};
-function toggleEx(){
-  const a=$("answer"),t=a&&!round.result?a.value:"";
-  if(!round.ex&&!round.result)round.exSeen=true;
-  round.ex=!round.ex;render();
-  const b=$("answer");if(b&&t)b.value=t;
-}
-const solution=(v,label,ok)=>el("div",{className:"fb "+(ok?"good":"bad")},el("span",{textContent:label}),el("b",{lang:"de",textContent:v.show}),v.ex?el("span",{lang:"de",textContent:v.ex}):null);
-const nextBtn=()=>Object.assign(btn("Дальше",next,"primary"),{id:"next"});
-
-function renderCard(view,v){
-  const card=el("div",{className:"card"},...header(v));
-  if(!round.open){
-    const show=btn("Показать ответ",()=>{round.open=true;render()},"primary");
-    card.append(el("div",{className:"acts"},show),exFoot());
-    view.append(card);show.focus();return;
-  }
-  card.append(el("div",{className:"fb good"},el("b",{lang:"de",textContent:v.show}),v.ex?el("span",{lang:"de",textContent:v.ex}):null),
-    el("div",{className:"acts"},btn("Знал",()=>grade(true),"primary"),btn("Не знал",()=>grade(false))),exFoot());
-  view.append(card);
-}
-
-// ---- spelling mode: the right spelling among typical mistakes
-const SPELL_PROTECT=new Set(["sich","mich","dich","euch","hat","ist"]);
-let VALIDW=null;
-function validWords(){
-  if(VALIDW)return VALIDW;
-  VALIDW=new Set();
-  const add=t=>String(t).toLowerCase().split(/\s+/).forEach(w=>VALIDW.add(w));
-  VERBS.forEach(v=>{add(v.de);(CONJ[v.de]||[]).forEach(add)});
-  ITEMS.perf.forEach(p=>add(p.de));
-  return VALIDW;
-}
-function occ(w,re,fn){
-  const out=[];
-  for(const m of w.matchAll(re.global?re:new RegExp(re.source,re.flags+"g"))){const r=fn(...m);if(r!==undefined&&r!==m[0])out.push(w.slice(0,m.index)+r+w.slice(m.index+m[0].length))}
-  return out;
-}
-const SPELL_RULES=[
-  {w:"пропущен умлаут (ä, ö, ü)",f:w=>occ(w,/[äöü]/g,m=>({"ä":"a","ö":"o","ü":"u"})[m])},
-  {w:"умлаут записан как e, oe, ue",f:w=>occ(w,/[äöü]/g,m=>({"ä":"e","ö":"oe","ü":"ue"})[m])},
-  {w:"ß и ss: после долгой гласной ß, после краткой ss",f:w=>[...occ(w,/ß/g,()=>"ss"),...occ(w,/ss/g,()=>"ß")]},
-  {w:"пропущена удвоенная согласная",f:w=>occ(w,/([bdfgklmnprstz])\1/g,(m,c)=>c)},
-  {w:"лишняя удвоенная согласная",f:w=>occ(w,/(?<=[aeiouäöü])([lmnprstf])(?=[aeiouäöü])/g,(m,c)=>c+c)},
-  {w:"ie читается как долгое и: пишется ie",f:w=>occ(w,/ie/g,()=>"i")},
-  {w:"ie и ei: не путать",f:w=>occ(w,/ie/g,()=>"ei")},
-  {w:"ei, а не ai",f:w=>occ(w,/ei/g,()=>"ai")},
-  {w:"пропущена h, показывающая долготу гласной",f:w=>occ(w,/(?<=[aeiouäöü])h(?=[aeiouäöülmnr])/g,()=>"")},
-  {w:"лишняя h",f:w=>occ(w,/(?<=[aeiou])(?=[lmnr][aeiouäöü])/g,()=>"h")},
-  {w:"ck, а не k",f:w=>occ(w,/ck/g,()=>"k")},
-  {w:"tz, а не z",f:w=>occ(w,/tz/g,()=>"z")},
-  {w:"приставка ver-/vor- пишется с v, а не с f",f:w=>occ(w,/^v(?=er|or)/,()=>"f")},
-  {w:"приставка ver-/vor- пишется с v, а не с w",f:w=>occ(w,/^v(?=er|or)/,()=>"w")},
-  {w:"w в начале слова, а не v",f:w=>occ(w,/^w/,()=>"v")},
-  {w:"sp, st в начале корня читаются «шп, шт», но пишутся sp, st",f:w=>occ(w,/(?<=^|ver|be|er|ent|ge|an|ab|auf|aus|ein|mit|zu|vor|um)(sp|st)/g,m=>"sch"+m)},
-  {w:"приставка ent-, а не end-",f:w=>occ(w,/^ent/,()=>"end")},
-  {w:"опечатка: переставлены буквы",typo:true,f:w=>{const o=[];for(let i=1;i<w.length-1;i++)if(w[i]!==w[i+1])o.push(w.slice(0,i)+w[i+1]+w[i]+w.slice(i+2));return o}},
-  {w:"опечатка: гласная заменена",typo:true,f:w=>occ(w,/[aeiou]/g,m=>({a:"o",e:"i",i:"e",o:"a",u:"o"})[m])},
-  {w:"опечатка: пропущена буква",typo:true,f:w=>{const o=[];if(w.length>=5)for(let i=1;i<w.length-1;i++)if(w[i]!==w[i+1])o.push(w.slice(0,i)+w.slice(i+1));return o}}
-];
-function spellVariants(text){
-  const words=text.split(" "),valid=validWords();
-  let idx=words.map((w,i)=>i).filter(i=>!SPELL_PROTECT.has(words[i].toLowerCase())&&words[i].length>=3);
-  if(!idx.length)idx=words.map((w,i)=>i);
-  const res=[];
-  SPELL_RULES.forEach((r,ri)=>idx.forEach(i=>r.f(words[i]).forEach(nw=>{
-    if(nw===words[i]||valid.has(nw.toLowerCase()))return;
-    const de=words.map((w,j)=>j===i?nw:w).join(" ");
-    if(de===text||res.some(x=>x.de===de))return;
-    res.push({de,why:r.w,rule:ri,typo:!!r.typo});
-  })));
-  return res;
-}
-function spellOptions(v){
-  const all=spellVariants(v.de).filter(x=>!(v.also||[]).includes(x.de));
-  const real=all.filter(x=>!x.typo),by={};
-  real.forEach(x=>(by[x.rule]=by[x.rule]||[]).push(x));
-  const picks=[];
-  shuffle(Object.keys(by)).forEach(r=>{if(picks.length<3)picks.push(shuffle(by[r])[0])});
-  shuffle(real.filter(x=>!picks.includes(x))).forEach(x=>{if(picks.length<3)picks.push(x)});
-  shuffle(all.filter(x=>x.typo&&!picks.includes(x))).forEach(x=>{if(picks.length<3)picks.push(x)});
-  for(const pad of [v.de+"e",v.de+"h",v.de+"n"])if(picks.length<3&&!picks.some(x=>x.de===pad))picks.push({de:pad,why:"опечатка: лишняя буква"});
-  return shuffle([v,...picks.slice(0,3).map((x,i)=>({key:"s"+i,de:x.de,why:x.why}))]);
-}
-function renderChoice(view,v){
-  const res=round.result;
-  round.options=round.options||(round.mode==="spell"?spellOptions(v):options(v));
-  const box=el("div",{className:"opts"});
-  round.options.forEach((o,i)=>{
-    const right=o.key===v.key||o.de===v.de;
-    const mark=!res?"":right?"good":o.de===res.text?"bad":"";
-    const b=btn((showNum?(i+1)+". ":"")+o.de,()=>{if(round.result)return;const ok=right;round.result={ok,text:o.de,why:o.why};save(v,ok,o.de,o.why);render();advance()},mark);
-    b.disabled=!!res;box.append(b);
-  });
-  const card=el("div",{className:"card"},...header(v),round.mode==="spell"?el("div",{className:"mute",textContent:"Как пишется правильно?"}):null,box);
-  if(res)card.append(res.why&&!res.ok?el("div",{className:"mute",style:"margin-top:6px",textContent:"Ошибка: "+res.why+"."}):el("span"),el("div",{className:"acts"},nextBtn()));
-  card.append(exFoot());
-  view.append(card);
-  if(res)$("next").focus();
-}
-document.addEventListener("keydown",e=>{
-  if(tab==="stats"||!round||(round.mode!=="choice"&&round.mode!=="spell")||round.result||e.ctrlKey||e.metaKey||e.altKey)return;
-  const b=document.querySelectorAll(".opts button")[Number(e.key)-1];if(b)b.click();
-});
-
-function renderQuiz(view){
-  const sec=tab;
-  if(LOCKED[sec]){view.append(el("div",{className:"card lockcard"},el("div",{className:"lockico",textContent:"🔒"}),el("h2",{textContent:SECS[sec]}),el("p",{className:"mute",textContent:"Раздел в разработке. Скоро откроется."})));return}
-  if(!round){
-    if(!loaded){view.append(el("div",{className:"card",textContent:"Загружаю прогресс…"}));return}
-    const b=selected[sec]??firstOpen(sec),todo=nextMode(sec,b),bad=badItems(sec);
-    const grid=el("div",{className:"blocks"});
-    for(let i=0;i<BLOCKS;i++){
-      const x=btn(blockName(i),()=>{selected[sec]=i;render()},total(sec,i)===PASSES*CORE.length?"done":"");
-      x.setAttribute("style","--fill:"+Math.round(fill(sec,i)*100)+"%");
-      const cnt=total(sec,i)+"/"+PASSES*CORE.length,small=el("small",{textContent:cnt}),left=cdLeft(sec,i);
-      if(left>0){
-        x.className=(x.className+" cooling").trim();small.textContent="❄ "+fmtShort(left);
-        x.setAttribute("aria-label","Блок "+blockName(i)+" отдыхает");
-        cdList.push({el:small,sec,b:i,text:l=>"❄ "+fmtShort(l),restore:()=>{x.className=x.className.replace(/\s*cooling/,"");small.textContent=cnt}});
+      let updFavCard = () => {};
+      const selected = { inf: null, per: null, perf: null };
+      let auto = true;
+      try {
+        auto = localStorage.getItem("autoNext") !== "0";
+      } catch (e) {}
+      function autoToggle() {
+        const box = el("input", { type: "checkbox", id: "auto", checked: auto });
+        box.onchange = () => {
+          auto = box.checked;
+          try {
+            localStorage.setItem("autoNext", auto ? "1" : "0");
+          } catch (e) {}
+        };
+        return el(
+          "label",
+          { className: "auto" },
+          box,
+          el("span", { textContent: "Сразу дальше, если ответ верный" }),
+        );
       }
-      x.append(small);x.setAttribute("aria-pressed",i===b);grid.append(x);
-    }
-    const hint=sec==="per"?" · в прогоне 20 вопросов":sec==="perf"?" · пример ответа: ist gegangen":"";
-    const card=el("div",{className:"card lst"}),more=el("div",{className:"card lst"});
-    const openNote=r=>el("small",{className:"unf",textContent:"Не закончен: "+done(r)+" из "+r.size});
-    Object.keys(MODES).forEach((m,i)=>{
-      const n=passes(sec,b,m),o=openFor(sec,b,m);
-      const extra=sec==="per"&&n<PASSES?" ("+PERSONS[PAIRS[n][0]][0]+", "+PERSONS[PAIRS[n][1]][0]+")":"";
-      const fresh=()=>{selected[sec]=b;start(sec,shuffle(blockItems(sec,b,m)),m,b)};
-      const label=el("span",{},(i+1)+". "+MODES[m]);
-      if(o)label.append(openNote(o));
-      card.append(el("div",{className:o?"stage open":"stage"},label,
-        el("span",{className:"dots",textContent:m==="spell"?(n?"●":"○"):"●".repeat(n)+"○".repeat(PASSES-n),title:m==="spell"?"необязательный":n+" из "+PASSES}),
-        o?el("div",{className:"row"},btn("Продолжить",()=>{selected[sec]=b;resume(o.id)},"primary"),btn("Заново",fresh,"link"))
-         :m==="spell"?btn(n?"Ещё раз":"Попробовать",fresh,"")
-         :guard(btn(n>=PASSES?"Ещё раз":"Прогон "+(n+1)+extra,fresh,m===todo?"primary":""),sec,b)));
-    });
-    openRounds(sec).filter(r=>r.kind!=="block").forEach(r=>{
-      const label=el("span",{},(r.kind==="fav"?"★ Избранное":"Повторение ошибок")+" · "+MODES[r.mode],openNote(r));
-      more.append(el("div",{className:"stage open"},label,el("div",{className:"row"},btn("Продолжить",()=>resume(r.id),"primary"),btn("Сбросить",()=>{abandon(r.id);render()},"link"))));
-    });
-    if(bad.length)more.append(el("div",{className:"stage"},el("span",{},"Ошибки из всех блоков",el("small",{className:"mute",style:"display:block",textContent:bad.length+" "+(bad.length%10===1&&bad.length%100!==11?"слово":bad.length%10>=2&&bad.length%10<=4&&(bad.length%100<10||bad.length%100>=20)?"слова":"слов")})),
-      btn("Повторить",()=>start(sec,shuffle(bad).slice(0,ROUND),"choice",null,"err"))));
-    const det=el("details",{className:"more"}),sum=el("summary"),body=el("div");det.append(sum,body);
-    function fillFav(){
-      const fw=favWords();
-      sum.textContent="";sum.append(el("span",{textContent:"Слова блока и избранное"}),el("span",{textContent:fw.length?"★ "+fw.length:""}));
-      body.textContent="";
-      body.append(el("div",{className:"mute",textContent:"Нажми на слово, чтобы добавить его в избранное или убрать."}),
-        el("div",{className:"chips"},...blockVerbs(b).map(v=>{
-          const c=el("button",{type:"button",className:"chip",lang:"de"});
-          const upd=()=>{const on=favSet().has(v.n);c.textContent=(on?"★ ":"")+v.de;c.setAttribute("aria-pressed",on)};
-          upd();c.onclick=()=>{toggleFav(v.n);upd();updFavCard()};return c})));
-      if(!fw.length)return;
-      body.append(el("div",{className:"mute",lang:"de",textContent:fw.map(v=>v.de).join(", ")}),
-        el("div",{className:"mute",textContent:sec==="per"?"Раунд: до "+FAV_ROUND+" вопросов, каждый глагол в двух случайных лицах.":"Раунд берёт до "+FAV_ROUND+" слов в случайном порядке."}),
-        el("div",{className:"row",style:"margin-top:8px"},...Object.keys(MODES).map(m=>btn("★ "+MODES[m],()=>start(sec,favList(sec),m,null,"fav")))));
-    }
-    more.append(det);view.append(crumb([[POS[0].name,"pos:verb"]],SECS[sec]),grid,el("div",{className:"sec"},"Блок "+blockName(b),el("i",{textContent:hint})),card,el("div",{className:"sec",textContent:"Ещё"}),more);
-    updFavCard=fillFav;fillFav();return;
-  }
-  if(round.i>=round.list.length){
-    const good=round.results.filter(r=>r.ok).length,miss=round.results.filter(r=>!r.ok),rs=round.sec;
-    const label=round.kind==="fav"?"Избранное, "+MODES[round.mode]:round.block===null?"Повторение ошибок":"Блок "+blockName(round.block)+", "+MODES[round.mode]+": пройдено "+passes(rs,round.block,round.mode)+" из "+PASSES;
-    const card=el("div",{className:"card"},el("div",{className:"score",textContent:good+" из "+round.results.length}),
-      el("div",{className:"mute cap",textContent:SECS[rs]+" · "+label}));
-    if(!miss.length)card.append(el("div",{className:"cap good",textContent:"Без ошибок"}));
-    if(miss.length){
-      const list=el("div",{className:"errs"});
-      miss.forEach(r=>list.append(el("div",{className:"err"},el("span",{textContent:r.v.q}),el("span",{},r.text?el("s",{textContent:r.text}):el("s",{textContent:"—"}),el("b",{lang:"de",textContent:r.v.show})))));
-      card.append(el("div",{className:"sec",textContent:"Ошибки"}),list);
-    }
-    const again=miss.map(r=>r.v),mode=round.mode,b=round.block,kind=round.kind;
-    const row=el("div",{className:"acts col"});
-    if(b!==null){
-      const order=[b,...Array.from({length:BLOCKS},(_,i)=>i).filter(i=>i!==b)];
-      const target=order.find(i=>nextMode(rs,i)&&cdLeft(rs,i)<=0);
-      if(target!==undefined){
-        const m=nextMode(rs,target);
-        row.append(btn("Дальше: "+MODES[m]+", прогон "+(passes(rs,target,m)+1)+(target!==b?", блок "+blockName(target):""),()=>{selected[rs]=target;start(rs,shuffle(blockItems(rs,target,m)),m,target)},"primary"));
-      }else if(nextMode(rs,b)&&cdLeft(rs,b)>0)card.append(el("div",{className:"mute",textContent:"Следующий прогон этого блока через "+fmtLeft(cdLeft(rs,b))+"."}));
-    }
-    if(kind==="fav")row.append(btn("Ещё раз",()=>start(rs,favList(rs),mode,null,"fav"),"primary"));
-    if(again.length)row.append(btn("Повторить ошибки",()=>start(rs,again,mode,null,kind==="fav"?"fav":"err")));
-    row.append(btn("К блокам",()=>{round=null;render()},"link"));
-    card.append(row);view.append(card);return;
-  }
-  const v=round.list[round.i],res=round.result;
-  if(round.mode==="cards")return renderCard(view,v);
-  if(round.mode==="choice"||round.mode==="spell")return renderChoice(view,v);
-  const input=el("input",{id:"answer",type:"text",lang:"de",autocomplete:"off",spellcheck:false,placeholder:v.sec==="inf"?"Infinitiv":v.sec==="per"?"Форма глагола":"hat/ist + Partizip II",value:res?res.text:"",readOnly:!!res});
-  input.setAttribute("autocapitalize","off");input.setAttribute("autocorrect","off");input.setAttribute("aria-label",v.sec==="inf"?"Инфинитив по-немецки":v.sec==="per"?"Форма глагола по-немецки":"Perfekt по-немецки");
-  const form=el("form",{className:"card",onsubmit:e=>{e.preventDefault();res?next():answer(input.value)}},
-    ...header(v),
-    input);
-  if(!res){
-    const keys=el("div",{className:"keys"});
-    ["ä","ö","ü","ß"].forEach(c=>keys.append(btn(c,()=>{input.setRangeText(c,input.selectionStart,input.selectionEnd,"end");input.focus()})));
-    const note=el("div",{id:"note"});
-    if(round.hint){note.className="fb mid";note.textContent=v.sec==="perf"?"Вспомогательный: "+v.aux+(v.mid?", с sich":"")+". Причастие начинается на «"+v.part.slice(0,2)+"», букв: "+v.part.length:"Начинается на «"+v.de.slice(0,2)+"», букв: "+v.de.length}
-    form.append(keys,note,el("div",{className:"acts"},
-      el("button",{type:"submit",className:"primary",textContent:"Проверить"})),
-      el("div",{className:"acts sub"},
-      btn("Подсказка",()=>{const t=input.value;round.hint=true;render();$("answer").value=t},"link"),
-      btn("Не знаю",()=>answer("",true),"link")));
-  }else{
-    form.append(el("div",{className:"fb "+(res.ok?"good":"bad")},
-      el("span",{textContent:res.ok?(res.exact?"Верно":"Верно, но обрати внимание на написание"):"Неверно. Правильно:"}),
-      el("b",{textContent:v.show}),v.ex?el("span",{lang:"de",textContent:v.ex}):null),
-      el("div",{className:"acts"},el("button",{type:"submit",id:"next",className:"primary",textContent:"Дальше"})));
-  }
-  form.append(exFoot());
-  view.append(form);
-  (res?$("next"):input).focus();
-}
+      let pics = true;
+      try {
+        pics = localStorage.getItem("pics") !== "0";
+      } catch (e) {}
+      function picToggle() {
+        const box = el("input", { type: "checkbox", id: "pics", checked: pics });
+        box.onchange = () => {
+          pics = box.checked;
+          try {
+            localStorage.setItem("pics", pics ? "1" : "0");
+          } catch (e) {}
+          const a = $("answer"),
+            t = a ? a.value : "";
+          render();
+          const b = $("answer");
+          if (b && t && !(round && round.result)) b.value = t;
+        };
+        return el("label", { className: "auto" }, box, el("span", { textContent: "Показывать картинки" }));
+      }
+      let showEn = false;
+      try {
+        showEn = localStorage.getItem("en") === "1";
+      } catch (e) {}
+      function enToggle() {
+        const box = el("input", { type: "checkbox", id: "en", checked: showEn });
+        box.onchange = () => {
+          showEn = box.checked;
+          try {
+            localStorage.setItem("en", showEn ? "1" : "0");
+          } catch (e) {}
+          const a = $("answer"),
+            t = a ? a.value : "";
+          render();
+          const b = $("answer");
+          if (b && t && !(round && round.result)) b.value = t;
+        };
+        return el(
+          "label",
+          { className: "auto" },
+          box,
+          el("span", { textContent: "Показывать английский перевод" }),
+        );
+      }
+      // line under the Russian word: English only when switched on
+      const subText = (v) =>
+        v.sec === "inf" ? (showEn ? v.en : "") : showEn ? v.sub : v.sub.replace(" (" + v.en + ")", "");
+      let showExBtn = false;
+      try {
+        showExBtn = localStorage.getItem("exbtn") === "1";
+      } catch (e) {}
+      function exToggle() {
+        const box = el("input", { type: "checkbox", id: "exbtn", checked: showExBtn });
+        box.onchange = () => {
+          showExBtn = box.checked;
+          try {
+            localStorage.setItem("exbtn", showExBtn ? "1" : "0");
+          } catch (e) {}
+          const a = $("answer"),
+            t = a && round && !round.result ? a.value : "";
+          render();
+          const b = $("answer");
+          if (b && t) b.value = t;
+        };
+        return el(
+          "label",
+          { className: "auto" },
+          box,
+          el("span", { textContent: "Кнопка «Пример предложения»" }),
+        );
+      }
+      let showNum = false;
+      try {
+        showNum = localStorage.getItem("num") === "1";
+      } catch (e) {}
+      function numToggle() {
+        const box = el("input", { type: "checkbox", id: "num", checked: showNum });
+        box.onchange = () => {
+          showNum = box.checked;
+          try {
+            localStorage.setItem("num", showNum ? "1" : "0");
+          } catch (e) {}
+          render();
+        };
+        return el(
+          "label",
+          { className: "auto" },
+          box,
+          el(
+            "span",
+            {},
+            "Нумерация вариантов",
+            el("small", { className: "mute", textContent: "Клавиши 1–4 работают всегда" }),
+          ),
+        );
+      }
+      function coolSetting() {
+        const keep = () => {
+          const a = $("answer"),
+            v = a && round && !round.result ? a.value : "";
+          render();
+          const x = $("answer");
+          if (x && v) x.value = v;
+        };
+        const save = () => {
+          cool = coolOn ? coolMin : 0;
+          try {
+            localStorage.setItem("coolOn", coolOn ? "1" : "0");
+            localStorage.setItem("cool", String(coolMin));
+          } catch (e) {}
+          keep();
+        };
+        const box = el("input", { type: "checkbox", id: "coolOn", checked: coolOn });
+        box.onchange = () => {
+          coolOn = box.checked;
+          save();
+        };
+        const wrap = el(
+          "div",
+          {},
+          el(
+            "label",
+            { className: "auto" },
+            box,
+            el(
+              "span",
+              {},
+              "Охлаждение блоков",
+              el("small", { className: "mute", textContent: "Перерыв между прогонами одного блока" }),
+            ),
+          ),
+        );
+        if (coolOn) {
+          const row = el("div", { className: "row cools" });
+          COOLS.forEach(([m, t]) => {
+            const x = btn(
+              t,
+              () => {
+                coolMin = m;
+                save();
+              },
+              "chip",
+            );
+            x.setAttribute("aria-pressed", coolMin === m);
+            row.append(x);
+          });
+          wrap.append(row);
+        }
+        return wrap;
+      }
+      const toggles = () =>
+        el(
+          "div",
+          { className: "setts" },
+          el("div", { className: "sec", textContent: "Тренировка" }),
+          el("div", { className: "card lst" }, autoToggle(), picToggle(), enToggle()),
+          el("div", { className: "sec", textContent: "Тест и примеры" }),
+          el("div", { className: "card lst" }, numToggle(), exToggle()),
+          el("div", { className: "sec", textContent: "Блоки" }),
+          el("div", { className: "card lst" }, coolSetting()),
+        );
+      // short pause so the green answer is visible; longer when the spelling differs
+      function advance() {
+        const r = round,
+          i = r.i;
+        if (!auto || !r.result.ok) return;
+        setTimeout(
+          () => {
+            if (round === r && r.i === i && r.result) next();
+          },
+          r.result.exact === false ? 2000 : 700,
+        );
+      }
 
-function renderStats(view){
-  if(LOCKED[statSec])statSec="inf";
-  view.append(el("div",{className:"h1",textContent:"Статистика"}));
-  const sec=statSec,s=stats(sec),all=Object.values(s),items=ITEMS[sec];
-  const seg=el("div",{className:"segc"});
-  Object.keys(SECS).forEach(k=>{const x=btn(SECS[k],()=>{statSec=k;render()});x.setAttribute("aria-pressed",k===sec);if(LOCKED[k]){x.disabled=true;x.title="В разработке";x.insertAdjacentHTML&&x.insertAdjacentHTML("afterbegin",'<svg class="lk" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>')}seg.append(x)});
-  view.append(seg);
-  const seen=all.reduce((a,x)=>a+x.seen,0),ok=all.reduce((a,x)=>a+x.ok,0);
-  const count=k=>all.filter(x=>state(x)===k).length;
-  const num=(label,val)=>el("div",{className:"num"},el("b",{textContent:val}),el("span",{className:"mute",textContent:label}));
-  const N=items.length,cg=count("good"),cm=count("mid"),cb=count("bad"),cn=count("new");
-  const num3=(label,val)=>el("div",{className:"num"},el("b",{},...val),el("span",{className:"mute",textContent:label}));
-  view.append(el("div",{className:"nums3"},num3("выучено",[String(cg),el("small",{textContent:" / "+N})]),num3("верных",[seen?Math.round(ok/seen*100)+"%":"—"]),num3("ответов",[String(seen)])));
-  const seg1=(n,c)=>el("i",{style:"width:"+(n/N*100)+"%;background:var(--"+c+")"});
-  view.append(el("div",{className:"pbar"},seg1(cg,"good"),seg1(cm,"mid"),seg1(cb,"bad")),
-    el("div",{className:"legend"},el("span",{style:"--c:var(--good)",textContent:"выучено "+cg}),el("span",{style:"--c:var(--mid)",textContent:"в процессе "+cm}),el("span",{style:"--c:var(--bad)",textContent:"ошибки "+cb}),el("span",{style:"--c:var(--line)",textContent:"новые "+cn})));
-  const sp=Object.values(rounds).filter(r=>r&&r.section===sec&&Array.isArray(r.answers)).flatMap(r=>r.answers).filter(a=>a.m==="spell");
-  if(sp.length){
-    const good=sp.filter(a=>a.ok).length,kinds={};
-    sp.filter(a=>!a.ok&&a.w).forEach(a=>kinds[a.w]=(kinds[a.w]||0)+1);
-    const top=Object.entries(kinds).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,n])=>k+" — "+n);
-    view.append(el("div",{className:"sec",textContent:"Правописание"}),el("p",{className:"mute",style:"margin:0",textContent:"Верно "+good+" из "+sp.length+" ("+Math.round(good/sp.length*100)+"%)."+(top.length?" Чаще всего ошибки: "+top.join("; ")+".":"")}));
-  }
-  view.append(el("div",{className:"sec",textContent:sec==="per"?"Все формы":"Все глаголы"}));
-  if(sec!=="per"){
-    const grid=el("div",{className:"grid"});
-    VERBS.forEach(v=>{const x=s[v.n],k=state(x);grid.append(el("div",{className:"cell "+k,title:v.ru+": верно "+x.ok+" из "+x.seen,textContent:(favSet().has(v.n)?"★ ":"")+(k==="new"?v.n+". ?":v.de)}))});
-    view.append(grid);
-  }else{
-    const g=el("div",{className:"pers"});
-    g.append(el("div",{className:"mute",textContent:"глагол"}),...PERSONS.map(p=>el("div",{className:"mute",textContent:p[0]})));
-    VERBS.forEach(v=>{
-      g.append(el("div",{className:"cell",textContent:(favSet().has(v.n)?"★ ":"")+v.de}));
-      for(let p=0;p<6;p++){const it=BYKEY.per[v.n*10+p],x=s[it.key],k=state(x);
-        g.append(el("div",{className:"cell "+k,title:it.q+": верно "+x.ok+" из "+x.seen,textContent:k==="new"?"?":it.de}))}
-    });
-    view.append(el("div",{className:"scroll"},g));
-  }
-  view.append(el("p",{className:"mute foot",textContent:"Зелёный: 3 верных подряд в режиме «Ввод» без подсказки. Жёлтый: в процессе. Красный: последний ответ неверный. Без цвета: ещё не было."}),el("div",{className:"sec",textContent:"Ошибки"}));
-  const errs=items.filter(v=>s[v.key].wrong.length).sort((a,b)=>s[b.key].wrong.length-s[a.key].wrong.length);
-  if(!errs.length){view.append(el("p",{className:"mute",textContent:"Пока ошибок нет."}));return}
-  const t=el("table",{},el("tr",{},el("th",{textContent:sec==="inf"?"Глагол":"Вопрос"}),el("th",{textContent:"Ошибок"}),el("th",{textContent:"Неверные ответы"})));
-  errs.forEach(v=>t.append(el("tr",{},el("td",{textContent:sec==="inf"?v.de+" ("+v.ru+")":v.q+" → "+v.de}),el("td",{textContent:s[v.key].wrong.length}),el("td",{textContent:s[v.key].wrong.slice(-5).join(", ")}))));
-  view.append(el("div",{className:"scroll"},t));
-}
+      let db = null,
+        uid = null,
+        rounds = {},
+        round = null,
+        tab = "home",
+        statSec = "inf",
+        loaded = false,
+        saving = false,
+        local = false;
+      const LSKEY = "wortzack.rounds.v1";
+      const dirty = new Set();
+      const $ = (id) => document.getElementById(id);
+      function el(tag, props, ...kids) {
+        const e = document.createElement(tag);
+        Object.assign(e, props || {});
+        for (const k of kids) if (k != null && k !== false) e.append(k);
+        return e;
+      }
+      const btn = (text, fn, cls) =>
+        el("button", { type: "button", textContent: text, onclick: fn, className: cls || "" });
 
-let settingsOpen=false;
-// ---- navigation: home (parts of speech) -> topics -> blocks
-const POS=[{id:"verb",name:"Глаголы",pic:"🏃",topics:["inf","per","perf"],open:true},{id:"noun",name:"Существительные",pic:"🏠"},{id:"prep",name:"Предлоги",pic:"🧭"},{id:"adj",name:"Прилагательные",pic:"🎨"}];
-const TOPIC_PIC={inf:"🔤",per:"👤",perf:"⏪"};
-const TOPIC_SUB={inf:"150 слов",per:"900 форм: 150 глаголов × 6 лиц",perf:"150 глаголов"};
-const lockSvg='<svg class="lk" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-function lockNote(text){const m=el("div",{className:"m",style:"display:flex;align-items:center;gap:4px"},el("span",{textContent:text}));if(m.insertAdjacentHTML)m.insertAdjacentHTML("afterbegin",lockSvg);return m}
-const bar=f=>el("div",{className:"pb"},el("i",{style:"width:"+Math.round(f*100)+"%"}));
-function crumb(path,last){
-  const d=el("div",{className:"crumb"});
-  path.forEach(([t,to])=>d.append(btn(t,()=>go(to),"link"),el("span",{className:"sepc",textContent:"›"})));
-  d.append(el("b",{textContent:last}));return d;
-}
-function resumeInfo(){
-  let best=null,bt=0;
-  for(const r of Object.values(rounds)){
-    if(!r||!Array.isArray(r.answers)||!r.answers.length||r.kind!=="block"||LOCKED[r.section])continue;
-    const t=Math.max(...r.answers.map(a=>a.t||0));if(t>bt){bt=t;best=r}
-  }
-  const sec=best?best.section:"inf",open=openRounds(sec).find(r=>r.kind==="block");
-  if(open)return{sec,b:open.block,run:open,sub:"Блок "+blockName(open.block)+" · "+MODES[open.mode]+", "+done(open)+" из "+open.size,prog:fill(sec,open.block),label:"Продолжить"};
-  const b=best?firstOpen(sec):0,m=nextMode(sec,b);
-  return{sec,b,m,sub:"Блок "+blockName(b)+" · "+(m?MODES[m]+", прогон "+(passes(sec,b,m)+1)+" из "+PASSES:"всё пройдено"),prog:fill(sec,b),label:best?"Продолжить":"Начать"};
-}
-function goResume(ri){
-  tab=ri.sec;selected[ri.sec]=ri.b;
-  if(ri.run)return resume(ri.run.id);
-  if(ri.m&&cdLeft(ri.sec,ri.b)<=0)return start(ri.sec,shuffle(blockItems(ri.sec,ri.b,ri.m)),ri.m,ri.b);
-  render();
-}
-function renderHome(view){
-  view.append(el("div",{className:"h1",textContent:"Учить"}));
-  if(loaded){
-    const ri=resumeInfo();
-    view.append(el("div",{className:"card cont"},el("div",{className:"cap",textContent:ri.label==="Начать"?"Начать":"Продолжить"}),
-      el("div",{className:"t",textContent:POS[0].name+" · "+SECS[ri.sec]}),el("div",{className:"s",textContent:ri.sub}),bar(ri.prog),
-      btn(ri.label,()=>goResume(ri),"primary")));
-  }else view.append(el("div",{className:"card",textContent:"Загружаю прогресс…"}));
-  view.append(el("div",{className:"sec",textContent:"Части речи"}));
-  const tiles=el("div",{className:"tiles"});
-  POS.forEach(p=>{
-    if(!p.open){tiles.append(el("div",{className:"tile off"},el("div",{className:"e",textContent:p.pic}),el("div",{className:"n",textContent:p.name}),lockNote("скоро")));return}
-    const st=loaded?stats("inf"):{},learned=Object.values(st).filter(x=>state(x)==="good").length;
-    const t=el("button",{type:"button",className:"tile",onclick:()=>go("pos:"+p.id)},el("div",{className:"e",textContent:p.pic}),el("div",{className:"n",textContent:p.name}),
-      el("div",{className:"m",textContent:VERBS.length+" слов · выучено "+learned}),bar(learned/VERBS.length));
-    tiles.append(t);
-  });
-  view.append(tiles);
-}
-function renderTopics(view,id){
-  const p=POS.find(x=>x.id===id)||POS[0];
-  view.append(crumb([["Учить","home"]],p.name),el("div",{className:"h1",textContent:p.name}));
-  p.topics.forEach(k=>{
-    if(LOCKED[k]){view.append(el("div",{className:"row2 off"},el("div",{className:"e",textContent:TOPIC_PIC[k]}),el("div",{className:"b"},el("div",{className:"n",textContent:SECS[k]}),lockNote("в разработке"))));return}
-    let f=0;if(loaded)for(let b=0;b<BLOCKS;b++)f+=fill(k,b);f/=BLOCKS;
-    view.append(el("button",{type:"button",className:"row2",onclick:()=>go(k)},el("div",{className:"e",textContent:TOPIC_PIC[k]}),
-      el("div",{className:"b"},el("div",{className:"n",textContent:SECS[k]}),el("div",{className:"m",textContent:TOPIC_SUB[k]+" · пройдено "+Math.round(f*100)+"%"}),bar(f)),el("span",{className:"chv",textContent:"›"})));
-  });
-}
-function exportData(){return JSON.stringify({app:"wortzack",v:1,rounds},null,0)}
-function importData(text){
-  let o;try{o=JSON.parse(text)}catch(e){return -1}
-  const src=o&&typeof o==="object"?(o.rounds&&typeof o.rounds==="object"?o.rounds:o):null;if(!src)return -1;
-  let n=0;
-  for(const [id,r] of Object.entries(src)){
-    if(!r||typeof r!=="object"||!(Array.isArray(r.answers)||r.section==="fav"))continue;
-    rounds[id]=r;dirty.add(id);n++;
-  }
-  if(n)flush();
-  return n;
-}
-function dataCard(){
-  const ta=el("textarea",{className:"dbox",rows:5,placeholder:"Здесь появятся ваши данные или вставьте их для загрузки",spellcheck:false});
-  const msg=el("div",{className:"m",textContent:""});
-  const say=t=>{msg.textContent=t};
-  const ex=btn("Экспорт",()=>{
-    ta.value=exportData();ta.focus();ta.select&&ta.select();
-    let ok=false;try{navigator.clipboard.writeText(ta.value).then(()=>say("Скопировано. Сохраните текст в заметки или отправьте себе.")).catch(()=>say("Скопируйте текст из поля и сохраните его."));ok=true}catch(e){}
-    if(!ok)say("Скопируйте текст из поля и сохраните его.");
-  });
-  const im=btn("Загрузить из поля",()=>{
-    const n=importData(ta.value.trim());
-    if(n<0)return say("Не похоже на данные Wortzack: проверьте, что вставили весь текст.");
-    if(!n)return say("В тексте нет записей для загрузки.");
-    say("Загружено записей: "+n+".");
-    if(typeof render==="function")setTimeout(render,600);
-  });
-  return el("div",{className:"card dcard"},
-    el("div",{className:"m",textContent:local?"Прогресс хранится в этом браузере. Чтобы перенести его на другое устройство или не потерять при очистке браузера, сделайте экспорт и загрузите текст там.":"Прогресс хранится в облаке. Экспорт нужен для резервной копии или переноса."}),
-    el("div",{className:"acts"},ex,im),ta,msg);
-}
-function renderSettings(view){view.append(el("div",{className:"h1",textContent:"Настройки"}),toggles(),el("div",{className:"sec",textContent:"Данные"}),dataCard())}
+      const norm = (s) => s.trim().toLowerCase().replace(/\s+/g, " ");
+      const plain = (s) =>
+        norm(s).replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
+      // in "Лица" a leading pronoun is allowed: "ich gehe" counts as "gehe"
+      const strip = (v, t) =>
+        v.sec !== "inf" ? norm(t).replace(/^(ich|du|er\/sie\/es|er|sie|es|wir|ihr)\s+/, "") : norm(t);
 
-function setStatus(t){const e=$("status");const msg=t==="Статистика сохраняется."?"":t;e.textContent=msg;e.hidden=!msg;e.className="fb mid"}
-function render(){
-  const view=$("view");view.textContent="";cdList=[];
-  const learnPage=tab==="home"||String(tab).startsWith("pos:");
-  const inRound=!!round&&tab!=="stats"&&tab!=="set"&&!learnPage;
-  $("tabs").hidden=inRound;
-  const cur=tab==="stats"?"stats":tab==="set"?"set":"learn";
-  for(const k of ["learn","stats","set"]){const b=$("tab-"+k);b.setAttribute("aria-current",k===cur?"page":"false");b.className=k===cur?"on":""}
-  if(tab==="stats")renderStats(view);
-  else if(tab==="set")renderSettings(view);
-  else if(tab==="home")renderHome(view);
-  else if(learnPage)renderTopics(view,tab.slice(4));
-  else renderQuiz(view);
-}
-function go(t){if(round&&round.sec!==t)round=null;tab=t;render();window.scrollTo&&window.scrollTo(0,0)}
-$("tab-learn").onclick=()=>go("home");
-$("tab-stats").onclick=()=>go("stats");
-$("tab-set").onclick=()=>go("set");
+      function stats(sec) {
+        const s = {};
+        ITEMS[sec].forEach(
+          (v) => (s[v.key] = { seen: 0, ok: 0, streak: 0, last: 0, lastOk: false, wrong: [] }),
+        );
+        Object.values(rounds)
+          .filter((r) => r.section === sec && Array.isArray(r.answers))
+          .sort((a, b) => a.at - b.at)
+          .forEach((r) =>
+            r.answers.forEach((a) => {
+              if (a.m === "spell") return;
+              const x = s[a.n];
+              if (!x) return;
+              x.seen++;
+              x.last = a.t || r.at;
+              x.lastOk = !!a.ok;
+              if (a.ok) {
+                x.ok++;
+                if ((a.m || "type") === "type") x.streak = a.hint ? 0 : x.streak + 1;
+              } else {
+                x.streak = 0;
+                x.wrong.push(String(a.a || "—"));
+              }
+            }),
+          );
+        return s;
+      }
+      // good: 3 correct in a row without hint; bad: last answer wrong
+      function state(x) {
+        if (!x.seen) return "new";
+        if (x.streak >= 3) return "good";
+        return x.lastOk ? "mid" : "bad";
+      }
+      const favSet = () => new Set((rounds.favorites && rounds.favorites.list) || []);
+      const favWords = () => {
+        const f = favSet();
+        return VERBS.filter((v) => f.has(v.n));
+      };
+      function toggleFav(n) {
+        const f = favSet();
+        f.has(n) ? f.delete(n) : f.add(n);
+        rounds.favorites = { section: "fav", list: [...f].sort((a, b) => a - b) };
+        dirty.add("favorites");
+        flush();
+      }
+      function starBtn(v) {
+        const b = el("button", { type: "button", className: "star" });
+        const upd = () => {
+          const on = favSet().has(v.vn);
+          b.textContent = on ? "★" : "☆";
+          b.setAttribute("aria-pressed", on);
+          b.setAttribute("aria-label", on ? "Убрать из избранного" : "Добавить в избранное");
+          b.title = b.getAttribute("aria-label");
+        };
+        upd();
+        b.onclick = () => {
+          toggleFav(v.vn);
+          upd();
+        };
+        return b;
+      }
+      const blockVerbs = (b) => VERBS.slice(b * ROUND, (b + 1) * ROUND);
+      const blockName = (b) => b * ROUND + 1 + "–" + (b + 1) * ROUND;
+      const shuffle = (l) =>
+        l
+          .map((v) => [v, Math.random()])
+          .sort((a, b) => a[1] - b[1])
+          .map((p) => p[0]);
+      // a pass counts once every question of it has been answered
+      function passes(sec, b, m) {
+        return Math.min(
+          PASSES,
+          Object.values(rounds).filter(
+            (r) =>
+              r.section === sec &&
+              r.block === b &&
+              r.mode === m &&
+              new Set(r.answers.map((a) => a.n)).size >= (r.size || ROUND),
+          ).length,
+        );
+      }
+      const total = (sec, b) => CORE.reduce((n, m) => n + passes(sec, b, m), 0);
+      const nextMode = (sec, b) => CORE.find((m) => passes(sec, b, m) < PASSES);
+      // unfinished rounds: saved with their question list, so they can be continued where they stopped
+      const done = (r) => new Set(r.answers.map((a) => a.n)).size;
+      function openRounds(sec) {
+        return Object.entries(rounds)
+          .filter(
+            ([id, r]) =>
+              r &&
+              r.section === sec &&
+              Array.isArray(r.answers) &&
+              Array.isArray(r.list) &&
+              !r.abandoned &&
+              done(r) < r.size &&
+              r.list.every((k) => BYKEY[sec][k]),
+          )
+          .sort((a, b) => b[1].at - a[1].at)
+          .map(([id, r]) => ({ id, ...r }));
+      }
+      const openFor = (sec, b, m) =>
+        openRounds(sec).find((r) => r.kind === "block" && r.block === b && r.mode === m);
+      // 0..1: finished passes of a block plus the finished part of unfinished ones
+      function fill(sec, b) {
+        const open = openRounds(sec);
+        return (
+          CORE.reduce((t, m) => {
+            const n = passes(sec, b, m),
+              o = open.find((r) => r.kind === "block" && r.block === b && r.mode === m);
+            return t + n + (o && n < PASSES ? done(o) / o.size : 0);
+          }, 0) /
+          (PASSES * CORE.length)
+        );
+      }
+      // rest between passes of one block (minutes; 0 = off)
+      let coolOn = true,
+        coolMin = 5,
+        cool = 5;
+      try {
+        const c = localStorage.getItem("cool"),
+          o = localStorage.getItem("coolOn");
+        if (c !== null && c !== "" && !isNaN(+c)) {
+          if (+c === 0) coolOn = false;
+          else coolMin = +c;
+        }
+        if (o === "0") coolOn = false;
+        if (o === "1") coolOn = true;
+      } catch (e) {}
+      cool = coolOn ? coolMin : 0;
+      const COOLS = [
+        [5, "5 мин"],
+        [60, "1 ч"],
+        [480, "8 ч"],
+        [1440, "24 ч"],
+      ];
+      function lastDone(sec, b) {
+        let t = 0;
+        for (const r of Object.values(rounds))
+          if (
+            r &&
+            r.section === sec &&
+            r.kind === "block" &&
+            r.mode !== "spell" &&
+            r.block === b &&
+            Array.isArray(r.answers) &&
+            r.answers.length &&
+            done(r) >= r.size
+          )
+            t = Math.max(t, ...r.answers.map((a) => a.t || 0));
+        return t;
+      }
+      const cdLeft = (sec, b) => (cool ? Math.max(0, lastDone(sec, b) + cool * 60000 - Date.now()) : 0);
+      function fmtLeft(ms) {
+        const s = Math.ceil(ms / 1000);
+        if (s < 3600) return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+        let h = Math.floor(s / 3600),
+          m = Math.floor((s % 3600) / 60) + (s % 60 ? 1 : 0);
+        if (m === 60) {
+          h++;
+          m = 0;
+        }
+        return h + " ч " + m + " мин";
+      }
+      const fmtShort = (ms) => {
+        const t = Math.ceil(ms / 1000);
+        if (t < 3600) return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+        let h = Math.floor(t / 3600),
+          m = Math.floor((t % 3600) / 60) + (t % 60 ? 1 : 0);
+        if (m === 60) {
+          h++;
+          m = 0;
+        }
+        return h + "ч " + m + "м";
+      };
+      // live countdown on elements that show a rest; restore() runs when it ends
+      let cdList = [];
+      const cdTimer = setInterval(
+        () =>
+          cdList.forEach((c) => {
+            const l = cdLeft(c.sec, c.b);
+            if (l > 0) c.el.textContent = c.text(l);
+            else if (!c.done) {
+              c.done = true;
+              c.restore();
+            }
+          }),
+        1000,
+      );
+      if (cdTimer && cdTimer.unref) cdTimer.unref();
+      function guard(button, sec, b) {
+        const left = cdLeft(sec, b);
+        if (left > 0) {
+          const label = button.textContent;
+          button.disabled = true;
+          button.textContent = "Через " + fmtLeft(left);
+          cdList.push({
+            el: button,
+            sec,
+            b,
+            text: (l) => "Через " + fmtLeft(l),
+            restore: () => {
+              button.disabled = false;
+              button.textContent = label;
+            },
+          });
+        }
+        return button;
+      }
+      function abandon(id) {
+        const r = rounds[id];
+        if (!r) return;
+        r.abandoned = true;
+        dirty.add(id);
+        flush();
+      }
+      function resume(id) {
+        const r = rounds[id],
+          sec = r.section;
+        const list = r.list.map((k) => BYKEY[sec][k]);
+        round = {
+          id,
+          at: r.at,
+          sec,
+          list,
+          mode: r.mode,
+          block: r.block,
+          kind: r.kind,
+          i: Math.min(done(r), list.length),
+          result: null,
+          hint: false,
+          ex: false,
+          exSeen: false,
+          open: false,
+          options: null,
+          results: r.answers.map((a) => ({ v: BYKEY[sec][a.n], ok: !!a.ok, text: a.a || "" })),
+        };
+        render();
+      }
+      const firstOpen = (sec) => {
+        for (let b = 0; b < BLOCKS; b++) if (nextMode(sec, b)) return b;
+        return 0;
+      };
+      const badItems = (sec) => {
+        const s = stats(sec);
+        return ITEMS[sec].filter((v) => state(s[v.key]) === "bad");
+      };
+      // "Лица": pass 1 = ich+du, pass 2 = er+wir, pass 3 = ihr+sie, later passes pick two at random
+      function persPair(k) {
+        return k < PASSES ? PAIRS[k] : shuffle([0, 1, 2, 3, 4, 5]).slice(0, 2);
+      }
+      function blockItems(sec, b, m) {
+        if (sec !== "per") return blockVerbs(b).map((v) => BYKEY[sec][v.n]);
+        const pair = persPair(passes("per", b, m));
+        return blockVerbs(b).flatMap((v) => pair.map((p) => BYKEY.per[v.n * 10 + p]));
+      }
+      function favItems(sec) {
+        const fw = favWords();
+        if (sec !== "per") return fw.map((v) => BYKEY[sec][v.n]);
+        return fw.flatMap((v) =>
+          shuffle([0, 1, 2, 3, 4, 5])
+            .slice(0, 2)
+            .map((p) => BYKEY.per[v.n * 10 + p]),
+        );
+      }
+      const favList = (sec) => shuffle(favItems(sec)).slice(0, FAV_ROUND);
 
-function ready(msg){const first=!loaded;loaded=true;if(msg)setStatus(msg);if(first||tab==="stats"||!round)render()}
-async function init(){
-  render();
-  const none="Статистика здесь не сохраняется: после закрытия страницы ответы пропадут.";
-  try{
-    if(window.claude){
-      db=await window.claude.use("db");const user=await window.claude.use("user");
-      uid=user?await user.id():null;
-    }
-    if(!db||!uid){
-      // outside Claude (or no database): keep the statistics in this browser
-      try{
-        localStorage.setItem(LSKEY+".test","1");localStorage.removeItem(LSKEY+".test");
-        let saved={};try{saved=JSON.parse(localStorage.getItem(LSKEY)||"{}")||{}}catch(e){}
-        if(saved&&typeof saved==="object")rounds=saved;
-        local=true;return ready("Статистика сохраняется.");
-      }catch(e){return ready(none)}
-    }
-    const timer=setTimeout(()=>ready("Не получается загрузить статистику. Она может быть неполной."),10000);
-    db.collection("data/users/"+uid).onSnapshot(snap=>{
-      snap.docs.forEach(d=>{if(!rounds[d.id]||!round||d.id!==round.id)if(!dirty.has(d.id))rounds[d.id]=JSON.parse(JSON.stringify(d.data()))});
-      if(!snap.metadata.fromCache){clearTimeout(timer);ready("Статистика сохраняется.")}
-    },()=>{clearTimeout(timer);ready("Не удалось загрузить статистику.")});
-  }catch(e){ready(none)}
-}
-init();
-</script>
-</body>
+      function saveLocal() {
+        try {
+          localStorage.setItem(LSKEY, JSON.stringify(rounds));
+          dirty.clear();
+          setStatus("Статистика сохраняется.");
+        } catch (e) {
+          setStatus("Не удалось сохранить ответ в браузере. Сделайте экспорт данных в настройках.");
+        }
+      }
+      async function flush() {
+        if (local) return saveLocal();
+        if (!db || !uid || saving) return;
+        saving = true;
+        while (dirty.size) {
+          const id = dirty.values().next().value;
+          dirty.delete(id);
+          try {
+            await db
+              .collection("data/users/" + uid)
+              .doc(id)
+              .set(JSON.parse(JSON.stringify(rounds[id])));
+            setStatus("Статистика сохраняется.");
+          } catch (e) {
+            dirty.add(id);
+            setStatus("Не удалось сохранить ответ. Повторю после следующего ответа.");
+            break;
+          }
+        }
+        saving = false;
+      }
+
+      function start(sec, list, mode, block, kind) {
+        if (!list.length) return;
+        const at = Date.now();
+        openRounds(sec)
+          .filter((r) => r.mode === mode && r.block === block && r.kind === (kind || "block"))
+          .forEach((r) => abandon(r.id));
+        let rid = "r_" + at,
+          k = 0;
+        while (rounds[rid]) rid = "r_" + at + "_" + ++k;
+        round = {
+          id: rid,
+          at,
+          sec,
+          list,
+          mode,
+          block,
+          kind: kind || "block",
+          i: 0,
+          result: null,
+          hint: false,
+          ex: false,
+          exSeen: false,
+          open: false,
+          options: null,
+          results: [],
+        };
+        render();
+      }
+      function save(v, ok, text, why) {
+        const rec =
+          rounds[round.id] ||
+          (rounds[round.id] = {
+            section: round.sec,
+            mode: round.mode,
+            block: round.block,
+            kind: round.kind,
+            size: round.list.length,
+            list: round.list.map((v) => v.key),
+            at: round.at,
+            answers: [],
+          });
+        rec.answers.push({
+          n: v.key,
+          vn: v.vn,
+          p: v.p,
+          de: v.de,
+          m: round.mode,
+          a: text,
+          ok,
+          hint: round.hint || round.exSeen,
+          t: Date.now(),
+          ...(why ? { w: why } : {}),
+        });
+        round.results.push({ v, ok, text });
+        dirty.add(round.id);
+        flush();
+      }
+      function answer(text, skip) {
+        const v = round.list[round.i];
+        if (round.result) return;
+        if (!skip) {
+          if (!norm(text)) return;
+          if (v.alt.some((a) => plain(a) === plain(text))) {
+            const f = $("note");
+            f.className = "fb mid";
+            f.textContent = "По смыслу подходит, но здесь нужен другой глагол. Попробуй ещё.";
+            return;
+          }
+        }
+        const t = skip ? "" : strip(v, text);
+        const ok = !skip && (plain(t) === plain(v.de) || (v.also || []).some((a) => plain(t) === plain(a)));
+        round.result = { ok, exact: ok && t === v.de, text: skip ? "" : text.trim() };
+        save(v, ok, round.result.text);
+        render();
+        advance();
+      }
+      function next() {
+        round.i++;
+        round.result = null;
+        round.hint = false;
+        round.ex = false;
+        round.exSeen = false;
+        round.open = false;
+        round.options = null;
+        render();
+      }
+      function grade(knew) {
+        save(round.list[round.i], knew, "");
+        next();
+      }
+      function perfOptions(v) {
+        const { aux, part: P } = v,
+          flip = aux === "hat" ? "ist" : "hat",
+          south = (v.also || []).length > 0;
+        const sep = /^(ein|an|auf|ab|aus|um|mit|zu|fern|teil|zurück)ge/,
+          m = v.mid || "";
+        const endT = P.endsWith("t")
+          ? P.slice(0, -1) + "en"
+          : P.endsWith("en")
+            ? P.slice(0, -2) + "t"
+            : P + "t";
+        const geT = sep.test(P) ? P.replace(sep, "$1") : P.startsWith("ge") ? P.slice(2) : "ge" + P;
+        const cand = [
+          ...new Set([
+            ...(south ? [] : [flip + " " + m + P]),
+            aux + " " + m + endT,
+            aux + " " + m + geT,
+            aux + " " + VERBS[v.n - 1].de,
+            ...(south ? [] : [flip + " " + m + endT, flip + " " + m + geT]),
+          ]),
+        ].filter((x) => x !== v.de && !(v.also || []).includes(x));
+        const first = cand.slice(0, 1),
+          rest = shuffle(cand.slice(1));
+        const pad = shuffle(
+          ITEMS.perf.filter((o) => o.key !== v.key).map((o) => aux + " " + m + o.part),
+        ).filter((x) => x !== v.de && !cand.includes(x));
+        const picks = [...first, ...rest, ...pad].slice(0, 3);
+        return shuffle([v, ...picks.map((x) => ({ key: "x" + x, de: x }))]);
+      }
+      function options(v) {
+        if (v.sec === "perf") return perfOptions(v);
+        if (v.sec === "per") {
+          const forms = [...new Set(CONJ[VERBS[v.vn - 1].de])].filter((x) => x !== v.de);
+          const more = shuffle(VERBS.filter((o) => o.n !== v.vn).map((o) => CONJ[o.de][v.p])).filter(
+            (x) => x !== v.de && !forms.includes(x),
+          );
+          const picks = [...shuffle(forms), ...more].slice(0, 3);
+          return shuffle([v, ...picks.map((x) => ({ key: "x" + x, de: x }))]);
+        }
+        const others = ITEMS.inf
+          .filter((o) => o.key !== v.key && !v.alt.includes(o.de))
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3);
+        return [v, ...others].sort(() => Math.random() - 0.5);
+      }
+      function picEl(v) {
+        const d = el("div", {
+          className: "pic" + (Array.from(v.pic).filter((c) => c !== "\uFE0F").length > 1 ? " two" : ""),
+          textContent: v.pic,
+        });
+        d.setAttribute("aria-hidden", "true");
+        return d;
+      }
+      const header = (v) => [
+        el(
+          "div",
+          { className: "top" },
+          Object.assign(
+            btn(
+              "←",
+              () => {
+                round = null;
+                render();
+              },
+              "link",
+            ),
+            { title: "К блокам" },
+          ),
+          el(
+            "div",
+            { className: "bar" },
+            el("i", {
+              style: "width:" + ((round.i + (round.result ? 1 : 0)) / round.list.length) * 100 + "%",
+            }),
+          ),
+          el("span", { className: "mute cnt", textContent: round.i + 1 + "/" + round.list.length }),
+          starBtn(v),
+        ),
+        el(
+          "div",
+          { className: "qrow" },
+          pics && v.pic ? picEl(v) : null,
+          el(
+            "div",
+            {},
+            el("div", { className: "ru", textContent: v.q }),
+            subText(v) ? el("div", { className: "mute", textContent: subText(v) }) : null,
+          ),
+        ),
+        null,
+      ];
+      const exBtn = () => {
+        const b = btn("Пример предложения", toggleEx, round.ex ? "open" : "");
+        b.setAttribute("aria-expanded", !!round.ex);
+        b.insertAdjacentHTML &&
+          b.insertAdjacentHTML(
+            "beforeend",
+            '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+          );
+        return b;
+      };
+      const exFoot = () => {
+        if (!showExBtn) return el("span");
+        const f = el("div", { className: "exfoot" }, exBtn());
+        const v = round.list[round.i];
+        if (round.ex && v.sde)
+          f.append(
+            el(
+              "div",
+              { className: "exbox" },
+              el("div", { className: "exde", lang: "de", textContent: v.sde }),
+              el("div", { className: "exru", textContent: v.sru }),
+            ),
+          );
+        return f;
+      };
+      function toggleEx() {
+        const a = $("answer"),
+          t = a && !round.result ? a.value : "";
+        if (!round.ex && !round.result) round.exSeen = true;
+        round.ex = !round.ex;
+        render();
+        const b = $("answer");
+        if (b && t) b.value = t;
+      }
+      const solution = (v, label, ok) =>
+        el(
+          "div",
+          { className: "fb " + (ok ? "good" : "bad") },
+          el("span", { textContent: label }),
+          el("b", { lang: "de", textContent: v.show }),
+          v.ex ? el("span", { lang: "de", textContent: v.ex }) : null,
+        );
+      const nextBtn = () => Object.assign(btn("Дальше", next, "primary"), { id: "next" });
+
+      function renderCard(view, v) {
+        const card = el("div", { className: "card" }, ...header(v));
+        if (!round.open) {
+          const show = btn(
+            "Показать ответ",
+            () => {
+              round.open = true;
+              render();
+            },
+            "primary",
+          );
+          card.append(el("div", { className: "acts" }, show), exFoot());
+          view.append(card);
+          show.focus();
+          return;
+        }
+        card.append(
+          el(
+            "div",
+            { className: "fb good" },
+            el("b", { lang: "de", textContent: v.show }),
+            v.ex ? el("span", { lang: "de", textContent: v.ex }) : null,
+          ),
+          el(
+            "div",
+            { className: "acts" },
+            btn("Знал", () => grade(true), "primary"),
+            btn("Не знал", () => grade(false)),
+          ),
+          exFoot(),
+        );
+        view.append(card);
+      }
+
+      // ---- spelling mode: the right spelling among typical mistakes
+      const SPELL_PROTECT = new Set(["sich", "mich", "dich", "euch", "hat", "ist"]);
+      let VALIDW = null;
+      function validWords() {
+        if (VALIDW) return VALIDW;
+        VALIDW = new Set();
+        const add = (t) =>
+          String(t)
+            .toLowerCase()
+            .split(/\s+/)
+            .forEach((w) => VALIDW.add(w));
+        VERBS.forEach((v) => {
+          add(v.de);
+          (CONJ[v.de] || []).forEach(add);
+        });
+        ITEMS.perf.forEach((p) => add(p.de));
+        return VALIDW;
+      }
+      function occ(w, re, fn) {
+        const out = [];
+        for (const m of w.matchAll(re.global ? re : new RegExp(re.source, re.flags + "g"))) {
+          const r = fn(...m);
+          if (r !== undefined && r !== m[0])
+            out.push(w.slice(0, m.index) + r + w.slice(m.index + m[0].length));
+        }
+        return out;
+      }
+      const SPELL_RULES = [
+        {
+          w: "пропущен умлаут (ä, ö, ü)",
+          f: (w) => occ(w, /[äöü]/g, (m) => ({ ä: "a", ö: "o", ü: "u" })[m]),
+        },
+        {
+          w: "умлаут записан как e, oe, ue",
+          f: (w) => occ(w, /[äöü]/g, (m) => ({ ä: "e", ö: "oe", ü: "ue" })[m]),
+        },
+        {
+          w: "ß и ss: после долгой гласной ß, после краткой ss",
+          f: (w) => [...occ(w, /ß/g, () => "ss"), ...occ(w, /ss/g, () => "ß")],
+        },
+        { w: "пропущена удвоенная согласная", f: (w) => occ(w, /([bdfgklmnprstz])\1/g, (m, c) => c) },
+        {
+          w: "лишняя удвоенная согласная",
+          f: (w) => occ(w, /(?<=[aeiouäöü])([lmnprstf])(?=[aeiouäöü])/g, (m, c) => c + c),
+        },
+        { w: "ie читается как долгое и: пишется ie", f: (w) => occ(w, /ie/g, () => "i") },
+        { w: "ie и ei: не путать", f: (w) => occ(w, /ie/g, () => "ei") },
+        { w: "ei, а не ai", f: (w) => occ(w, /ei/g, () => "ai") },
+        {
+          w: "пропущена h, показывающая долготу гласной",
+          f: (w) => occ(w, /(?<=[aeiouäöü])h(?=[aeiouäöülmnr])/g, () => ""),
+        },
+        { w: "лишняя h", f: (w) => occ(w, /(?<=[aeiou])(?=[lmnr][aeiouäöü])/g, () => "h") },
+        { w: "ck, а не k", f: (w) => occ(w, /ck/g, () => "k") },
+        { w: "tz, а не z", f: (w) => occ(w, /tz/g, () => "z") },
+        { w: "приставка ver-/vor- пишется с v, а не с f", f: (w) => occ(w, /^v(?=er|or)/, () => "f") },
+        { w: "приставка ver-/vor- пишется с v, а не с w", f: (w) => occ(w, /^v(?=er|or)/, () => "w") },
+        { w: "w в начале слова, а не v", f: (w) => occ(w, /^w/, () => "v") },
+        {
+          w: "sp, st в начале корня читаются «шп, шт», но пишутся sp, st",
+          f: (w) =>
+            occ(w, /(?<=^|ver|be|er|ent|ge|an|ab|auf|aus|ein|mit|zu|vor|um)(sp|st)/g, (m) => "sch" + m),
+        },
+        { w: "приставка ent-, а не end-", f: (w) => occ(w, /^ent/, () => "end") },
+        {
+          w: "опечатка: переставлены буквы",
+          typo: true,
+          f: (w) => {
+            const o = [];
+            for (let i = 1; i < w.length - 1; i++)
+              if (w[i] !== w[i + 1]) o.push(w.slice(0, i) + w[i + 1] + w[i] + w.slice(i + 2));
+            return o;
+          },
+        },
+        {
+          w: "опечатка: гласная заменена",
+          typo: true,
+          f: (w) => occ(w, /[aeiou]/g, (m) => ({ a: "o", e: "i", i: "e", o: "a", u: "o" })[m]),
+        },
+        {
+          w: "опечатка: пропущена буква",
+          typo: true,
+          f: (w) => {
+            const o = [];
+            if (w.length >= 5)
+              for (let i = 1; i < w.length - 1; i++)
+                if (w[i] !== w[i + 1]) o.push(w.slice(0, i) + w.slice(i + 1));
+            return o;
+          },
+        },
+      ];
+      function spellVariants(text) {
+        const words = text.split(" "),
+          valid = validWords();
+        let idx = words
+          .map((w, i) => i)
+          .filter((i) => !SPELL_PROTECT.has(words[i].toLowerCase()) && words[i].length >= 3);
+        if (!idx.length) idx = words.map((w, i) => i);
+        const res = [];
+        SPELL_RULES.forEach((r, ri) =>
+          idx.forEach((i) =>
+            r.f(words[i]).forEach((nw) => {
+              if (nw === words[i] || valid.has(nw.toLowerCase())) return;
+              const de = words.map((w, j) => (j === i ? nw : w)).join(" ");
+              if (de === text || res.some((x) => x.de === de)) return;
+              res.push({ de, why: r.w, rule: ri, typo: !!r.typo });
+            }),
+          ),
+        );
+        return res;
+      }
+      function spellOptions(v) {
+        const all = spellVariants(v.de).filter((x) => !(v.also || []).includes(x.de));
+        const real = all.filter((x) => !x.typo),
+          by = {};
+        real.forEach((x) => (by[x.rule] = by[x.rule] || []).push(x));
+        const picks = [];
+        shuffle(Object.keys(by)).forEach((r) => {
+          if (picks.length < 3) picks.push(shuffle(by[r])[0]);
+        });
+        shuffle(real.filter((x) => !picks.includes(x))).forEach((x) => {
+          if (picks.length < 3) picks.push(x);
+        });
+        shuffle(all.filter((x) => x.typo && !picks.includes(x))).forEach((x) => {
+          if (picks.length < 3) picks.push(x);
+        });
+        for (const pad of [v.de + "e", v.de + "h", v.de + "n"])
+          if (picks.length < 3 && !picks.some((x) => x.de === pad))
+            picks.push({ de: pad, why: "опечатка: лишняя буква" });
+        return shuffle([v, ...picks.slice(0, 3).map((x, i) => ({ key: "s" + i, de: x.de, why: x.why }))]);
+      }
+      function renderChoice(view, v) {
+        const res = round.result;
+        round.options = round.options || (round.mode === "spell" ? spellOptions(v) : options(v));
+        const box = el("div", { className: "opts" });
+        round.options.forEach((o, i) => {
+          const right = o.key === v.key || o.de === v.de;
+          const mark = !res ? "" : right ? "good" : o.de === res.text ? "bad" : "";
+          const b = btn(
+            (showNum ? i + 1 + ". " : "") + o.de,
+            () => {
+              if (round.result) return;
+              const ok = right;
+              round.result = { ok, text: o.de, why: o.why };
+              save(v, ok, o.de, o.why);
+              render();
+              advance();
+            },
+            mark,
+          );
+          b.disabled = !!res;
+          box.append(b);
+        });
+        const card = el(
+          "div",
+          { className: "card" },
+          ...header(v),
+          round.mode === "spell"
+            ? el("div", { className: "mute", textContent: "Как пишется правильно?" })
+            : null,
+          box,
+        );
+        if (res)
+          card.append(
+            res.why && !res.ok
+              ? el("div", {
+                  className: "mute",
+                  style: "margin-top:6px",
+                  textContent: "Ошибка: " + res.why + ".",
+                })
+              : el("span"),
+            el("div", { className: "acts" }, nextBtn()),
+          );
+        card.append(exFoot());
+        view.append(card);
+        if (res) $("next").focus();
+      }
+      document.addEventListener("keydown", (e) => {
+        if (
+          tab === "stats" ||
+          !round ||
+          (round.mode !== "choice" && round.mode !== "spell") ||
+          round.result ||
+          e.ctrlKey ||
+          e.metaKey ||
+          e.altKey
+        )
+          return;
+        const b = document.querySelectorAll(".opts button")[Number(e.key) - 1];
+        if (b) b.click();
+      });
+
+      function renderQuiz(view) {
+        const sec = tab;
+        if (LOCKED[sec]) {
+          view.append(
+            el(
+              "div",
+              { className: "card lockcard" },
+              el("div", { className: "lockico", textContent: "🔒" }),
+              el("h2", { textContent: SECS[sec] }),
+              el("p", { className: "mute", textContent: "Раздел в разработке. Скоро откроется." }),
+            ),
+          );
+          return;
+        }
+        if (!round) {
+          if (!loaded) {
+            view.append(el("div", { className: "card", textContent: "Загружаю прогресс…" }));
+            return;
+          }
+          const b = selected[sec] ?? firstOpen(sec),
+            todo = nextMode(sec, b),
+            bad = badItems(sec);
+          const grid = el("div", { className: "blocks" });
+          for (let i = 0; i < BLOCKS; i++) {
+            const x = btn(
+              blockName(i),
+              () => {
+                selected[sec] = i;
+                render();
+              },
+              total(sec, i) === PASSES * CORE.length ? "done" : "",
+            );
+            x.setAttribute("style", "--fill:" + Math.round(fill(sec, i) * 100) + "%");
+            const cnt = total(sec, i) + "/" + PASSES * CORE.length,
+              small = el("small", { textContent: cnt }),
+              left = cdLeft(sec, i);
+            if (left > 0) {
+              x.className = (x.className + " cooling").trim();
+              small.textContent = "❄ " + fmtShort(left);
+              x.setAttribute("aria-label", "Блок " + blockName(i) + " отдыхает");
+              cdList.push({
+                el: small,
+                sec,
+                b: i,
+                text: (l) => "❄ " + fmtShort(l),
+                restore: () => {
+                  x.className = x.className.replace(/\s*cooling/, "");
+                  small.textContent = cnt;
+                },
+              });
+            }
+            x.append(small);
+            x.setAttribute("aria-pressed", i === b);
+            grid.append(x);
+          }
+          const hint =
+            sec === "per"
+              ? " · в прогоне 20 вопросов"
+              : sec === "perf"
+                ? " · пример ответа: ist gegangen"
+                : "";
+          const card = el("div", { className: "card lst" }),
+            more = el("div", { className: "card lst" });
+          const openNote = (r) =>
+            el("small", { className: "unf", textContent: "Не закончен: " + done(r) + " из " + r.size });
+          Object.keys(MODES).forEach((m, i) => {
+            const n = passes(sec, b, m),
+              o = openFor(sec, b, m);
+            const extra =
+              sec === "per" && n < PASSES
+                ? " (" + PERSONS[PAIRS[n][0]][0] + ", " + PERSONS[PAIRS[n][1]][0] + ")"
+                : "";
+            const fresh = () => {
+              selected[sec] = b;
+              start(sec, shuffle(blockItems(sec, b, m)), m, b);
+            };
+            const label = el("span", {}, i + 1 + ". " + MODES[m]);
+            if (o) label.append(openNote(o));
+            card.append(
+              el(
+                "div",
+                { className: o ? "stage open" : "stage" },
+                label,
+                el("span", {
+                  className: "dots",
+                  textContent: m === "spell" ? (n ? "●" : "○") : "●".repeat(n) + "○".repeat(PASSES - n),
+                  title: m === "spell" ? "необязательный" : n + " из " + PASSES,
+                }),
+                o
+                  ? el(
+                      "div",
+                      { className: "row" },
+                      btn(
+                        "Продолжить",
+                        () => {
+                          selected[sec] = b;
+                          resume(o.id);
+                        },
+                        "primary",
+                      ),
+                      btn("Заново", fresh, "link"),
+                    )
+                  : m === "spell"
+                    ? btn(n ? "Ещё раз" : "Попробовать", fresh, "")
+                    : guard(
+                        btn(
+                          n >= PASSES ? "Ещё раз" : "Прогон " + (n + 1) + extra,
+                          fresh,
+                          m === todo ? "primary" : "",
+                        ),
+                        sec,
+                        b,
+                      ),
+              ),
+            );
+          });
+          openRounds(sec)
+            .filter((r) => r.kind !== "block")
+            .forEach((r) => {
+              const label = el(
+                "span",
+                {},
+                (r.kind === "fav" ? "★ Избранное" : "Повторение ошибок") + " · " + MODES[r.mode],
+                openNote(r),
+              );
+              more.append(
+                el(
+                  "div",
+                  { className: "stage open" },
+                  label,
+                  el(
+                    "div",
+                    { className: "row" },
+                    btn("Продолжить", () => resume(r.id), "primary"),
+                    btn(
+                      "Сбросить",
+                      () => {
+                        abandon(r.id);
+                        render();
+                      },
+                      "link",
+                    ),
+                  ),
+                ),
+              );
+            });
+          if (bad.length)
+            more.append(
+              el(
+                "div",
+                { className: "stage" },
+                el(
+                  "span",
+                  {},
+                  "Ошибки из всех блоков",
+                  el("small", {
+                    className: "mute",
+                    style: "display:block",
+                    textContent:
+                      bad.length +
+                      " " +
+                      (bad.length % 10 === 1 && bad.length % 100 !== 11
+                        ? "слово"
+                        : bad.length % 10 >= 2 &&
+                            bad.length % 10 <= 4 &&
+                            (bad.length % 100 < 10 || bad.length % 100 >= 20)
+                          ? "слова"
+                          : "слов"),
+                  }),
+                ),
+                btn("Повторить", () => start(sec, shuffle(bad).slice(0, ROUND), "choice", null, "err")),
+              ),
+            );
+          const det = el("details", { className: "more" }),
+            sum = el("summary"),
+            body = el("div");
+          det.append(sum, body);
+          function fillFav() {
+            const fw = favWords();
+            sum.textContent = "";
+            sum.append(
+              el("span", { textContent: "Слова блока и избранное" }),
+              el("span", { textContent: fw.length ? "★ " + fw.length : "" }),
+            );
+            body.textContent = "";
+            body.append(
+              el("div", {
+                className: "mute",
+                textContent: "Нажми на слово, чтобы добавить его в избранное или убрать.",
+              }),
+              el(
+                "div",
+                { className: "chips" },
+                ...blockVerbs(b).map((v) => {
+                  const c = el("button", { type: "button", className: "chip", lang: "de" });
+                  const upd = () => {
+                    const on = favSet().has(v.n);
+                    c.textContent = (on ? "★ " : "") + v.de;
+                    c.setAttribute("aria-pressed", on);
+                  };
+                  upd();
+                  c.onclick = () => {
+                    toggleFav(v.n);
+                    upd();
+                    updFavCard();
+                  };
+                  return c;
+                }),
+              ),
+            );
+            if (!fw.length) return;
+            body.append(
+              el("div", { className: "mute", lang: "de", textContent: fw.map((v) => v.de).join(", ") }),
+              el("div", {
+                className: "mute",
+                textContent:
+                  sec === "per"
+                    ? "Раунд: до " + FAV_ROUND + " вопросов, каждый глагол в двух случайных лицах."
+                    : "Раунд берёт до " + FAV_ROUND + " слов в случайном порядке.",
+              }),
+              el(
+                "div",
+                { className: "row", style: "margin-top:8px" },
+                ...Object.keys(MODES).map((m) =>
+                  btn("★ " + MODES[m], () => start(sec, favList(sec), m, null, "fav")),
+                ),
+              ),
+            );
+          }
+          more.append(det);
+          view.append(
+            crumb([[POS[0].name, "pos:verb"]], SECS[sec]),
+            grid,
+            el("div", { className: "sec" }, "Блок " + blockName(b), el("i", { textContent: hint })),
+            card,
+            el("div", { className: "sec", textContent: "Ещё" }),
+            more,
+          );
+          updFavCard = fillFav;
+          fillFav();
+          return;
+        }
+        if (round.i >= round.list.length) {
+          const good = round.results.filter((r) => r.ok).length,
+            miss = round.results.filter((r) => !r.ok),
+            rs = round.sec;
+          const label =
+            round.kind === "fav"
+              ? "Избранное, " + MODES[round.mode]
+              : round.block === null
+                ? "Повторение ошибок"
+                : "Блок " +
+                  blockName(round.block) +
+                  ", " +
+                  MODES[round.mode] +
+                  ": пройдено " +
+                  passes(rs, round.block, round.mode) +
+                  " из " +
+                  PASSES;
+          const card = el(
+            "div",
+            { className: "card" },
+            el("div", { className: "score", textContent: good + " из " + round.results.length }),
+            el("div", { className: "mute cap", textContent: SECS[rs] + " · " + label }),
+          );
+          if (!miss.length) card.append(el("div", { className: "cap good", textContent: "Без ошибок" }));
+          if (miss.length) {
+            const list = el("div", { className: "errs" });
+            miss.forEach((r) =>
+              list.append(
+                el(
+                  "div",
+                  { className: "err" },
+                  el("span", { textContent: r.v.q }),
+                  el(
+                    "span",
+                    {},
+                    r.text ? el("s", { textContent: r.text }) : el("s", { textContent: "—" }),
+                    el("b", { lang: "de", textContent: r.v.show }),
+                  ),
+                ),
+              ),
+            );
+            card.append(el("div", { className: "sec", textContent: "Ошибки" }), list);
+          }
+          const again = miss.map((r) => r.v),
+            mode = round.mode,
+            b = round.block,
+            kind = round.kind;
+          const row = el("div", { className: "acts col" });
+          if (b !== null) {
+            const order = [b, ...Array.from({ length: BLOCKS }, (_, i) => i).filter((i) => i !== b)];
+            const target = order.find((i) => nextMode(rs, i) && cdLeft(rs, i) <= 0);
+            if (target !== undefined) {
+              const m = nextMode(rs, target);
+              row.append(
+                btn(
+                  "Дальше: " +
+                    MODES[m] +
+                    ", прогон " +
+                    (passes(rs, target, m) + 1) +
+                    (target !== b ? ", блок " + blockName(target) : ""),
+                  () => {
+                    selected[rs] = target;
+                    start(rs, shuffle(blockItems(rs, target, m)), m, target);
+                  },
+                  "primary",
+                ),
+              );
+            } else if (nextMode(rs, b) && cdLeft(rs, b) > 0)
+              card.append(
+                el("div", {
+                  className: "mute",
+                  textContent: "Следующий прогон этого блока через " + fmtLeft(cdLeft(rs, b)) + ".",
+                }),
+              );
+          }
+          if (kind === "fav")
+            row.append(btn("Ещё раз", () => start(rs, favList(rs), mode, null, "fav"), "primary"));
+          if (again.length)
+            row.append(
+              btn("Повторить ошибки", () => start(rs, again, mode, null, kind === "fav" ? "fav" : "err")),
+            );
+          row.append(
+            btn(
+              "К блокам",
+              () => {
+                round = null;
+                render();
+              },
+              "link",
+            ),
+          );
+          card.append(row);
+          view.append(card);
+          return;
+        }
+        const v = round.list[round.i],
+          res = round.result;
+        if (round.mode === "cards") return renderCard(view, v);
+        if (round.mode === "choice" || round.mode === "spell") return renderChoice(view, v);
+        const input = el("input", {
+          id: "answer",
+          type: "text",
+          lang: "de",
+          autocomplete: "off",
+          spellcheck: false,
+          placeholder:
+            v.sec === "inf" ? "Infinitiv" : v.sec === "per" ? "Форма глагола" : "hat/ist + Partizip II",
+          value: res ? res.text : "",
+          readOnly: !!res,
+        });
+        input.setAttribute("autocapitalize", "off");
+        input.setAttribute("autocorrect", "off");
+        input.setAttribute(
+          "aria-label",
+          v.sec === "inf"
+            ? "Инфинитив по-немецки"
+            : v.sec === "per"
+              ? "Форма глагола по-немецки"
+              : "Perfekt по-немецки",
+        );
+        const form = el(
+          "form",
+          {
+            className: "card",
+            onsubmit: (e) => {
+              e.preventDefault();
+              res ? next() : answer(input.value);
+            },
+          },
+          ...header(v),
+          input,
+        );
+        if (!res) {
+          const keys = el("div", { className: "keys" });
+          ["ä", "ö", "ü", "ß"].forEach((c) =>
+            keys.append(
+              btn(c, () => {
+                input.setRangeText(c, input.selectionStart, input.selectionEnd, "end");
+                input.focus();
+              }),
+            ),
+          );
+          const note = el("div", { id: "note" });
+          if (round.hint) {
+            note.className = "fb mid";
+            note.textContent =
+              v.sec === "perf"
+                ? "Вспомогательный: " +
+                  v.aux +
+                  (v.mid ? ", с sich" : "") +
+                  ". Причастие начинается на «" +
+                  v.part.slice(0, 2) +
+                  "», букв: " +
+                  v.part.length
+                : "Начинается на «" + v.de.slice(0, 2) + "», букв: " + v.de.length;
+          }
+          form.append(
+            keys,
+            note,
+            el(
+              "div",
+              { className: "acts" },
+              el("button", { type: "submit", className: "primary", textContent: "Проверить" }),
+            ),
+            el(
+              "div",
+              { className: "acts sub" },
+              btn(
+                "Подсказка",
+                () => {
+                  const t = input.value;
+                  round.hint = true;
+                  render();
+                  $("answer").value = t;
+                },
+                "link",
+              ),
+              btn("Не знаю", () => answer("", true), "link"),
+            ),
+          );
+        } else {
+          form.append(
+            el(
+              "div",
+              { className: "fb " + (res.ok ? "good" : "bad") },
+              el("span", {
+                textContent: res.ok
+                  ? res.exact
+                    ? "Верно"
+                    : "Верно, но обрати внимание на написание"
+                  : "Неверно. Правильно:",
+              }),
+              el("b", { textContent: v.show }),
+              v.ex ? el("span", { lang: "de", textContent: v.ex }) : null,
+            ),
+            el(
+              "div",
+              { className: "acts" },
+              el("button", { type: "submit", id: "next", className: "primary", textContent: "Дальше" }),
+            ),
+          );
+        }
+        form.append(exFoot());
+        view.append(form);
+        (res ? $("next") : input).focus();
+      }
+
+      function renderStats(view) {
+        if (LOCKED[statSec]) statSec = "inf";
+        view.append(el("div", { className: "h1", textContent: "Статистика" }));
+        const sec = statSec,
+          s = stats(sec),
+          all = Object.values(s),
+          items = ITEMS[sec];
+        const seg = el("div", { className: "segc" });
+        Object.keys(SECS).forEach((k) => {
+          const x = btn(SECS[k], () => {
+            statSec = k;
+            render();
+          });
+          x.setAttribute("aria-pressed", k === sec);
+          if (LOCKED[k]) {
+            x.disabled = true;
+            x.title = "В разработке";
+            x.insertAdjacentHTML &&
+              x.insertAdjacentHTML(
+                "afterbegin",
+                '<svg class="lk" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+              );
+          }
+          seg.append(x);
+        });
+        view.append(seg);
+        const seen = all.reduce((a, x) => a + x.seen, 0),
+          ok = all.reduce((a, x) => a + x.ok, 0);
+        const count = (k) => all.filter((x) => state(x) === k).length;
+        const num = (label, val) =>
+          el(
+            "div",
+            { className: "num" },
+            el("b", { textContent: val }),
+            el("span", { className: "mute", textContent: label }),
+          );
+        const N = items.length,
+          cg = count("good"),
+          cm = count("mid"),
+          cb = count("bad"),
+          cn = count("new");
+        const num3 = (label, val) =>
+          el(
+            "div",
+            { className: "num" },
+            el("b", {}, ...val),
+            el("span", { className: "mute", textContent: label }),
+          );
+        view.append(
+          el(
+            "div",
+            { className: "nums3" },
+            num3("выучено", [String(cg), el("small", { textContent: " / " + N })]),
+            num3("верных", [seen ? Math.round((ok / seen) * 100) + "%" : "—"]),
+            num3("ответов", [String(seen)]),
+          ),
+        );
+        const seg1 = (n, c) => el("i", { style: "width:" + (n / N) * 100 + "%;background:var(--" + c + ")" });
+        view.append(
+          el("div", { className: "pbar" }, seg1(cg, "good"), seg1(cm, "mid"), seg1(cb, "bad")),
+          el(
+            "div",
+            { className: "legend" },
+            el("span", { style: "--c:var(--good)", textContent: "выучено " + cg }),
+            el("span", { style: "--c:var(--mid)", textContent: "в процессе " + cm }),
+            el("span", { style: "--c:var(--bad)", textContent: "ошибки " + cb }),
+            el("span", { style: "--c:var(--line)", textContent: "новые " + cn }),
+          ),
+        );
+        const sp = Object.values(rounds)
+          .filter((r) => r && r.section === sec && Array.isArray(r.answers))
+          .flatMap((r) => r.answers)
+          .filter((a) => a.m === "spell");
+        if (sp.length) {
+          const good = sp.filter((a) => a.ok).length,
+            kinds = {};
+          sp.filter((a) => !a.ok && a.w).forEach((a) => (kinds[a.w] = (kinds[a.w] || 0) + 1));
+          const top = Object.entries(kinds)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 3)
+            .map(([k, n]) => k + " — " + n);
+          view.append(
+            el("div", { className: "sec", textContent: "Правописание" }),
+            el("p", {
+              className: "mute",
+              style: "margin:0",
+              textContent:
+                "Верно " +
+                good +
+                " из " +
+                sp.length +
+                " (" +
+                Math.round((good / sp.length) * 100) +
+                "%)." +
+                (top.length ? " Чаще всего ошибки: " + top.join("; ") + "." : ""),
+            }),
+          );
+        }
+        view.append(
+          el("div", { className: "sec", textContent: sec === "per" ? "Все формы" : "Все глаголы" }),
+        );
+        if (sec !== "per") {
+          const grid = el("div", { className: "grid" });
+          VERBS.forEach((v) => {
+            const x = s[v.n],
+              k = state(x);
+            grid.append(
+              el("div", {
+                className: "cell " + k,
+                title: v.ru + ": верно " + x.ok + " из " + x.seen,
+                textContent: (favSet().has(v.n) ? "★ " : "") + (k === "new" ? v.n + ". ?" : v.de),
+              }),
+            );
+          });
+          view.append(grid);
+        } else {
+          const g = el("div", { className: "pers" });
+          g.append(
+            el("div", { className: "mute", textContent: "глагол" }),
+            ...PERSONS.map((p) => el("div", { className: "mute", textContent: p[0] })),
+          );
+          VERBS.forEach((v) => {
+            g.append(el("div", { className: "cell", textContent: (favSet().has(v.n) ? "★ " : "") + v.de }));
+            for (let p = 0; p < 6; p++) {
+              const it = BYKEY.per[v.n * 10 + p],
+                x = s[it.key],
+                k = state(x);
+              g.append(
+                el("div", {
+                  className: "cell " + k,
+                  title: it.q + ": верно " + x.ok + " из " + x.seen,
+                  textContent: k === "new" ? "?" : it.de,
+                }),
+              );
+            }
+          });
+          view.append(el("div", { className: "scroll" }, g));
+        }
+        view.append(
+          el("p", {
+            className: "mute foot",
+            textContent:
+              "Зелёный: 3 верных подряд в режиме «Ввод» без подсказки. Жёлтый: в процессе. Красный: последний ответ неверный. Без цвета: ещё не было.",
+          }),
+          el("div", { className: "sec", textContent: "Ошибки" }),
+        );
+        const errs = items
+          .filter((v) => s[v.key].wrong.length)
+          .sort((a, b) => s[b.key].wrong.length - s[a.key].wrong.length);
+        if (!errs.length) {
+          view.append(el("p", { className: "mute", textContent: "Пока ошибок нет." }));
+          return;
+        }
+        const t = el(
+          "table",
+          {},
+          el(
+            "tr",
+            {},
+            el("th", { textContent: sec === "inf" ? "Глагол" : "Вопрос" }),
+            el("th", { textContent: "Ошибок" }),
+            el("th", { textContent: "Неверные ответы" }),
+          ),
+        );
+        errs.forEach((v) =>
+          t.append(
+            el(
+              "tr",
+              {},
+              el("td", { textContent: sec === "inf" ? v.de + " (" + v.ru + ")" : v.q + " → " + v.de }),
+              el("td", { textContent: s[v.key].wrong.length }),
+              el("td", { textContent: s[v.key].wrong.slice(-5).join(", ") }),
+            ),
+          ),
+        );
+        view.append(el("div", { className: "scroll" }, t));
+      }
+
+      let settingsOpen = false;
+      // ---- navigation: home (parts of speech) -> topics -> blocks
+      const POS = [
+        { id: "verb", name: "Глаголы", pic: "🏃", topics: ["inf", "per", "perf"], open: true },
+        { id: "noun", name: "Существительные", pic: "🏠" },
+        { id: "prep", name: "Предлоги", pic: "🧭" },
+        { id: "adj", name: "Прилагательные", pic: "🎨" },
+      ];
+      const TOPIC_PIC = { inf: "🔤", per: "👤", perf: "⏪" };
+      const TOPIC_SUB = { inf: "150 слов", per: "900 форм: 150 глаголов × 6 лиц", perf: "150 глаголов" };
+      const lockSvg =
+        '<svg class="lk" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+      function lockNote(text) {
+        const m = el(
+          "div",
+          { className: "m", style: "display:flex;align-items:center;gap:4px" },
+          el("span", { textContent: text }),
+        );
+        if (m.insertAdjacentHTML) m.insertAdjacentHTML("afterbegin", lockSvg);
+        return m;
+      }
+      const bar = (f) =>
+        el("div", { className: "pb" }, el("i", { style: "width:" + Math.round(f * 100) + "%" }));
+      function crumb(path, last) {
+        const d = el("div", { className: "crumb" });
+        path.forEach(([t, to]) =>
+          d.append(
+            btn(t, () => go(to), "link"),
+            el("span", { className: "sepc", textContent: "›" }),
+          ),
+        );
+        d.append(el("b", { textContent: last }));
+        return d;
+      }
+      function resumeInfo() {
+        let best = null,
+          bt = 0;
+        for (const r of Object.values(rounds)) {
+          if (!r || !Array.isArray(r.answers) || !r.answers.length || r.kind !== "block" || LOCKED[r.section])
+            continue;
+          const t = Math.max(...r.answers.map((a) => a.t || 0));
+          if (t > bt) {
+            bt = t;
+            best = r;
+          }
+        }
+        const sec = best ? best.section : "inf",
+          open = openRounds(sec).find((r) => r.kind === "block");
+        if (open)
+          return {
+            sec,
+            b: open.block,
+            run: open,
+            sub:
+              "Блок " +
+              blockName(open.block) +
+              " · " +
+              MODES[open.mode] +
+              ", " +
+              done(open) +
+              " из " +
+              open.size,
+            prog: fill(sec, open.block),
+            label: "Продолжить",
+          };
+        const b = best ? firstOpen(sec) : 0,
+          m = nextMode(sec, b);
+        return {
+          sec,
+          b,
+          m,
+          sub:
+            "Блок " +
+            blockName(b) +
+            " · " +
+            (m ? MODES[m] + ", прогон " + (passes(sec, b, m) + 1) + " из " + PASSES : "всё пройдено"),
+          prog: fill(sec, b),
+          label: best ? "Продолжить" : "Начать",
+        };
+      }
+      function goResume(ri) {
+        tab = ri.sec;
+        selected[ri.sec] = ri.b;
+        if (ri.run) return resume(ri.run.id);
+        if (ri.m && cdLeft(ri.sec, ri.b) <= 0)
+          return start(ri.sec, shuffle(blockItems(ri.sec, ri.b, ri.m)), ri.m, ri.b);
+        render();
+      }
+      function renderHome(view) {
+        view.append(el("div", { className: "h1", textContent: "Учить" }));
+        if (loaded) {
+          const ri = resumeInfo();
+          view.append(
+            el(
+              "div",
+              { className: "card cont" },
+              el("div", { className: "cap", textContent: ri.label === "Начать" ? "Начать" : "Продолжить" }),
+              el("div", { className: "t", textContent: POS[0].name + " · " + SECS[ri.sec] }),
+              el("div", { className: "s", textContent: ri.sub }),
+              bar(ri.prog),
+              btn(ri.label, () => goResume(ri), "primary"),
+            ),
+          );
+        } else view.append(el("div", { className: "card", textContent: "Загружаю прогресс…" }));
+        view.append(el("div", { className: "sec", textContent: "Части речи" }));
+        const tiles = el("div", { className: "tiles" });
+        POS.forEach((p) => {
+          if (!p.open) {
+            tiles.append(
+              el(
+                "div",
+                { className: "tile off" },
+                el("div", { className: "e", textContent: p.pic }),
+                el("div", { className: "n", textContent: p.name }),
+                lockNote("скоро"),
+              ),
+            );
+            return;
+          }
+          const st = loaded ? stats("inf") : {},
+            learned = Object.values(st).filter((x) => state(x) === "good").length;
+          const t = el(
+            "button",
+            { type: "button", className: "tile", onclick: () => go("pos:" + p.id) },
+            el("div", { className: "e", textContent: p.pic }),
+            el("div", { className: "n", textContent: p.name }),
+            el("div", { className: "m", textContent: VERBS.length + " слов · выучено " + learned }),
+            bar(learned / VERBS.length),
+          );
+          tiles.append(t);
+        });
+        view.append(tiles);
+      }
+      function renderTopics(view, id) {
+        const p = POS.find((x) => x.id === id) || POS[0];
+        view.append(crumb([["Учить", "home"]], p.name), el("div", { className: "h1", textContent: p.name }));
+        p.topics.forEach((k) => {
+          if (LOCKED[k]) {
+            view.append(
+              el(
+                "div",
+                { className: "row2 off" },
+                el("div", { className: "e", textContent: TOPIC_PIC[k] }),
+                el(
+                  "div",
+                  { className: "b" },
+                  el("div", { className: "n", textContent: SECS[k] }),
+                  lockNote("в разработке"),
+                ),
+              ),
+            );
+            return;
+          }
+          let f = 0;
+          if (loaded) for (let b = 0; b < BLOCKS; b++) f += fill(k, b);
+          f /= BLOCKS;
+          view.append(
+            el(
+              "button",
+              { type: "button", className: "row2", onclick: () => go(k) },
+              el("div", { className: "e", textContent: TOPIC_PIC[k] }),
+              el(
+                "div",
+                { className: "b" },
+                el("div", { className: "n", textContent: SECS[k] }),
+                el("div", {
+                  className: "m",
+                  textContent: TOPIC_SUB[k] + " · пройдено " + Math.round(f * 100) + "%",
+                }),
+                bar(f),
+              ),
+              el("span", { className: "chv", textContent: "›" }),
+            ),
+          );
+        });
+      }
+      function exportData() {
+        return JSON.stringify({ app: "wortzack", v: 1, rounds }, null, 0);
+      }
+      function importData(text) {
+        let o;
+        try {
+          o = JSON.parse(text);
+        } catch (e) {
+          return -1;
+        }
+        const src =
+          o && typeof o === "object" ? (o.rounds && typeof o.rounds === "object" ? o.rounds : o) : null;
+        if (!src) return -1;
+        let n = 0;
+        for (const [id, r] of Object.entries(src)) {
+          if (!r || typeof r !== "object" || !(Array.isArray(r.answers) || r.section === "fav")) continue;
+          rounds[id] = r;
+          dirty.add(id);
+          n++;
+        }
+        if (n) flush();
+        return n;
+      }
+      function dataCard() {
+        const ta = el("textarea", {
+          className: "dbox",
+          rows: 5,
+          placeholder: "Здесь появятся ваши данные или вставьте их для загрузки",
+          spellcheck: false,
+        });
+        const msg = el("div", { className: "m", textContent: "" });
+        const say = (t) => {
+          msg.textContent = t;
+        };
+        const ex = btn("Экспорт", () => {
+          ta.value = exportData();
+          ta.focus();
+          ta.select && ta.select();
+          let ok = false;
+          try {
+            navigator.clipboard
+              .writeText(ta.value)
+              .then(() => say("Скопировано. Сохраните текст в заметки или отправьте себе."))
+              .catch(() => say("Скопируйте текст из поля и сохраните его."));
+            ok = true;
+          } catch (e) {}
+          if (!ok) say("Скопируйте текст из поля и сохраните его.");
+        });
+        const im = btn("Загрузить из поля", () => {
+          const n = importData(ta.value.trim());
+          if (n < 0) return say("Не похоже на данные Wortzack: проверьте, что вставили весь текст.");
+          if (!n) return say("В тексте нет записей для загрузки.");
+          say("Загружено записей: " + n + ".");
+          if (typeof render === "function") setTimeout(render, 600);
+        });
+        return el(
+          "div",
+          { className: "card dcard" },
+          el("div", {
+            className: "m",
+            textContent: local
+              ? "Прогресс хранится в этом браузере. Чтобы перенести его на другое устройство или не потерять при очистке браузера, сделайте экспорт и загрузите текст там."
+              : "Прогресс хранится в облаке. Экспорт нужен для резервной копии или переноса.",
+          }),
+          el("div", { className: "acts" }, ex, im),
+          ta,
+          msg,
+        );
+      }
+      function renderSettings(view) {
+        view.append(
+          el("div", { className: "h1", textContent: "Настройки" }),
+          toggles(),
+          el("div", { className: "sec", textContent: "Данные" }),
+          dataCard(),
+        );
+      }
+
+      function setStatus(t) {
+        const e = $("status");
+        const msg = t === "Статистика сохраняется." ? "" : t;
+        e.textContent = msg;
+        e.hidden = !msg;
+        e.className = "fb mid";
+      }
+      function render() {
+        const view = $("view");
+        view.textContent = "";
+        cdList = [];
+        const learnPage = tab === "home" || String(tab).startsWith("pos:");
+        const inRound = !!round && tab !== "stats" && tab !== "set" && !learnPage;
+        $("tabs").hidden = inRound;
+        const cur = tab === "stats" ? "stats" : tab === "set" ? "set" : "learn";
+        for (const k of ["learn", "stats", "set"]) {
+          const b = $("tab-" + k);
+          b.setAttribute("aria-current", k === cur ? "page" : "false");
+          b.className = k === cur ? "on" : "";
+        }
+        if (tab === "stats") renderStats(view);
+        else if (tab === "set") renderSettings(view);
+        else if (tab === "home") renderHome(view);
+        else if (learnPage) renderTopics(view, tab.slice(4));
+        else renderQuiz(view);
+      }
+      function go(t) {
+        if (round && round.sec !== t) round = null;
+        tab = t;
+        render();
+        window.scrollTo && window.scrollTo(0, 0);
+      }
+      $("tab-learn").onclick = () => go("home");
+      $("tab-stats").onclick = () => go("stats");
+      $("tab-set").onclick = () => go("set");
+
+      function ready(msg) {
+        const first = !loaded;
+        loaded = true;
+        if (msg) setStatus(msg);
+        if (first || tab === "stats" || !round) render();
+      }
+      async function init() {
+        render();
+        const none = "Статистика здесь не сохраняется: после закрытия страницы ответы пропадут.";
+        try {
+          if (window.claude) {
+            db = await window.claude.use("db");
+            const user = await window.claude.use("user");
+            uid = user ? await user.id() : null;
+          }
+          if (!db || !uid) {
+            // outside Claude (or no database): keep the statistics in this browser
+            try {
+              localStorage.setItem(LSKEY + ".test", "1");
+              localStorage.removeItem(LSKEY + ".test");
+              let saved = {};
+              try {
+                saved = JSON.parse(localStorage.getItem(LSKEY) || "{}") || {};
+              } catch (e) {}
+              if (saved && typeof saved === "object") rounds = saved;
+              local = true;
+              return ready("Статистика сохраняется.");
+            } catch (e) {
+              return ready(none);
+            }
+          }
+          const timer = setTimeout(
+            () => ready("Не получается загрузить статистику. Она может быть неполной."),
+            10000,
+          );
+          db.collection("data/users/" + uid).onSnapshot(
+            (snap) => {
+              snap.docs.forEach((d) => {
+                if (!rounds[d.id] || !round || d.id !== round.id)
+                  if (!dirty.has(d.id)) rounds[d.id] = JSON.parse(JSON.stringify(d.data()));
+              });
+              if (!snap.metadata.fromCache) {
+                clearTimeout(timer);
+                ready("Статистика сохраняется.");
+              }
+            },
+            () => {
+              clearTimeout(timer);
+              ready("Не удалось загрузить статистику.");
+            },
+          );
+        } catch (e) {
+          ready(none);
+        }
+      }
+      init();
+    </script>
+  </body>
 </html>
