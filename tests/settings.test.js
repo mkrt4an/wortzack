@@ -49,7 +49,10 @@ test("switches are read back from storage", async () => {
     storage.setItem(k, v),
   );
   const { scope: s } = await loadApp({ storage });
-  assert.deepEqual([s.pics, s.showEn, s.showNum, s.showExBtn, s.auto, s.cool], [false, true, true, true, false, 0]);
+  assert.deepEqual(
+    [s.pics, s.showEn, s.showNum, s.showExBtn, s.auto, s.cool],
+    [false, true, true, true, false, 0],
+  );
 });
 
 test("English line only when switched on", async () => {
@@ -100,7 +103,10 @@ test("example sentence button in every section and mode", async () => {
       assert.equal(box().length, 0, `${where}: hidden at first`);
       app.button("Пример").click();
       assert.equal(box().length, 1, `${where}: shown`);
-      assert.ok(box()[0].kids.every((k) => k.textContent), `${where}: German and Russian text`);
+      assert.ok(
+        box()[0].kids.every((k) => k.textContent),
+        `${where}: German and Russian text`,
+      );
       if (mode === "type") assert.equal(s.round.exSeen, true, `${where}: counts as a hint`);
       app.button("Пример").click();
       assert.equal(box().length, 0, `${where}: hidden again`);

@@ -21,13 +21,19 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
 
   app.button("Инфинитив").click();
   assert.equal(s.tab, "inf");
-  assert.ok(app.buttons().some((b) => b.textContent === "Глаголы"), "breadcrumb back");
+  assert.ok(
+    app.buttons().some((b) => b.textContent === "Глаголы"),
+    "breadcrumb back",
+  );
 
   app.button("Прогон 1").click();
   assert.ok(s.round);
   assert.equal(app.ids.tabs.hidden, true);
   playRound(app, { limit: 3 });
-  app.buttons().find((b) => b.title === "К блокам").click();
+  app
+    .buttons()
+    .find((b) => b.title === "К блокам")
+    .click();
   assert.equal(s.round, null);
   assert.equal(s.tab, "inf");
 
@@ -67,5 +73,8 @@ test("statistics for every section", async () => {
   s.statSec = "inf";
   s.render();
   assert.ok(app.text().includes("50%"), "share of right answers");
-  assert.ok(app.nodes().some((e) => e.tag === "table"), "table of mistakes");
+  assert.ok(
+    app.nodes().some((e) => e.tag === "table"),
+    "table of mistakes",
+  );
 });

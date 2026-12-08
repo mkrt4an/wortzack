@@ -23,7 +23,8 @@ test("every verb has conjugation, picture and examples", async () => {
     assert.ok(s.EXS[v.de], `examples for ${v.de}`);
   }
   for (const sec of SECTIONS)
-    for (const item of s.ITEMS[sec]) assert.ok(item.sde && item.sru, `example sentence for ${sec}: ${item.q}`);
+    for (const item of s.ITEMS[sec])
+      assert.ok(item.sde && item.sru, `example sentence for ${sec}: ${item.q}`);
 });
 
 test("options: 4 distinct, one correct, no accepted alternative among wrong ones", async () => {
@@ -34,7 +35,8 @@ test("options: 4 distinct, one correct, no accepted alternative among wrong ones
         const de = s.options(item).map((o) => o.de);
         assert.equal(new Set(de).size, 4, `${sec} ${item.q}: ${de}`);
         assert.ok(de.includes(item.de), `${sec} ${item.q}: right answer missing in ${de}`);
-        for (const also of item.also || []) assert.ok(!de.includes(also), `${item.q}: accepted form ${also} offered as wrong`);
+        for (const also of item.also || [])
+          assert.ok(!de.includes(also), `${item.q}: accepted form ${also} offered as wrong`);
       }
 });
 
@@ -52,7 +54,10 @@ test("reflexive and separable Perfekt forms", async () => {
   const { scope: s } = await loadApp();
   const freuen = s.ITEMS.perf.find((x) => x.q === "Perfekt: sich freuen");
   assert.equal(freuen.de, "hat sich gefreut");
-  assert.ok(s.options(freuen).every((o) => o.de.includes("sich")), "reflexive options keep sich");
+  assert.ok(
+    s.options(freuen).every((o) => o.de.includes("sich")),
+    "reflexive options keep sich",
+  );
   const teil = s.ITEMS.perf.find((x) => x.q === "Perfekt: teilnehmen");
   assert.equal(teil.de, "hat teilgenommen");
   assert.ok(s.ITEMS.perf.filter((x) => x.mid).length >= 8, "reflexive verbs present");
