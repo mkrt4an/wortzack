@@ -1,0 +1,205 @@
+"use strict";
+// Playing rounds: modes, passes, answers checking, resuming an unfinished round.
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const { loadApp, playRound } = require("./helpers/app");
+
+const CORE = ["cards", "choice", "type"];
+
+test("a full pass in each mode counts once (infinitive and persons)", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  for (const sec of ["inf", "per"]) {
+    s.go(sec);
+    for (const mode of CORE) {
+      s.start(sec, s.shuffle(s.blockItems(sec, 0, mode)), mode, 0);
+      const size = s.round.list.length;
+      assert.equal(size, sec === "per" ? 20 : 10);
+      playRound(app, { typed: (item) => (sec === "per" ? "ich " : "") + item.de });
+      assert.equal(s.round.results.length, size);
+      assert.equal(s.passes(sec, 0, mode), 1, `${sec} ${mode}`);
+      s.round = null;
+    }
+  }
+});
+
+test("persons: first pass asks ich and du", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  s.go("per");
+  s.start("per", s.blockItems("per", 0, "type"), "type", 0);
+  playRound(app);
+  const persons = new Set(s.rounds[s.round.id].answers.map((a) => a.p));
+  assert.deepEqual([...persons].sort(), [0, 1]);
+});
+
+test("record of an older version without list still counts as a pass", async () => {
+  const { scope: s } = await loadApp();
+  s.rounds.r_old = {
+    section: "inf",
+    mode: "choice",
+    block: 0,
+    at: 1,
+    answers: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => ({ n, ok: true, m: "choice", t: 1 })),
+  };
+  assert.equal(s.passes("inf", 0, "choice"), 1);
+  s.rounds.r_old.answers.length = 5;
+  assert.equal(s.passes("inf", 0, "choice"), 0, "half a pass is not a pass");
+});
+
+test("typed answers in every block and section are accepted", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  s.cool = 0;
+  for (const sec of ["inf", "per", "perf"])
+    for (let b = 0; b < s.BLOCKS; b++) {
+      s.go(sec);
+      s.start(sec, s.blockItems(sec, b, "type"), "type", b);
+      assert.equal(app.ids.tabs.hidden, true, "bottom tabs hidden during a round");
+      playRound(app, {
+        typed: (item) => (sec === "inf" ? item.de : sec === "per" ? item.show : "er " + item.de),
+      });
+      const wrong = s.round.results.filter((r) => !r.ok).map((r) => r.v.q + " = " + r.v.de);
+      assert.deepEqual(wrong, [], `${sec} block ${b}`);
+      s.render();
+      assert.equal(app.ids.tabs.hidden, true, "tabs hidden on result screen");
+      s.round = null;
+      s.render();
+      assert.equal(app.ids.tabs.hidden, false, "tabs back after leaving");
+    }
+});
+
+test("Perfekt: auxiliary is checked, southern sein is accepted", async () => {
+  const { scope: s } = await loadApp();
+  const perf = (d) => s.ITEMS.perf.find((x) => x.q === "Perfekt: " + d);
+  s.go("perf");
+  s.start("perf", [perf("stehen"), perf("gehen"), perf("gehen")], "type", 0);
+  s.answer("ist gestanden");
+  assert.equal(s.round.result.ok, true, "stehen with ist");
+  s.next();
+  s.answer("hat gegangen");
+  assert.equal(s.round.result.ok, false, "gehen with hat");
+  s.next();
+  s.answer("Ist Gegangen");
+  assert.equal(s.round.result.ok, true, "case does not matter");
+});
+
+test("umlaut may be typed as ae/oe/ue, but then it is marked as inexact", async () => {
+  const { scope: s } = await loadApp();
+  s.go("inf");
+  const hoeren = s.ITEMS.inf.find((x) => x.de === "hören");
+  s.start("inf", [hoeren, hoeren], "type", 0);
+  s.answer("hoeren");
+  assert.deepEqual([s.round.result.ok, s.round.result.exact], [true, false]);
+  s.next();
+  s.answer("hören");
+  assert.deepEqual([s.round.result.ok, s.round.result.exact], [true, true]);
+});
+
+test("ß may be typed as ss", async () => {
+  const { scope: s } = await loadApp();
+  s.go("inf");
+  const heissen = s.ITEMS.inf.find((x) => x.de === "heißen");
+  s.start("inf", [heissen], "type", 0);
+  s.answer("heissen");
+  assert.deepEqual([s.round.result.ok, s.round.result.exact], [true, false]);
+});
+
+test("a word is learned after 3 typed answers in a row without a hint", async () => {
+  const { scope: s } = await loadApp();
+  const word = s.ITEMS.inf[0];
+  const status = () => s.state(s.stats("inf")[word.key]);
+  assert.equal(status(), "new");
+  s.go("inf");
+  s.start("inf", [word, word, word, word, word], "type", 0);
+  s.answer("falsch");
+  s.next();
+  assert.equal(status(), "bad");
+  for (let i = 1; i <= 3; i++) {
+    s.answer(word.de);
+    s.next();
+    assert.equal(status(), i < 3 ? "mid" : "good", `after ${i} right answers`);
+  }
+  s.round.hint = true;
+  s.answer(word.de);
+  assert.equal(status(), "mid", "an answer with a hint resets the streak");
+});
+
+test("a close synonym is not graded, the user may try again", async () => {
+  const { scope: s } = await loadApp();
+  s.go("inf");
+  const open = s.ITEMS.inf.find((x) => x.de === "aufmachen");
+  s.start("inf", [open], "type", 0);
+  s.answer("öffnen");
+  assert.equal(s.round.result, null);
+  assert.equal(s.$("note").className, "fb mid");
+});
+
+for (const [sec, mode] of [
+  ["inf", "type"],
+  ["per", "choice"],
+  ["perf", "cards"],
+]) {
+  test(`unfinished ${sec}/${mode} round is shown and can be resumed`, async () => {
+    const app = await loadApp();
+    const s = app.scope;
+    s.go(sec);
+    s.start(sec, s.shuffle(s.blockItems(sec, 0, mode)), mode, 0);
+    const id = s.round.id;
+    const keys = s.round.list.map((v) => v.key);
+    playRound(app, { limit: 4 });
+    s.round = null;
+    s.render();
+    assert.ok(app.text().includes(`Не закончен: 4 из ${keys.length}`));
+    assert.match(JSON.stringify(app.nodes().map((e) => e.attrs.style)), /--fill:[1-9]\d*%/, "block shows progress");
+    assert.equal(JSON.parse(JSON.stringify(s.rounds[id])).list.length, keys.length, "question list saved");
+
+    app.button("Продолжить").click();
+    assert.equal(s.round.id, id);
+    assert.equal(s.round.i, 4);
+    assert.equal(s.round.results.length, 4);
+    assert.deepEqual(
+      s.round.list.map((v) => v.key),
+      keys,
+      "same order",
+    );
+
+    playRound(app);
+    assert.equal(s.rounds[id].answers.length, keys.length, "no duplicate answers");
+    assert.equal(s.passes(sec, 0, mode), 1);
+    s.round = null;
+    s.render();
+    assert.ok(!app.text().includes("Не закончен"));
+  });
+}
+
+test("starting a block again abandons its unfinished round", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  s.go("inf");
+  s.start("inf", s.blockItems("inf", 0, "choice"), "choice", 0);
+  app.firstOption().click();
+  const old = s.round.id;
+  s.round = null;
+  s.render();
+  app.button("Заново").click();
+  assert.equal(s.rounds[old].abandoned, true);
+  s.round = null;
+  s.render();
+  assert.ok(!app.text().includes("Не закончен"));
+});
+
+test("mistakes from all blocks can be repeated", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  s.go("inf");
+  s.start("inf", s.blockItems("inf", 0, "type"), "type", 0);
+  playRound(app, { typed: () => "falsch" });
+  s.round = null;
+  s.render();
+  assert.equal(s.badItems("inf").length, 10);
+  assert.ok(app.text().includes("10 слов"));
+  app.button("Повторить").click();
+  assert.equal(s.round.kind, "err");
+  assert.equal(s.round.list.length, 10);
+});

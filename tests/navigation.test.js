@@ -1,0 +1,71 @@
+"use strict";
+// Home → part of speech → topic → blocks, with the sections still locked as in production.
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const { loadApp, playRound } = require("./helpers/app");
+
+test("from home to a round and back, with the shipped LOCKED flags", async () => {
+  const app = await loadApp({ unlock: false });
+  const s = app.scope;
+  const has = (t) => app.text().includes(t);
+
+  assert.equal(s.tab, "home");
+  for (const t of ["Учить", "Части речи", "Глаголы", "Существительные", "скоро"]) assert.ok(has(t), t);
+  assert.ok(app.button("Начать"), "start button without history");
+  assert.equal(app.ids.tabs.hidden, false);
+
+  app.button("Глаголы").click();
+  assert.equal(s.tab, "pos:verb");
+  assert.ok(has("Инфинитив") && has("Лица") && has("в разработке"));
+  assert.equal(app.button("Лица"), undefined, "locked topic is not a button");
+
+  app.button("Инфинитив").click();
+  assert.equal(s.tab, "inf");
+  assert.ok(app.buttons().some((b) => b.textContent === "Глаголы"), "breadcrumb back");
+
+  app.button("Прогон 1").click();
+  assert.ok(s.round);
+  assert.equal(app.ids.tabs.hidden, true);
+  playRound(app, { limit: 3 });
+  app.buttons().find((b) => b.title === "К блокам").click();
+  assert.equal(s.round, null);
+  assert.equal(s.tab, "inf");
+
+  s.go("home");
+  assert.ok(has("Карточки, 3 из 10"));
+  app.button("Продолжить").click();
+  assert.equal(s.round.mode, "cards");
+  assert.equal(s.round.i, 3);
+
+  s.go("stats");
+  assert.ok(has("Статистика"));
+  s.go("set");
+  assert.ok(has("Настройки") && has("Тренировка"));
+});
+
+test("locked sections cannot be opened from statistics", async () => {
+  const app = await loadApp({ unlock: false });
+  const s = app.scope;
+  s.statSec = "per";
+  s.go("stats");
+  assert.equal(s.statSec, "inf");
+  assert.equal(app.buttons().find((b) => b.textContent === "Лица").disabled, true);
+});
+
+test("statistics for every section", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  s.go("inf");
+  s.start("inf", s.blockItems("inf", 0, "type"), "type", 0);
+  playRound(app, { typed: (v) => (v.n % 2 ? v.de : "falsch") });
+  s.round = null;
+  for (const sec of ["inf", "per", "perf"]) {
+    s.statSec = sec;
+    s.go("stats");
+    assert.ok(app.text().includes("Статистика"), sec);
+  }
+  s.statSec = "inf";
+  s.render();
+  assert.ok(app.text().includes("50%"), "share of right answers");
+  assert.ok(app.nodes().some((e) => e.tag === "table"), "table of mistakes");
+});
