@@ -74,7 +74,7 @@ test("statistics for every section", async () => {
   s.render();
   assert.ok(app.text().includes("50%"), "share of right answers");
   assert.ok(
-    app.nodes().some((e) => e.tag === "table"),
-    "table of mistakes",
+    app.nodes().some((e) => e.className === "errs"),
+    "list of mistakes",
   );
 });

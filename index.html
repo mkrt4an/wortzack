@@ -101,10 +101,6 @@
         margin: 0 auto;
         padding: var(--s-3) var(--s-3) 96px;
       }
-      h1 {
-        font: 700 var(--fs-2xl)/1.2 var(--font);
-        margin: 0 0 var(--s-3);
-      }
       h2 {
         font: 700 var(--fs-lg) var(--font);
         margin: var(--s-6) 0 var(--s-2);
@@ -138,60 +134,12 @@
         gap: var(--s-2);
         align-items: center;
       }
-      .tabs[hidden] {
-        display: none;
-      }
-      .tabs {
-        display: flex;
-        gap: 0;
-        margin-bottom: var(--s-3);
-        border-bottom: 1px solid var(--line);
-      }
-      .tabs button {
-        flex: 1;
-        background: none;
-        border: 0;
-        border-bottom: 2px solid transparent;
-        border-radius: 0;
-        margin-bottom: -1px;
-        padding: var(--s-3) var(--s-1);
-        color: var(--mute);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: var(--s-1);
-      }
-      .tabs button.ico {
-        flex: 0 0 44px;
-        padding: var(--s-3) 0;
-      }
-      .tabs svg {
-        width: 20px;
-        height: 20px;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.8;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-      .tabs svg.lk {
-        width: 14px;
-        height: 14px;
-      }
       .sr {
         position: absolute;
         width: 1px;
         height: 1px;
         overflow: hidden;
         clip: rect(0 0 0 0);
-      }
-      .small {
-        font-size: var(--fs-xs);
-        margin: var(--s-3) 2px 0;
-      }
-      .sett {
-        margin-bottom: var(--s-3);
-        padding: var(--s-2) var(--s-4);
       }
       .lockcard {
         text-align: center;
@@ -204,22 +152,9 @@
       .lockcard h2 {
         margin: 0 0 var(--s-2);
       }
-      .tabs button {
-        white-space: nowrap;
-      }
-      .tabs button[aria-selected="true"] {
-        color: var(--ink);
-        border-bottom-color: var(--accent);
-        font-weight: 600;
-      }
-      .tabs button[aria-expanded="true"] {
-        color: var(--ink);
-        border-bottom-color: var(--accent);
-      }
       .card {
         background: var(--card);
         border: 1px solid var(--line);
-        border-top: 4px solid var(--accent);
         border-radius: var(--r-md);
         padding: var(--s-4);
       }
@@ -282,15 +217,8 @@
         margin: var(--s-1) 0 var(--s-3);
       }
       .blocks button.cooling {
-        opacity: 0.45;
-        border-style: dashed;
-      }
-      .blocks button.cooling small {
-        font-weight: 600;
-      }
-      .cools {
-        gap: var(--s-2);
-        margin-top: var(--s-2);
+        color: var(--mute);
+        background: var(--card);
       }
       .exfoot {
         margin: var(--s-4) calc(-1 * var(--s-1)) 0;
@@ -417,24 +345,6 @@
         font: 700 var(--fs-xl) var(--font);
         display: block;
       }
-      .bar {
-        height: 4px;
-        background: var(--line);
-        border-radius: var(--r-pill);
-        margin: 0;
-        overflow: hidden;
-        flex: 1;
-      }
-      .bar i {
-        display: block;
-        height: 100%;
-        background: var(--accent);
-      }
-      .nums {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-        gap: var(--s-2);
-      }
       .num {
         background: var(--card);
         border: 1px solid var(--line);
@@ -473,18 +383,6 @@
       .scroll {
         overflow-x: auto;
       }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: var(--fs-sm);
-      }
-      td,
-      th {
-        text-align: left;
-        padding: var(--s-2) var(--s-2);
-        border-bottom: 1px solid var(--line);
-        vertical-align: top;
-      }
       #status[hidden] {
         display: none;
       }
@@ -515,9 +413,6 @@
         background: var(--bad-bg);
         color: var(--bad);
         border-color: var(--bad);
-      }
-      .modes {
-        margin: 0 0 var(--s-3);
       }
       .blocks {
         display: grid;
@@ -560,8 +455,10 @@
         background: var(--good-bg);
         border-color: var(--good);
       }
-      .blocks button[aria-pressed="true"] {
+      .blocks button[aria-pressed="true"],
+      button.chip[aria-pressed="true"] {
         border-color: var(--accent);
+        color: var(--accent);
         box-shadow: inset 0 0 0 1px var(--accent);
       }
       .stage {
@@ -656,7 +553,8 @@
         margin: 2px 2px var(--s-3);
       }
       .cont {
-        padding: var(--s-4) var(--s-4);
+        padding: var(--s-4);
+        border-top: 4px solid var(--accent);
       }
       .cont .cap {
         font-size: var(--fs-xs);
@@ -675,6 +573,7 @@
         margin: 2px 0 var(--s-3);
       }
       .pb {
+        display: flex;
         height: 6px;
         background: var(--line);
         border-radius: var(--r-pill);
@@ -684,6 +583,15 @@
         display: block;
         height: 100%;
         background: var(--good);
+      }
+      .pb.acc i {
+        background: var(--accent);
+      }
+      .top .pb {
+        flex: 1;
+      }
+      .pb.split {
+        margin: var(--s-4) 0 var(--s-2);
       }
       .cont button.primary {
         width: 100%;
@@ -708,10 +616,6 @@
         text-align: left;
         color: var(--ink);
       }
-      .tile .e {
-        font-size: 1.7rem;
-        line-height: 1;
-      }
       .tile .n {
         font: 600 var(--fs-md) var(--font);
       }
@@ -723,7 +627,6 @@
       .row2.off {
         opacity: 0.6;
         background: transparent;
-        border-style: dashed;
         cursor: default;
       }
       .row2 {
@@ -738,17 +641,6 @@
         width: 100%;
         text-align: left;
         color: var(--ink);
-      }
-      .row2 .e {
-        font-size: 1.5rem;
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        background: var(--bg);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex: none;
       }
       .row2 .b {
         flex: 1;
@@ -785,6 +677,9 @@
       .errs {
         margin: 0 0 var(--s-4);
       }
+      .card.lst > .errs {
+        margin: 0;
+      }
       .err {
         display: flex;
         justify-content: space-between;
@@ -799,6 +694,10 @@
       .err span:first-child {
         color: var(--mute);
         font-size: var(--fs-sm);
+      }
+      .err small {
+        display: block;
+        font-size: var(--fs-xs);
       }
       .err span + span {
         text-align: right;
@@ -844,7 +743,6 @@
         font-weight: 400;
       }
       .card.lst {
-        border-top: 1px solid var(--line);
         padding: 2px var(--s-4);
       }
       .lst .stage {
@@ -861,9 +759,6 @@
       }
       .stage > .row button.link {
         height: var(--h-btn-sm);
-      }
-      .seg {
-        margin: 0 0 var(--s-3);
       }
       .segc {
         display: flex;
@@ -916,18 +811,6 @@
       .nums3 .num span {
         font-size: var(--fs-xs);
       }
-      .pbar {
-        display: flex;
-        height: 8px;
-        border-radius: var(--r-xs);
-        overflow: hidden;
-        background: var(--line);
-        margin: var(--s-4) 0 var(--s-2);
-      }
-      .pbar i {
-        display: block;
-        height: 100%;
-      }
       .legend {
         display: flex;
         flex-wrap: wrap;
@@ -948,7 +831,8 @@
         font-size: var(--fs-xs);
         margin: var(--s-3) 2px 0;
       }
-      .pic {
+      .pic,
+      .ico {
         flex: none;
         min-width: 3.4rem;
         width: max-content;
@@ -967,11 +851,15 @@
         overflow: hidden;
         white-space: nowrap;
       }
+      .ico {
+        min-width: 44px;
+        height: 44px;
+        padding: 0;
+        font-size: 1.5rem;
+        align-self: flex-start;
+      }
       .pic.two {
         font-size: 1.4rem;
-      }
-      .toggles {
-        display: block;
       }
       .setts {
         margin-bottom: var(--s-4);
@@ -1038,14 +926,6 @@
       .auto input[type="checkbox"]:checked::after {
         left: 21px;
       }
-      .cools {
-        padding: 0 0 var(--s-3);
-      }
-      .seg button[aria-pressed="true"] {
-        background: var(--ink);
-        border-color: var(--ink);
-        color: var(--bg);
-      }
       .pers {
         display: grid;
         grid-template-columns: minmax(90px, 1.2fr) repeat(6, 1fr);
@@ -1056,12 +936,6 @@
       }
       .pers .cell {
         padding: var(--s-1) var(--s-1);
-      }
-      .wordrow {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: var(--s-2);
       }
       button.star {
         font-size: 1.5rem;
@@ -1080,13 +954,6 @@
       button.chip {
         padding: var(--s-1) var(--s-3);
         font: 500 var(--fs-md) var(--font);
-      }
-      button.chip[aria-pressed="true"] {
-        border-color: var(--accent);
-        color: var(--accent);
-      }
-      .favs {
-        margin-top: var(--s-4);
       }
       .dcard {
         margin-top: var(--s-2);
@@ -4474,16 +4341,12 @@
           ),
         );
         if (coolOn) {
-          const row = el("div", { className: "row cools" });
+          const row = el("div", { className: "segc cools" });
           COOLS.forEach(([m, t]) => {
-            const x = btn(
-              t,
-              () => {
-                coolMin = m;
-                save();
-              },
-              "chip",
-            );
+            const x = btn(t, () => {
+              coolMin = m;
+              save();
+            });
             x.setAttribute("aria-pressed", coolMin === m);
             row.append(x);
           });
@@ -4706,17 +4569,7 @@
         }
         return h + " ч " + m + " мин";
       }
-      const fmtShort = (ms) => {
-        const t = Math.ceil(ms / 1000);
-        if (t < 3600) return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
-        let h = Math.floor(t / 3600),
-          m = Math.floor((t % 3600) / 60) + (t % 60 ? 1 : 0);
-        if (m === 60) {
-          h++;
-          m = 0;
-        }
-        return h + "ч " + m + "м";
-      };
+      const fmtShort = (ms) => fmtLeft(ms).replace(" ч ", "ч ").replace(" мин", "м");
       // live countdown on elements that show a rest; restore() runs when it ends
       let cdList = [];
       const cdTimer = setInterval(
@@ -5023,7 +4876,7 @@
           ),
           el(
             "div",
-            { className: "bar" },
+            { className: "pb acc" },
             el("i", {
               style: "width:" + ((round.i + (round.result ? 1 : 0)) / round.list.length) * 100 + "%",
             }),
@@ -5287,11 +5140,7 @@
         if (res)
           card.append(
             res.why && !res.ok
-              ? el("div", {
-                  className: "mute",
-                  style: "margin-top:6px",
-                  textContent: "Ошибка: " + res.why + ".",
-                })
+              ? el("div", { className: "fb bad", textContent: "Ошибка: " + res.why + "." })
               : el("span"),
             el("div", { className: "acts" }, nextBtn()),
           );
@@ -5781,11 +5630,7 @@
           if (LOCKED[k]) {
             x.disabled = true;
             x.title = "В разработке";
-            x.insertAdjacentHTML &&
-              x.insertAdjacentHTML(
-                "afterbegin",
-                '<svg class="lk" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
-              );
+            x.insertAdjacentHTML && x.insertAdjacentHTML("afterbegin", lockSvg);
           }
           seg.append(x);
         });
@@ -5823,7 +5668,7 @@
         );
         const seg1 = (n, c) => el("i", { style: "width:" + (n / N) * 100 + "%;background:var(--" + c + ")" });
         view.append(
-          el("div", { className: "pbar" }, seg1(cg, "good"), seg1(cm, "mid"), seg1(cb, "bad")),
+          el("div", { className: "pb split" }, seg1(cg, "good"), seg1(cm, "mid"), seg1(cb, "bad")),
           el(
             "div",
             { className: "legend" },
@@ -5917,29 +5762,26 @@
           view.append(el("p", { className: "mute", textContent: "Пока ошибок нет." }));
           return;
         }
-        const t = el(
-          "table",
-          {},
-          el(
-            "tr",
-            {},
-            el("th", { textContent: sec === "inf" ? "Глагол" : "Вопрос" }),
-            el("th", { textContent: "Ошибок" }),
-            el("th", { textContent: "Неверные ответы" }),
-          ),
-        );
-        errs.forEach((v) =>
-          t.append(
+        // same list as the mistakes on the round result: prompt on the left, wrong → right on the right
+        const list = el("div", { className: "errs" });
+        errs.forEach((v) => {
+          const w = s[v.key].wrong,
+            typed = [...new Set(w.filter((x) => x !== "—"))].slice(-3);
+          list.append(
             el(
-              "tr",
-              {},
-              el("td", { textContent: sec === "inf" ? v.de + " (" + v.ru + ")" : v.q + " → " + v.de }),
-              el("td", { textContent: s[v.key].wrong.length }),
-              el("td", { textContent: s[v.key].wrong.slice(-5).join(", ") }),
+              "div",
+              { className: "err" },
+              el("span", {}, v.q, el("small", { textContent: "ошибок: " + w.length })),
+              el(
+                "span",
+                {},
+                el("s", { lang: "de", textContent: typed.length ? typed.join(", ") : "—" }),
+                el("b", { lang: "de", textContent: v.show }),
+              ),
             ),
-          ),
-        );
-        view.append(el("div", { className: "scroll" }, t));
+          );
+        });
+        view.append(el("div", { className: "card lst" }, list));
       }
 
       let settingsOpen = false;
@@ -6054,7 +5896,7 @@
               el(
                 "div",
                 { className: "tile off" },
-                el("div", { className: "e", textContent: p.pic }),
+                el("div", { className: "ico", textContent: p.pic }),
                 el("div", { className: "n", textContent: p.name }),
                 lockNote("скоро"),
               ),
@@ -6066,7 +5908,7 @@
           const t = el(
             "button",
             { type: "button", className: "tile", onclick: () => go("pos:" + p.id) },
-            el("div", { className: "e", textContent: p.pic }),
+            el("div", { className: "ico", textContent: p.pic }),
             el("div", { className: "n", textContent: p.name }),
             el("div", { className: "m", textContent: VERBS.length + " слов · выучено " + learned }),
             bar(learned / VERBS.length),
@@ -6084,7 +5926,7 @@
               el(
                 "div",
                 { className: "row2 off" },
-                el("div", { className: "e", textContent: TOPIC_PIC[k] }),
+                el("div", { className: "ico", textContent: TOPIC_PIC[k] }),
                 el(
                   "div",
                   { className: "b" },
@@ -6102,7 +5944,7 @@
             el(
               "button",
               { type: "button", className: "row2", onclick: () => go(k) },
-              el("div", { className: "e", textContent: TOPIC_PIC[k] }),
+              el("div", { className: "ico", textContent: TOPIC_PIC[k] }),
               el(
                 "div",
                 { className: "b" },
