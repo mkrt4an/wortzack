@@ -107,7 +107,11 @@ function walk(node, out = []) {
  * @param {boolean} [opts.unlock=true]  open the sections hidden behind LOCKED
  * @param {object|null} [opts.storage]  localStorage stand-in; null = no storage at all
  */
-async function loadApp({ unlock = true, storage = new MemoryStorage() } = {}) {
+async function loadApp({
+  unlock = true,
+  storage = new MemoryStorage(),
+  serve = (file, data, cache) => data,
+} = {}) {
   const html = readHtml();
   const ids = {};
   const view = new FakeElement("div");
@@ -120,10 +124,15 @@ async function loadApp({ unlock = true, storage = new MemoryStorage() } = {}) {
     querySelectorAll: () => [],
   };
   // the page fetches data/*.json; here they are read from disk
-  globalThis.fetch = async (url) => {
+  // `serve` can change what a fetch returns, as an old cached copy would
+  globalThis.fetch = async (url, opts = {}) => {
     const file = path.join(ROOT, String(url));
     if (!fs.existsSync(file)) return { ok: false, status: 404 };
-    return { ok: true, status: 200, json: async () => JSON.parse(fs.readFileSync(file, "utf8")) };
+    return {
+      ok: true,
+      status: 200,
+      json: async () => serve(String(url), JSON.parse(fs.readFileSync(file, "utf8")), opts.cache),
+    };
   };
   if (storage) globalThis.localStorage = storage;
   else delete globalThis.localStorage;

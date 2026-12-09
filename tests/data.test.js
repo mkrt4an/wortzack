@@ -162,12 +162,27 @@ test("every word has a level and every item carries it", async () => {
   for (const sec of SECTIONS) for (const v of s.ITEMS[sec]) assert.ok(v.level, sec + ": " + v.de);
 });
 
-test("word lists without levels (an old cached file) stay in A1 blocks", async () => {
-  const { scope: s } = await loadApp();
-  for (const v of s.ITEMS.prep) delete v.level;
-  for (const k of Object.keys(s.blockCache)) delete s.blockCache[k];
+const stripLevels = (l) => l.map(({ level, ...d }) => d);
+
+test("a word list without levels is an old copy: it is fetched again past the cache", async () => {
+  const asked = [];
+  const { scope: s } = await loadApp({
+    serve: (file, data, cache) => {
+      asked.push(file + " " + cache);
+      return file.endsWith("preps.json") && cache !== "reload" ? stripLevels(data) : data;
+    },
+  });
+  assert.ok(asked.includes("data/preps.json reload"));
+  assert.ok(!asked.includes("data/verbs.json reload"), "complete lists are fetched once");
   assert.deepEqual(
     s.blocksOf("prep").map((b) => b.level),
-    ["A1", "A1", "A1"],
+    ["A1", "A1", "A2"],
+  );
+});
+
+test("words without a level are not shown at all", async () => {
+  await assert.rejects(
+    loadApp({ serve: (file, data) => (file.endsWith("preps.json") ? stripLevels(data) : data) }),
+    /without a level/,
   );
 });
