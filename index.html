@@ -632,55 +632,21 @@
       .appbar .sp {
         flex: 1;
       }
-      /* how many people are online: a small green circle with the number on the corner of the logo,
-         a ring slowly spreading from it shows the number is live */
-      .appbar .lg {
-        position: relative;
-        display: block;
-        flex: none;
-      }
+      /* how many people are online: a small green circle with the number, left of the stats button */
       .appbar .onl {
-        position: absolute;
-        top: -5px;
-        right: -7px;
-        isolation: isolate;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         min-width: 18px;
         height: 18px;
+        margin-right: var(--s-1);
         padding: 0 4px;
         box-sizing: border-box;
         border-radius: 9px;
         background: #1d8a50;
         color: #fff;
         font: 700 11px / 1 var(--font);
-        letter-spacing: 0;
         font-variant-numeric: tabular-nums;
-      }
-      .appbar .onl::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        border-radius: 9px;
-        background: #1d8a50;
-        animation: onl-ring 2s ease-out infinite;
-      }
-      @keyframes onl-ring {
-        from {
-          transform: scale(1);
-          opacity: 0.55;
-        }
-        to {
-          transform: scale(2.2);
-          opacity: 0;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .appbar .onl::after {
-          animation: none;
-        }
       }
       .appbar .onl[hidden] {
         display: none;
@@ -1495,19 +1461,18 @@
   <body>
     <header class="appbar" id="tabs">
       <button id="tab-learn" class="home" aria-label="Wortzack, на главную" title="На главную">
-        <span class="lg"
-          ><svg viewBox="4 8 92 94" aria-hidden="true">
-            <path
-              class="logo-b"
-              d="M24 12h52a16 16 0 0 1 16 16v38a16 16 0 0 1-16 16H46l-18 16V82H24a16 16 0 0 1-16-16V28a16 16 0 0 1 16-16z"
-            />
-            <polyline class="logo-l" points="30,42 39.2,67 50,47 60.8,67 70,42" />
-            <circle class="logo-d" cx="42" cy="27.8" r="5.5" />
-            <circle class="logo-d" cx="58" cy="27.8" r="5.5" /></svg
-          ><span id="online" class="onl" role="status" hidden></span></span
+        <svg viewBox="4 8 92 94" aria-hidden="true">
+          <path
+            class="logo-b"
+            d="M24 12h52a16 16 0 0 1 16 16v38a16 16 0 0 1-16 16H46l-18 16V82H24a16 16 0 0 1-16-16V28a16 16 0 0 1 16-16z"
+          />
+          <polyline class="logo-l" points="30,42 39.2,67 50,47 60.8,67 70,42" />
+          <circle class="logo-d" cx="42" cy="27.8" r="5.5" />
+          <circle class="logo-d" cx="58" cy="27.8" r="5.5" /></svg
         ><span>Wortzack</span>
       </button>
       <span class="sp"></span>
+      <span id="online" class="onl" role="status" hidden></span>
       <button id="tab-stats" class="ib" aria-label="Статистика" title="Статистика">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-7" /></svg>
       </button>
