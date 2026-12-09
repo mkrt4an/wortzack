@@ -5055,8 +5055,13 @@
       // offline and installable: only on a real site (https or localhost), not inside Claude or from a file
       const sw = window.navigator && window.navigator.serviceWorker,
         loc = window.location;
-      if (sw && loc && !window.claude && (loc.protocol === "https:" || loc.hostname === "localhost"))
-        window.addEventListener("load", () => sw.register("sw.js").catch(() => {}));
+      // the page waits for its word lists at the top level, so "load" has usually fired by now:
+      // a listener added after it would never run, and the app would not work offline
+      if (sw && loc && !window.claude && (loc.protocol === "https:" || loc.hostname === "localhost")) {
+        const reg = () => sw.register("sw.js").catch((e) => console.warn("service worker:", e));
+        if (document.readyState === "complete") reg();
+        else window.addEventListener("load", reg);
+      }
     </script>
   </body>
 </html>
