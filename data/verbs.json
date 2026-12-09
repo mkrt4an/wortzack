@@ -508,7 +508,8 @@
         "de": "Er hat an seine Familie gedacht.",
         "ru": "Он думал о своей семье."
       }
-    }
+    },
+    "synonyms": ["meinen"]
   },
   {
     "de": "fahren",
@@ -1543,7 +1544,8 @@
         "de": "Sie hat sofort geantwortet.",
         "ru": "Она ответила сразу."
       }
-    }
+    },
+    "synonyms": ["beantworten"]
   },
   {
     "de": "erzählen",
@@ -3404,7 +3406,8 @@
         "de": "Hast du ihr schon gedankt?",
         "ru": "Ты её уже поблагодарил?"
       }
-    }
+    },
+    "synonyms": ["sich bedanken"]
   },
   {
     "de": "dauern",
@@ -3903,6 +3906,923 @@
       "example": {
         "de": "Hast du die Miete schon überwiesen?",
         "ru": "Ты уже перевёл квартплату?"
+      }
+    }
+  },
+  {
+    "de": "abschließen",
+    "level": "A2",
+    "ru": "запирать (на ключ); завершать",
+    "en": "to lock; to complete",
+    "pic": "🔐",
+    "example": {
+      "de": "Ich schließe die Tür immer ab.",
+      "ru": "Я всегда запираю дверь."
+    },
+    "present": ["schließe ab", "schließt ab", "schließt ab", "schließen ab", "schließt ab", "schließen ab"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "abgeschlossen",
+      "example": {
+        "de": "Hast du das Auto abgeschlossen?",
+        "ru": "Ты запер машину?"
+      }
+    }
+  },
+  {
+    "de": "ansehen",
+    "level": "A2",
+    "ru": "смотреть, рассматривать",
+    "en": "to look at, to watch",
+    "pic": "👀",
+    "example": {
+      "de": "Sieh dir dieses Foto an!",
+      "ru": "Посмотри на эту фотографию!"
+    },
+    "present": ["sehe an", "siehst an", "sieht an", "sehen an", "seht an", "sehen an"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "angesehen",
+      "example": {
+        "de": "Wir haben uns den Film zusammen angesehen.",
+        "ru": "Мы вместе посмотрели фильм."
+      }
+    }
+  },
+  {
+    "de": "aufpassen",
+    "level": "A2",
+    "ru": "следить, присматривать, быть внимательным",
+    "en": "to pay attention, to look after",
+    "pic": "⚠️",
+    "example": {
+      "de": "Pass auf, das Auto kommt!",
+      "ru": "Осторожно, едет машина!"
+    },
+    "present": ["passe auf", "passt auf", "passt auf", "passen auf", "passt auf", "passen auf"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "aufgepasst",
+      "example": {
+        "de": "Oma hat auf die Kinder aufgepasst.",
+        "ru": "Бабушка присматривала за детьми."
+      }
+    }
+  },
+  {
+    "de": "ausgeben",
+    "level": "A2",
+    "ru": "тратить (деньги)",
+    "en": "to spend (money)",
+    "pic": "💸",
+    "example": {
+      "de": "Wie viel Geld gibst du für Essen aus?",
+      "ru": "Сколько денег ты тратишь на еду?"
+    },
+    "present": ["gebe aus", "gibst aus", "gibt aus", "geben aus", "gebt aus", "geben aus"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "ausgegeben",
+      "example": {
+        "de": "Ich habe zu viel Geld ausgegeben.",
+        "ru": "Я потратил слишком много денег."
+      }
+    }
+  },
+  {
+    "de": "ausgehen",
+    "level": "A2",
+    "ru": "выходить (развлекаться), гулять вечером",
+    "en": "to go out",
+    "pic": "🍸",
+    "example": {
+      "de": "Am Samstag gehen wir aus.",
+      "ru": "В субботу мы идём куда-нибудь развлечься."
+    },
+    "present": ["gehe aus", "gehst aus", "geht aus", "gehen aus", "geht aus", "gehen aus"],
+    "perfekt": {
+      "aux": "ist",
+      "participle": "ausgegangen",
+      "reason": "motion",
+      "example": {
+        "de": "Gestern sind wir mit Freunden ausgegangen.",
+        "ru": "Вчера мы ходили с друзьями в город."
+      }
+    }
+  },
+  {
+    "de": "auspacken",
+    "level": "A2",
+    "ru": "распаковывать",
+    "en": "to unpack",
+    "pic": "📦",
+    "example": {
+      "de": "Ich packe den Koffer aus.",
+      "ru": "Я распаковываю чемодан."
+    },
+    "present": ["packe aus", "packst aus", "packt aus", "packen aus", "packt aus", "packen aus"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "ausgepackt",
+      "example": {
+        "de": "Die Kinder haben die Geschenke ausgepackt.",
+        "ru": "Дети распаковали подарки."
+      }
+    }
+  },
+  {
+    "de": "sich ausruhen",
+    "level": "A2",
+    "ru": "отдыхать (набираться сил)",
+    "en": "to rest",
+    "pic": "🛋️",
+    "example": {
+      "de": "Nach der Arbeit ruhe ich mich aus.",
+      "ru": "После работы я отдыхаю."
+    },
+    "present": [
+      "ruhe mich aus",
+      "ruhst dich aus",
+      "ruht sich aus",
+      "ruhen uns aus",
+      "ruht euch aus",
+      "ruhen sich aus"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "ausgeruht",
+      "example": {
+        "de": "Hast du dich gut ausgeruht?",
+        "ru": "Ты хорошо отдохнул?"
+      }
+    }
+  },
+  {
+    "de": "aussprechen",
+    "level": "A2",
+    "ru": "произносить",
+    "en": "to pronounce",
+    "pic": "🗣️",
+    "example": {
+      "de": "Wie spricht man dieses Wort aus?",
+      "ru": "Как произносится это слово?"
+    },
+    "present": ["spreche aus", "sprichst aus", "spricht aus", "sprechen aus", "sprecht aus", "sprechen aus"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "ausgesprochen",
+      "example": {
+        "de": "Du hast das Wort richtig ausgesprochen.",
+        "ru": "Ты правильно произнёс слово."
+      }
+    }
+  },
+  {
+    "de": "austragen",
+    "level": "A2",
+    "ru": "разносить (газеты, почту)",
+    "en": "to deliver (newspapers)",
+    "pic": "🗞️",
+    "example": {
+      "de": "Mein Sohn trägt Zeitungen aus.",
+      "ru": "Мой сын разносит газеты."
+    },
+    "present": ["trage aus", "trägst aus", "trägt aus", "tragen aus", "tragt aus", "tragen aus"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "ausgetragen",
+      "example": {
+        "de": "Der Briefträger hat die Post schon ausgetragen.",
+        "ru": "Почтальон уже разнёс почту."
+      }
+    }
+  },
+  {
+    "de": "backen",
+    "level": "A2",
+    "ru": "печь (выпечку)",
+    "en": "to bake",
+    "pic": "🎂",
+    "example": {
+      "de": "Ich backe einen Kuchen.",
+      "ru": "Я пеку пирог."
+    },
+    "present": ["backe", "backst", "backt", "backen", "backt", "backen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gebacken",
+      "example": {
+        "de": "Oma hat Kekse gebacken.",
+        "ru": "Бабушка испекла печенье."
+      }
+    }
+  },
+  {
+    "de": "basteln",
+    "level": "A2",
+    "ru": "мастерить (своими руками)",
+    "en": "to do crafts, to make",
+    "pic": "✂️",
+    "example": {
+      "de": "Die Kinder basteln einen Stern.",
+      "ru": "Дети мастерят звезду."
+    },
+    "present": ["bastle", "bastelst", "bastelt", "basteln", "bastelt", "basteln"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gebastelt",
+      "example": {
+        "de": "Wir haben Karten für Weihnachten gebastelt.",
+        "ru": "Мы смастерили открытки к Рождеству."
+      }
+    }
+  },
+  {
+    "de": "beantworten",
+    "level": "A2",
+    "ru": "отвечать на (что-то)",
+    "en": "to answer (sth)",
+    "pic": "📝",
+    "example": {
+      "de": "Bitte beantworten Sie alle Fragen.",
+      "ru": "Пожалуйста, ответьте на все вопросы."
+    },
+    "present": ["beantworte", "beantwortest", "beantwortet", "beantworten", "beantwortet", "beantworten"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "beantwortet",
+      "example": {
+        "de": "Ich habe deine E-Mail schon beantwortet.",
+        "ru": "Я уже ответил на твоё письмо."
+      }
+    },
+    "synonyms": ["antworten"]
+  },
+  {
+    "de": "sich bedanken",
+    "level": "A2",
+    "ru": "благодарить (за что-то)",
+    "en": "to say thank you",
+    "pic": "🌷",
+    "example": {
+      "de": "Ich bedanke mich für das Geschenk.",
+      "ru": "Благодарю за подарок."
+    },
+    "present": [
+      "bedanke mich",
+      "bedankst dich",
+      "bedankt sich",
+      "bedanken uns",
+      "bedankt euch",
+      "bedanken sich"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "bedankt",
+      "example": {
+        "de": "Hast du dich bei ihr bedankt?",
+        "ru": "Ты её поблагодарил?"
+      }
+    },
+    "synonyms": ["danken"]
+  },
+  {
+    "de": "beenden",
+    "level": "A2",
+    "ru": "заканчивать, завершать (что-то)",
+    "en": "to finish, to end (sth)",
+    "pic": "🔚",
+    "example": {
+      "de": "Wir beenden das Gespräch.",
+      "ru": "Мы заканчиваем разговор."
+    },
+    "present": ["beende", "beendest", "beendet", "beenden", "beendet", "beenden"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "beendet",
+      "example": {
+        "de": "Sie hat ihr Studium beendet.",
+        "ru": "Она закончила учёбу."
+      }
+    }
+  },
+  {
+    "de": "begründen",
+    "level": "A2",
+    "ru": "обосновывать, объяснять причину",
+    "en": "to give reasons for",
+    "pic": "💬",
+    "example": {
+      "de": "Bitte begründen Sie Ihre Meinung.",
+      "ru": "Пожалуйста, обоснуйте своё мнение."
+    },
+    "present": ["begründe", "begründest", "begründet", "begründen", "begründet", "begründen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "begründet",
+      "example": {
+        "de": "Er hat seine Antwort gut begründet.",
+        "ru": "Он хорошо обосновал свой ответ."
+      }
+    }
+  },
+  {
+    "de": "beraten",
+    "level": "A2",
+    "ru": "консультировать, советовать",
+    "en": "to advise",
+    "pic": "💼",
+    "example": {
+      "de": "Die Verkäuferin berät die Kunden.",
+      "ru": "Продавщица консультирует покупателей."
+    },
+    "present": ["berate", "berätst", "berät", "beraten", "beratet", "beraten"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "beraten",
+      "example": {
+        "de": "Der Mitarbeiter hat mich gut beraten.",
+        "ru": "Сотрудник хорошо меня проконсультировал."
+      }
+    }
+  },
+  {
+    "de": "berichten",
+    "level": "A2",
+    "ru": "сообщать, рассказывать (о событии)",
+    "en": "to report",
+    "pic": "📰",
+    "example": {
+      "de": "Die Zeitung berichtet über das Fest.",
+      "ru": "Газета сообщает о празднике."
+    },
+    "present": ["berichte", "berichtest", "berichtet", "berichten", "berichtet", "berichten"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "berichtet",
+      "example": {
+        "de": "Sie hat von ihrer Reise berichtet.",
+        "ru": "Она рассказала о своей поездке."
+      }
+    }
+  },
+  {
+    "de": "beschreiben",
+    "level": "A2",
+    "ru": "описывать",
+    "en": "to describe",
+    "pic": "🖊️",
+    "example": {
+      "de": "Beschreiben Sie bitte das Bild.",
+      "ru": "Опишите, пожалуйста, картинку."
+    },
+    "present": ["beschreibe", "beschreibst", "beschreibt", "beschreiben", "beschreibt", "beschreiben"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "beschrieben",
+      "example": {
+        "de": "Er hat mir den Weg beschrieben.",
+        "ru": "Он описал мне дорогу."
+      }
+    }
+  },
+  {
+    "de": "sich beschweren",
+    "level": "A2",
+    "ru": "жаловаться",
+    "en": "to complain",
+    "pic": "😤",
+    "example": {
+      "de": "Ich beschwere mich über den Lärm.",
+      "ru": "Я жалуюсь на шум."
+    },
+    "present": [
+      "beschwere mich",
+      "beschwerst dich",
+      "beschwert sich",
+      "beschweren uns",
+      "beschwert euch",
+      "beschweren sich"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "beschwert",
+      "example": {
+        "de": "Die Nachbarn haben sich beschwert.",
+        "ru": "Соседи пожаловались."
+      }
+    }
+  },
+  {
+    "de": "bestehen",
+    "level": "A2",
+    "ru": "сдать (экзамен)",
+    "en": "to pass (an exam)",
+    "pic": "🎓",
+    "example": {
+      "de": "Ich hoffe, ich bestehe die Prüfung.",
+      "ru": "Надеюсь, я сдам экзамен."
+    },
+    "present": ["bestehe", "bestehst", "besteht", "bestehen", "besteht", "bestehen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "bestanden",
+      "example": {
+        "de": "Sie hat die Prüfung bestanden!",
+        "ru": "Она сдала экзамен!"
+      }
+    }
+  },
+  {
+    "de": "bestätigen",
+    "level": "A2",
+    "ru": "подтверждать",
+    "en": "to confirm",
+    "pic": "✅",
+    "example": {
+      "de": "Bitte bestätigen Sie den Termin.",
+      "ru": "Пожалуйста, подтвердите запись."
+    },
+    "present": ["bestätige", "bestätigst", "bestätigt", "bestätigen", "bestätigt", "bestätigen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "bestätigt",
+      "example": {
+        "de": "Das Hotel hat die Buchung bestätigt.",
+        "ru": "Отель подтвердил бронь."
+      }
+    }
+  },
+  {
+    "de": "sich bewerben",
+    "level": "A2",
+    "ru": "подавать заявку (на работу, место)",
+    "en": "to apply",
+    "pic": "📄",
+    "example": {
+      "de": "Ich bewerbe mich um die Stelle.",
+      "ru": "Я подаю заявку на эту вакансию."
+    },
+    "present": [
+      "bewerbe mich",
+      "bewirbst dich",
+      "bewirbt sich",
+      "bewerben uns",
+      "bewerbt euch",
+      "bewerben sich"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "beworben",
+      "example": {
+        "de": "Er hat sich bei einer Bank beworben.",
+        "ru": "Он подал заявку в банк."
+      }
+    }
+  },
+  {
+    "de": "braten",
+    "level": "A2",
+    "ru": "жарить (на сковороде)",
+    "en": "to fry",
+    "pic": "🍳",
+    "example": {
+      "de": "Ich brate Kartoffeln.",
+      "ru": "Я жарю картошку."
+    },
+    "present": ["brate", "brätst", "brät", "braten", "bratet", "braten"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gebraten",
+      "example": {
+        "de": "Hast du den Fisch gebraten?",
+        "ru": "Ты пожарил рыбу?"
+      }
+    }
+  },
+  {
+    "de": "chatten",
+    "level": "A2",
+    "ru": "переписываться в чате",
+    "en": "to chat (online)",
+    "pic": "💬",
+    "example": {
+      "de": "Abends chatte ich mit Freunden.",
+      "ru": "По вечерам я переписываюсь с друзьями."
+    },
+    "present": ["chatte", "chattest", "chattet", "chatten", "chattet", "chatten"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gechattet",
+      "example": {
+        "de": "Wir haben lange gechattet.",
+        "ru": "Мы долго переписывались."
+      }
+    }
+  },
+  {
+    "de": "diskutieren",
+    "level": "A2",
+    "ru": "обсуждать, дискутировать",
+    "en": "to discuss",
+    "pic": "🗨️",
+    "example": {
+      "de": "Wir diskutieren über das Thema.",
+      "ru": "Мы обсуждаем эту тему."
+    },
+    "present": ["diskutiere", "diskutierst", "diskutiert", "diskutieren", "diskutiert", "diskutieren"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "diskutiert",
+      "example": {
+        "de": "Wir haben lange diskutiert.",
+        "ru": "Мы долго спорили."
+      }
+    }
+  },
+  {
+    "de": "einpacken",
+    "level": "A2",
+    "ru": "упаковывать, укладывать (в сумку)",
+    "en": "to pack, to wrap",
+    "pic": "🎁",
+    "example": {
+      "de": "Ich packe das Geschenk ein.",
+      "ru": "Я упаковываю подарок."
+    },
+    "present": ["packe ein", "packst ein", "packt ein", "packen ein", "packt ein", "packen ein"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "eingepackt",
+      "example": {
+        "de": "Hast du die Handtücher eingepackt?",
+        "ru": "Ты положил полотенца?"
+      }
+    }
+  },
+  {
+    "de": "eintragen",
+    "level": "A2",
+    "ru": "вписывать (в форму, список)",
+    "en": "to enter, to fill in",
+    "pic": "📋",
+    "example": {
+      "de": "Tragen Sie hier Ihren Namen ein.",
+      "ru": "Впишите сюда своё имя."
+    },
+    "present": ["trage ein", "trägst ein", "trägt ein", "tragen ein", "tragt ein", "tragen ein"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "eingetragen",
+      "example": {
+        "de": "Ich habe den Termin in den Kalender eingetragen.",
+        "ru": "Я вписал встречу в календарь."
+      }
+    }
+  },
+  {
+    "de": "einziehen",
+    "level": "A2",
+    "ru": "въезжать (в квартиру)",
+    "en": "to move in",
+    "pic": "🏠",
+    "example": {
+      "de": "Wir ziehen nächste Woche ein.",
+      "ru": "Мы въезжаем на следующей неделе."
+    },
+    "present": ["ziehe ein", "ziehst ein", "zieht ein", "ziehen ein", "zieht ein", "ziehen ein"],
+    "perfekt": {
+      "aux": "ist",
+      "participle": "eingezogen",
+      "reason": "motion",
+      "example": {
+        "de": "Sie sind im Juni in die neue Wohnung eingezogen.",
+        "ru": "В июне они въехали в новую квартиру."
+      }
+    }
+  },
+  {
+    "de": "erreichen",
+    "level": "A2",
+    "ru": "достигать; дозвониться, застать",
+    "en": "to reach",
+    "pic": "🎯",
+    "example": {
+      "de": "Wie kann ich Sie erreichen?",
+      "ru": "Как с вами связаться?"
+    },
+    "present": ["erreiche", "erreichst", "erreicht", "erreichen", "erreicht", "erreichen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "erreicht",
+      "example": {
+        "de": "Ich habe den Zug noch erreicht.",
+        "ru": "Я ещё успел на поезд."
+      }
+    }
+  },
+  {
+    "de": "herstellen",
+    "level": "A2",
+    "ru": "производить, изготавливать",
+    "en": "to produce, to manufacture",
+    "pic": "🏭",
+    "example": {
+      "de": "Die Firma stellt Autos her.",
+      "ru": "Фирма производит машины."
+    },
+    "present": ["stelle her", "stellst her", "stellt her", "stellen her", "stellt her", "stellen her"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "hergestellt",
+      "example": {
+        "de": "Die Firma hat früher Spielzeug hergestellt.",
+        "ru": "Раньше фирма производила игрушки."
+      }
+    }
+  },
+  {
+    "de": "herunterladen",
+    "level": "A2",
+    "ru": "скачивать",
+    "en": "to download",
+    "pic": "⬇️",
+    "example": {
+      "de": "Ich lade die App herunter.",
+      "ru": "Я скачиваю приложение."
+    },
+    "present": [
+      "lade herunter",
+      "lädst herunter",
+      "lädt herunter",
+      "laden herunter",
+      "ladet herunter",
+      "laden herunter"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "heruntergeladen",
+      "example": {
+        "de": "Hast du die Datei heruntergeladen?",
+        "ru": "Ты скачал файл?"
+      }
+    }
+  },
+  {
+    "de": "husten",
+    "level": "A2",
+    "ru": "кашлять",
+    "en": "to cough",
+    "pic": "😷",
+    "example": {
+      "de": "Das Kind hustet seit gestern.",
+      "ru": "Ребёнок кашляет со вчерашнего дня."
+    },
+    "present": ["huste", "hustest", "hustet", "husten", "hustet", "husten"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gehustet",
+      "example": {
+        "de": "Ich habe die ganze Nacht gehustet.",
+        "ru": "Я кашлял всю ночь."
+      }
+    }
+  },
+  {
+    "de": "hängen",
+    "level": "A2",
+    "ru": "висеть; вешать",
+    "en": "to hang",
+    "pic": "🖼️",
+    "example": {
+      "de": "Das Bild hängt an der Wand.",
+      "ru": "Картина висит на стене."
+    },
+    "present": ["hänge", "hängst", "hängt", "hängen", "hängt", "hängen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gehangen",
+      "note": "«вешать» (кого-то/что-то) — hat gehängt (Ich habe das Bild an die Wand gehängt)",
+      "example": {
+        "de": "Das Bild hat lange dort gehangen.",
+        "ru": "Картина долго там висела."
+      }
+    }
+  },
+  {
+    "de": "joggen",
+    "level": "A2",
+    "ru": "бегать трусцой",
+    "en": "to jog",
+    "pic": "🏃",
+    "example": {
+      "de": "Ich jogge jeden Morgen im Park.",
+      "ru": "Каждое утро я бегаю в парке."
+    },
+    "present": ["jogge", "joggst", "joggt", "joggen", "joggt", "joggen"],
+    "perfekt": {
+      "aux": "ist",
+      "participle": "gejoggt",
+      "reason": "motion",
+      "alsoAux": "hat",
+      "example": {
+        "de": "Wir sind am Fluss gejoggt.",
+        "ru": "Мы бегали вдоль реки."
+      }
+    }
+  },
+  {
+    "de": "klappen",
+    "level": "A2",
+    "ru": "получаться, удаваться (разг.)",
+    "en": "to work out",
+    "pic": "👌",
+    "example": {
+      "de": "Hoffentlich klappt es!",
+      "ru": "Надеюсь, получится!"
+    },
+    "present": ["klappe", "klappst", "klappt", "klappen", "klappt", "klappen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geklappt",
+      "example": {
+        "de": "Alles hat gut geklappt.",
+        "ru": "Всё прошло хорошо."
+      }
+    }
+  },
+  {
+    "de": "kontrollieren",
+    "level": "A2",
+    "ru": "проверять, контролировать",
+    "en": "to check, to control",
+    "pic": "🔍",
+    "example": {
+      "de": "Der Schaffner kontrolliert die Fahrkarten.",
+      "ru": "Кондуктор проверяет билеты."
+    },
+    "present": [
+      "kontrolliere",
+      "kontrollierst",
+      "kontrolliert",
+      "kontrollieren",
+      "kontrolliert",
+      "kontrollieren"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "kontrolliert",
+      "example": {
+        "de": "Die Polizei hat meinen Pass kontrolliert.",
+        "ru": "Полиция проверила мой паспорт."
+      }
+    }
+  },
+  {
+    "de": "sich kümmern",
+    "level": "A2",
+    "ru": "заботиться (um + Akk)",
+    "en": "to take care of",
+    "pic": "🤲",
+    "example": {
+      "de": "Ich kümmere mich um meine Mutter.",
+      "ru": "Я забочусь о своей маме."
+    },
+    "present": [
+      "kümmere mich",
+      "kümmerst dich",
+      "kümmert sich",
+      "kümmern uns",
+      "kümmert euch",
+      "kümmern sich"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gekümmert",
+      "example": {
+        "de": "Wer hat sich um den Hund gekümmert?",
+        "ru": "Кто заботился о собаке?"
+      }
+    }
+  },
+  {
+    "de": "kündigen",
+    "level": "A2",
+    "ru": "расторгать (договор), увольняться",
+    "en": "to cancel, to quit",
+    "pic": "✂️",
+    "example": {
+      "de": "Ich kündige meinen Handyvertrag.",
+      "ru": "Я расторгаю договор на телефон."
+    },
+    "present": ["kündige", "kündigst", "kündigt", "kündigen", "kündigt", "kündigen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gekündigt",
+      "example": {
+        "de": "Er hat seine Stelle gekündigt.",
+        "ru": "Он уволился с работы."
+      }
+    }
+  },
+  {
+    "de": "liefern",
+    "level": "A2",
+    "ru": "доставлять",
+    "en": "to deliver",
+    "pic": "🚚",
+    "example": {
+      "de": "Wir liefern die Möbel am Montag.",
+      "ru": "Мы доставим мебель в понедельник."
+    },
+    "present": ["liefere", "lieferst", "liefert", "liefern", "liefert", "liefern"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geliefert",
+      "example": {
+        "de": "Der Kurier hat das Paket gestern geliefert.",
+        "ru": "Курьер доставил посылку вчера."
+      }
+    }
+  },
+  {
+    "de": "lügen",
+    "level": "A2",
+    "ru": "лгать, врать",
+    "en": "to lie",
+    "pic": "🤥",
+    "example": {
+      "de": "Er lügt nie.",
+      "ru": "Он никогда не лжёт."
+    },
+    "present": ["lüge", "lügst", "lügt", "lügen", "lügt", "lügen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gelogen",
+      "example": {
+        "de": "Er hat schon wieder gelogen.",
+        "ru": "Он опять соврал."
+      }
+    }
+  },
+  {
+    "de": "malen",
+    "level": "A2",
+    "ru": "рисовать (красками)",
+    "en": "to paint",
+    "pic": "🎨",
+    "example": {
+      "de": "Meine Tochter malt gern.",
+      "ru": "Моя дочь любит рисовать."
+    },
+    "present": ["male", "malst", "malt", "malen", "malt", "malen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gemalt",
+      "example": {
+        "de": "Wer hat dieses Bild gemalt?",
+        "ru": "Кто нарисовал эту картину?"
+      }
+    }
+  },
+  {
+    "de": "meinen",
+    "level": "A2",
+    "ru": "считать, иметь в виду",
+    "en": "to think, to mean",
+    "pic": "🤔",
+    "example": {
+      "de": "Was meinst du dazu?",
+      "ru": "Что ты об этом думаешь?"
+    },
+    "present": ["meine", "meinst", "meint", "meinen", "meint", "meinen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gemeint",
+      "example": {
+        "de": "Wie hast du das gemeint?",
+        "ru": "Что ты имел в виду?"
+      }
+    },
+    "synonyms": ["denken"]
+  },
+  {
+    "de": "merken",
+    "level": "A2",
+    "ru": "замечать; (sich D) запоминать",
+    "en": "to notice; to remember",
+    "pic": "🧠",
+    "example": {
+      "de": "Ich merke mir das neue Wort.",
+      "ru": "Я запоминаю новое слово."
+    },
+    "present": ["merke", "merkst", "merkt", "merken", "merkt", "merken"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gemerkt",
+      "example": {
+        "de": "Hast du dir die Nummer gemerkt?",
+        "ru": "Ты запомнил номер?"
       }
     }
   }
