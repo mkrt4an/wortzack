@@ -113,6 +113,11 @@
         --bad-bg: #fbe3e0;
         --mid: #8a6200;
         --mid-bg: #fbefc8;
+        /* statistics: a blue scale, mistakes as a red frame */
+        --st-good: #2f4bb5;
+        --st-mid: #cdd6f6;
+        --st-mid-line: #a9b7ee;
+        --st-bad: #b3352b;
         --spark: #f5b700;
         --bar: #2f4bb5;
         --off-bg: #e8ebf2;
@@ -159,6 +164,10 @@
           --bad-bg: #44201e;
           --mid: #efcd6a;
           --mid-bg: #3d3214;
+          --st-good: #8ea2f5;
+          --st-mid: #34407a;
+          --st-mid-line: #5566b0;
+          --st-bad: #ff9a8f;
           --spark: #f5c33b;
           --off-bg: #262a38;
           color-scheme: dark;
@@ -178,6 +187,10 @@
         --bad-bg: #44201e;
         --mid: #efcd6a;
         --mid-bg: #3d3214;
+        --st-good: #8ea2f5;
+        --st-mid: #34407a;
+        --st-mid-line: #5566b0;
+        --st-bad: #ff9a8f;
         --spark: #f5c33b;
         --off-bg: #262a38;
         color-scheme: dark;
@@ -506,21 +519,17 @@
         line-height: 1;
       }
       button.sq.good {
-        background: var(--good);
-        border-color: var(--good);
+        background: var(--st-good);
+        border-color: var(--st-good);
+        color: var(--card);
       }
       button.sq.mid {
-        background: var(--mid);
-        border-color: var(--mid);
+        background: var(--st-mid);
+        border-color: var(--st-mid-line);
       }
       button.sq.bad {
-        background: var(--bad);
-        border-color: var(--bad);
-      }
-      button.sq.good,
-      button.sq.mid,
-      button.sq.bad {
-        color: var(--card);
+        border: 2px solid var(--st-bad);
+        color: var(--st-bad);
       }
       button.sq[aria-pressed="true"] {
         outline: 2px solid var(--ink);
@@ -543,16 +552,17 @@
         overflow-wrap: anywhere;
       }
       .cell.good {
-        background: var(--good-bg);
-        color: var(--good);
+        background: var(--st-good);
+        border-color: var(--st-good);
+        color: var(--card);
       }
       .cell.bad {
-        background: var(--bad-bg);
-        color: var(--bad);
+        border: 2px solid var(--st-bad);
+        color: var(--st-bad);
       }
       .cell.mid {
-        background: var(--mid-bg);
-        color: var(--mid);
+        background: var(--st-mid);
+        border-color: var(--st-mid-line);
       }
       .scroll {
         overflow-x: auto;
@@ -4185,15 +4195,16 @@
             num3("ответов", [String(seen)]),
           ),
         );
-        const seg1 = (n, c) => el("i", { style: "width:" + (n / N) * 100 + "%;background:var(--" + c + ")" });
+        const seg1 = (n, c) =>
+          el("i", { style: "width:" + (n / N) * 100 + "%;background:var(--st-" + c + ")" });
         view.append(
-          el("div", { className: "pb split" }, seg1(cg, "good"), seg1(cm, "mid"), seg1(cb, "bad")),
+          el("div", { className: "pb split" }, seg1(cg, "good"), seg1(cm, "mid-line"), seg1(cb, "bad")),
           el(
             "div",
             { className: "legend" },
-            el("span", { style: "--c:var(--good)", textContent: "выучено " + cg }),
-            el("span", { style: "--c:var(--mid)", textContent: "в процессе " + cm }),
-            el("span", { style: "--c:var(--bad)", textContent: "ошибки " + cb }),
+            el("span", { style: "--c:var(--st-good)", textContent: "выучено " + cg }),
+            el("span", { style: "--c:var(--st-mid-line)", textContent: "в процессе " + cm }),
+            el("span", { style: "--c:var(--st-bad)", textContent: "ошибки " + cb }),
             el("span", { style: "--c:var(--line)", textContent: "новые " + cn }),
           ),
         );
@@ -4290,7 +4301,7 @@
           el("p", {
             className: "mute foot",
             textContent:
-              "Зелёный: 3 верных подряд в режиме «Написание» без подсказки. Жёлтый: в процессе. Красный: последний ответ неверный. Без цвета: ещё не было.",
+              "Синий: 3 верных подряд в режиме «Написание» без подсказки. Светло-синий: в процессе. Красная рамка: последний ответ неверный. Пустые: ещё не было.",
           }),
           el("div", { className: "sec", textContent: "Ошибки" }),
         );
