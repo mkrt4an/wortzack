@@ -40,58 +40,87 @@ test("answers mark what goes to the cloud; nothing is sent without a signed-in u
   assert.equal(s.cloudUser, null);
 });
 
-// a stand-in for the Firestore functions the online counter uses
-function fakeFs(count) {
+// a stand-in for the Firestore functions the online mark uses
+function fakeFs() {
   const calls = [];
   const fs = {
     doc: (store, ...path) => path.join("/"),
-    collection: (store, ...path) => path.join("/"),
-    where: (f, op, v) => ({ f, op, v }),
-    query: (c, w) => ({ c, w }),
     serverTimestamp: () => "SERVER_TIME",
-    Timestamp: { fromMillis: (ms) => ({ ms }) },
     setDoc: async (ref, data) => calls.push(["set", ref, data]),
     deleteDoc: async (ref) => calls.push(["delete", ref]),
-    getCountFromServer: async (q) => {
-      calls.push(["count", q]);
-      return { data: () => ({ count }) };
-    },
   };
   return { fs, calls };
 }
+// Firestore's REST API answering a count; returns the requests it got
+function fakeCount(count, readTime = new Date().toISOString()) {
+  const got = [];
+  globalThis.fetch = async (url, opts) => {
+    got.push({ url, body: JSON.parse(opts.body) });
+    return {
+      ok: true,
+      json: async () => [{ result: { aggregateFields: { n: { integerValue: String(count) } } }, readTime }],
+    };
+  };
+  return got;
+}
 
-test("online: a signed-in user sees how many people are here; the mark holds only the time", async () => {
+test("online: everyone sees the number, without signing in and without the Firebase SDK", async () => {
   const app = await loadApp();
   const s = app.scope;
-  const { fs, calls } = fakeFs(3);
-  s.fb = { fs, store: {} };
-  s.go("home");
-  assert.ok(!app.text().includes("онлайн"), "no number before sign-in");
-
-  s.cloudUser = { uid: "u1", name: "Anna", email: "anna@example.com" };
-  await s.beat();
-  assert.deepEqual(calls[0], ["set", "presence/u1", { t: "SERVER_TIME" }], "no name, no e-mail");
-  const q = calls.find((c) => c[0] === "count")[1];
-  assert.equal(q.c, "presence");
-  assert.ok(Date.now() - q.w.v.ms >= s.ONLINE_WINDOW - 1000, "only recent marks are counted");
-  assert.ok(app.text().includes("Сейчас онлайн: 3"));
-
-  s.render();
-  assert.ok(app.text().includes("Сейчас онлайн: 3"), "kept when the page is drawn again");
-
-  await s.leaveOnline();
-  assert.deepEqual(calls.at(-1), ["delete", "presence/u1"]);
-  s.cloudUser = null;
-  s.stopOnline();
-  assert.ok(!app.text().includes("онлайн"), "gone after sign-out");
+  const badge = app.ids.online;
+  assert.ok(!badge || badge.hidden, "nothing until the count comes");
+  const got = fakeCount(4);
+  await s.tickOnline();
+  assert.equal(s.fb, null, "the SDK is not loaded for this");
+  assert.match(
+    got[0].url,
+    /^https:\/\/firestore\.googleapis\.com\/v1\/projects\/wortzack\/.*:runAggregationQuery\?key=/,
+  );
+  const q = got[0].body.structuredAggregationQuery.structuredQuery;
+  assert.deepEqual(q.from, [{ collectionId: "presence" }]);
+  const since = Date.parse(q.where.fieldFilter.value.timestampValue);
+  assert.ok(Math.abs(Date.now() - s.ONLINE_WINDOW - since) < 1000, "only recent marks are counted");
+  assert.equal(app.ids.online.textContent, "4", "a green circle with the number");
+  assert.equal(app.ids.online.hidden, false);
+  assert.equal(app.ids.online.getAttribute("title"), "Сейчас онлайн: 4");
 });
 
-test("online: this device counts even before its own mark reaches the server", async () => {
+test("online: a wrong clock on this device does not change which marks are recent", async () => {
   const app = await loadApp();
   const s = app.scope;
-  s.fb = { fs: fakeFs(0).fs, store: {} };
-  s.cloudUser = { uid: "u1" };
-  s.go("home");
-  await s.beat();
-  assert.ok(app.text().includes("Сейчас онлайн: 1"));
+  // the server is 10 minutes ahead of this device
+  fakeCount(2, new Date(Date.now() + 600000).toISOString());
+  await s.tickOnline();
+  const got = fakeCount(2);
+  await s.tickOnline();
+  const since = Date.parse(
+    got[0].body.structuredAggregationQuery.structuredQuery.where.fieldFilter.value.timestampValue,
+  );
+  assert.ok(Math.abs(Date.now() + 600000 - s.ONLINE_WINDOW - since) < 1000);
+});
+
+test("online: a signed-in device leaves a mark with only the time and always counts itself", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  const { fs, calls } = fakeFs();
+  s.fb = { fs, store: {} };
+  s.cloudUser = { uid: "u1", name: "Anna", email: "anna@example.com" };
+  fakeCount(0);
+  await s.tickOnline();
+  assert.deepEqual(calls[0], ["set", "presence/u1", { t: "SERVER_TIME" }], "no name, no e-mail");
+  assert.equal(app.ids.online.textContent, "1", "its own mark may not have reached the server yet");
+  await s.leaveOnline();
+  assert.deepEqual(calls.at(-1), ["delete", "presence/u1"]);
+});
+
+test("online: no answer, no number", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  globalThis.fetch = async () => ({ ok: false, status: 403 });
+  await s.tickOnline();
+  globalThis.fetch = async () => {
+    throw new Error("offline");
+  };
+  await s.tickOnline();
+  assert.ok(!app.ids.online || app.ids.online.hidden);
 });

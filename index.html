@@ -620,6 +620,25 @@
       .appbar .sp {
         flex: 1;
       }
+      /* how many people are online: a green circle with the number, in the corner of the bar */
+      .appbar .onl {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 26px;
+        height: 26px;
+        margin-left: var(--s-1);
+        padding: 0 6px;
+        border: 2px solid #fff;
+        border-radius: 13px;
+        background: #22a05f;
+        color: #fff;
+        font: 700 var(--fs-xs) / 1 var(--font);
+        font-variant-numeric: tabular-nums;
+      }
+      .appbar .onl[hidden] {
+        display: none;
+      }
       .appbar .ib {
         position: relative;
         width: var(--h-btn);
@@ -896,19 +915,6 @@
       }
       .lst .stage > span:first-child {
         white-space: nowrap;
-      }
-      .online {
-        margin: var(--s-3) var(--s-1) 0;
-      }
-      .online::before {
-        content: "";
-        display: inline-block;
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--good);
-        margin-right: var(--s-2);
-        vertical-align: 1px;
       }
       .sec {
         font: 600 var(--fs-xs) var(--font);
@@ -1464,6 +1470,7 @@
           <circle cx="8" cy="17" r="2" />
         </svg>
       </button>
+      <span id="online" class="onl" role="status" hidden></span>
     </header>
     <main>
       <h1 class="sr">Немецкие глаголы</h1>
@@ -2569,11 +2576,8 @@
         if (cloudOff) cloudOff();
         cloudOff = null;
         cloudUser = user ? { uid: user.uid, name: user.displayName || "", email: user.email || "" } : null;
-        if (!user) {
-          stopOnline();
-          return cloudSay("");
-        }
-        startOnline();
+        if (onlineTimer) tickOnline();
+        if (!user) return cloudSay("");
         setCloudWanted(true);
         cloudSay("Синхронизирую…");
         const { fs, store } = fb;
@@ -2635,51 +2639,85 @@
         );
       }
 
-      // ---- who is online: only the number. A signed-in device keeps presence/{uid} = { t: server time }
-      // fresh while the page is in view; the count asks the server how many marks are recent.
-      // No names or e-mails: the mark holds nothing but the time.
+      // ---- who is online: only the number, seen by everyone. A signed-in device keeps
+      // presence/{uid} = { t: server time } fresh while the page is in view (the mark holds nothing else).
+      // The count is one request to Firestore's REST API: no SDK and no sign-in needed to see it.
       const ONLINE_BEAT = 60000,
-        ONLINE_WINDOW = 150000;
+        ONLINE_WINDOW = 150000,
+        COUNT_URL =
+          "https://firestore.googleapis.com/v1/projects/" +
+          FB_CONFIG.projectId +
+          "/databases/(default)/documents:runAggregationQuery?key=" +
+          FB_CONFIG.apiKey;
       let online = null,
         onlineTimer = null,
-        onlineEl = null;
+        // server time minus this device's time, learnt from the last answer: a wrong clock does not skew the count
+        skew = 0;
       const pageHidden = () => !!document && document.visibilityState === "hidden";
       function onlineText() {
-        return cloudUser && online ? "Сейчас онлайн: " + online : "";
+        return online ? "Сейчас онлайн: " + online : "";
       }
       function showOnline() {
-        if (!onlineEl) return;
-        onlineEl.textContent = onlineText();
-        onlineEl.hidden = !onlineText();
+        const e = $("online");
+        e.textContent = online ? String(online) : "";
+        e.hidden = !online;
+        e.setAttribute("title", onlineText());
+        e.setAttribute("aria-label", onlineText());
       }
       function beat() {
-        if (!fb || !cloudUser || pageHidden()) return Promise.resolve();
+        if (!fb || !cloudUser || pageHidden()) return;
         const { fs, store } = fb;
         fs.setDoc(fs.doc(store, "presence", cloudUser.uid), { t: fs.serverTimestamp() }).catch(() => {});
-        const recent = fs.query(
-          fs.collection(store, "presence"),
-          fs.where("t", ">", fs.Timestamp.fromMillis(Date.now() - ONLINE_WINDOW)),
-        );
-        return fs.getCountFromServer(recent).then(
-          (r) => {
-            if (!cloudUser) return;
-            // this device is online even if its own mark has not reached the server yet
-            online = Math.max(1, r.data().count);
-            showOnline();
+      }
+      function countOnline() {
+        if (pageHidden()) return Promise.resolve();
+        const sent = Date.now(),
+          since = new Date(sent + skew - ONLINE_WINDOW).toISOString();
+        const body = {
+          structuredAggregationQuery: {
+            structuredQuery: {
+              from: [{ collectionId: "presence" }],
+              where: {
+                fieldFilter: {
+                  field: { fieldPath: "t" },
+                  op: "GREATER_THAN",
+                  value: { timestampValue: since },
+                },
+              },
+            },
+            aggregations: [{ alias: "n", count: {} }],
           },
-          () => {},
-        );
+        };
+        return fetch(COUNT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        })
+          .then((r) => (r.ok ? r.json() : Promise.reject()))
+          .then((a) => {
+            const res = (Array.isArray(a) && a[0]) || {},
+              n = Number(
+                res.result && res.result.aggregateFields && res.result.aggregateFields.n.integerValue,
+              ),
+              at = Date.parse(res.readTime);
+            if (!Number.isFinite(n)) return;
+            if (Number.isFinite(at)) skew = at - (sent + Date.now()) / 2;
+            // a signed-in device is online even if its own mark has not reached the server yet
+            online = cloudUser ? Math.max(1, n) : n;
+            showOnline();
+          })
+          .catch(() => {});
       }
-      function startOnline() {
-        stopOnline();
+      function tickOnline() {
         beat();
-        onlineTimer = setInterval(beat, ONLINE_BEAT);
+        return countOnline();
       }
-      function stopOnline() {
-        if (onlineTimer) clearInterval(onlineTimer);
-        onlineTimer = null;
-        online = null;
-        showOnline();
+      // only on the site (not inside Claude, not from a file): every minute while the page is in view
+      function startOnline() {
+        const loc = window.location;
+        if (onlineTimer || !loc || !/^https?:$/.test(loc.protocol)) return;
+        tickOnline();
+        onlineTimer = setInterval(tickOnline, ONLINE_BEAT);
       }
       function leaveOnline() {
         if (!fb || !cloudUser) return Promise.resolve();
@@ -2687,7 +2725,7 @@
         return fs.deleteDoc(fs.doc(store, "presence", cloudUser.uid)).catch(() => {});
       }
       if (document && document.addEventListener)
-        document.addEventListener("visibilitychange", () => (pageHidden() ? leaveOnline() : beat()));
+        document.addEventListener("visibilitychange", () => (pageHidden() ? leaveOnline() : tickOnline()));
       if (window.addEventListener) window.addEventListener("pagehide", () => leaveOnline());
       if (window.addEventListener)
         window.addEventListener("online", () => {
@@ -3970,10 +4008,6 @@
             ),
           );
         } else view.append(el("div", { className: "card", textContent: "Загружаю прогресс…" }));
-        // how many people are here now: only for a signed-in user, filled in when the count comes
-        onlineEl = el("div", { className: "mute online" });
-        view.append(onlineEl);
-        showOnline();
         view.append(el("div", { className: "sec", textContent: "Части речи" }));
         POS.filter((p) => p.open).forEach((p) => {
           const k = p.topics.find((t) => !LOCKED[t]) || p.topics[0],
@@ -4357,6 +4391,7 @@
               if (saved && typeof saved === "object") rounds = saved;
               local = true;
               if (cloudWanted()) startCloud();
+              startOnline();
               return ready("Статистика сохраняется.");
             } catch (e) {
               return ready(none);
