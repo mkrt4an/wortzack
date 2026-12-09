@@ -4397,6 +4397,59 @@
         e.hidden = !msg;
         e.className = "fb mid";
       }
+      // ---- visits: GoatCounter (no cookies, so no consent banner). Only on the site, not inside Claude,
+      // not on localhost or from a file. The page is one screen that redraws itself, so each screen is
+      // counted as a page of its own: /, /pos/verbs, /topic/inf, /round/inf/choice, /done/inf/choice …
+      // A browser with localStorage skipgc = "t" is not counted (goatcounter.com: #toggle-goatcounter).
+      const GC_CODE = "wortzack";
+      const gcOn = (() => {
+        const l = window.location;
+        return !!l && l.protocol === "https:" && !window.claude;
+      })();
+      let gcLast = null,
+        gcQueue = null;
+      function screenOf() {
+        if (tab === "stats") return { path: "/stats", title: "Статистика" };
+        if (tab === "set") return { path: "/settings", title: "Настройки" };
+        if (tab === "home") return { path: "/", title: "Главная" };
+        if (String(tab).startsWith("pos:")) {
+          const p = POS.find((x) => "pos:" + x.id === tab);
+          return { path: "/pos/" + tab.slice(4), title: p ? p.name : tab.slice(4) };
+        }
+        if (!round) return { path: "/topic/" + tab, title: secLabel(tab) };
+        const done = round.i >= round.list.length,
+          kind = round.kind && round.kind !== "block" ? "/" + round.kind : "";
+        return {
+          path: (done ? "/done/" : "/round/") + round.sec + "/" + round.mode + kind,
+          title: secLabel(round.sec) + " · " + MODES[round.mode] + (done ? " · итог" : ""),
+        };
+      }
+      function gcSend(hit) {
+        const gc = window.goatcounter;
+        if (gc && gc.count) return gc.count(hit);
+        if (gcQueue) return gcQueue.push(hit);
+        gcQueue = [hit];
+        // count.js waits for our calls instead of counting the page by itself
+        window.goatcounter = { no_onload: true };
+        const sc = document.createElement("script");
+        sc.async = true;
+        sc.src = "https://gc.zgo.at/count.js";
+        sc.setAttribute("data-goatcounter", "https://" + GC_CODE + ".goatcounter.com/count");
+        sc.onload = () => {
+          const q = gcQueue;
+          gcQueue = null;
+          q.forEach((h) => window.goatcounter.count && window.goatcounter.count(h));
+        };
+        document.head.appendChild(sc);
+      }
+      function trackScreen() {
+        if (!gcOn) return;
+        const sc = screenOf();
+        if (sc.path === gcLast) return;
+        // where the visitor came from: only with the first screen of the visit
+        gcSend(gcLast === null ? sc : { ...sc, referrer: "" });
+        gcLast = sc.path;
+      }
       function render() {
         const view = $("view");
         view.textContent = "";
@@ -4416,6 +4469,7 @@
         else if (learnPage) renderTopics(view, tab.slice(4));
         else renderQuiz(view);
         if (inRound) dockActions(view);
+        trackScreen();
       }
       // round screens: the word on a fixed line, answers and buttons at the bottom (thumb zone)
       function dockActions(view) {

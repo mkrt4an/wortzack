@@ -308,3 +308,22 @@ test("B1 comes under a lock in every open topic", async () => {
     assert.equal(app.byClass("lockb").length, 1, sec + ": one closed tile");
   }
 });
+
+test("visits: each screen has its own path; nothing is sent off the site", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  assert.equal(s.gcOn, false, "not counted in tests (no https page)");
+  s.go("home");
+  assert.deepEqual(s.screenOf(), { path: "/", title: "Главная" });
+  s.go("stats");
+  assert.equal(s.screenOf().path, "/stats");
+  s.go("set");
+  assert.equal(s.screenOf().path, "/settings");
+  s.go("inf");
+  assert.equal(s.screenOf().path, "/topic/inf");
+  s.start("inf", s.blockItems("inf", 0, "choice"), "choice", 0);
+  assert.deepEqual(s.screenOf(), { path: "/round/inf/choice", title: "Глаголы · Инфинитив · Выбор" });
+  s.round.i = s.round.list.length;
+  assert.equal(s.screenOf().path, "/done/inf/choice");
+  assert.equal(s.gcLast, null, "nothing counted");
+});
