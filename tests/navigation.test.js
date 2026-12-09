@@ -13,8 +13,9 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
   for (const t of ["Части речи", "Глаголы", "Существительные", "Предлоги", "Прилагательные"])
     assert.ok(has(t), t);
   app.button("Местоимения").click();
-  assert.equal(s.tab, "pos:pron", "pronouns open to their planned topics");
-  for (const t of ["Личные местоимения", "Притяжательные", "Вопросительные слова"]) {
+  assert.equal(s.tab, "pos:pron");
+  assert.ok(app.button("Вопросительные слова"), "question words are open");
+  for (const t of ["Личные местоимения", "Притяжательные"]) {
     assert.ok(has(t), t);
     assert.equal(app.button(t), undefined, t + ": locked");
   }
@@ -249,4 +250,28 @@ test("no umlaut inside eu: neu and teuer get plausible wrong comparatives", asyn
   }
   assert.equal(s.umlaut("Haus"), "Häus");
   assert.equal(s.umlaut("neu"), "neu");
+});
+
+test("question words: open from Местоимения; synonyms and other forms are accepted", async () => {
+  const app = await loadApp({ unlock: false });
+  const s = app.scope;
+  const has = (t) => app.text().includes(t);
+
+  assert.ok(has("20 слов"), "the home card counts the open topic");
+  app.button("Местоимения").click();
+  app.button("Вопросительные слова").click();
+  assert.equal(s.tab, "wfrag");
+  assert.ok(app.buttons().some((b) => b.title === "Назад: Местоимения"));
+
+  const q = (de) => s.ITEMS.wfrag.find((x) => x.de === de);
+  s.start("wfrag", [q("warum"), q("welcher"), q("wie viel")], "type", null, "err");
+  s.answer("Wieso");
+  assert.equal(s.round.result.ok, true, "wieso for warum");
+  s.next();
+  s.answer("welche");
+  assert.equal(s.round.result.ok, true, "welche for welcher");
+  s.next();
+  s.answer("wie  viel");
+  assert.equal(s.round.result.ok, true, "extra spaces do not matter");
+  assert.match(q("wem").ex, /Dativ/);
 });

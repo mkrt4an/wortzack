@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { loadApp, readData } = require("./helpers/app");
 
-const SECTIONS = ["inf", "per", "perf", "prep", "noun", "plur", "adj", "comp"];
+const SECTIONS = ["inf", "per", "perf", "prep", "noun", "plur", "adj", "comp", "wfrag"];
 
 // ---- the verbs-data block itself
 const VERB_DATA = readData("verbs.json");
@@ -74,6 +74,7 @@ test("item counts", async () => {
   assert.equal(s.ITEMS.adj.length, 100);
   assert.equal(s.ITEMS.comp.length, 85, "colours and a few others have no comparative");
   assert.equal(s.nBlocks("comp"), 9);
+  assert.equal(s.ITEMS.wfrag.length, 20);
   for (const v of s.ITEMS.noun) assert.match(v.de, /^(der|die|das) [A-ZÄÖÜ]/, v.de);
   for (const v of s.ITEMS.plur) assert.match(v.de, /^die [A-ZÄÖÜ]/, v.de);
 });

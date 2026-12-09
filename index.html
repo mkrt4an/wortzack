@@ -1441,10 +1441,16 @@
           if (!r.ok) throw new Error(f + ": " + r.status);
           return r.json();
         });
-      let VERB_DATA, PREP_DATA, NOUN_DATA, ADJ_DATA;
+      let VERB_DATA, PREP_DATA, NOUN_DATA, ADJ_DATA, Q_DATA;
       try {
-        [VERB_DATA, PREP_DATA, NOUN_DATA, ADJ_DATA] = await Promise.all(
-          ["data/verbs.json", "data/preps.json", "data/nouns.json", "data/adjs.json"].map(loadJson),
+        [VERB_DATA, PREP_DATA, NOUN_DATA, ADJ_DATA, Q_DATA] = await Promise.all(
+          [
+            "data/verbs.json",
+            "data/preps.json",
+            "data/nouns.json",
+            "data/adjs.json",
+            "data/questions.json",
+          ].map(loadJson),
         );
       } catch (e) {
         document.getElementById("view").textContent =
@@ -1486,7 +1492,7 @@
         wfrag: "Вопросительные слова",
       };
       // разделы в разработке: поставить false, чтобы открыть
-      const LOCKED = { per: true, perf: true, modal: true, ppers: true, pposs: true, wfrag: true };
+      const LOCKED = { per: true, perf: true, modal: true, ppers: true, pposs: true };
       const ROUND = 10;
       const MODES = { cards: "Карточки", choice: "Тест", type: "Ввод" };
       const CORE = ["cards", "choice", "type"];
@@ -1547,7 +1553,24 @@
         modal: [],
         ppers: [],
         pposs: [],
-        wfrag: [],
+        // question words: the Russian question asks for the German word; a note on its use comes with the answer
+        wfrag: Q_DATA.map((d, i) => ({
+          sec: "wfrag",
+          n: i + 1,
+          key: i + 1,
+          de: d.de,
+          ru: d.ru,
+          en: d.en,
+          q: d.ru,
+          sub: "",
+          show: d.de,
+          ex: d.note || "",
+          sde: d.example.de,
+          sru: d.example.ru,
+          pic: d.pic,
+          alt: [],
+          also: d.also || [],
+        })),
       };
       // adjectives: "Слова" asks for the German word, "Сравнение" for the comparative (not every adjective has one)
       ADJ_DATA.forEach((d, i) => {
@@ -1763,7 +1786,7 @@
       }
       // line under the Russian word: English only when switched on
       const subText = (v) =>
-        v.sec === "inf" || v.sec === "prep" || v.sec === "noun" || v.sec === "adj"
+        ["inf", "prep", "noun", "adj", "wfrag"].includes(v.sec)
           ? showEn
             ? v.en
             : ""
@@ -2024,7 +2047,9 @@
             ? "favnoun"
             : sec === "adj" || sec === "comp"
               ? "favadj"
-              : "favorites";
+              : sec === "wfrag"
+                ? "favwfrag"
+                : "favorites";
       const favSet = (sec = "inf") => new Set((rounds[favDoc(sec)] && rounds[favDoc(sec)].list) || []);
       const favWords = (sec = "inf") => {
         const f = favSet(sec);
@@ -2057,7 +2082,7 @@
       }
       // the words a section's blocks are cut from: verbs, or the prepositions themselves
       const pool = (sec) =>
-        sec === "prep" || sec === "adj" || sec === "comp"
+        sec === "prep" || sec === "adj" || sec === "comp" || sec === "wfrag"
           ? ITEMS[sec]
           : sec === "noun" || sec === "plur"
             ? ITEMS.noun
@@ -3362,7 +3387,14 @@
         { id: "prep", name: "Предлоги", pic: "🧭", topics: ["prep"], open: true, unit: "предлогов" },
         { id: "adj", name: "Прилагательные", pic: "🎨", topics: ["adj", "comp"], open: true, unit: "слов" },
         // in the works: shown on the home screen with a lock
-        { id: "pron", name: "Местоимения", pic: "👤", topics: ["ppers", "pposs", "wfrag"] },
+        {
+          id: "pron",
+          name: "Местоимения",
+          pic: "👤",
+          topics: ["wfrag", "ppers", "pposs"],
+          open: true,
+          unit: "слов",
+        },
         { id: "num", name: "Числительные", pic: "🔢" },
         { id: "adv", name: "Наречия", pic: "⏱️" },
         { id: "conj", name: "Союзы", pic: "🔗" },
@@ -3390,6 +3422,7 @@
         plur: "150 слов",
         adj: "100 слов",
         comp: "85 слов: größer, am größten",
+        wfrag: "20 слов: wer, wo, wann…",
       };
       const posOf = (sec) => POS.find((p) => p.topics && p.topics.includes(sec)) || POS[0];
       // "Глаголы · Инфинитив", or just "Предлоги" when the part of speech has one topic
@@ -3504,7 +3537,7 @@
         } else view.append(el("div", { className: "card", textContent: "Загружаю прогресс…" }));
         view.append(el("div", { className: "sec", textContent: "Части речи" }));
         POS.filter((p) => p.open).forEach((p) => {
-          const k = p.topics[0],
+          const k = p.topics.find((t) => !LOCKED[t]) || p.topics[0],
             st = loaded ? stats(k) : {},
             learned = Object.values(st).filter((x) => state(x) === "good").length,
             all = ITEMS[k].length;
