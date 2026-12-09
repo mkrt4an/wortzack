@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { loadApp, playRound } = require("./helpers/app");
 
-const MODES = { cards: "Карточки", choice: "Тест", type: "Ввод" };
+const MODES = { cards: "Карточки", choice: "Выбор", type: "Написание" };
 const favButton = (app, mode) =>
   app
     .buttons()
