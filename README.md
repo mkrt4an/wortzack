@@ -15,6 +15,7 @@
 - `index.html` — весь тренажёр. При запуске загружает слова из `data/` и до этого ничего не показывает.
 - `data/verbs.json`, `data/nouns.json`, `data/adjs.json`, `data/preps.json`, `data/questions.json` — слова, одна запись на слово (см. ниже). Это единственный источник данных.
 - `privacy.html` — конфиденциальность: что собирается и как отозвать согласие.
+- `fonts/` — шрифт Inter (латиница, расширенная латиница, кириллица; лицензия SIL OFL в `fonts/OFL.txt`): с самого сайта, без запросов к Google Fonts.
 - `manifest.webmanifest`, `sw.js`, `icons/` — PWA: манифест, service worker (без сети отдаёт сохранённую копию; при сети берёт свежую версию) и иконки. PNG отрисованы из `icons/icon.svg`; новый файл, который нужен без сети, добавить в `FILES` в `sw.js`.
 - `tests/` — тесты на `node:test` с заглушкой DOM (`tests/helpers/app.js`).
 
