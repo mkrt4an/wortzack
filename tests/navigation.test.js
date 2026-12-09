@@ -10,7 +10,7 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
   const has = (t) => app.text().includes(t);
 
   assert.equal(s.tab, "home");
-  for (const t of ["Учить", "Части речи", "Глаголы", "Существительные", "скоро"]) assert.ok(has(t), t);
+  for (const t of ["Wortzack", "Части речи", "Глаголы", "Скоро", "Существительные"]) assert.ok(has(t), t);
   assert.ok(app.button("Начать"), "start button without history");
   assert.equal(app.ids.tabs.hidden, false);
 
@@ -22,8 +22,8 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
   app.button("Инфинитив").click();
   assert.equal(s.tab, "inf");
   assert.ok(
-    app.buttons().some((b) => b.textContent === "Глаголы"),
-    "breadcrumb back",
+    app.buttons().some((b) => b.title === "Назад: Глаголы"),
+    "back to the verbs",
   );
 
   app.button("Прогон 1").click();

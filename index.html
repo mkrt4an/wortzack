@@ -548,8 +548,11 @@
         justify-content: space-between;
         align-items: center;
         gap: var(--s-3);
-        padding: var(--s-2) 0;
+        padding: var(--s-3) 0;
         border-top: 1px solid var(--line);
+      }
+      .stage button {
+        min-height: var(--h-btn);
       }
       .stage span {
         flex: 1;
@@ -600,49 +603,18 @@
         stroke-linecap: round;
         stroke-linejoin: round;
       }
-      .crumb {
-        display: flex;
-        align-items: center;
-        flex-wrap: nowrap;
-        min-width: 0;
-        white-space: nowrap;
-        gap: 2px;
-        font-size: var(--fs-sm);
-        color: var(--mute);
-        /* links are 44px tall: pull the row up and left so the text keeps its place */
-        margin: calc(-1 * var(--s-2)) 0 0 calc(-1 * var(--s-1));
-      }
-      .crumb b {
-        color: var(--ink);
-        font-weight: 600;
-        margin-left: var(--s-1);
-        min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .crumb button.link,
-      .crumb .sepc {
-        flex: none;
-      }
-      .crumb button.link {
-        min-height: 44px;
-        padding: 0 var(--s-1);
-        font-size: var(--fs-sm);
-      }
-      .crumb .sepc {
-        margin: 0 2px;
-      }
       .brand {
         display: flex;
         align-items: center;
-        gap: var(--s-2);
+        gap: 10px;
+        min-height: var(--h-btn-lg);
         margin: 2px 2px var(--s-3);
-        font: 700 var(--fs-lg) / 1 var(--font);
+        font: 700 22px / 1 var(--font);
         letter-spacing: -0.02em;
       }
       .brand svg {
-        width: 34px;
-        height: 34px;
+        width: 40px;
+        height: 40px;
         flex: none;
       }
       .logo-b {
@@ -658,9 +630,48 @@
       .logo-d {
         fill: var(--spark);
       }
+      /* every screen starts with a 56px header row: logo, title, or back and title */
       .h1 {
-        font: 700 var(--fs-2xl)/1.2 var(--font);
+        font: 700 28px/1.2 var(--font);
+        min-height: var(--h-btn-lg);
+        display: flex;
+        align-items: center;
         margin: 2px 2px var(--s-3);
+      }
+      .ph {
+        gap: var(--s-3);
+        margin: 2px 0 var(--s-3);
+      }
+      .ph button.back {
+        width: var(--h-btn-lg);
+        height: var(--h-btn-lg);
+        font-size: 1.8rem;
+      }
+      .ph .rtitle b {
+        font: 700 var(--fs-2xl)/1.2 var(--font);
+      }
+      .ph .rtitle small {
+        font-size: var(--fs-sm);
+      }
+      .soon {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--s-2);
+      }
+      .soon span {
+        padding: var(--s-2) var(--s-3);
+        border-radius: var(--r-pill);
+        border: 1px dashed var(--line);
+        background: var(--card);
+        color: var(--mute);
+        font-size: var(--fs-sm);
+      }
+      .row2.pos .ico {
+        width: 56px;
+        min-width: 56px;
+        height: 56px;
+        font-size: 2rem;
+        align-self: center;
       }
       .cont {
         padding: var(--s-4);
@@ -680,7 +691,7 @@
       .cont .s {
         color: var(--mute);
         font-size: var(--fs-sm);
-        margin: 2px 0 var(--s-3);
+        margin: var(--s-1) 0 var(--s-3);
       }
       .pb {
         display: flex;
@@ -729,35 +740,9 @@
       }
       .cont button.primary {
         width: 100%;
-        height: var(--h-btn);
-        margin-top: var(--s-3);
+        height: var(--h-btn-lg);
+        margin-top: var(--s-4);
       }
-      .tiles {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: var(--s-3);
-      }
-      .tile {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: var(--r-md);
-        padding: var(--s-3);
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: var(--s-2);
-        min-height: 118px;
-        text-align: left;
-        color: var(--ink);
-      }
-      .tile .n {
-        font: 600 var(--fs-md) var(--font);
-      }
-      .tile .m {
-        font-size: var(--fs-xs);
-        color: var(--mute);
-      }
-      .tile.off,
       .row2.off {
         opacity: 0.6;
         background: transparent;
@@ -868,7 +853,7 @@
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: var(--mute);
-        margin: var(--s-4) 2px var(--s-2);
+        margin: var(--s-6) var(--s-1) var(--s-3);
       }
       .sec i {
         font-style: normal;
@@ -5531,7 +5516,7 @@
           }
           more.append(det);
           view.append(
-            crumb([[POS[0].name, "pos:verb"]], SECS[sec]),
+            pageTop(SECS[sec], POS[0].name, "pos:verb", POS[0].name),
             grid,
             el("div", { className: "sec" }, "Блок " + blockName(b), el("i", { textContent: hint })),
             card,
@@ -5958,16 +5943,24 @@
       }
       const bar = (f) =>
         el("div", { className: "pb" }, el("i", { style: "width:" + Math.round(f * 100) + "%" }));
-      function crumb(path, last) {
-        const d = el("div", { className: "crumb" });
-        path.forEach(([t, to]) =>
-          d.append(
-            btn(t, () => go(to), "link"),
-            el("span", { className: "sepc", textContent: "›" }),
+      // page header for nested screens: back like in a round, a big title, where you are under it
+      function pageTop(title, sub, to, toName) {
+        const back = Object.assign(
+          btn("←", () => go(to), "back"),
+          { title: "Назад: " + toName },
+        );
+        back.setAttribute("aria-label", "Назад: " + toName);
+        return el(
+          "div",
+          { className: "top ph" },
+          back,
+          el(
+            "div",
+            { className: "rtitle" },
+            el("b", { textContent: title }),
+            sub ? el("small", { textContent: sub }) : null,
           ),
         );
-        d.append(el("b", { textContent: last }));
-        return d;
       }
       function resumeInfo() {
         let best = null,
@@ -6034,7 +6027,7 @@
         return b;
       }
       function renderHome(view) {
-        view.append(brand(), el("div", { className: "h1", textContent: "Учить" }));
+        view.append(brand());
         if (loaded) {
           const h = moveHint();
           if (h) view.append(h);
@@ -6054,37 +6047,40 @@
           );
         } else view.append(el("div", { className: "card", textContent: "Загружаю прогресс…" }));
         view.append(el("div", { className: "sec", textContent: "Части речи" }));
-        const tiles = el("div", { className: "tiles" });
-        POS.forEach((p) => {
-          if (!p.open) {
-            tiles.append(
-              el(
-                "div",
-                { className: "tile off" },
-                el("div", { className: "ico", textContent: p.pic }),
-                el("div", { className: "n", textContent: p.name }),
-                lockNote("скоро"),
-              ),
-            );
-            return;
-          }
+        POS.filter((p) => p.open).forEach((p) => {
           const st = loaded ? stats("inf") : {},
             learned = Object.values(st).filter((x) => state(x) === "good").length;
-          const t = el(
-            "button",
-            { type: "button", className: "tile", onclick: () => go("pos:" + p.id) },
-            el("div", { className: "ico", textContent: p.pic }),
-            el("div", { className: "n", textContent: p.name }),
-            el("div", { className: "m", textContent: VERBS.length + " слов · выучено " + learned }),
-            bar(learned / VERBS.length),
+          view.append(
+            el(
+              "button",
+              { type: "button", className: "row2 pos", onclick: () => go("pos:" + p.id) },
+              el("div", { className: "ico", textContent: p.pic }),
+              el(
+                "div",
+                { className: "b" },
+                el("div", { className: "n", textContent: p.name }),
+                el("div", { className: "m", textContent: VERBS.length + " слов · выучено " + learned }),
+                bar(learned / VERBS.length),
+              ),
+              el("span", { className: "chv", textContent: "›" }),
+            ),
           );
-          tiles.append(t);
         });
-        view.append(tiles);
+        // the parts still in the works: one quiet line, not half the screen
+        const soon = POS.filter((p) => !p.open);
+        if (soon.length)
+          view.append(
+            el("div", { className: "sec", textContent: "Скоро" }),
+            el(
+              "div",
+              { className: "soon" },
+              ...soon.map((p) => el("span", { textContent: p.pic + " " + p.name })),
+            ),
+          );
       }
       function renderTopics(view, id) {
         const p = POS.find((x) => x.id === id) || POS[0];
-        view.append(crumb([["Учить", "home"]], p.name), el("div", { className: "h1", textContent: p.name }));
+        view.append(pageTop(p.name, "", "home", "Учить"));
         p.topics.forEach((k) => {
           if (LOCKED[k]) {
             view.append(
