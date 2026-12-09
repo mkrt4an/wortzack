@@ -1,7 +1,7 @@
 {
   "name": "Wortzack — немецкие слова A1–A2",
   "short_name": "Wortzack",
-  "description": "Тренажёр немецких слов для уровней A1–A2: карточки, тест и ввод",
+  "description": "Тренажёр немецких слов A1–A2 к экзаменам Goethe и telc: карточки, выбор и написание",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",

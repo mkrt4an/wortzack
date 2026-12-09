@@ -3,7 +3,41 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Wortzack</title>
+    <title>Немецкие слова A1–A2 к экзаменам Goethe и telc — Wortzack</title>
+    <meta
+      name="description"
+      content="Бесплатный тренажёр немецких слов A1–A2 по официальным спискам Goethe и telc: 275 глаголов с переводом, карточки, выбор и написание. К экзамену на визу и гражданство."
+    />
+    <link rel="canonical" href="https://mkrt4an.github.io/wortzack/" />
+    <!-- link previews (Telegram, WhatsApp, VK, Facebook) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wortzack" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:url" content="https://mkrt4an.github.io/wortzack/" />
+    <meta property="og:title" content="Немецкие слова A1–A2 к экзаменам Goethe и telc — Wortzack" />
+    <meta
+      property="og:description"
+      content="Бесплатный тренажёр немецких слов A1–A2 по официальным спискам Goethe и telc: 275 глаголов с переводом, карточки, выбор и написание. К экзамену на визу и гражданство."
+    />
+    <meta property="og:image" content="https://mkrt4an.github.io/wortzack/icons/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Wortzack",
+        "url": "https://mkrt4an.github.io/wortzack/",
+        "description": "Бесплатный тренажёр немецких слов A1–A2 по официальным спискам Goethe и telc: 275 глаголов с переводом, карточки, выбор и написание. К экзамену на визу и гражданство.",
+        "inLanguage": "ru",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any (браузер)",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "educationalLevel": ["A1", "A2"],
+        "teaches": "Немецкая лексика уровней A1–A2",
+        "image": "https://mkrt4an.github.io/wortzack/icons/icon-512.png"
+      }
+    </script>
     <!-- logo: speech bubble with "wz" drawn as one zigzag and an umlaut over the w -->
     <!-- Safari does not take SVG tab icons: PNG first, the same logo -->
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
@@ -23,7 +57,7 @@
     <meta name="theme-color" content="#2f4bb5" />
     <meta
       name="claude:search"
-      content="Wortzack is a trainer for learning German words at A1-A2 level, currently 150 verbs with Russian and English translations. You work through blocks of 10 words with flashcards, multiple-choice tests, typing, three passes per block, and see your statistics. Clean mobile layout with bottom tabs; similar to a vocabulary flashcard app."
+      content="Wortzack is a free trainer for German words at A1-A2 level, checked against the official Goethe and telc exam word lists: now 275 verbs with Russian and English translations, examples and Perfekt. You work through blocks of 10 words in three modes (flashcards, multiple choice, typing), three passes per block, review mistakes and favourites, and see your statistics. For Russian speakers preparing for the A1 visa, A2 and B1 citizenship exams."
     />
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <style>
@@ -1343,6 +1377,16 @@
         color: var(--mute);
         font-size: var(--fs-sm);
       }
+      .intro {
+        padding: var(--s-4) var(--s-1);
+        line-height: 1.5;
+      }
+      .intro h2 {
+        margin: 0 0 var(--s-3);
+      }
+      .intro ul {
+        padding-left: 1.2em;
+      }
       .chips {
         display: flex;
         flex-wrap: wrap;
@@ -1671,9 +1715,27 @@
       </button>
     </header>
     <main>
-      <h1 class="sr">Немецкие глаголы</h1>
+      <h1 class="sr">Немецкие слова A1–A2 к экзаменам Goethe и telc</h1>
 
-      <div id="view"></div>
+      <!-- what search engines and link previews read before the script draws the app; render() replaces it -->
+      <div id="view">
+        <section class="intro">
+          <h2>Тренажёр немецких слов A1–A2</h2>
+          <p>
+            Wortzack помогает выучить слова к экзаменам Goethe, telc и ÖSD: A1 — для визы, A2, B1 — для
+            гражданства. Слова и уровни сверены с официальными списками Goethe и telc.
+          </p>
+          <ul>
+            <li>
+              <span id="intro-verbs">275</span> глаголов A1–A2 с переводом на русский, примером и Perfekt
+            </li>
+            <li>Три режима: карточки, выбор из вариантов, написание</li>
+            <li>Блоки по 10 слов, три прохода, повторение ошибок и избранное</li>
+            <li>Бесплатно, без установки и без сети; прогресс сохраняется в аккаунте Google</li>
+          </ul>
+          <p class="mute">Загружаю слова…</p>
+        </section>
+      </div>
       <p id="status" hidden></p>
     </main>
     <aside id="consent" class="consent" aria-label="Статистика посещений" hidden></aside>
