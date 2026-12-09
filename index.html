@@ -1872,11 +1872,11 @@
         const refl = d.de.startsWith("sich ");
         const mid = refl ? "sich " : "";
         const why =
-          aux === "ist"
-            ? SEIN_REASON[reason] + (note ? "; " + note : "")
-            : alsoAux === "ist"
+          (aux === "ist"
+            ? SEIN_REASON[reason]
+            : alsoAux === "ist" && !note
               ? "haben; на юге и в Австрии часто sein"
-              : "haben, как у большинства глаголов";
+              : "haben, как у большинства глаголов") + (note ? "; " + note : "");
         ITEMS.perf.push({
           sec: "perf",
           n: v.n,

@@ -3292,7 +3292,7 @@
       "aux": "hat",
       "participle": "ausgezogen",
       "alsoAux": "ist",
-      "note": "о квартире — ist ausgezogen: Sie ist im Mai ausgezogen.",
+      "note": "о квартире — ist ausgezogen (Sie ist im Mai ausgezogen)",
       "example": {
         "de": "Ich habe die Schuhe ausgezogen.",
         "ru": "Я снял обувь."
@@ -3716,7 +3716,7 @@
     "perfekt": {
       "aux": "hat",
       "participle": "gewollt",
-      "note": "своего Perfekt у möchten нет: говорят через wollen — hat gewollt.",
+      "note": "своего Perfekt у möchten нет: говорят через wollen — hat gewollt",
       "example": {
         "de": "Er hat nur einen Kaffee gewollt.",
         "ru": "Он хотел только кофе."
