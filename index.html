@@ -4400,7 +4400,7 @@
       // ---- visits: GoatCounter (no cookies, so no consent banner). Only on the site, not inside Claude,
       // not on localhost or from a file. The page is one screen that redraws itself, so each screen is
       // counted as a page of its own: /, /pos/verbs, /topic/inf, /round/inf/choice, /done/inf/choice …
-      // A browser with localStorage skipgc = "t" is not counted (goatcounter.com: #toggle-goatcounter).
+      // A browser with localStorage skipgc = "t" is not counted: open the site once with #toggle-goatcounter.
       const GC_CODE = "wortzack";
       const gcOn = (() => {
         const l = window.location;

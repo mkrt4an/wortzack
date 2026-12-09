@@ -80,7 +80,7 @@ match /presence/{id} {
 
 ### Статистика посещений
 
-GoatCounter (`wortzack.goatcounter.com`): без cookie, поэтому баннер согласия не нужен. Работает только на сайте (https), не внутри Claude, не на localhost и не из файла. Скрипт `gc.zgo.at/count.js` грузится при первом показе экрана. Страница одна и перерисовывается, поэтому каждый экран считается отдельной страницей: `/`, `/pos/verb`, `/topic/inf`, `/round/inf/choice` (с `/fav` или `/err` для избранного и ошибок), `/done/inf/choice` — итог прогона, `/stats`, `/settings`. Свой браузер можно исключить из счёта: открыть `https://wortzack.goatcounter.com/settings` → «Ignore your own views» (ставит `skipgc` в localStorage этого сайта). Код счётчика — `GC_CODE` в `index.html`.
+GoatCounter (`wortzack.goatcounter.com`): без cookie, поэтому баннер согласия не нужен. Работает только на сайте (https), не внутри Claude, не на localhost и не из файла. Скрипт `gc.zgo.at/count.js` грузится при первом показе экрана. Страница одна и перерисовывается, поэтому каждый экран считается отдельной страницей: `/`, `/pos/verb`, `/topic/inf`, `/round/inf/choice` (с `/fav` или `/err` для избранного и ошибок), `/done/inf/choice` — итог прогона, `/stats`, `/settings`. Свой браузер можно исключить из счёта: один раз открыть `https://mkrt4an.github.io/wortzack/#toggle-goatcounter` (count.js ставит `skipgc` в localStorage этого сайта; повторное открытие включает счёт обратно). Код счётчика — `GC_CODE` в `index.html`.
 
 ## Разработка
 
