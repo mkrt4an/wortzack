@@ -441,3 +441,18 @@ test("statistics: Не надо is remembered; the switch in the settings turns 
   s.go("home");
   assert.equal(globalThis.window.dataLayer.length, n, "no more page views");
 });
+
+test("the settings link the official word lists the words come from", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  s.go("set");
+  assert.ok(app.text().includes("Источники слов"));
+  const hrefs = app
+    .nodes()
+    .filter((e) => e.tag === "a")
+    .map((a) => a.href);
+  for (const [, href] of s.SOURCES) {
+    assert.match(href, /^https:\/\/www\.goethe\.de\/.+\.pdf$/);
+    assert.ok(hrefs.includes(href), href);
+  }
+});

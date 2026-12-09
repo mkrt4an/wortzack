@@ -1025,6 +1025,38 @@
         color: var(--accent);
         font-size: var(--fs-xs);
       }
+      .srcs a {
+        display: flex;
+        align-items: center;
+        gap: var(--s-3);
+        padding: var(--s-3) 0;
+        border-top: 1px solid var(--line);
+        color: inherit;
+        text-decoration: none;
+        font-size: var(--fs-md);
+      }
+      .srcs a:first-child {
+        border-top: 0;
+      }
+      .srcs a span {
+        flex: 1;
+      }
+      .srcs a small {
+        display: block;
+        color: var(--mute);
+        font-size: var(--fs-xs);
+      }
+      .srcs a i {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .srcs > p.hint {
+        margin: 0;
+        padding: var(--s-3) 0;
+        border-top: 1px solid var(--line);
+        color: var(--mute);
+        font-size: var(--fs-xs);
+      }
       .auto .hint {
         display: block;
         color: var(--mute);
@@ -4521,9 +4553,49 @@
           el("div", { className: "sec", textContent: "Данные" }),
           gaOn ? el("div", { className: "card lst" }, statsToggle()) : null,
           dataCard(),
+          el("div", { className: "sec", textContent: "Источники слов" }),
+          sourcesCard(),
         ];
         // append() would print a null as the text "null"
         view.append(...parts.filter(Boolean));
+      }
+      // the official exam word lists the words and their levels come from
+      const SOURCES = [
+        [
+          "A1 · Goethe / telc «Start Deutsch 1»",
+          "https://www.goethe.de/pro/relaunch/prf/de/A1_SD1_Wortliste_02.pdf",
+        ],
+        [
+          "A2 · Goethe-Zertifikat A2",
+          "https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_A2_Wortliste.pdf",
+        ],
+        [
+          "B1 · Goethe-Zertifikat B1",
+          "https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_B1_Wortliste.pdf",
+        ],
+        [
+          "A2–B1 · telc «Deutsch-Test für Zuwanderer»",
+          "https://www.goethe.de/resources/files/pdf209/dtz_wortliste.pdf",
+        ],
+      ];
+      function sourcesCard() {
+        return el(
+          "div",
+          { className: "card lst srcs" },
+          ...SOURCES.map(([name, href]) =>
+            el(
+              "a",
+              { href, target: "_blank", rel: "noopener" },
+              el("span", {}, name, el("small", { className: "hint" }, "Официальный список слов, PDF")),
+              el("i", { ariaHidden: "true", textContent: "↗" }),
+            ),
+          ),
+          el("p", {
+            className: "hint",
+            textContent:
+              "Слова и уровни сверены с этими списками. Переводы, примеры и картинки составлены для приложения.",
+          }),
+        );
       }
 
       function setStatus(t) {

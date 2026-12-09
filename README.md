@@ -2,6 +2,8 @@
 
 Тренажёр немецких слов для уровней A1–A2: 275 глаголов, 150 существительных, 100 прилагательных, 30 предлогов, 20 вопросительных слов. Приложение — один HTML-файл без зависимостей, слова — в JSON-файлах в `data/`; рядом лежат файлы PWA, чтобы его можно было установить и открывать без сети.
 
+Слова и уровни сверены с официальными списками экзаменов: [A1 Goethe/telc «Start Deutsch 1»](https://www.goethe.de/pro/relaunch/prf/de/A1_SD1_Wortliste_02.pdf), [Goethe-Zertifikat A2](https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_A2_Wortliste.pdf), [Goethe-Zertifikat B1](https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_B1_Wortliste.pdf), [telc «Deutsch-Test für Zuwanderer»](https://www.goethe.de/resources/files/pdf209/dtz_wortliste.pdf). В приложении они в «Настройки» → «Источники слов» (`SOURCES` в `index.html`).
+
 ## Как учится
 
 - Иерархия: часть речи → тема → блоки по 10 слов.
