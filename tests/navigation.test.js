@@ -481,3 +481,25 @@ test("the settings link the official word lists the words come from", async () =
     assert.ok(hrefs.includes(href), href);
   }
 });
+
+test("statistics has a back arrow to where it was opened, and the button closes it too", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  s.go("inf");
+  s.go("stats");
+  const back = app.buttons().find((b) => b.title === "Назад: блоки");
+  assert.ok(back, "an arrow back to the blocks");
+  back.click();
+  assert.equal(s.tab, "inf");
+  s.go("stats");
+  app.ids["tab-stats"].onclick();
+  assert.equal(s.tab, "inf", "the statistics button again returns");
+  // settings over statistics: both arrows lead back to the blocks, not to each other
+  s.go("stats");
+  s.go("set");
+  app
+    .buttons()
+    .find((b) => b.title === "Назад: блоки")
+    .click();
+  assert.equal(s.tab, "inf");
+});

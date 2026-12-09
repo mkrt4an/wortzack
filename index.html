@@ -2402,6 +2402,7 @@
         round = null,
         tab = "home",
         backFromSet = "home",
+        backFromStats = "home",
         statSec = "inf",
         statPick = null,
         loaded = false,
@@ -4134,7 +4135,7 @@
 
       function renderStats(view) {
         if (LOCKED[statSec]) statSec = "inf";
-        view.append(el("div", { className: "h1", textContent: "Статистика" }));
+        view.append(pageTop("Статистика", "", backFromStats, backName(backFromStats)));
         const sec = statSec,
           s = stats(sec),
           all = Object.values(s),
@@ -4779,20 +4780,22 @@
           ),
         );
       }
+      // where the back arrow of settings and statistics leads, in words
+      const backName = (to) =>
+        round
+          ? "упражнение"
+          : to === "home"
+            ? "главная"
+            : to === "set"
+              ? "настройки"
+              : to === "stats"
+                ? "статистика"
+                : String(to).startsWith("pos:")
+                  ? (POS.find((p) => "pos:" + p.id === to) || POS[0]).name
+                  : "блоки";
       function renderSettings(view) {
         const parts = [
-          pageTop(
-            "Настройки",
-            "",
-            backFromSet,
-            round
-              ? "упражнение"
-              : backFromSet === "home"
-                ? "главная"
-                : String(backFromSet).startsWith("pos:")
-                  ? (POS.find((p) => "pos:" + p.id === backFromSet) || POS[0]).name
-                  : "блоки",
-          ),
+          pageTop("Настройки", "", backFromSet, backName(backFromSet)),
           // the cloud: only on the site, not inside Claude (which keeps its own database)
           local ? el("div", { className: "sec", textContent: "Аккаунт" }) : null,
           local ? accountCard() : null,
@@ -5031,7 +5034,9 @@
         if (target) target.classList.add("dock-push");
       }
       function go(t) {
-        if (t === "set" && tab !== "set") backFromSet = tab;
+        // one over the other, both lead back to where you came from, not to each other
+        if (t === "set" && tab !== "set") backFromSet = tab === "stats" ? backFromStats : tab;
+        if (t === "stats" && tab !== "stats") backFromStats = tab === "set" ? backFromSet : tab;
         // settings and statistics keep a round open, so you come back into it
         if (round && round.sec !== t && t !== "set" && t !== "stats") round = null;
         tab = t;
@@ -5042,7 +5047,8 @@
       // statistics is closed for now: the button stays, dimmed, with a lock
       const STATS_LOCKED = false;
       const statsTab = $("tab-stats");
-      statsTab.onclick = () => go("stats");
+      // like settings: opens on top of where you are; the arrow or the same button returns there
+      statsTab.onclick = () => (tab === "stats" ? go(backFromStats) : go("stats"));
       if (STATS_LOCKED) {
         statsTab.disabled = true;
         statsTab.title = "Статистика — в разработке";
