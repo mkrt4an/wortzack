@@ -4501,7 +4501,7 @@
         );
       }
       function renderSettings(view) {
-        view.append(
+        const parts = [
           pageTop(
             "Настройки",
             "",
@@ -4521,7 +4521,9 @@
           el("div", { className: "sec", textContent: "Данные" }),
           gaOn ? el("div", { className: "card lst" }, statsToggle()) : null,
           dataCard(),
-        );
+        ];
+        // append() would print a null as the text "null"
+        view.append(...parts.filter(Boolean));
       }
 
       function setStatus(t) {
