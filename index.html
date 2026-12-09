@@ -118,6 +118,7 @@
         --st-mid: #cdd6f6;
         --st-mid-line: #a9b7ee;
         --st-bad: #b3352b;
+        --st-wash: #e3e8fa;
         --spark: #f5b700;
         --bar: #2f4bb5;
         --off-bg: #e8ebf2;
@@ -168,6 +169,7 @@
           --st-mid: #34407a;
           --st-mid-line: #5566b0;
           --st-bad: #ff9a8f;
+          --st-wash: #232b52;
           --spark: #f5c33b;
           --off-bg: #262a38;
           color-scheme: dark;
@@ -191,6 +193,7 @@
         --st-mid: #34407a;
         --st-mid-line: #5566b0;
         --st-bad: #ff9a8f;
+        --st-wash: #232b52;
         --spark: #f5c33b;
         --off-bg: #262a38;
         color-scheme: dark;
@@ -629,7 +632,7 @@
         line-height: 1.25;
         font-size: var(--fs-sm);
         white-space: nowrap;
-        background: linear-gradient(to top, var(--good-bg) var(--fill, 0%), var(--card) var(--fill, 0%));
+        background: linear-gradient(to top, var(--st-wash) var(--fill, 0%), var(--card) var(--fill, 0%));
       }
       .unf {
         display: block;
@@ -654,8 +657,8 @@
         cursor: default;
       }
       .blocks button.done {
-        background: var(--good-bg);
-        border-color: var(--good);
+        background: var(--st-wash);
+        border-color: var(--st-mid-line);
       }
       .blocks button[aria-pressed="true"],
       button.chip[aria-pressed="true"] {
@@ -875,7 +878,6 @@
       }
       .cont {
         padding: var(--s-4);
-        border-top: 4px solid var(--accent);
       }
       .cont .cap {
         font-size: var(--fs-xs);
@@ -903,9 +905,6 @@
       .pb i {
         display: block;
         height: 100%;
-        background: var(--good);
-      }
-      .pb.acc i {
         background: var(--accent);
       }
       .rtitle {
