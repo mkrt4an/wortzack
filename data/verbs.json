@@ -551,7 +551,8 @@
         "de": "Er hat lange mit ihr gesprochen.",
         "ru": "Он долго говорил с ней."
       }
-    }
+    },
+    "synonyms": ["reden"]
   },
   {
     "de": "bringen",
@@ -2384,7 +2385,8 @@
         "de": "Er hat einen Flug gebucht.",
         "ru": "Он забронировал рейс."
       }
-    }
+    },
+    "synonyms": ["reservieren"]
   },
   {
     "de": "planen",
@@ -2424,7 +2426,8 @@
         "de": "Er hat es versucht.",
         "ru": "Он попытался."
       }
-    }
+    },
+    "synonyms": ["probieren"]
   },
   {
     "de": "ausfüllen",
@@ -4458,7 +4461,8 @@
         "de": "Hast du die Handtücher eingepackt?",
         "ru": "Ты положил полотенца?"
       }
-    }
+    },
+    "synonyms": ["packen"]
   },
   {
     "de": "eintragen",
@@ -4676,7 +4680,8 @@
         "de": "Die Polizei hat meinen Pass kontrolliert.",
         "ru": "Полиция проверила мой паспорт."
       }
-    }
+    },
+    "synonyms": ["prüfen"]
   },
   {
     "de": "sich kümmern",
@@ -4783,7 +4788,8 @@
         "de": "Wer hat dieses Bild gemalt?",
         "ru": "Кто нарисовал эту картину?"
       }
-    }
+    },
+    "synonyms": ["zeichnen"]
   },
   {
     "de": "meinen",
@@ -4823,6 +4829,936 @@
       "example": {
         "de": "Hast du dir die Nummer gemerkt?",
         "ru": "Ты запомнил номер?"
+      }
+    }
+  },
+  {
+    "de": "nennen",
+    "level": "A2",
+    "ru": "называть",
+    "en": "to name, to call",
+    "pic": "🏷️",
+    "example": {
+      "de": "Wir nennen unseren Hund Max.",
+      "ru": "Мы называем нашу собаку Макс."
+    },
+    "present": ["nenne", "nennst", "nennt", "nennen", "nennt", "nennen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "genannt",
+      "example": {
+        "de": "Sie haben das Baby Anna genannt.",
+        "ru": "Они назвали малышку Анной."
+      }
+    }
+  },
+  {
+    "de": "notieren",
+    "level": "A2",
+    "ru": "записывать (заметку)",
+    "en": "to note down",
+    "pic": "🗒️",
+    "example": {
+      "de": "Ich notiere mir die Adresse.",
+      "ru": "Я записываю себе адрес."
+    },
+    "present": ["notiere", "notierst", "notiert", "notieren", "notiert", "notieren"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "notiert",
+      "example": {
+        "de": "Hast du die Telefonnummer notiert?",
+        "ru": "Ты записал номер телефона?"
+      }
+    }
+  },
+  {
+    "de": "organisieren",
+    "level": "A2",
+    "ru": "организовывать",
+    "en": "to organize",
+    "pic": "🗓️",
+    "example": {
+      "de": "Wer organisiert die Party?",
+      "ru": "Кто организует вечеринку?"
+    },
+    "present": ["organisiere", "organisierst", "organisiert", "organisieren", "organisiert", "organisieren"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "organisiert",
+      "example": {
+        "de": "Meine Schwester hat das Fest organisiert.",
+        "ru": "Моя сестра организовала праздник."
+      }
+    }
+  },
+  {
+    "de": "packen",
+    "level": "A2",
+    "ru": "паковать, собирать (вещи)",
+    "en": "to pack",
+    "pic": "🧳",
+    "example": {
+      "de": "Ich packe meinen Koffer.",
+      "ru": "Я собираю чемодан."
+    },
+    "present": ["packe", "packst", "packt", "packen", "packt", "packen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gepackt",
+      "example": {
+        "de": "Hast du schon gepackt?",
+        "ru": "Ты уже собрал вещи?"
+      }
+    },
+    "synonyms": ["einpacken"]
+  },
+  {
+    "de": "parken",
+    "level": "A2",
+    "ru": "парковать(ся)",
+    "en": "to park",
+    "pic": "🅿️",
+    "example": {
+      "de": "Hier darf man nicht parken.",
+      "ru": "Здесь нельзя парковаться."
+    },
+    "present": ["parke", "parkst", "parkt", "parken", "parkt", "parken"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geparkt",
+      "example": {
+        "de": "Ich habe vor dem Haus geparkt.",
+        "ru": "Я припарковался перед домом."
+      }
+    }
+  },
+  {
+    "de": "probieren",
+    "level": "A2",
+    "ru": "пробовать (на вкус); примерять",
+    "en": "to try, to taste",
+    "pic": "🥄",
+    "example": {
+      "de": "Probier mal die Suppe!",
+      "ru": "Попробуй суп!"
+    },
+    "present": ["probiere", "probierst", "probiert", "probieren", "probiert", "probieren"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "probiert",
+      "example": {
+        "de": "Hast du den Kuchen schon probiert?",
+        "ru": "Ты уже попробовал пирог?"
+      }
+    },
+    "synonyms": ["versuchen"]
+  },
+  {
+    "de": "prüfen",
+    "level": "A2",
+    "ru": "проверять; экзаменовать",
+    "en": "to check, to test",
+    "pic": "🧪",
+    "example": {
+      "de": "Bitte prüfen Sie die Rechnung.",
+      "ru": "Пожалуйста, проверьте счёт."
+    },
+    "present": ["prüfe", "prüfst", "prüft", "prüfen", "prüft", "prüfen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geprüft",
+      "example": {
+        "de": "Ich habe alle Daten geprüft.",
+        "ru": "Я проверил все данные."
+      }
+    },
+    "synonyms": ["kontrollieren"]
+  },
+  {
+    "de": "raten",
+    "level": "A2",
+    "ru": "советовать; угадывать",
+    "en": "to advise; to guess",
+    "pic": "❓",
+    "example": {
+      "de": "Rate mal, wer kommt!",
+      "ru": "Угадай, кто придёт!"
+    },
+    "present": ["rate", "rätst", "rät", "raten", "ratet", "raten"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geraten",
+      "example": {
+        "de": "Der Arzt hat mir zu Sport geraten.",
+        "ru": "Врач посоветовал мне заниматься спортом."
+      }
+    }
+  },
+  {
+    "de": "rechnen",
+    "level": "A2",
+    "ru": "считать (вычислять)",
+    "en": "to calculate",
+    "pic": "🧮",
+    "example": {
+      "de": "Mein Sohn rechnet schon sehr gut.",
+      "ru": "Мой сын уже очень хорошо считает."
+    },
+    "present": ["rechne", "rechnest", "rechnet", "rechnen", "rechnet", "rechnen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gerechnet",
+      "example": {
+        "de": "Ich habe alles zweimal gerechnet.",
+        "ru": "Я всё пересчитал дважды."
+      }
+    }
+  },
+  {
+    "de": "reden",
+    "level": "A2",
+    "ru": "разговаривать, говорить",
+    "en": "to talk",
+    "pic": "💭",
+    "example": {
+      "de": "Wir müssen reden.",
+      "ru": "Нам надо поговорить."
+    },
+    "present": ["rede", "redest", "redet", "reden", "redet", "reden"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geredet",
+      "example": {
+        "de": "Wir haben über die Arbeit geredet.",
+        "ru": "Мы поговорили о работе."
+      }
+    },
+    "synonyms": ["sprechen"]
+  },
+  {
+    "de": "reiten",
+    "level": "A2",
+    "ru": "ездить верхом",
+    "en": "to ride (a horse)",
+    "pic": "🐎",
+    "example": {
+      "de": "Meine Tochter reitet gern.",
+      "ru": "Моя дочь любит ездить верхом."
+    },
+    "present": ["reite", "reitest", "reitet", "reiten", "reitet", "reiten"],
+    "perfekt": {
+      "aux": "ist",
+      "participle": "geritten",
+      "reason": "motion",
+      "alsoAux": "hat",
+      "example": {
+        "de": "Wir sind durch den Wald geritten.",
+        "ru": "Мы проехали верхом через лес."
+      }
+    }
+  },
+  {
+    "de": "renovieren",
+    "level": "A2",
+    "ru": "ремонтировать (квартиру, дом)",
+    "en": "to renovate",
+    "pic": "🪚",
+    "example": {
+      "de": "Wir renovieren die Küche.",
+      "ru": "Мы делаем ремонт на кухне."
+    },
+    "present": ["renoviere", "renovierst", "renoviert", "renovieren", "renoviert", "renovieren"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "renoviert",
+      "example": {
+        "de": "Sie haben die ganze Wohnung renoviert.",
+        "ru": "Они отремонтировали всю квартиру."
+      }
+    }
+  },
+  {
+    "de": "reservieren",
+    "level": "A2",
+    "ru": "резервировать, заказывать (столик, место)",
+    "en": "to reserve",
+    "pic": "🍽️",
+    "example": {
+      "de": "Ich möchte einen Tisch reservieren.",
+      "ru": "Я хотел бы заказать столик."
+    },
+    "present": ["reserviere", "reservierst", "reserviert", "reservieren", "reserviert", "reservieren"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "reserviert",
+      "example": {
+        "de": "Hast du die Plätze reserviert?",
+        "ru": "Ты забронировал места?"
+      }
+    },
+    "synonyms": ["buchen"]
+  },
+  {
+    "de": "sammeln",
+    "level": "A2",
+    "ru": "собирать, коллекционировать",
+    "en": "to collect",
+    "pic": "🐚",
+    "example": {
+      "de": "Mein Opa sammelt Briefmarken.",
+      "ru": "Мой дедушка собирает марки."
+    },
+    "present": ["sammle", "sammelst", "sammelt", "sammeln", "sammelt", "sammeln"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gesammelt",
+      "example": {
+        "de": "Wir haben im Wald Pilze gesammelt.",
+        "ru": "Мы собирали в лесу грибы."
+      }
+    }
+  },
+  {
+    "de": "schaffen",
+    "level": "A2",
+    "ru": "успевать, справляться",
+    "en": "to manage",
+    "pic": "💪",
+    "example": {
+      "de": "Schaffst du das allein?",
+      "ru": "Ты справишься один?"
+    },
+    "present": ["schaffe", "schaffst", "schafft", "schaffen", "schafft", "schaffen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geschafft",
+      "example": {
+        "de": "Wir haben es geschafft!",
+        "ru": "Мы справились!"
+      }
+    }
+  },
+  {
+    "de": "schimpfen",
+    "level": "A2",
+    "ru": "ругать(ся), браниться",
+    "en": "to scold, to grumble",
+    "pic": "🗯️",
+    "example": {
+      "de": "Der Vater schimpft mit dem Kind.",
+      "ru": "Отец ругает ребёнка."
+    },
+    "present": ["schimpfe", "schimpfst", "schimpft", "schimpfen", "schimpft", "schimpfen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geschimpft",
+      "example": {
+        "de": "Die Lehrerin hat nicht geschimpft.",
+        "ru": "Учительница не ругалась."
+      }
+    }
+  },
+  {
+    "de": "schneien",
+    "level": "A2",
+    "ru": "идти (о снеге)",
+    "en": "to snow",
+    "pic": "❄️",
+    "example": {
+      "de": "Im Winter schneit es oft.",
+      "ru": "Зимой часто идёт снег."
+    },
+    "present": ["schneie", "schneist", "schneit", "schneien", "schneit", "schneien"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geschneit",
+      "example": {
+        "de": "Heute Nacht hat es geschneit.",
+        "ru": "Сегодня ночью шёл снег."
+      }
+    }
+  },
+  {
+    "de": "speichern",
+    "level": "A2",
+    "ru": "сохранять (файл, данные)",
+    "en": "to save (data)",
+    "pic": "💾",
+    "example": {
+      "de": "Vergiss nicht, die Datei zu speichern.",
+      "ru": "Не забудь сохранить файл."
+    },
+    "present": ["speichere", "speicherst", "speichert", "speichern", "speichert", "speichern"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gespeichert",
+      "example": {
+        "de": "Ich habe deine Nummer gespeichert.",
+        "ru": "Я сохранил твой номер."
+      }
+    }
+  },
+  {
+    "de": "stattfinden",
+    "level": "A2",
+    "ru": "проходить, состояться",
+    "en": "to take place",
+    "pic": "🎪",
+    "example": {
+      "de": "Das Konzert findet im Park statt.",
+      "ru": "Концерт пройдёт в парке."
+    },
+    "present": [
+      "finde statt",
+      "findest statt",
+      "findet statt",
+      "finden statt",
+      "findet statt",
+      "finden statt"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "stattgefunden",
+      "example": {
+        "de": "Das Fest hat gestern stattgefunden.",
+        "ru": "Праздник прошёл вчера."
+      }
+    }
+  },
+  {
+    "de": "sterben",
+    "level": "A2",
+    "ru": "умирать",
+    "en": "to die",
+    "pic": "🥀",
+    "example": {
+      "de": "Viele Bäume sterben wegen der Hitze.",
+      "ru": "Многие деревья гибнут из-за жары."
+    },
+    "present": ["sterbe", "stirbst", "stirbt", "sterben", "sterbt", "sterben"],
+    "perfekt": {
+      "aux": "ist",
+      "participle": "gestorben",
+      "reason": "change",
+      "example": {
+        "de": "Sein Großvater ist letztes Jahr gestorben.",
+        "ru": "Его дедушка умер в прошлом году."
+      }
+    }
+  },
+  {
+    "de": "sich streiten",
+    "level": "A2",
+    "ru": "ссориться, спорить",
+    "en": "to argue, to quarrel",
+    "pic": "😠",
+    "example": {
+      "de": "Die Kinder streiten sich oft.",
+      "ru": "Дети часто ссорятся."
+    },
+    "present": [
+      "streite mich",
+      "streitest dich",
+      "streitet sich",
+      "streiten uns",
+      "streitet euch",
+      "streiten sich"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gestritten",
+      "example": {
+        "de": "Wir haben uns wegen des Geldes gestritten.",
+        "ru": "Мы поссорились из-за денег."
+      }
+    }
+  },
+  {
+    "de": "stören",
+    "level": "A2",
+    "ru": "мешать, беспокоить",
+    "en": "to disturb",
+    "pic": "🔕",
+    "example": {
+      "de": "Störe ich?",
+      "ru": "Я не помешаю?"
+    },
+    "present": ["störe", "störst", "stört", "stören", "stört", "stören"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gestört",
+      "example": {
+        "de": "Der Lärm hat mich beim Lernen gestört.",
+        "ru": "Шум мешал мне учиться."
+      }
+    }
+  },
+  {
+    "de": "surfen",
+    "level": "A2",
+    "ru": "сидеть в интернете; заниматься сёрфингом",
+    "en": "to surf",
+    "pic": "🏄",
+    "example": {
+      "de": "Er surft gern im Internet.",
+      "ru": "Он любит сидеть в интернете."
+    },
+    "present": ["surfe", "surfst", "surft", "surfen", "surft", "surfen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gesurft",
+      "alsoAux": "ist",
+      "note": "на волнах, о движении, — тоже ist gesurft",
+      "example": {
+        "de": "Ich habe den ganzen Abend im Internet gesurft.",
+        "ru": "Я весь вечер просидел в интернете."
+      }
+    }
+  },
+  {
+    "de": "teilen",
+    "level": "A2",
+    "ru": "делить(ся)",
+    "en": "to share, to divide",
+    "pic": "🍕",
+    "example": {
+      "de": "Wir teilen die Pizza.",
+      "ru": "Мы делим пиццу."
+    },
+    "present": ["teile", "teilst", "teilt", "teilen", "teilt", "teilen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geteilt",
+      "example": {
+        "de": "Sie hat ihr Brot mit mir geteilt.",
+        "ru": "Она поделилась со мной хлебом."
+      }
+    }
+  },
+  {
+    "de": "trainieren",
+    "level": "A2",
+    "ru": "тренироваться",
+    "en": "to train, to work out",
+    "pic": "🏋️",
+    "example": {
+      "de": "Ich trainiere dreimal pro Woche.",
+      "ru": "Я тренируюсь три раза в неделю."
+    },
+    "present": ["trainiere", "trainierst", "trainiert", "trainieren", "trainiert", "trainieren"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "trainiert",
+      "example": {
+        "de": "Die Mannschaft hat hart trainiert.",
+        "ru": "Команда упорно тренировалась."
+      }
+    },
+    "synonyms": ["üben"]
+  },
+  {
+    "de": "träumen",
+    "level": "A2",
+    "ru": "мечтать; видеть сны",
+    "en": "to dream",
+    "pic": "💭",
+    "example": {
+      "de": "Ich träume von einer Reise nach Italien.",
+      "ru": "Я мечтаю о поездке в Италию."
+    },
+    "present": ["träume", "träumst", "träumt", "träumen", "träumt", "träumen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geträumt",
+      "example": {
+        "de": "Was hast du heute Nacht geträumt?",
+        "ru": "Что тебе сегодня снилось?"
+      }
+    }
+  },
+  {
+    "de": "umsteigen",
+    "level": "A2",
+    "ru": "делать пересадку",
+    "en": "to change (trains)",
+    "pic": "🔄",
+    "example": {
+      "de": "In Köln müssen Sie umsteigen.",
+      "ru": "В Кёльне вам нужно сделать пересадку."
+    },
+    "present": ["steige um", "steigst um", "steigt um", "steigen um", "steigt um", "steigen um"],
+    "perfekt": {
+      "aux": "ist",
+      "participle": "umgestiegen",
+      "reason": "motion",
+      "example": {
+        "de": "Ich bin in Frankfurt umgestiegen.",
+        "ru": "Я пересел во Франкфурте."
+      }
+    }
+  },
+  {
+    "de": "sich unterhalten",
+    "level": "A2",
+    "ru": "беседовать",
+    "en": "to have a conversation",
+    "pic": "☕",
+    "example": {
+      "de": "Wir unterhalten uns über den Urlaub.",
+      "ru": "Мы беседуем об отпуске."
+    },
+    "present": [
+      "unterhalte mich",
+      "unterhältst dich",
+      "unterhält sich",
+      "unterhalten uns",
+      "unterhaltet euch",
+      "unterhalten sich"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "unterhalten",
+      "example": {
+        "de": "Wir haben uns lange unterhalten.",
+        "ru": "Мы долго беседовали."
+      }
+    }
+  },
+  {
+    "de": "unternehmen",
+    "level": "A2",
+    "ru": "предпринимать (что-то в свободное время)",
+    "en": "to do (an activity)",
+    "pic": "🎡",
+    "example": {
+      "de": "Was unternehmen wir am Wochenende?",
+      "ru": "Чем займёмся на выходных?"
+    },
+    "present": ["unternehme", "unternimmst", "unternimmt", "unternehmen", "unternehmt", "unternehmen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "unternommen",
+      "example": {
+        "de": "Wir haben viel zusammen unternommen.",
+        "ru": "Мы много чего делали вместе."
+      }
+    }
+  },
+  {
+    "de": "untersuchen",
+    "level": "A2",
+    "ru": "обследовать, осматривать (о враче)",
+    "en": "to examine",
+    "pic": "🩺",
+    "example": {
+      "de": "Der Arzt untersucht den Patienten.",
+      "ru": "Врач осматривает пациента."
+    },
+    "present": ["untersuche", "untersuchst", "untersucht", "untersuchen", "untersucht", "untersuchen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "untersucht",
+      "example": {
+        "de": "Die Ärztin hat mich gründlich untersucht.",
+        "ru": "Врач тщательно меня обследовала."
+      }
+    }
+  },
+  {
+    "de": "vereinbaren",
+    "level": "A2",
+    "ru": "договариваться (о встрече)",
+    "en": "to arrange, to agree on",
+    "pic": "📅",
+    "example": {
+      "de": "Ich möchte einen Termin vereinbaren.",
+      "ru": "Я хотел бы записаться на приём."
+    },
+    "present": ["vereinbare", "vereinbarst", "vereinbart", "vereinbaren", "vereinbart", "vereinbaren"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "vereinbart",
+      "example": {
+        "de": "Wir haben einen Termin für Montag vereinbart.",
+        "ru": "Мы договорились о встрече на понедельник."
+      }
+    }
+  },
+  {
+    "de": "vergleichen",
+    "level": "A2",
+    "ru": "сравнивать",
+    "en": "to compare",
+    "pic": "⚖️",
+    "example": {
+      "de": "Vergleichen Sie die Preise!",
+      "ru": "Сравните цены!"
+    },
+    "present": ["vergleiche", "vergleichst", "vergleicht", "vergleichen", "vergleicht", "vergleichen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "verglichen",
+      "example": {
+        "de": "Ich habe die Angebote verglichen.",
+        "ru": "Я сравнил предложения."
+      }
+    }
+  },
+  {
+    "de": "sich verletzen",
+    "level": "A2",
+    "ru": "пораниться, получить травму",
+    "en": "to get hurt",
+    "pic": "🩹",
+    "example": {
+      "de": "Pass auf, sonst verletzt du dich!",
+      "ru": "Осторожно, а то поранишься!"
+    },
+    "present": [
+      "verletze mich",
+      "verletzt dich",
+      "verletzt sich",
+      "verletzen uns",
+      "verletzt euch",
+      "verletzen sich"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "verletzt",
+      "example": {
+        "de": "Er hat sich beim Fußball verletzt.",
+        "ru": "Он получил травму на футболе."
+      }
+    }
+  },
+  {
+    "de": "sich verlieben",
+    "level": "A2",
+    "ru": "влюбляться",
+    "en": "to fall in love",
+    "pic": "😍",
+    "example": {
+      "de": "Ich verliebe mich schnell.",
+      "ru": "Я быстро влюбляюсь."
+    },
+    "present": [
+      "verliebe mich",
+      "verliebst dich",
+      "verliebt sich",
+      "verlieben uns",
+      "verliebt euch",
+      "verlieben sich"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "verliebt",
+      "example": {
+        "de": "Sie hat sich in einen Spanier verliebt.",
+        "ru": "Она влюбилась в испанца."
+      }
+    }
+  },
+  {
+    "de": "verreisen",
+    "level": "A2",
+    "ru": "уезжать (в поездку)",
+    "en": "to go away (on a trip)",
+    "pic": "🧭",
+    "example": {
+      "de": "Im Sommer verreisen wir.",
+      "ru": "Летом мы уезжаем в поездку."
+    },
+    "present": ["verreise", "verreist", "verreist", "verreisen", "verreist", "verreisen"],
+    "perfekt": {
+      "aux": "ist",
+      "participle": "verreist",
+      "reason": "motion",
+      "example": {
+        "de": "Meine Nachbarn sind für zwei Wochen verreist.",
+        "ru": "Мои соседи уехали на две недели."
+      }
+    }
+  },
+  {
+    "de": "verschieben",
+    "level": "A2",
+    "ru": "переносить (на другое время)",
+    "en": "to postpone",
+    "pic": "⏭️",
+    "example": {
+      "de": "Können wir den Termin verschieben?",
+      "ru": "Можем перенести встречу?"
+    },
+    "present": ["verschiebe", "verschiebst", "verschiebt", "verschieben", "verschiebt", "verschieben"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "verschoben",
+      "example": {
+        "de": "Wir haben die Party auf Samstag verschoben.",
+        "ru": "Мы перенесли вечеринку на субботу."
+      }
+    }
+  },
+  {
+    "de": "wechseln",
+    "level": "A2",
+    "ru": "менять, обменивать",
+    "en": "to change, to exchange",
+    "pic": "💱",
+    "example": {
+      "de": "Wo kann ich Geld wechseln?",
+      "ru": "Где можно обменять деньги?"
+    },
+    "present": ["wechsle", "wechselst", "wechselt", "wechseln", "wechselt", "wechseln"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gewechselt",
+      "example": {
+        "de": "Er hat die Stelle gewechselt.",
+        "ru": "Он сменил работу."
+      }
+    }
+  },
+  {
+    "de": "wecken",
+    "level": "A2",
+    "ru": "будить",
+    "en": "to wake (sb) up",
+    "pic": "⏰",
+    "example": {
+      "de": "Weck mich bitte um sieben!",
+      "ru": "Разбуди меня, пожалуйста, в семь!"
+    },
+    "present": ["wecke", "weckst", "weckt", "wecken", "weckt", "wecken"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geweckt",
+      "example": {
+        "de": "Der Hund hat mich heute früh geweckt.",
+        "ru": "Собака разбудила меня сегодня рано."
+      }
+    }
+  },
+  {
+    "de": "wehtun",
+    "level": "A2",
+    "ru": "болеть (о части тела)",
+    "en": "to hurt",
+    "pic": "🤕",
+    "example": {
+      "de": "Mir tut der Kopf weh.",
+      "ru": "У меня болит голова."
+    },
+    "present": ["tue weh", "tust weh", "tut weh", "tun weh", "tut weh", "tun weh"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "wehgetan",
+      "example": {
+        "de": "Der Rücken hat mir den ganzen Tag wehgetan.",
+        "ru": "Спина болела у меня весь день."
+      }
+    }
+  },
+  {
+    "de": "wählen",
+    "level": "A2",
+    "ru": "выбирать; голосовать; набирать (номер)",
+    "en": "to choose; to vote; to dial",
+    "pic": "🗳️",
+    "example": {
+      "de": "Wen wählst du?",
+      "ru": "За кого ты голосуешь?"
+    },
+    "present": ["wähle", "wählst", "wählt", "wählen", "wählt", "wählen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gewählt",
+      "example": {
+        "de": "Haben Sie schon gewählt?",
+        "ru": "Вы уже выбрали?"
+      }
+    }
+  },
+  {
+    "de": "zeichnen",
+    "level": "A2",
+    "ru": "рисовать (карандашом), чертить",
+    "en": "to draw",
+    "pic": "✏️",
+    "example": {
+      "de": "Er zeichnet ein Haus.",
+      "ru": "Он рисует дом."
+    },
+    "present": ["zeichne", "zeichnest", "zeichnet", "zeichnen", "zeichnet", "zeichnen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gezeichnet",
+      "example": {
+        "de": "Das Kind hat eine Katze gezeichnet.",
+        "ru": "Ребёнок нарисовал кошку."
+      }
+    },
+    "synonyms": ["malen"]
+  },
+  {
+    "de": "ändern",
+    "level": "A2",
+    "ru": "изменять, менять",
+    "en": "to change",
+    "pic": "🔁",
+    "example": {
+      "de": "Ich ändere meine Pläne.",
+      "ru": "Я меняю свои планы."
+    },
+    "present": ["ändere", "änderst", "ändert", "ändern", "ändert", "ändern"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geändert",
+      "example": {
+        "de": "Sie hat ihre Adresse geändert.",
+        "ru": "Она изменила свой адрес."
+      }
+    }
+  },
+  {
+    "de": "üben",
+    "level": "A2",
+    "ru": "упражняться, практиковать",
+    "en": "to practise",
+    "pic": "🎹",
+    "example": {
+      "de": "Ich übe jeden Tag Klavier.",
+      "ru": "Я каждый день занимаюсь на пианино."
+    },
+    "present": ["übe", "übst", "übt", "üben", "übt", "üben"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geübt",
+      "example": {
+        "de": "Hast du die neuen Wörter geübt?",
+        "ru": "Ты повторил новые слова?"
+      }
+    },
+    "synonyms": ["trainieren"]
+  },
+  {
+    "de": "übersetzen",
+    "level": "A2",
+    "ru": "переводить (текст)",
+    "en": "to translate",
+    "pic": "🌐",
+    "example": {
+      "de": "Kannst du mir den Brief übersetzen?",
+      "ru": "Можешь перевести мне письмо?"
+    },
+    "present": ["übersetze", "übersetzt", "übersetzt", "übersetzen", "übersetzt", "übersetzen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "übersetzt",
+      "example": {
+        "de": "Ich habe den Text ins Russische übersetzt.",
+        "ru": "Я перевёл текст на русский."
       }
     }
   }

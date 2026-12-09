@@ -61,10 +61,10 @@ test("verbs-data: reflexive verbs keep sich in every form", () => {
 
 test("item counts", async () => {
   const { scope: s } = await loadApp();
-  assert.equal(s.VERBS.length, 231);
-  assert.equal(s.ITEMS.inf.length, 231);
-  assert.equal(s.ITEMS.per.length, 1386);
-  assert.equal(s.ITEMS.perf.length, 231);
+  assert.equal(s.VERBS.length, 275);
+  assert.equal(s.ITEMS.inf.length, 275);
+  assert.equal(s.ITEMS.per.length, 1650);
+  assert.equal(s.ITEMS.perf.length, 275);
   for (const sec of ["inf", "prep", "noun", "adj", "comp", "wfrag"]) {
     const words = s.blocksOf(sec).flatMap((b) => b.words);
     assert.equal(words.length, s.pool(sec).length, sec + ": blocks cover every word once");
@@ -92,7 +92,21 @@ test("item counts", async () => {
         "131–140",
         "141–149",
       ].map((r) => "A1 · " + r),
-      ...["1–10", "11–20", "21–30", "31–40", "41–50", "51–60", "61–70", "71–82"].map((r) => "A2 · " + r),
+      ...[
+        "1–10",
+        "11–20",
+        "21–30",
+        "31–40",
+        "41–50",
+        "51–60",
+        "61–70",
+        "71–80",
+        "81–90",
+        "91–100",
+        "101–110",
+        "111–120",
+        "121–126",
+      ].map((r) => "A2 · " + r),
     ],
     "A1 blocks first, then A2; a short tail joins the block before it",
   );
