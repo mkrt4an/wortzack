@@ -161,3 +161,13 @@ test("every word has a level and every item carries it", async () => {
   const { scope: s } = await loadApp();
   for (const sec of SECTIONS) for (const v of s.ITEMS[sec]) assert.ok(v.level, sec + ": " + v.de);
 });
+
+test("word lists without levels (an old cached file) stay in A1 blocks", async () => {
+  const { scope: s } = await loadApp();
+  for (const v of s.ITEMS.prep) delete v.level;
+  for (const k of Object.keys(s.blockCache)) delete s.blockCache[k];
+  assert.deepEqual(
+    s.blocksOf("prep").map((b) => b.level),
+    ["A1", "A1", "A1"],
+  );
+});

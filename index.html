@@ -1460,8 +1460,9 @@
     </main>
     <script type="module">
       // ---- word lists: data/*.json, loaded before anything else (a module may wait at the top level)
+      // no-cache: always ask the server whether the file changed, so new words never meet an old page
       const loadJson = (f) =>
-        fetch(f).then((r) => {
+        fetch(f, { cache: "no-cache" }).then((r) => {
           if (!r.ok) throw new Error(f + ": " + r.status);
           return r.json();
         });
@@ -2156,7 +2157,7 @@
           : sec === "noun" || sec === "plur"
             ? ITEMS.noun
             : VERBS;
-      // blocks go by level: the A1 words first, then A2 (B1 words join A2); ROUND words a block,
+      // blocks go by level: the A1 words first, then A2 (B1 words join A2, a word without a level is A1); ROUND words a block,
       // a tail of fewer than half a block joins the block before it, and so does a level that small
       const BLOCK_V = 2; // block rounds saved before the split by level have no lv and no longer count
       const LEVELS = ["A1", "A2"];
@@ -2166,7 +2167,7 @@
         if (blockCache[sec] && blockCache[sec].len === l.length) return blockCache[sec].list;
         const out = [];
         for (const lv of LEVELS) {
-          const words = l.filter((v) => (v.level === "A1" ? "A1" : "A2") === lv);
+          const words = l.filter((v) => (v.level === "A2" || v.level === "B1" ? "A2" : "A1") === lv);
           if (!words.length) continue;
           const last = out[out.length - 1];
           if (words.length < ROUND / 2 && last) {
