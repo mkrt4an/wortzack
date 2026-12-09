@@ -61,10 +61,10 @@ test("verbs-data: reflexive verbs keep sich in every form", () => {
 
 test("item counts", async () => {
   const { scope: s } = await loadApp();
-  assert.equal(s.VERBS.length, 150);
-  assert.equal(s.ITEMS.inf.length, 150);
-  assert.equal(s.ITEMS.per.length, 900);
-  assert.equal(s.ITEMS.perf.length, 150);
+  assert.equal(s.VERBS.length, 188);
+  assert.equal(s.ITEMS.inf.length, 188);
+  assert.equal(s.ITEMS.per.length, 1128);
+  assert.equal(s.ITEMS.perf.length, 188);
   for (const sec of ["inf", "prep", "noun", "adj", "comp", "wfrag"]) {
     const words = s.blocksOf(sec).flatMap((b) => b.words);
     assert.equal(words.length, s.pool(sec).length, sec + ": blocks cover every word once");
@@ -86,7 +86,11 @@ test("item counts", async () => {
         "71–80",
         "81–90",
         "91–100",
-        "101–111",
+        "101–110",
+        "111–120",
+        "121–130",
+        "131–140",
+        "141–149",
       ].map((r) => "A1 · " + r),
       ...["1–10", "11–20", "21–30", "31–39"].map((r) => "A2 · " + r),
     ],
