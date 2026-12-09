@@ -558,6 +558,18 @@
         color: var(--mute);
         font-size: var(--fs-xs);
       }
+      .blocks button.lockb {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        color: var(--mute);
+        background: transparent;
+        border-style: dashed;
+        opacity: 0.8;
+        cursor: default;
+      }
       .blocks button.done {
         background: var(--good-bg);
         border-color: var(--good);
@@ -2221,7 +2233,7 @@
           : sec === "noun" || sec === "plur"
             ? ITEMS.noun
             : VERBS;
-      // blocks go by level: the A1 words first, then A2 (B1 words join A2); ROUND words a block,
+      // blocks go by level: the A1 words first, then A2 (B1 words join A2 for now: B1 shows as a closed tile); ROUND words a block,
       // a tail of fewer than half a block joins the block before it, and so does a level that small
       const BLOCK_V = 2; // block rounds saved before the split by level have no lv and no longer count
       const LEVELS = ["A1", "A2"];
@@ -3325,6 +3337,15 @@
             x.setAttribute("aria-pressed", i === b);
             grid.append(x);
           }
+          // B1 is coming: a closed tile under its own heading, in every topic
+          const b1 = el(
+            "button",
+            { type: "button", className: "lockb", disabled: true, title: "B1 — в разработке" },
+            el("small", { textContent: "скоро" }),
+          );
+          b1.setAttribute("aria-label", "Уровень B1 в разработке");
+          if (b1.insertAdjacentHTML) b1.insertAdjacentHTML("afterbegin", lockSvg);
+          grid.append(el("div", { className: "blv", textContent: "B1" }), b1);
           const hint =
             sec === "per"
               ? " · в прогоне 20 вопросов"

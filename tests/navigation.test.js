@@ -151,9 +151,13 @@ test("prepositions: straight from home to their blocks; the case comes with the 
   );
   assert.deepEqual(
     app.byClass("blv").map((x) => x.textContent),
-    ["A1", "A2"],
-    "a heading before each level",
+    ["A1", "A2", "B1"],
+    "a heading before each level, B1 too",
   );
+  const b1 = app.byClass("lockb");
+  assert.equal(b1.length, 1, "B1: one closed tile");
+  assert.equal(b1[0].disabled, true, "it does not open");
+  assert.equal(b1[0].getAttribute("aria-label"), "Уровень B1 в разработке");
   assert.ok(
     app.buttons().some((b) => b.title === "Назад: Учить"),
     "back to home",
@@ -293,4 +297,14 @@ test("the level badge on the card follows its setting", async () => {
     app.byClass("lvl").map((x) => x.textContent),
     [s.round.list[0].level],
   );
+});
+
+test("B1 comes under a lock in every open topic", async () => {
+  const app = await loadApp({ unlock: false });
+  const s = app.scope;
+  for (const sec of Object.keys(s.SECS).filter((k) => !s.LOCKED[k])) {
+    s.go(sec);
+    assert.equal(app.byClass("blv").at(-1).textContent, "B1", sec + ": B1 is the last level");
+    assert.equal(app.byClass("lockb").length, 1, sec + ": one closed tile");
+  }
 });
