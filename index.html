@@ -4135,16 +4135,28 @@
         pposs: "👜",
         wfrag: "❓",
       };
+      // "1 слово", "2 слова", "5 слов"
+      const ruNum = (n, one, few, many) =>
+        n +
+        " " +
+        (n % 10 === 1 && n % 100 !== 11
+          ? one
+          : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)
+            ? few
+            : many);
+      const nWords = (sec) => ruNum(ITEMS[sec].length, "слово", "слова", "слов");
+      const nVerbs = () => ruNum(VERBS.length, "глагол", "глагола", "глаголов");
+      // counted from the data, so they follow new words
       const TOPIC_SUB = {
-        inf: "150 слов",
-        per: "900 форм: 150 глаголов × 6 лиц",
-        perf: "150 глаголов",
-        prep: "30 предлогов A1–A2",
-        noun: "150 слов: der, die, das",
-        plur: "150 слов",
-        adj: "100 слов",
-        comp: "85 слов: größer, am größten",
-        wfrag: "20 слов: wer, wo, wann…",
+        inf: nWords("inf"),
+        per: ruNum(ITEMS.per.length, "форма", "формы", "форм") + ": " + nVerbs() + " × 6 лиц",
+        perf: nVerbs(),
+        prep: ruNum(ITEMS.prep.length, "предлог", "предлога", "предлогов") + " A1–A2",
+        noun: nWords("noun") + ": der, die, das",
+        plur: nWords("plur"),
+        adj: nWords("adj"),
+        comp: nWords("comp") + ": größer, am größten",
+        wfrag: nWords("wfrag") + ": wer, wo, wann…",
       };
       // a part of speech is open while at least one of its topics is
       const posOpen = (p) => !!p.open && !!p.topics && p.topics.some((t) => !LOCKED[t]);

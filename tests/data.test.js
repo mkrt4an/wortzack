@@ -65,6 +65,7 @@ test("item counts", async () => {
   assert.equal(s.ITEMS.inf.length, 275);
   assert.equal(s.ITEMS.per.length, 1650);
   assert.equal(s.ITEMS.perf.length, 275);
+  assert.equal(s.TOPIC_SUB.inf, "275 слов", "the topic card counts from the data");
   for (const sec of ["inf", "prep", "noun", "adj", "comp", "wfrag"]) {
     const words = s.blocksOf(sec).flatMap((b) => b.words);
     assert.equal(words.length, s.pool(sec).length, sec + ": blocks cover every word once");
