@@ -12,7 +12,10 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
   assert.equal(s.tab, "home");
   for (const t of ["Части речи", "Глаголы", "Существительные", "Предлоги", "Прилагательные"])
     assert.ok(has(t), t);
-  assert.ok(!has("Скоро"), "every part of speech is open");
+  for (const t of ["Местоимения", "Числительные", "Наречия", "Союзы"]) {
+    assert.ok(has(t), t);
+    assert.equal(app.button(t), undefined, t + ": locked, not a button");
+  }
   assert.ok(app.button("Начать"), "start button without history");
   assert.ok(app.ids["tab-learn"].onclick && app.ids["tab-set"].onclick, "logo and settings in the app bar");
   assert.equal(app.ids["tab-stats"].disabled, true, "statistics is locked for now");

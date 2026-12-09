@@ -3338,6 +3338,11 @@
         },
         { id: "prep", name: "Предлоги", pic: "🧭", topics: ["prep"], open: true, unit: "предлогов" },
         { id: "adj", name: "Прилагательные", pic: "🎨", topics: ["adj", "comp"], open: true, unit: "слов" },
+        // in the works: shown on the home screen with a lock
+        { id: "pron", name: "Местоимения", pic: "👤" },
+        { id: "num", name: "Числительные", pic: "🔢" },
+        { id: "adv", name: "Наречия", pic: "⏱️" },
+        { id: "conj", name: "Союзы", pic: "🔗" },
       ];
       const TOPIC_PIC = {
         inf: "🔤",
@@ -3494,17 +3499,22 @@
             ),
           );
         });
-        // the parts still in the works: one quiet line, not half the screen
-        const soon = POS.filter((p) => !p.open);
-        if (soon.length)
+        // the parts still in the works: dimmed rows with a lock, like a locked topic
+        POS.filter((p) => !p.open).forEach((p) =>
           view.append(
-            el("div", { className: "sec", textContent: "Скоро" }),
             el(
               "div",
-              { className: "soon" },
-              ...soon.map((p) => el("span", { textContent: p.pic + " " + p.name })),
+              { className: "row2 pos off" },
+              el("div", { className: "ico", textContent: p.pic }),
+              el(
+                "div",
+                { className: "b" },
+                el("div", { className: "n", textContent: p.name }),
+                lockNote("в разработке"),
+              ),
             ),
-          );
+          ),
+        );
       }
       function renderTopics(view, id) {
         const p = POS.find((x) => x.id === id) || POS[0];
