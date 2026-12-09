@@ -12,13 +12,22 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
   assert.equal(s.tab, "home");
   for (const t of ["Части речи", "Глаголы", "Существительные", "Предлоги", "Прилагательные"])
     assert.ok(has(t), t);
+  // only verbs are open for now: the other parts of speech wait with a lock, their topics shown locked
+  assert.ok(app.button("Глаголы").className === "row2 pos", "verbs: open");
+  for (const t of ["Существительные", "Предлоги", "Прилагательные", "Местоимения"])
+    assert.equal(app.button(t).className, "row2 pos off", t + ": dimmed, with a lock");
+  assert.ok(has("в разработке · 1 тема"), "Предлоги: one topic");
+  assert.ok(has("в разработке · 2 темы"), "Существительные: two topics");
   app.button("Местоимения").click();
   assert.equal(s.tab, "pos:pron");
-  assert.ok(app.button("Вопросительные слова"), "question words are open");
-  for (const t of ["Личные местоимения", "Притяжательные"]) {
+  for (const t of ["Вопросительные слова", "Личные местоимения", "Притяжательные"]) {
     assert.ok(has(t), t);
     assert.equal(app.button(t), undefined, t + ": locked");
   }
+  s.go("home");
+  app.button("Предлоги").click();
+  assert.equal(s.tab, "pos:prep", "a locked part of speech shows its topic, locked");
+  assert.equal(app.button("Предлоги"), undefined);
   s.go("home");
   for (const t of ["Числительные", "Наречия", "Союзы"]) {
     assert.ok(has(t), t);
@@ -134,7 +143,7 @@ test("settings open over a round and the back arrow returns into it; text size i
 });
 
 test("prepositions: straight from home to their blocks; the case comes with the answer", async () => {
-  const app = await loadApp({ unlock: false });
+  const app = await loadApp();
   const s = app.scope;
   const has = (t) => app.text().includes(t);
 
@@ -182,7 +191,7 @@ test("prepositions: straight from home to their blocks; the case comes with the 
 });
 
 test("nouns: two topics; the article is required, the plural may be typed without die", async () => {
-  const app = await loadApp({ unlock: false });
+  const app = await loadApp();
   const s = app.scope;
   const has = (t) => app.text().includes(t);
   app.button("Существительные").click();
@@ -216,7 +225,7 @@ test("nouns: two topics; the article is required, the plural may be typed withou
 });
 
 test("adjectives: words and comparison; favourites shared by both topics", async () => {
-  const app = await loadApp({ unlock: false });
+  const app = await loadApp();
   const s = app.scope;
   const has = (t) => app.text().includes(t);
 
@@ -262,7 +271,7 @@ test("no umlaut inside eu: neu and teuer get plausible wrong comparatives", asyn
 });
 
 test("question words: open from Местоимения; synonyms and other forms are accepted", async () => {
-  const app = await loadApp({ unlock: false });
+  const app = await loadApp();
   const s = app.scope;
   const has = (t) => app.text().includes(t);
 

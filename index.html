@@ -1662,7 +1662,21 @@
         wfrag: "Вопросительные слова",
       };
       // разделы в разработке: поставить false, чтобы открыть
-      const LOCKED = { per: true, perf: true, modal: true, ppers: true, pposs: true };
+      // closed for now, shown with a lock. Verbs first: they are being completed to the whole A1 and A2 lists
+      // (Goethe/telc); nouns, prepositions, adjectives and pronouns wait until then. Saved progress stays.
+      const LOCKED = {
+        per: true,
+        perf: true,
+        modal: true,
+        ppers: true,
+        pposs: true,
+        noun: true,
+        plur: true,
+        prep: true,
+        adj: true,
+        comp: true,
+        wfrag: true,
+      };
       const ROUND = 10;
       const MODES = { cards: "Карточки", choice: "Выбор", type: "Написание" };
       // what a mode asks of you: said under its name in a block's card
@@ -4061,6 +4075,8 @@
         comp: "85 слов: größer, am größten",
         wfrag: "20 слов: wer, wo, wann…",
       };
+      // a part of speech is open while at least one of its topics is
+      const posOpen = (p) => !!p.open && !!p.topics && p.topics.some((t) => !LOCKED[t]);
       const posOf = (sec) => POS.find((p) => p.topics && p.topics.includes(sec)) || POS[0];
       // "Глаголы · Инфинитив", or just "Предлоги" when the part of speech has one topic
       const secLabel = (sec) => {
@@ -4173,7 +4189,7 @@
           );
         } else view.append(el("div", { className: "card", textContent: "Загружаю прогресс…" }));
         view.append(el("div", { className: "sec", textContent: "Части речи" }));
-        POS.filter((p) => p.open).forEach((p) => {
+        POS.filter(posOpen).forEach((p) => {
           const k = p.topics.find((t) => !LOCKED[t]) || p.topics[0],
             st = loaded ? stats(k) : {},
             learned = Object.values(st).filter((x) => state(x) === "good").length,
@@ -4198,7 +4214,7 @@
         });
         // the parts still in the works: dimmed rows with a lock, like a locked topic;
         // one with planned topics opens to show them
-        POS.filter((p) => !p.open).forEach((p) => {
+        POS.filter((p) => !posOpen(p)).forEach((p) => {
           const n = p.topics ? p.topics.length : 0;
           view.append(
             el(
@@ -4211,7 +4227,11 @@
                 "div",
                 { className: "b" },
                 el("div", { className: "n", textContent: p.name }),
-                lockNote(n ? "в разработке · " + n + " темы" : "в разработке"),
+                lockNote(
+                  n
+                    ? "в разработке · " + n + " " + (n === 1 ? "тема" : n < 5 ? "темы" : "тем")
+                    : "в разработке",
+                ),
               ),
               n ? el("span", { className: "chv", textContent: "›" }) : null,
             ),
