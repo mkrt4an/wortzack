@@ -156,3 +156,42 @@ test("prepositions: straight from home to their blocks; the case comes with the 
   s.answer("anstatt");
   assert.equal(s.round.result.ok, true, "anstatt is accepted for statt");
 });
+
+test("nouns: two topics; the article is required, the plural may be typed without die", async () => {
+  const app = await loadApp({ unlock: false });
+  const s = app.scope;
+  const has = (t) => app.text().includes(t);
+
+  assert.ok(
+    !has("Скоро") || !app.text().split("Скоро")[1].includes("Существительные"),
+    "no longer coming soon",
+  );
+  app.button("Существительные").click();
+  assert.equal(s.tab, "pos:noun");
+  assert.ok(has("С артиклем") && has("Множественное число"));
+  app.button("С артиклем").click();
+  assert.equal(s.tab, "noun");
+  assert.ok(app.buttons().some((b) => b.title === "Назад: Существительные"));
+
+  const tisch = s.ITEMS.noun.find((x) => x.word === "Tisch");
+  s.start("noun", [tisch, tisch], "type", null, "err");
+  s.answer("Tisch");
+  assert.equal(s.round.result, null, "without an article: asked again, not counted");
+  s.answer("die Tisch");
+  assert.equal(s.round.result.ok, false, "wrong article");
+  s.next();
+  s.answer("der tisch");
+  assert.equal(s.round.result.ok, true);
+
+  const opts = s.options(tisch).map((o) => o.de);
+  assert.ok(opts.includes("die Tisch") && opts.includes("das Tisch"), "the other two articles are offered");
+
+  const pl = s.ITEMS.plur.find((x) => x.word === "Apfel");
+  s.start("plur", [pl, pl], "type", null, "err");
+  s.answer("Äpfel");
+  assert.equal(s.round.result.ok, true, "die may be left out");
+  s.next();
+  s.answer("die Apfel");
+  assert.equal(s.round.result.ok, false);
+  assert.equal(s.favWords("plur").length, 0);
+});

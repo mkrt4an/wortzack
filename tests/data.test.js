@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { loadApp, readHtml, dataBlocks } = require("./helpers/app");
 
-const SECTIONS = ["inf", "per", "perf"];
+const SECTIONS = ["inf", "per", "perf", "prep", "noun", "plur"];
 
 // ---- the verbs-data block itself
 const VERB_DATA = JSON.parse(dataBlocks(readHtml())["verbs-data"]);
@@ -68,6 +68,11 @@ test("item counts", async () => {
   assert.equal(s.nBlocks("inf") * s.ROUND, s.VERBS.length, "blocks cover all verbs");
   assert.equal(s.ITEMS.prep.length, 30);
   assert.equal(s.nBlocks("prep"), 3);
+  assert.equal(s.ITEMS.noun.length, 150);
+  assert.equal(s.ITEMS.plur.length, 150);
+  assert.equal(s.nBlocks("noun"), 15);
+  for (const v of s.ITEMS.noun) assert.match(v.de, /^(der|die|das) [A-ZÄÖÜ]/, v.de);
+  for (const v of s.ITEMS.plur) assert.match(v.de, /^die [A-ZÄÖÜ]/, v.de);
 });
 
 test("every verb has conjugation, picture and examples", async () => {

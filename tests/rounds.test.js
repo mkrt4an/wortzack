@@ -51,13 +51,17 @@ test("typed answers in every block and section are accepted", async () => {
   const app = await loadApp();
   const s = app.scope;
   s.cool = 0;
-  for (const sec of ["inf", "per", "perf", "prep"])
+  for (const sec of ["inf", "per", "perf", "prep", "noun", "plur"])
     for (let b = 0; b < s.nBlocks(sec); b++) {
       s.go(sec);
       s.start(sec, s.blockItems(sec, b, "type"), "type", b);
       playRound(app, {
         typed: (item) =>
-          sec === "inf" || sec === "prep" ? item.de : sec === "per" ? item.show : "er " + item.de,
+          ["inf", "prep", "noun", "plur"].includes(sec)
+            ? item.de
+            : sec === "per"
+              ? item.show
+              : "er " + item.de,
       });
       const wrong = s.round.results.filter((r) => !r.ok).map((r) => r.v.q + " = " + r.v.de);
       assert.deepEqual(wrong, [], `${sec} block ${b}`);
