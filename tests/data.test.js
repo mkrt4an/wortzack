@@ -2,12 +2,12 @@
 // Built-in word data: every item is complete and every question gets 4 distinct options.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadApp, readHtml, dataBlocks } = require("./helpers/app");
+const { loadApp, readData } = require("./helpers/app");
 
 const SECTIONS = ["inf", "per", "perf", "prep", "noun", "plur"];
 
 // ---- the verbs-data block itself
-const VERB_DATA = JSON.parse(dataBlocks(readHtml())["verbs-data"]);
+const VERB_DATA = readData("verbs.json");
 const nonEmpty = (x) => typeof x === "string" && x.trim() === x && x.length > 0;
 const keysOf = (o) => Object.keys(o).sort();
 

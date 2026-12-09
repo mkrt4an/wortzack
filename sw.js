@@ -1,11 +1,14 @@
 // Wortzack service worker: the app works offline.
 // The page and its files: network first, so a new version arrives as soon as there is a connection;
 // the cache answers when offline. Google Fonts: from the cache, refreshed in the background.
-const CACHE = "wortzack-v4";
+const CACHE = "wortzack-v5";
 const FILES = [
   "./",
   "index.html",
   "manifest.webmanifest",
+  "data/verbs.json",
+  "data/preps.json",
+  "data/nouns.json",
   "icons/icon.svg",
   "icons/icon-192.png",
   "icons/icon-512.png",

@@ -5,22 +5,20 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
-const HTML_PATH = path.join(__dirname, "..", "..", "index.html");
+const ROOT = path.join(__dirname, "..", "..");
+const HTML_PATH = path.join(ROOT, "index.html");
 
 function readHtml() {
   return fs.readFileSync(HTML_PATH, "utf8");
 }
 
-/** JSON data blocks: <script type="application/json" id="...">, by id */
-function dataBlocks(html) {
-  const blocks = {};
-  for (const m of html.matchAll(/<script type="application\/json" id="([^"]+)">([\s\S]*?)<\/script>/g))
-    blocks[m[1]] = m[2];
-  return blocks;
+/** a word list from data/, as the page fetches it */
+function readData(file) {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, "data", file), "utf8"));
 }
 
 function appSource(html, { unlock }) {
-  const match = html.match(/<script>([\s\S]*?)<\/script>/);
+  const match = html.match(/<script type="module">([\s\S]*?)<\/script>/);
   if (!match) throw new Error("index.html: inline <script> not found");
   let js = match[1];
   if (unlock) {
@@ -112,7 +110,6 @@ function walk(node, out = []) {
 async function loadApp({ unlock = true, storage = new MemoryStorage() } = {}) {
   const html = readHtml();
   const ids = {};
-  for (const [id, text] of Object.entries(dataBlocks(html))) ids[id] = FakeElement.text(text);
   const view = new FakeElement("div");
   ids.view = view;
   globalThis.window = {};
@@ -122,11 +119,21 @@ async function loadApp({ unlock = true, storage = new MemoryStorage() } = {}) {
     addEventListener() {},
     querySelectorAll: () => [],
   };
+  // the page fetches data/*.json; here they are read from disk
+  globalThis.fetch = async (url) => {
+    const file = path.join(ROOT, String(url));
+    if (!fs.existsSync(file)) return { ok: false, status: 404 };
+    return { ok: true, status: 200, json: async () => JSON.parse(fs.readFileSync(file, "utf8")) };
+  };
   if (storage) globalThis.localStorage = storage;
   else delete globalThis.localStorage;
 
   // eval inside the function body sees the app's top-level const/let
-  const run = new Function(appSource(html, { unlock }) + "\n;return (code) => eval(code);")();
+  // the page is a module that waits for its data at the top level: run it as an async function
+  const AsyncFunction = (async () => {}).constructor;
+  const run = await new AsyncFunction(
+    '"use strict";\n' + appSource(html, { unlock }) + "\n;return (code) => eval(code);",
+  )();
   const scope = new Proxy(
     {},
     {
@@ -186,4 +193,4 @@ function playRound(app, { typed = (item) => item.de, limit = Infinity } = {}) {
   }
 }
 
-module.exports = { readHtml, dataBlocks, loadApp, playRound, MemoryStorage, brokenStorage, walk };
+module.exports = { readHtml, readData, loadApp, playRound, MemoryStorage, brokenStorage, walk };
