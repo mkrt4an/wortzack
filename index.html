@@ -1018,6 +1018,27 @@
       .dcard .acts {
         margin: var(--s-3) 0;
       }
+      .dcard .more {
+        margin-top: var(--s-2);
+      }
+      .dcard [role="status"]:empty {
+        display: none;
+      }
+      .dcard [role="status"] {
+        margin-top: var(--s-2);
+        color: var(--ink);
+      }
+      .card.hint {
+        margin-bottom: var(--s-3);
+        border-top: 1px solid var(--line);
+      }
+      .hint .acts {
+        margin-top: 0;
+      }
+      .hint .acts button.primary {
+        width: auto;
+        margin-top: 0;
+      }
       .dbox {
         width: 100%;
         box-sizing: border-box;
@@ -5772,6 +5793,10 @@
       function renderHome(view) {
         view.append(brand(), el("div", { className: "h1", textContent: "Учить" }));
         if (loaded) {
+          const h = moveHint();
+          if (h) view.append(h);
+        }
+        if (loaded) {
           const ri = resumeInfo();
           view.append(
             el(
@@ -5880,50 +5905,159 @@
         if (n) flush();
         return n;
       }
+      // ---- moving progress: clipboard (two taps), a file, or text by hand
+      // on the iPhone the home screen app and Safari keep separate storage
+      const standalone = () =>
+        !!(
+          (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+          (window.navigator && window.navigator.standalone)
+        );
+      function importText(text, say) {
+        const n = importData(String(text || "").trim());
+        if (n < 0) return say("Не похоже на прогресс Wortzack. Скопируйте его ещё раз и повторите.");
+        if (!n) return say("Здесь нет записей прогресса.");
+        say("Готово: прогресс перенесён (записей: " + n + ").");
+        if (typeof render === "function") setTimeout(render, 900);
+      }
       function dataCard() {
+        const msg = el("div", { className: "m", role: "status" });
+        const say = (t) => (msg.textContent = t);
         const ta = el("textarea", {
           className: "dbox",
           rows: 5,
-          placeholder: "Здесь появятся ваши данные или вставьте их для загрузки",
+          placeholder: "Текст прогресса: появится здесь, или вставьте его сюда",
           spellcheck: false,
         });
-        const msg = el("div", { className: "m", textContent: "" });
-        const say = (t) => {
-          msg.textContent = t;
+        const hand = el("details", { className: "more" }),
+          handSum = el("summary", {}, el("span", { textContent: "Перенести текстом вручную" }));
+        hand.append(
+          handSum,
+          el(
+            "div",
+            {},
+            ta,
+            el(
+              "div",
+              { className: "acts" },
+              btn("Загрузить из поля", () => importText(ta.value, say)),
+            ),
+          ),
+        );
+        const byHand = (text, note) => {
+          hand.open = true;
+          if (text) {
+            ta.value = text;
+            ta.select && ta.select();
+          } else ta.focus && ta.focus();
+          say(note);
         };
-        const ex = btn("Экспорт", () => {
-          ta.value = exportData();
-          ta.focus();
-          ta.select && ta.select();
-          let ok = false;
+        const clip = window.navigator && window.navigator.clipboard;
+        const copy = btn(
+          "Скопировать",
+          () => {
+            const text = exportData();
+            if (!clip || !clip.writeText)
+              return byHand(text, "Скопируйте текст из поля: браузер не дал скопировать сам.");
+            clip.writeText(text).then(
+              () =>
+                say(
+                  "Скопировано. Откройте Wortzack там, куда переносите, и нажмите «Вставить» в «Настройках».",
+                ),
+              () => byHand(text, "Скопируйте текст из поля: браузер не дал скопировать сам."),
+            );
+          },
+          "primary",
+        );
+        const paste = btn("Вставить", () => {
+          if (!clip || !clip.readText)
+            return byHand("", "Вставьте текст в поле и нажмите «Загрузить из поля».");
+          clip.readText().then(
+            (t) => importText(t, say),
+            () => byHand("", "Вставьте текст в поле и нажмите «Загрузить из поля»."),
+          );
+        });
+        const name = () => "wortzack-" + new Date().toISOString().slice(0, 10) + ".json";
+        const save = btn("Сохранить файл", () => {
+          const text = exportData();
           try {
-            navigator.clipboard
-              .writeText(ta.value)
-              .then(() => say("Скопировано. Сохраните текст в заметки или отправьте себе."))
-              .catch(() => say("Скопируйте текст из поля и сохраните его."));
-            ok = true;
-          } catch (e) {}
-          if (!ok) say("Скопируйте текст из поля и сохраните его.");
+            const file = new File([text], name(), { type: "application/json" });
+            const nav = window.navigator;
+            // phones: the share sheet (Files, AirDrop, messengers); computers: a download
+            if (nav && nav.canShare && nav.canShare({ files: [file] }))
+              return nav.share({ files: [file], title: "Прогресс Wortzack" }).catch(() => {});
+            const a = el("a", { href: URL.createObjectURL(file), download: name() });
+            document.body.append(a);
+            a.click();
+            a.remove();
+            say("Файл сохранён. Откройте его в Wortzack там, куда переносите: «Открыть файл».");
+          } catch (e) {
+            byHand(text, "Не получилось сохранить файл. Скопируйте текст из поля.");
+          }
         });
-        const im = btn("Загрузить из поля", () => {
-          const n = importData(ta.value.trim());
-          if (n < 0) return say("Не похоже на данные Wortzack: проверьте, что вставили весь текст.");
-          if (!n) return say("В тексте нет записей для загрузки.");
-          say("Загружено записей: " + n + ".");
-          if (typeof render === "function") setTimeout(render, 600);
+        const pick = el("input", {
+          type: "file",
+          accept: ".json,application/json,text/plain",
+          className: "sr",
+          tabIndex: -1,
         });
+        pick.setAttribute && pick.setAttribute("aria-hidden", "true");
+        pick.onchange = () => {
+          const f = pick.files && pick.files[0];
+          if (f)
+            f.text().then(
+              (t) => importText(t, say),
+              () => say("Не получилось прочитать файл."),
+            );
+          pick.value = "";
+        };
+        const open = btn("Открыть файл", () => pick.click());
         return el(
           "div",
           { className: "card dcard" },
           el("div", {
             className: "m",
             textContent: local
-              ? "Прогресс хранится в этом браузере. Чтобы перенести его на другое устройство или не потерять при очистке браузера, сделайте экспорт и загрузите текст там."
-              : "Прогресс хранится в облаке. Экспорт нужен для резервной копии или переноса.",
+              ? "Прогресс хранится в этом браузере. На iPhone у Safari и у приложения на экране «Домой» он разный. Чтобы перенести: здесь «Скопировать», там «Вставить»."
+              : "Прогресс хранится в облаке. Копия нужна для резервной копии или переноса.",
           }),
-          el("div", { className: "acts" }, ex, im),
-          ta,
+          el("div", { className: "acts" }, copy, paste),
+          el("div", { className: "acts" }, save, open),
+          pick,
           msg,
+          hand,
+        );
+      }
+      // first start of the installed app with no progress: offer to bring it over from the browser
+      function moveHint() {
+        let off = false;
+        try {
+          off = localStorage.getItem("moveHint") === "off";
+        } catch (e) {}
+        if (!local || off || !standalone() || Object.keys(rounds).length) return null;
+        return el(
+          "div",
+          { className: "card cont hint" },
+          el("div", { className: "t", textContent: "Уже занимались в браузере?" }),
+          el("div", {
+            className: "s",
+            textContent:
+              "Приложение на экране «Домой» хранит прогресс отдельно. В браузере нажмите «Настройки» → «Скопировать», а здесь — «Вставить».",
+          }),
+          el(
+            "div",
+            { className: "acts" },
+            btn("Перенести", () => go("set")),
+            btn(
+              "Я здесь впервые",
+              () => {
+                try {
+                  localStorage.setItem("moveHint", "off");
+                } catch (e) {}
+                render();
+              },
+              "link",
+            ),
+          ),
         );
       }
       function renderSettings(view) {

@@ -30,8 +30,12 @@ test("export and import", async () => {
   s.start("inf", s.blockItems("inf", 0, "choice").slice(0, 2), "choice", 0);
   s.round.list.forEach((v) => s.save(v, true, v.de));
   s.go("set");
-  assert.ok(app.nodes().some((e) => e.tag === "textarea"));
-  assert.ok(app.button("Экспорт"));
+  assert.ok(
+    app.nodes().some((e) => e.tag === "textarea"),
+    "text by hand stays as a fallback",
+  );
+  assert.ok(app.button("Скопировать"));
+  assert.ok(app.button("Вставить"));
 
   const exported = s.exportData();
   assert.equal(JSON.parse(exported).app, "wortzack");
@@ -39,6 +43,50 @@ test("export and import", async () => {
   assert.equal(s.importData(exported), 1);
   assert.equal(Object.keys(s.rounds).length, 1);
   assert.equal(Object.keys(JSON.parse(app.storage.getItem(s.LSKEY))).length, 1, "import is saved");
+});
+
+test("progress moves through the clipboard in two taps", async () => {
+  const from = await loadApp();
+  from.scope.start("inf", from.scope.blockItems("inf", 0, "choice").slice(0, 2), "choice", 0);
+  from.scope.round.list.forEach((v) => from.scope.save(v, true, v.de));
+  let clipboard = "";
+  window.navigator = { clipboard: { writeText: async (t) => (clipboard = t) } };
+  from.scope.go("set");
+  from.button("Скопировать").click();
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(JSON.parse(clipboard).app, "wortzack");
+  assert.match(from.text(), /Скопировано/);
+
+  const to = await loadApp();
+  window.navigator = { clipboard: { readText: async () => clipboard } };
+  to.scope.go("set");
+  to.button("Вставить").click();
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(Object.keys(to.scope.rounds).length, 1);
+  assert.match(to.text(), /прогресс перенесён/);
+});
+
+test("no clipboard access: falls back to the text field", async () => {
+  const app = await loadApp();
+  window.navigator = { clipboard: { readText: () => Promise.reject(new Error("denied")) } };
+  app.scope.go("set");
+  app.button("Вставить").click();
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(app.nodes().find((e) => e.tag === "details").open, true);
+  assert.match(app.text(), /Вставьте текст в поле/);
+});
+
+test("installed app without progress offers to move it", async () => {
+  const app = await loadApp();
+  window.navigator = { standalone: true };
+  app.scope.go("home");
+  assert.match(app.text(), /Уже занимались в браузере/);
+  app.button("Я здесь впервые").click();
+  assert.doesNotMatch(app.text(), /Уже занимались в браузере/);
+
+  const fresh = await loadApp();
+  fresh.scope.go("home");
+  assert.doesNotMatch(fresh.text(), /Уже занимались в браузере/, "not in a browser tab");
 });
 
 test("import rejects foreign data", async () => {
