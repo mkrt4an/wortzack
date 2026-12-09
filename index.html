@@ -957,6 +957,51 @@
       .lst .stage > span:first-child {
         white-space: nowrap;
       }
+      /* the question about visit statistics: a sheet at the bottom, two equal buttons */
+      .consent {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 7;
+        max-width: 560px;
+        margin: 0 auto;
+        box-sizing: border-box;
+        padding: 20px var(--s-4) calc(var(--s-6) + env(safe-area-inset-bottom));
+        background: var(--card);
+        border-top: 1px solid var(--line);
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -8px 24px rgba(27, 35, 64, 0.12);
+        text-align: center;
+      }
+      .consent h2 {
+        margin: 0 0 var(--s-2);
+        font: 700 var(--fs-lg) var(--font);
+        text-align: left;
+      }
+      .consent p {
+        margin: 0 0 var(--s-3);
+        font-size: var(--fs-sm);
+        line-height: 1.45;
+        text-align: left;
+      }
+      .consent .acts {
+        margin-bottom: var(--s-3);
+      }
+      .consent .acts button {
+        flex: 1;
+        font-weight: 600;
+      }
+      .consent a,
+      .auto .hint a {
+        color: var(--accent);
+        font-size: var(--fs-xs);
+      }
+      .auto .hint {
+        display: block;
+        color: var(--mute);
+        font-size: var(--fs-xs);
+      }
       .sec {
         font: 600 var(--fs-xs) var(--font);
         letter-spacing: 0.08em;
@@ -1513,6 +1558,7 @@
       <div id="view"></div>
       <p id="status" hidden></p>
     </main>
+    <aside id="consent" class="consent" aria-label="Статистика посещений" hidden></aside>
     <script type="module">
       // ---- word lists: data/*.json, loaded before anything else (a module may wait at the top level)
       // no-cache: always ask the server whether the file changed, so new words never meet an old page
@@ -4386,6 +4432,7 @@
           local ? accountCard() : null,
           toggles(),
           el("div", { className: "sec", textContent: "Данные" }),
+          gaOn ? el("div", { className: "card lst" }, statsToggle()) : null,
           dataCard(),
         );
       }
@@ -4397,17 +4444,118 @@
         e.hidden = !msg;
         e.className = "fb mid";
       }
-      // ---- visits: GoatCounter (no cookies, so no consent banner). Only on the site, not inside Claude,
-      // not on localhost or from a file. The page is one screen that redraws itself, so each screen is
-      // counted as a page of its own: /, /pos/verbs, /topic/inf, /round/inf/choice, /done/inf/choice …
-      // A browser with localStorage skipgc = "t" is not counted: open the site once with #toggle-goatcounter.
-      const GC_CODE = "wortzack";
-      const gcOn = (() => {
+      // ---- visits: Google Analytics 4, only with consent (GDPR). Only on the site, not inside Claude,
+      // not on localhost or from a file, and only once GA_ID is set. Until the visitor taps "Разрешить"
+      // nothing of Google loads and no cookie is set; "Не надо" or the switch in the settings stops it.
+      // The page is one screen that redraws itself, so each screen is sent as a page of its own:
+      // /, /pos/verb, /topic/inf, /round/inf/choice, /done/inf/choice …
+      const GA_ID = ""; // "G-XXXXXXXXXX" from analytics.google.com
+      const CONSENT_KEY = "wortzack.stats"; // "1" allowed, "0" refused, nothing: not asked yet
+      let gaOn = (() => {
         const l = window.location;
-        return !!l && l.protocol === "https:" && !window.claude;
+        return !!GA_ID && !!l && l.protocol === "https:" && !window.claude;
       })();
-      let gcLast = null,
-        gcQueue = null;
+      let gaLoaded = false,
+        gaLast = null;
+      const consent = () => {
+        try {
+          return localStorage.getItem(CONSENT_KEY);
+        } catch (e) {
+          return null;
+        }
+      };
+      function loadGA() {
+        if (gaLoaded) return;
+        gaLoaded = true;
+        window["ga-disable-" + GA_ID] = false;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        // statistics only: nothing for ads, no Google signals
+        window.gtag("consent", "default", {
+          analytics_storage: "granted",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+        });
+        window.gtag("js", new Date());
+        window.gtag("config", GA_ID, {
+          send_page_view: false,
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+        });
+        const sc = document.createElement("script");
+        sc.async = true;
+        sc.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+        document.head.appendChild(sc);
+      }
+      function setConsent(yes) {
+        try {
+          localStorage.setItem(CONSENT_KEY, yes ? "1" : "0");
+        } catch (e) {}
+        if (!yes && gaLoaded) {
+          window.gtag("consent", "update", { analytics_storage: "denied" });
+          window["ga-disable-" + GA_ID] = true;
+          // the cookies GA has set: _ga, _ga_<id>
+          const host = window.location.hostname;
+          String(document.cookie || "")
+            .split(";")
+            .map((c) => c.split("=")[0].trim())
+            .filter((n) => n === "_ga" || n.startsWith("_ga_"))
+            .forEach((n) => {
+              const gone = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+              document.cookie = gone;
+              document.cookie = gone + "; domain=" + host;
+            });
+          gaLoaded = false;
+        }
+        gaLast = null;
+        render();
+      }
+      // the question, once: a sheet at the bottom of every screen but a round (it would cover the answers)
+      function renderConsent(inRound) {
+        const box = $("consent");
+        box.textContent = "";
+        const ask = gaOn && consent() === null && !inRound;
+        box.hidden = !ask;
+        if (!ask) return;
+        box.append(
+          el("h2", { textContent: "Статистика посещений" }),
+          el("p", {
+            textContent:
+              "Можно собирать статистику посещений через Google Analytics? Так видно, какие разделы нужны. Cookie появятся, только если разрешите.",
+          }),
+          el(
+            "div",
+            { className: "acts" },
+            btn("Не надо", () => setConsent(false)),
+            btn("Разрешить", () => setConsent(true)),
+          ),
+          el("a", { href: "privacy.html", textContent: "Подробнее о конфиденциальности" }),
+        );
+      }
+      function statsToggle() {
+        const box = el("input", { type: "checkbox", id: "gastats", checked: consent() === "1" });
+        box.onchange = () => setConsent(box.checked);
+        const more = el("a", { href: "privacy.html", textContent: "Подробнее" });
+        return el(
+          "label",
+          { className: "auto" },
+          box,
+          el(
+            "span",
+            {},
+            "Статистика посещений",
+            el(
+              "small",
+              { className: "hint" },
+              "Google Analytics. Без неё приложение работает так же. ",
+              more,
+            ),
+          ),
+        );
+      }
       function screenOf() {
         if (tab === "stats") return { path: "/stats", title: "Статистика" };
         if (tab === "set") return { path: "/settings", title: "Настройки" };
@@ -4424,31 +4572,18 @@
           title: secLabel(round.sec) + " · " + MODES[round.mode] + (done ? " · итог" : ""),
         };
       }
-      function gcSend(hit) {
-        const gc = window.goatcounter;
-        if (gc && gc.count) return gc.count(hit);
-        if (gcQueue) return gcQueue.push(hit);
-        gcQueue = [hit];
-        // count.js waits for our calls instead of counting the page by itself
-        window.goatcounter = { no_onload: true };
-        const sc = document.createElement("script");
-        sc.async = true;
-        sc.src = "https://gc.zgo.at/count.js";
-        sc.setAttribute("data-goatcounter", "https://" + GC_CODE + ".goatcounter.com/count");
-        sc.onload = () => {
-          const q = gcQueue;
-          gcQueue = null;
-          q.forEach((h) => window.goatcounter.count && window.goatcounter.count(h));
-        };
-        document.head.appendChild(sc);
-      }
       function trackScreen() {
-        if (!gcOn) return;
+        if (!gaOn || consent() !== "1") return;
+        loadGA();
         const sc = screenOf();
-        if (sc.path === gcLast) return;
-        // where the visitor came from: only with the first screen of the visit
-        gcSend(gcLast === null ? sc : { ...sc, referrer: "" });
-        gcLast = sc.path;
+        if (sc.path === gaLast) return;
+        gaLast = sc.path;
+        const l = window.location;
+        // the site lives in /wortzack/: a screen's path goes after it
+        window.gtag("event", "page_view", {
+          page_location: l.origin + l.pathname.replace(/\/[^/]*$/, "") + sc.path,
+          page_title: sc.title,
+        });
       }
       function render() {
         const view = $("view");
@@ -4469,6 +4604,7 @@
         else if (learnPage) renderTopics(view, tab.slice(4));
         else renderQuiz(view);
         if (inRound) dockActions(view);
+        renderConsent(inRound);
         trackScreen();
       }
       // round screens: the word on a fixed line, answers and buttons at the bottom (thumb zone)

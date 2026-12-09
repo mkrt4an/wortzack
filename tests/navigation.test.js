@@ -309,10 +309,9 @@ test("B1 comes under a lock in every open topic", async () => {
   }
 });
 
-test("visits: each screen has its own path; nothing is sent off the site", async () => {
+test("visits: each screen has its own path", async () => {
   const app = await loadApp();
   const s = app.scope;
-  assert.equal(s.gcOn, false, "not counted in tests (no https page)");
   s.go("home");
   assert.deepEqual(s.screenOf(), { path: "/", title: "Главная" });
   s.go("stats");
@@ -325,5 +324,111 @@ test("visits: each screen has its own path; nothing is sent off the site", async
   assert.deepEqual(s.screenOf(), { path: "/round/inf/choice", title: "Глаголы · Инфинитив · Выбор" });
   s.round.i = s.round.list.length;
   assert.equal(s.screenOf().path, "/done/inf/choice");
-  assert.equal(s.gcLast, null, "nothing counted");
+});
+
+// the page as it is on the site, with a stand-in for <head> that records the scripts added to it
+function onSite(app) {
+  const added = [];
+  globalThis.window.location = {
+    protocol: "https:",
+    origin: "https://example.github.io",
+    pathname: "/wortzack/",
+    hostname: "example.github.io",
+  };
+  globalThis.document.head = { appendChild: (e) => added.push(e) };
+  app.scope.gaOn = true;
+  return added;
+}
+const walkText = (node) => [node._t, ...(node.kids || []).map(walkText)].join(" ");
+
+test("statistics: nothing from Google and no question off the site", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  assert.equal(s.gaOn, false, "tests are not the site; GA_ID empty too");
+  s.go("home");
+  assert.ok(app.ids.consent.hidden);
+  assert.equal(globalThis.window.dataLayer, undefined);
+  s.go("set");
+  assert.ok(!app.text().includes("Статистика посещений"), "no switch in the settings");
+});
+
+test("statistics: asked once with two equal buttons; nothing loads before Разрешить", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  const added = onSite(app);
+  s.go("home");
+  const box = app.ids.consent;
+  assert.equal(box.hidden, false, "the question is shown");
+  assert.match(walkText(box), /Google Analytics/);
+  const btns = box.kids.find((k) => k.className === "acts").kids;
+  assert.deepEqual(
+    btns.map((b) => b.textContent),
+    ["Не надо", "Разрешить"],
+  );
+  assert.equal(btns[0].className, btns[1].className, "the same look");
+  assert.equal(added.length, 0, "no script yet");
+  assert.equal(globalThis.window.dataLayer, undefined, "no gtag yet");
+
+  s.go("inf");
+  s.start("inf", s.blockItems("inf", 0, "choice"), "choice", 0);
+  assert.equal(box.hidden, true, "not over the answers of a round");
+  s.round = null;
+  s.go("home");
+
+  btns[1].click();
+  assert.equal(app.storage.getItem("wortzack.stats"), "1");
+  assert.equal(box.hidden, true, "asked once");
+  assert.equal(added.length, 1);
+  assert.match(added[0].src, /^https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=/);
+  const calls = globalThis.window.dataLayer.map((a) => [...a]);
+  const def = calls.find((c) => c[0] === "consent" && c[1] === "default")[2];
+  assert.equal(def.ad_storage, "denied", "nothing for ads");
+  const cfg = calls.find((c) => c[0] === "config")[2];
+  assert.equal(cfg.allow_google_signals, false);
+  assert.equal(cfg.send_page_view, false, "screens are sent by the app");
+  const views = calls.filter((c) => c[0] === "event" && c[1] === "page_view");
+  assert.deepEqual(views.at(-1)[2], {
+    page_location: "https://example.github.io/wortzack/",
+    page_title: "Главная",
+  });
+
+  s.go("inf");
+  const last = globalThis.window.dataLayer
+    .map((a) => [...a])
+    .filter((c) => c[1] === "page_view")
+    .at(-1)[2];
+  assert.equal(last.page_location, "https://example.github.io/wortzack/topic/inf");
+});
+
+test("statistics: Не надо is remembered; the switch in the settings turns it on and off", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  const added = onSite(app);
+  s.go("home");
+  app.ids.consent.kids.find((k) => k.className === "acts").kids[0].click();
+  assert.equal(app.storage.getItem("wortzack.stats"), "0");
+  assert.equal(app.ids.consent.hidden, true);
+  assert.equal(added.length, 0, "refused: nothing loads");
+
+  s.go("set");
+  assert.ok(app.text().includes("Статистика посещений"));
+  const sw = app.nodes().find((e) => e.id === "gastats");
+  assert.equal(sw.checked, false);
+  sw.checked = true;
+  sw.onchange();
+  assert.equal(app.storage.getItem("wortzack.stats"), "1");
+  assert.equal(added.length, 1, "loaded after turning it on");
+
+  globalThis.document.cookie = "";
+  const sw2 = app.nodes().find((e) => e.id === "gastats");
+  sw2.checked = false;
+  sw2.onchange();
+  assert.equal(app.storage.getItem("wortzack.stats"), "0");
+  const upd = globalThis.window.dataLayer
+    .map((a) => [...a])
+    .find((c) => c[0] === "consent" && c[1] === "update");
+  assert.deepEqual(upd[2], { analytics_storage: "denied" });
+  const n = globalThis.window.dataLayer.length;
+  s.go("home");
+  assert.equal(globalThis.window.dataLayer.length, n, "no more page views");
 });

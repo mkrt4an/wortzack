@@ -14,6 +14,7 @@
 
 - `index.html` — весь тренажёр. При запуске загружает слова из `data/` и до этого ничего не показывает.
 - `data/verbs.json`, `data/nouns.json`, `data/adjs.json`, `data/preps.json`, `data/questions.json` — слова, одна запись на слово (см. ниже). Это единственный источник данных.
+- `privacy.html` — конфиденциальность: что собирается и как отозвать согласие.
 - `manifest.webmanifest`, `sw.js`, `icons/` — PWA: манифест, service worker (без сети отдаёт сохранённую копию; при сети берёт свежую версию) и иконки. PNG отрисованы из `icons/icon.svg`; новый файл, который нужен без сети, добавить в `FILES` в `sw.js`.
 - `tests/` — тесты на `node:test` с заглушкой DOM (`tests/helpers/app.js`).
 
@@ -80,7 +81,9 @@ match /presence/{id} {
 
 ### Статистика посещений
 
-GoatCounter (`wortzack.goatcounter.com`): без cookie, поэтому баннер согласия не нужен. Работает только на сайте (https), не внутри Claude, не на localhost и не из файла. Скрипт `gc.zgo.at/count.js` грузится при первом показе экрана. Страница одна и перерисовывается, поэтому каждый экран считается отдельной страницей: `/`, `/pos/verb`, `/topic/inf`, `/round/inf/choice` (с `/fav` или `/err` для избранного и ошибок), `/done/inf/choice` — итог прогона, `/stats`, `/settings`. Свой браузер можно исключить из счёта: один раз открыть `https://mkrt4an.github.io/wortzack/#toggle-goatcounter` (count.js ставит `skipgc` в localStorage этого сайта; повторное открытие включает счёт обратно). Код счётчика — `GC_CODE` в `index.html`.
+Google Analytics 4, только с согласия (GDPR). Работает только на сайте (https), не внутри Claude, не на localhost и не из файла, и только когда задан `GA_ID` в `index.html`. При первом заходе снизу появляется вопрос «Статистика посещений» с равными кнопками «Не надо» / «Разрешить» (в упражнении он не показывается, чтобы не закрывать ответы); ответ хранится в localStorage `wortzack.stats`. Пока не нажато «Разрешить», от Google ничего не грузится и cookie не ставятся. Изменить ответ — «Настройки» → «Данные» → «Статистика посещений»; при отказе cookie `_ga*` удаляются. Реклама и Google Signals выключены. Страница одна и перерисовывается, поэтому каждый экран уходит как отдельный `page_view`: `/`, `/pos/verb`, `/topic/inf`, `/round/inf/choice` (с `/fav` или `/err`), `/done/inf/choice` — итог прогона, `/stats`, `/settings`. Что собирается и как отозвать — `privacy.html`.
+
+В самом Google Analytics: «Admin» → «Data collection and modification» → «Data retention» — 2 месяца; Google Signals не включать.
 
 ## Разработка
 
