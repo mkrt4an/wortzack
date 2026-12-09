@@ -101,7 +101,14 @@ test("settings open over a round and the back arrow returns into it; text size i
   const run = s.round;
   s.go("set");
   assert.ok(app.text().includes("Размер текста"));
-  app.button("Крупнее").click();
+  const sizeBtn = (name) => app.buttons().find((b) => b.getAttribute("aria-label") === name);
+  assert.deepEqual(
+    s.SIZES.map((z) => z[1]),
+    ["Мелкий", "Мельче", "Обычный", "Крупнее", "Крупный"],
+  );
+  sizeBtn("Мелкий").click();
+  assert.equal(s.size, "xs");
+  sizeBtn("Крупнее").click();
   assert.equal(s.size, "m");
   app
     .buttons()

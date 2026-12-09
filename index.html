@@ -915,6 +915,10 @@
       .sizes .segc {
         margin: var(--s-3) 0 0;
       }
+      .sizes .segc button {
+        min-height: var(--h-btn);
+        line-height: 1;
+      }
       .segc {
         display: flex;
         gap: 2px;
@@ -5008,6 +5012,8 @@
       }
       // text size in rounds: the word and the answers (options, field, umlaut keys) together
       const SIZES = [
+        ["xs", "Мелкий", 22, 16],
+        ["sm", "Мельче", 25, 18],
         ["s", "Обычный", 28, 20],
         ["m", "Крупнее", 32, 24],
         ["l", "Крупный", 36, 28],
@@ -5017,7 +5023,7 @@
         size = localStorage.getItem("size") || "s";
       } catch (e) {}
       function applySize() {
-        const z = SIZES.find((x) => x[0] === size) || SIZES[0];
+        const z = SIZES.find((x) => x[0] === size) || SIZES[2];
         const st = document.documentElement && document.documentElement.style;
         if (!st || !st.setProperty) return;
         st.setProperty("--fs-word", z[2] + "px");
@@ -5026,8 +5032,9 @@
       applySize();
       function sizeSetting() {
         const row = el("div", { className: "segc" });
-        SIZES.forEach(([k, t]) => {
-          const x = btn(t, () => {
+        // five steps do not fit as words on a phone: each button is "Аа" in its own size
+        SIZES.forEach(([k, t], i) => {
+          const x = btn("Аа", () => {
             size = k;
             try {
               localStorage.setItem("size", k);
@@ -5036,9 +5043,12 @@
             render();
           });
           x.setAttribute("aria-pressed", size === k);
+          x.setAttribute("aria-label", t);
+          x.title = t;
+          x.setAttribute("style", "font-size:" + (13 + i * 3) + "px");
           row.append(x);
         });
-        const z = SIZES.find((x) => x[0] === size) || SIZES[0];
+        const z = SIZES.find((x) => x[0] === size) || SIZES[2];
         return el(
           "div",
           { className: "sizes" },
@@ -5046,7 +5056,10 @@
             "span",
             {},
             "Размер текста в упражнениях",
-            el("small", { className: "mute", textContent: "Слово " + z[2] + " px, ответы " + z[3] + " px" }),
+            el("small", {
+              className: "mute",
+              textContent: z[1] + ": слово " + z[2] + " px, ответы " + z[3] + " px",
+            }),
           ),
           row,
         );
