@@ -34,6 +34,11 @@ test("index.html links the manifest and the home screen icon", () => {
   assert.match(html, /<link rel="manifest" href="manifest.webmanifest"/);
   assert.match(html, /<link rel="apple-touch-icon" href="icons\/apple-touch-icon.png"/);
   assert.match(html, /register\("sw.js"\)/);
+  for (const f of html.matchAll(/rel="icon" type="image\/png" sizes="(\d+)x\d+" href="([^"]+)"/g)) {
+    const [w] = pngSize(f[2]);
+    assert.equal(String(w), f[1], f[2]);
+  }
+  assert.ok(html.includes('href="icons/favicon-32.png"'), "PNG tab icon for Safari");
 });
 
 test("service worker caches only files that exist", () => {
