@@ -70,6 +70,8 @@
         /* control heights */
         --h-btn: 48px;
         --h-btn-sm: 40px;
+        --h-btn-lg: 56px;
+        --fs-word: 28px;
       }
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) {
@@ -1148,15 +1150,146 @@
         display: flex;
         flex-direction: column;
       }
-      .card.q > .dock-mid,
+      /* round screen rhythm: 12 inside a group, 16 picture to word, 24 between groups */
+      .card.q .top {
+        gap: var(--s-3);
+        margin: 2px 0 var(--s-3);
+      }
+      .card.q button.back {
+        width: var(--h-btn-lg);
+        height: var(--h-btn-lg);
+        font-size: 1.8rem;
+      }
+      .card.q .rtitle b {
+        font-size: var(--fs-lg);
+        font-weight: 700;
+      }
+      .card.q .rtitle small {
+        font-size: var(--fs-sm);
+      }
+      .card.q .top .cnt {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .card.q .pb.rbar {
+        height: 14px;
+        margin: 0;
+      }
+      /* the word sits on one line in every mode: a third of the screen down, at least 24 below the bar */
+      .card.q > .qrow {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: var(--s-4);
+        margin: max(var(--s-6), calc(35vh - 221px)) 0 var(--s-6);
+        margin-top: max(var(--s-6), calc(35dvh - 221px));
+      }
+      .card.q > .qrow > div:not(.pic) {
+        width: 100%;
+      }
+      .card.q .pic {
+        width: 96px;
+        min-width: 96px;
+        height: 96px;
+        padding: 0;
+        font-size: 3.4rem;
+      }
+      .card.q .pic.two {
+        width: auto;
+        padding: 0 var(--s-4);
+        font-size: 2.6rem;
+      }
+      .card.q .wline {
+        position: relative;
+        padding: 0 60px;
+      }
+      .card.q .wline button.star {
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 52px;
+        height: 52px;
+        padding: 0;
+        font-size: 1.75rem;
+      }
+      .card.q .ru,
+      .card.q .fb b,
+      .card.q .opts button,
+      .card.q .keys button,
+      .card.q input {
+        font-size: var(--fs-word);
+        font-weight: 600;
+      }
+      .card.q .ru {
+        font-weight: 700;
+      }
+      .card.q .fb {
+        margin: 0;
+      }
+      .card.q input + .fb {
+        margin-top: var(--s-3);
+      }
+      .card.q > .fb.mid {
+        margin-top: var(--s-3);
+      }
+      .card.q .opts {
+        gap: var(--s-3);
+        margin: 0;
+      }
+      .card.q .opts button {
+        min-height: 60px;
+        padding: 10px var(--s-4);
+      }
+      .card.q > .acts {
+        margin-top: var(--s-6);
+      }
+      .card.q > .acts button {
+        min-height: var(--h-btn-lg);
+      }
+      .card.q > .acts.slot {
+        height: var(--h-btn-lg);
+      }
+      .card.q input {
+        height: 60px;
+        margin: 0;
+      }
+      .card.q .keys {
+        gap: var(--s-3);
+        margin: var(--s-3) 0 0;
+      }
+      .card.q .keys button {
+        height: var(--h-btn-lg);
+      }
+      .card.q > .acts.sub {
+        margin-top: var(--s-3);
+      }
+      .card.q > .acts.sub button {
+        min-height: 44px;
+        font-size: var(--fs-md);
+      }
+      /* answers and buttons sit at the bottom; last so it wins over the margins above */
       .card.q > .dock-push {
         margin-top: auto;
       }
-      .card.q .opts button {
-        min-height: var(--h-btn);
-      }
-      .card.q .acts button {
-        min-height: var(--h-btn);
+      @media (max-height: 720px) {
+        .card.q .pic {
+          width: 64px;
+          min-width: 64px;
+          height: 64px;
+          font-size: 2.3rem;
+        }
+        .card.q .pic.two {
+          font-size: 1.8rem;
+        }
+        .card.q .opts button {
+          min-height: var(--h-btn-lg);
+        }
+        /* typing on a short screen: the picture gives its room to the keyboard */
+        .card.q.kb .pic {
+          display: none;
+        }
       }
       button.back {
         width: var(--h-btn);
@@ -1169,16 +1302,6 @@
         border: 1px solid var(--line);
         background: var(--card);
         color: var(--accent);
-      }
-      .card.q .top {
-        gap: var(--s-3);
-        margin: 2px 0 var(--s-2);
-      }
-      .card.q .top button.star {
-        width: var(--h-btn);
-        height: var(--h-btn);
-        font-size: 1.7rem;
-        padding: 0;
       }
     </style>
   </head>
@@ -4983,7 +5106,7 @@
         d.setAttribute("aria-hidden", "true");
         return d;
       }
-      // round header: back to the blocks, where you are, the count and the star; the progress bar under it
+      // round header: back to the blocks, where you are and the count; the progress bar under it
       function roundTop(v) {
         const back = Object.assign(
           btn(
@@ -5016,7 +5139,6 @@
           v
             ? el("span", { className: "mute cnt", textContent: round.i + 1 + "/" + round.list.length })
             : null,
-          v ? starBtn(v) : null,
         );
       }
       const header = (v) => [
@@ -5035,7 +5157,7 @@
           el(
             "div",
             {},
-            el("div", { className: "ru", textContent: v.q }),
+            el("div", { className: "wline" }, el("div", { className: "ru", textContent: v.q }), starBtn(v)),
             subText(v) ? el("div", { className: "mute", textContent: subText(v) }) : null,
           ),
         ),
@@ -5558,10 +5680,14 @@
           const keys = el("div", { className: "keys" });
           ["ä", "ö", "ü", "ß"].forEach((c) =>
             keys.append(
-              btn(c, () => {
-                input.setRangeText(c, input.selectionStart, input.selectionEnd, "end");
-                input.focus();
-              }),
+              Object.assign(
+                btn(c, () => {
+                  input.setRangeText(c, input.selectionStart, input.selectionEnd, "end");
+                  input.focus();
+                }),
+                // keep the keyboard up: the field does not lose focus on a tap
+                { onpointerdown: (e) => e.preventDefault() },
+              ),
             ),
           );
           const note = el("div", { id: "note" });
@@ -5578,14 +5704,12 @@
                   v.part.length
                 : "Начинается на «" + v.de.slice(0, 2) + "», букв: " + v.de.length;
           }
+          // on a short screen the picture hides while the keyboard is up
+          input.onfocus = () => form.classList && form.classList.add("kb");
+          input.onblur = () => form.classList && form.classList.remove("kb");
           form.append(
             keys,
             note,
-            el(
-              "div",
-              { className: "acts" },
-              el("button", { type: "submit", className: "primary", textContent: "Проверить" }),
-            ),
             el(
               "div",
               { className: "acts sub" },
@@ -5600,6 +5724,11 @@
                 "link",
               ),
               btn("Не знаю", () => answer("", true), "link"),
+            ),
+            el(
+              "div",
+              { className: "acts" },
+              el("button", { type: "submit", className: "primary", textContent: "Проверить" }),
             ),
           );
         } else {
@@ -6211,7 +6340,7 @@
         else renderQuiz(view);
         if (inRound) dockActions(view);
       }
-      // round screens: question in the middle, answer buttons at the bottom (thumb zone)
+      // round screens: the word on a fixed line, answers and buttons at the bottom (thumb zone)
       function dockActions(view) {
         if (!view.querySelector) return;
         const card = view.querySelector(".card");
@@ -6223,7 +6352,6 @@
         else if (!(round && round.mode === "type")) {
           // typing: the field stays near the keyboard, before and after the answer
           target = kids[3] || null;
-          if (kids[2] && target) kids[2].classList.add("dock-mid");
         }
         if (target) target.classList.add("dock-push");
       }
