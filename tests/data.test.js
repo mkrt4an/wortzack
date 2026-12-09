@@ -65,7 +65,9 @@ test("item counts", async () => {
   assert.equal(s.ITEMS.inf.length, 150);
   assert.equal(s.ITEMS.per.length, 900);
   assert.equal(s.ITEMS.perf.length, 150);
-  assert.equal(s.BLOCKS * s.ROUND, s.VERBS.length, "blocks cover all verbs");
+  assert.equal(s.nBlocks("inf") * s.ROUND, s.VERBS.length, "blocks cover all verbs");
+  assert.equal(s.ITEMS.prep.length, 30);
+  assert.equal(s.nBlocks("prep"), 3);
 });
 
 test("every verb has conjugation, picture and examples", async () => {

@@ -84,7 +84,7 @@ test("statistics: one row per block, a tap shows the word", async () => {
   const s = app.scope;
   s.go("stats");
   const squares = () => app.nodes().filter((e) => e.className.startsWith("sq"));
-  assert.equal(app.byClass("brow").length, s.BLOCKS);
+  assert.equal(app.byClass("brow").length, s.nBlocks("inf"));
   assert.equal(squares().length, s.VERBS.length);
   squares()[0].click();
   assert.equal(app.byClass("pick").length, 1);
@@ -109,4 +109,39 @@ test("settings open over a round and the back arrow returns into it; text size i
     .click();
   assert.equal(s.tab, "inf");
   assert.equal(s.round, run, "the same round is still open");
+});
+
+test("prepositions: straight from home to their blocks; the case comes with the answer", async () => {
+  const app = await loadApp({ unlock: false });
+  const s = app.scope;
+  const has = (t) => app.text().includes(t);
+
+  assert.ok(has("30 предлогов"), "home card counts the prepositions");
+  app.button("Предлоги").click();
+  assert.equal(s.tab, "prep", "one topic: no in-between screen");
+  assert.deepEqual(
+    app
+      .buttons()
+      .filter((b) => /^\d+–\d+/.test(b.textContent))
+      .map((b) => b.textContent.split(/\s/)[0]),
+    ["1–10", "11–20", "21–30"],
+    "30 words in 3 blocks",
+  );
+  assert.ok(
+    app.buttons().some((b) => b.title === "Назад: Учить"),
+    "back to home",
+  );
+
+  app.button("Прогон 1").click();
+  const v = s.round.list[0];
+  assert.equal(v.sec, "prep");
+  assert.ok(has("Предлоги"), "where you are, in the round header");
+  assert.equal(app.byClass("star").length, 0, "no favourites for prepositions");
+  app.button("Показать ответ").click();
+  assert.ok(has(v.de) && has(v.ex), "the word and its case");
+  assert.match(v.ex, /Akkusativ|Dativ|Genitiv/);
+
+  s.start("prep", [s.ITEMS.prep.find((x) => x.de === "statt")], "type", null, "err");
+  s.answer("anstatt");
+  assert.equal(s.round.result.ok, true, "anstatt is accepted for statt");
 });
