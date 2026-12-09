@@ -73,7 +73,8 @@
         --h-btn: 48px;
         --h-btn-sm: 40px;
         --h-btn-lg: 56px;
-        --fs-word: 28px;
+        --fs-word: 32px;
+        --fs-answer: 24px;
       }
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) {
@@ -1222,16 +1223,17 @@
         padding: 0;
         font-size: 1.75rem;
       }
-      .card.q .ru,
+      /* the word leads; the answer, the options, the field and the umlaut keys share one smaller size */
+      .card.q .ru {
+        font-size: var(--fs-word);
+        font-weight: 700;
+      }
       .card.q .fb b,
       .card.q .opts button,
       .card.q .keys button,
       .card.q input {
-        font-size: var(--fs-word);
-        font-weight: 600;
-      }
-      .card.q .ru {
-        font-weight: 700;
+        font-size: var(--fs-answer);
+        font-weight: 500;
       }
       .card.q .fb {
         margin: 0;
