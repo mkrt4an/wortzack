@@ -93,16 +93,6 @@ test("options: 4 distinct, one correct, no accepted alternative among wrong ones
       }
 });
 
-test("spelling options: 4 distinct, one correct", async () => {
-  const { scope: s } = await loadApp();
-  for (const sec of SECTIONS)
-    for (const item of s.ITEMS[sec].slice(0, 40)) {
-      const de = s.spellOptions(item).map((o) => o.de);
-      assert.equal(new Set(de).size, 4, `${sec} ${item.q}: ${de}`);
-      assert.ok(de.includes(item.de));
-    }
-});
-
 test("reflexive and separable Perfekt forms", async () => {
   const { scope: s } = await loadApp();
   const freuen = s.ITEMS.perf.find((x) => x.q === "Perfekt: sich freuen");

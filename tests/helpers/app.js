@@ -175,7 +175,7 @@ function playRound(app, { typed = (item) => item.de, limit = Infinity } = {}) {
     if (mode === "cards") {
       app.button("Показать").click();
       app.button("Знал").click();
-    } else if (mode === "choice" || mode === "spell") {
+    } else if (mode === "choice") {
       app.firstOption().click();
       app.button("Дальше").click();
     } else {

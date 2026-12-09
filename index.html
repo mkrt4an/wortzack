@@ -6,7 +6,7 @@
     <title>Wortzack</title>
     <meta
       name="claude:search"
-      content="Wortzack is a trainer for learning German words at A1-A2 level, currently 150 verbs with Russian and English translations. You work through blocks of 10 words with flashcards, multiple-choice tests, typing and an optional spelling mode, three passes per block, and see your statistics. Clean mobile layout with bottom tabs; similar to a vocabulary flashcard app."
+      content="Wortzack is a trainer for learning German words at A1-A2 level, currently 150 verbs with Russian and English translations. You work through blocks of 10 words with flashcards, multiple-choice tests, typing three passes per block, and see your statistics. Clean mobile layout with bottom tabs; similar to a vocabulary flashcard app."
     />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
@@ -196,6 +196,12 @@
         background: var(--bg);
         color: var(--ink);
         border-left: 3px solid var(--accent);
+      }
+      .slot {
+        visibility: hidden;
+      }
+      .acts.slot {
+        height: var(--h-btn);
       }
       .fb.mid {
         background: var(--mid-bg);
@@ -4083,7 +4089,7 @@
       // разделы в разработке: поставить false, чтобы открыть
       const LOCKED = { per: true, perf: true };
       const ROUND = 10;
-      const MODES = { cards: "Карточки", choice: "Тест", type: "Ввод", spell: "Правописание" };
+      const MODES = { cards: "Карточки", choice: "Тест", type: "Ввод" };
       const CORE = ["cards", "choice", "type"];
       const PASSES = 3,
         BLOCKS = 15,
@@ -4416,7 +4422,7 @@
           .sort((a, b) => a.at - b.at)
           .forEach((r) =>
             r.answers.forEach((a) => {
-              if (a.m === "spell") return;
+              if (a.m === "spell") return; // the old spelling mode, removed
               const x = s[a.n];
               if (!x) return;
               x.seen++;
@@ -4499,6 +4505,7 @@
               r.section === sec &&
               Array.isArray(r.answers) &&
               Array.isArray(r.list) &&
+              MODES[r.mode] &&
               !r.abandoned &&
               done(r) < r.size &&
               r.list.every((k) => BYKEY[sec][k]),
@@ -4548,7 +4555,7 @@
             r &&
             r.section === sec &&
             r.kind === "block" &&
-            r.mode !== "spell" &&
+            MODES[r.mode] &&
             r.block === b &&
             Array.isArray(r.answers) &&
             r.answers.length &&
@@ -4721,7 +4728,7 @@
         };
         render();
       }
-      function save(v, ok, text, why) {
+      function save(v, ok, text) {
         const rec =
           rounds[round.id] ||
           (rounds[round.id] = {
@@ -4744,7 +4751,6 @@
           ok,
           hint: round.hint || round.exSeen,
           t: Date.now(),
-          ...(why ? { w: why } : {}),
         });
         round.results.push({ v, ok, text });
         dirty.add(round.id);
@@ -4943,6 +4949,13 @@
 
       function renderCard(view, v) {
         const card = el("div", { className: "card" }, ...header(v));
+        const answerBox = (cls) =>
+          el(
+            "div",
+            { className: cls },
+            el("b", { lang: "de", textContent: v.show }),
+            v.ex ? el("span", { lang: "de", textContent: v.ex }) : null,
+          );
         if (!round.open) {
           const show = btn(
             "Показать ответ",
@@ -4952,18 +4965,16 @@
             },
             "primary",
           );
-          card.append(el("div", { className: "acts" }, show), exFoot());
+          // the answer takes its place already, invisible: the word does not move when it opens
+          const slot = answerBox("fb ans slot");
+          slot.setAttribute("aria-hidden", "true");
+          card.append(slot, el("div", { className: "acts" }, show), exFoot());
           view.append(card);
           show.focus();
           return;
         }
         card.append(
-          el(
-            "div",
-            { className: "fb ans" },
-            el("b", { lang: "de", textContent: v.show }),
-            v.ex ? el("span", { lang: "de", textContent: v.ex }) : null,
-          ),
+          answerBox("fb ans"),
           el(
             "div",
             { className: "acts" },
@@ -4975,140 +4986,9 @@
         view.append(card);
       }
 
-      // ---- spelling mode: the right spelling among typical mistakes
-      const SPELL_PROTECT = new Set(["sich", "mich", "dich", "euch", "hat", "ist"]);
-      let VALIDW = null;
-      function validWords() {
-        if (VALIDW) return VALIDW;
-        VALIDW = new Set();
-        const add = (t) =>
-          String(t)
-            .toLowerCase()
-            .split(/\s+/)
-            .forEach((w) => VALIDW.add(w));
-        VERBS.forEach((v) => {
-          add(v.de);
-          (CONJ[v.de] || []).forEach(add);
-        });
-        ITEMS.perf.forEach((p) => add(p.de));
-        return VALIDW;
-      }
-      function occ(w, re, fn) {
-        const out = [];
-        for (const m of w.matchAll(re.global ? re : new RegExp(re.source, re.flags + "g"))) {
-          const r = fn(...m);
-          if (r !== undefined && r !== m[0])
-            out.push(w.slice(0, m.index) + r + w.slice(m.index + m[0].length));
-        }
-        return out;
-      }
-      const SPELL_RULES = [
-        {
-          w: "пропущен умлаут (ä, ö, ü)",
-          f: (w) => occ(w, /[äöü]/g, (m) => ({ ä: "a", ö: "o", ü: "u" })[m]),
-        },
-        {
-          w: "умлаут записан как e, oe, ue",
-          f: (w) => occ(w, /[äöü]/g, (m) => ({ ä: "e", ö: "oe", ü: "ue" })[m]),
-        },
-        {
-          w: "ß и ss: после долгой гласной ß, после краткой ss",
-          f: (w) => [...occ(w, /ß/g, () => "ss"), ...occ(w, /ss/g, () => "ß")],
-        },
-        { w: "пропущена удвоенная согласная", f: (w) => occ(w, /([bdfgklmnprstz])\1/g, (m, c) => c) },
-        {
-          w: "лишняя удвоенная согласная",
-          f: (w) => occ(w, /(?<=[aeiouäöü])([lmnprstf])(?=[aeiouäöü])/g, (m, c) => c + c),
-        },
-        { w: "ie читается как долгое и: пишется ie", f: (w) => occ(w, /ie/g, () => "i") },
-        { w: "ie и ei: не путать", f: (w) => occ(w, /ie/g, () => "ei") },
-        { w: "ei, а не ai", f: (w) => occ(w, /ei/g, () => "ai") },
-        {
-          w: "пропущена h, показывающая долготу гласной",
-          f: (w) => occ(w, /(?<=[aeiouäöü])h(?=[aeiouäöülmnr])/g, () => ""),
-        },
-        { w: "лишняя h", f: (w) => occ(w, /(?<=[aeiou])(?=[lmnr][aeiouäöü])/g, () => "h") },
-        { w: "ck, а не k", f: (w) => occ(w, /ck/g, () => "k") },
-        { w: "tz, а не z", f: (w) => occ(w, /tz/g, () => "z") },
-        { w: "приставка ver-/vor- пишется с v, а не с f", f: (w) => occ(w, /^v(?=er|or)/, () => "f") },
-        { w: "приставка ver-/vor- пишется с v, а не с w", f: (w) => occ(w, /^v(?=er|or)/, () => "w") },
-        { w: "w в начале слова, а не v", f: (w) => occ(w, /^w/, () => "v") },
-        {
-          w: "sp, st в начале корня читаются «шп, шт», но пишутся sp, st",
-          f: (w) =>
-            occ(w, /(?<=^|ver|be|er|ent|ge|an|ab|auf|aus|ein|mit|zu|vor|um)(sp|st)/g, (m) => "sch" + m),
-        },
-        { w: "приставка ent-, а не end-", f: (w) => occ(w, /^ent/, () => "end") },
-        {
-          w: "опечатка: переставлены буквы",
-          typo: true,
-          f: (w) => {
-            const o = [];
-            for (let i = 1; i < w.length - 1; i++)
-              if (w[i] !== w[i + 1]) o.push(w.slice(0, i) + w[i + 1] + w[i] + w.slice(i + 2));
-            return o;
-          },
-        },
-        {
-          w: "опечатка: гласная заменена",
-          typo: true,
-          f: (w) => occ(w, /[aeiou]/g, (m) => ({ a: "o", e: "i", i: "e", o: "a", u: "o" })[m]),
-        },
-        {
-          w: "опечатка: пропущена буква",
-          typo: true,
-          f: (w) => {
-            const o = [];
-            if (w.length >= 5)
-              for (let i = 1; i < w.length - 1; i++)
-                if (w[i] !== w[i + 1]) o.push(w.slice(0, i) + w.slice(i + 1));
-            return o;
-          },
-        },
-      ];
-      function spellVariants(text) {
-        const words = text.split(" "),
-          valid = validWords();
-        let idx = words
-          .map((w, i) => i)
-          .filter((i) => !SPELL_PROTECT.has(words[i].toLowerCase()) && words[i].length >= 3);
-        if (!idx.length) idx = words.map((w, i) => i);
-        const res = [];
-        SPELL_RULES.forEach((r, ri) =>
-          idx.forEach((i) =>
-            r.f(words[i]).forEach((nw) => {
-              if (nw === words[i] || valid.has(nw.toLowerCase())) return;
-              const de = words.map((w, j) => (j === i ? nw : w)).join(" ");
-              if (de === text || res.some((x) => x.de === de)) return;
-              res.push({ de, why: r.w, rule: ri, typo: !!r.typo });
-            }),
-          ),
-        );
-        return res;
-      }
-      function spellOptions(v) {
-        const all = spellVariants(v.de).filter((x) => !(v.also || []).includes(x.de));
-        const real = all.filter((x) => !x.typo),
-          by = {};
-        real.forEach((x) => (by[x.rule] = by[x.rule] || []).push(x));
-        const picks = [];
-        shuffle(Object.keys(by)).forEach((r) => {
-          if (picks.length < 3) picks.push(shuffle(by[r])[0]);
-        });
-        shuffle(real.filter((x) => !picks.includes(x))).forEach((x) => {
-          if (picks.length < 3) picks.push(x);
-        });
-        shuffle(all.filter((x) => x.typo && !picks.includes(x))).forEach((x) => {
-          if (picks.length < 3) picks.push(x);
-        });
-        for (const pad of [v.de + "e", v.de + "h", v.de + "n"])
-          if (picks.length < 3 && !picks.some((x) => x.de === pad))
-            picks.push({ de: pad, why: "опечатка: лишняя буква" });
-        return shuffle([v, ...picks.slice(0, 3).map((x, i) => ({ key: "s" + i, de: x.de, why: x.why }))]);
-      }
       function renderChoice(view, v) {
         const res = round.result;
-        round.options = round.options || (round.mode === "spell" ? spellOptions(v) : options(v));
+        round.options = round.options || options(v);
         const box = el("div", { className: "opts" });
         round.options.forEach((o, i) => {
           const right = o.key === v.key || o.de === v.de;
@@ -5118,8 +4998,8 @@
             () => {
               if (round.result) return;
               const ok = right;
-              round.result = { ok, text: o.de, why: o.why };
-              save(v, ok, o.de, o.why);
+              round.result = { ok, text: o.de };
+              save(v, ok, o.de);
               render();
               advance();
             },
@@ -5132,18 +5012,10 @@
           "div",
           { className: "card" },
           ...header(v),
-          round.mode === "spell"
-            ? el("div", { className: "mute", textContent: "Как пишется правильно?" })
-            : null,
           box,
+          // the slot of "Дальше" is kept empty before the answer, so the options do not move
+          res ? el("div", { className: "acts" }, nextBtn()) : el("div", { className: "acts slot" }),
         );
-        if (res)
-          card.append(
-            res.why && !res.ok
-              ? el("div", { className: "fb bad", textContent: "Ошибка: " + res.why + "." })
-              : el("span"),
-            el("div", { className: "acts" }, nextBtn()),
-          );
         card.append(exFoot());
         view.append(card);
         if (res) $("next").focus();
@@ -5152,7 +5024,7 @@
         if (
           tab === "stats" ||
           !round ||
-          (round.mode !== "choice" && round.mode !== "spell") ||
+          round.mode !== "choice" ||
           round.result ||
           e.ctrlKey ||
           e.metaKey ||
@@ -5248,8 +5120,8 @@
                 label,
                 el("span", {
                   className: "dots",
-                  textContent: m === "spell" ? (n ? "●" : "○") : "●".repeat(n) + "○".repeat(PASSES - n),
-                  title: m === "spell" ? "необязательный" : n + " из " + PASSES,
+                  textContent: "●".repeat(n) + "○".repeat(PASSES - n),
+                  title: n + " из " + PASSES,
                 }),
                 o
                   ? el(
@@ -5265,17 +5137,15 @@
                       ),
                       btn("Заново", fresh, "link"),
                     )
-                  : m === "spell"
-                    ? btn(n ? "Ещё раз" : "Попробовать", fresh, "")
-                    : guard(
-                        btn(
-                          n >= PASSES ? "Ещё раз" : "Прогон " + (n + 1) + extra,
-                          fresh,
-                          m === todo ? "primary" : "",
-                        ),
-                        sec,
-                        b,
+                  : guard(
+                      btn(
+                        n >= PASSES ? "Ещё раз" : "Прогон " + (n + 1) + extra,
+                        fresh,
+                        m === todo ? "primary" : "",
                       ),
+                      sec,
+                      b,
+                    ),
               ),
             );
           });
@@ -5504,7 +5374,7 @@
         const v = round.list[round.i],
           res = round.result;
         if (round.mode === "cards") return renderCard(view, v);
-        if (round.mode === "choice" || round.mode === "spell") return renderChoice(view, v);
+        if (round.mode === "choice") return renderChoice(view, v);
         const input = el("input", {
           id: "answer",
           type: "text",
@@ -5678,35 +5548,6 @@
             el("span", { style: "--c:var(--line)", textContent: "новые " + cn }),
           ),
         );
-        const sp = Object.values(rounds)
-          .filter((r) => r && r.section === sec && Array.isArray(r.answers))
-          .flatMap((r) => r.answers)
-          .filter((a) => a.m === "spell");
-        if (sp.length) {
-          const good = sp.filter((a) => a.ok).length,
-            kinds = {};
-          sp.filter((a) => !a.ok && a.w).forEach((a) => (kinds[a.w] = (kinds[a.w] || 0) + 1));
-          const top = Object.entries(kinds)
-            .sort((a, b) => b[1] - a[1])
-            .slice(0, 3)
-            .map(([k, n]) => k + " — " + n);
-          view.append(
-            el("div", { className: "sec", textContent: "Правописание" }),
-            el("p", {
-              className: "mute",
-              style: "margin:0",
-              textContent:
-                "Верно " +
-                good +
-                " из " +
-                sp.length +
-                " (" +
-                Math.round((good / sp.length) * 100) +
-                "%)." +
-                (top.length ? " Чаще всего ошибки: " + top.join("; ") + "." : ""),
-            }),
-          );
-        }
         view.append(
           el("div", { className: "sec", textContent: sec === "per" ? "Все формы" : "Все глаголы" }),
         );
