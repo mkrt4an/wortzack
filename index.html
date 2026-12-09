@@ -771,6 +771,9 @@
         background: transparent;
         cursor: default;
       }
+      button.row2.off {
+        cursor: pointer;
+      }
       .row2 {
         display: flex;
         align-items: center;
@@ -1477,9 +1480,12 @@
         plur: "Множественное число",
         adj: "Слова",
         comp: "Сравнение",
+        ppers: "Личные местоимения",
+        pposs: "Притяжательные",
+        wfrag: "Вопросительные слова",
       };
       // разделы в разработке: поставить false, чтобы открыть
-      const LOCKED = { per: true, perf: true };
+      const LOCKED = { per: true, perf: true, ppers: true, pposs: true, wfrag: true };
       const ROUND = 10;
       const MODES = { cards: "Карточки", choice: "Тест", type: "Ввод" };
       const CORE = ["cards", "choice", "type"];
@@ -1536,6 +1542,10 @@
         plur: [],
         adj: [],
         comp: [],
+        // pronouns: topics planned, no words yet
+        ppers: [],
+        pposs: [],
+        wfrag: [],
       };
       // adjectives: "Слова" asks for the German word, "Сравнение" for the comparative (not every adjective has one)
       ADJ_DATA.forEach((d, i) => {
@@ -1669,7 +1679,7 @@
           also: alsoAux ? [alsoAux + " " + mid + part] : [],
         });
       });
-      const BYKEY = { inf: {}, per: {}, perf: {}, prep: {}, noun: {}, plur: {}, adj: {}, comp: {} };
+      const BYKEY = Object.fromEntries(Object.keys(ITEMS).map((k) => [k, {}]));
       for (const s in ITEMS) ITEMS[s].forEach((it) => (BYKEY[s][it.key] = it));
 
       let updFavCard = () => {};
@@ -1682,6 +1692,9 @@
         plur: null,
         adj: null,
         comp: null,
+        ppers: null,
+        pposs: null,
+        wfrag: null,
       };
       let auto = true;
       try {
@@ -3339,7 +3352,7 @@
         { id: "prep", name: "Предлоги", pic: "🧭", topics: ["prep"], open: true, unit: "предлогов" },
         { id: "adj", name: "Прилагательные", pic: "🎨", topics: ["adj", "comp"], open: true, unit: "слов" },
         // in the works: shown on the home screen with a lock
-        { id: "pron", name: "Местоимения", pic: "👤" },
+        { id: "pron", name: "Местоимения", pic: "👤", topics: ["ppers", "pposs", "wfrag"] },
         { id: "num", name: "Числительные", pic: "🔢" },
         { id: "adv", name: "Наречия", pic: "⏱️" },
         { id: "conj", name: "Союзы", pic: "🔗" },
@@ -3353,6 +3366,9 @@
         plur: "👥",
         adj: "🎨",
         comp: "📈",
+        ppers: "🙋",
+        pposs: "👜",
+        wfrag: "❓",
       };
       const TOPIC_SUB = {
         inf: "150 слов",
@@ -3499,22 +3515,27 @@
             ),
           );
         });
-        // the parts still in the works: dimmed rows with a lock, like a locked topic
-        POS.filter((p) => !p.open).forEach((p) =>
+        // the parts still in the works: dimmed rows with a lock, like a locked topic;
+        // one with planned topics opens to show them
+        POS.filter((p) => !p.open).forEach((p) => {
+          const n = p.topics ? p.topics.length : 0;
           view.append(
             el(
-              "div",
-              { className: "row2 pos off" },
+              n ? "button" : "div",
+              n
+                ? { type: "button", className: "row2 pos off", onclick: () => go("pos:" + p.id) }
+                : { className: "row2 pos off" },
               el("div", { className: "ico", textContent: p.pic }),
               el(
                 "div",
                 { className: "b" },
                 el("div", { className: "n", textContent: p.name }),
-                lockNote("в разработке"),
+                lockNote(n ? "в разработке · " + n + " темы" : "в разработке"),
               ),
+              n ? el("span", { className: "chv", textContent: "›" }) : null,
             ),
-          ),
-        );
+          );
+        });
       }
       function renderTopics(view, id) {
         const p = POS.find((x) => x.id === id) || POS[0];

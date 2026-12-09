@@ -12,7 +12,14 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
   assert.equal(s.tab, "home");
   for (const t of ["Части речи", "Глаголы", "Существительные", "Предлоги", "Прилагательные"])
     assert.ok(has(t), t);
-  for (const t of ["Местоимения", "Числительные", "Наречия", "Союзы"]) {
+  app.button("Местоимения").click();
+  assert.equal(s.tab, "pos:pron", "pronouns open to their planned topics");
+  for (const t of ["Личные местоимения", "Притяжательные", "Вопросительные слова"]) {
+    assert.ok(has(t), t);
+    assert.equal(app.button(t), undefined, t + ": locked");
+  }
+  s.go("home");
+  for (const t of ["Числительные", "Наречия", "Союзы"]) {
     assert.ok(has(t), t);
     assert.equal(app.button(t), undefined, t + ": locked, not a button");
   }
