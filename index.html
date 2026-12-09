@@ -11,7 +11,7 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 10 92 84'%3E%3Cpath d='M22 14h56a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14H46l-18 16V76h-6A14 14 0 0 1 8 62V28a14 14 0 0 1 14-14z' fill='%232f4bb5'/%3E%3Cpolyline points='20,41 28.5,63 37,47 45.5,63 54,41 80,41 58,63 81,63' fill='none' stroke='%23fff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='31.5' cy='29' r='4.5' fill='%23f5b700'/%3E%3Ccircle cx='42.5' cy='29' r='4.5' fill='%23f5b700'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 10 92 84'%3E%3Cpath d='M22 14h56a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14H46l-18 16V76h-6A14 14 0 0 1 8 62V28a14 14 0 0 1 14-14z' fill='%232f4bb5'/%3E%3Cpolyline points='22,40 33,65 50,45 67,65 78,40' fill='none' stroke='%23fff' stroke-width='8.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='44' cy='27' r='4' fill='%23f5b700'/%3E%3Ccircle cx='56' cy='27' r='4' fill='%23f5b700'/%3E%3C/svg%3E"
     />
     <!-- installable app (PWA): manifest, home screen icons, offline via sw.js -->
     <link rel="manifest" href="manifest.webmanifest" />
@@ -19,8 +19,8 @@
     <meta name="apple-mobile-web-app-title" content="Wortzack" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="theme-color" content="#eef0f4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#12141d" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#2f4bb5" />
     <meta
       name="claude:search"
       content="Wortzack is a trainer for learning German words at A1-A2 level, currently 150 verbs with Russian and English translations. You work through blocks of 10 words with flashcards, multiple-choice tests, typing, three passes per block, and see your statistics. Clean mobile layout with bottom tabs; similar to a vocabulary flashcard app."
@@ -46,6 +46,8 @@
         --mid: #8a6200;
         --mid-bg: #fbefc8;
         --spark: #f5b700;
+        --bar: #2f4bb5;
+        --off-bg: #e8ebf2;
         --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         /* type scale */
         --fs-xs: 12px;
@@ -89,6 +91,7 @@
           --mid: #efcd6a;
           --mid-bg: #3d3214;
           --spark: #f5c33b;
+          --off-bg: #262a38;
           color-scheme: dark;
         }
       }
@@ -107,6 +110,7 @@
         --mid: #efcd6a;
         --mid-bg: #3d3214;
         --spark: #f5c33b;
+        --off-bg: #262a38;
         color-scheme: dark;
       }
       * {
@@ -121,7 +125,7 @@
       main {
         max-width: 640px;
         margin: 0 auto;
-        padding: max(var(--s-3), env(safe-area-inset-top)) var(--s-3) 96px;
+        padding: var(--s-3) var(--s-3) max(var(--s-6), env(safe-area-inset-bottom));
       }
       h2 {
         font: 700 var(--fs-lg) var(--font);
@@ -561,78 +565,87 @@
         letter-spacing: 3px;
         color: var(--accent);
       }
-      .bnav {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
+      /* app bar: always on top, blue under the status bar; logo home, statistics and settings */
+      .appbar {
+        position: sticky;
+        top: 0;
+        z-index: 6;
         display: flex;
-        justify-content: center;
-        background: var(--card);
-        border-top: 1px solid var(--line);
-        padding: var(--s-1) 0 max(var(--s-2), env(safe-area-inset-bottom));
-        z-index: 5;
-      }
-      .bnav[hidden] {
-        display: none;
-      }
-      .bnav button {
-        flex: 1;
-        max-width: 210px;
-        border: 0;
-        background: none;
-        border-radius: 0;
-        display: flex;
-        flex-direction: column;
         align-items: center;
-        gap: 2px;
-        color: var(--mute);
-        font-size: var(--fs-xs);
-        padding: var(--s-2) 0;
+        gap: var(--s-1);
+        height: 64px;
+        padding: env(safe-area-inset-top) var(--s-2) 0 var(--s-4);
+        box-sizing: content-box;
+        background: var(--bar);
+        color: #fff;
       }
-      .bnav button:disabled {
-        opacity: 0.45;
-      }
-      .bnav button .lk {
-        width: 12px;
-        height: 12px;
-        margin-right: 2px;
-        vertical-align: -1px;
-      }
-      .bnav button.on {
-        color: var(--accent);
-        font-weight: 600;
-      }
-      .bnav svg {
-        width: 22px;
-        height: 22px;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.8;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-      .brand {
+      .appbar .home {
         display: flex;
         align-items: center;
         gap: 10px;
-        min-height: var(--h-btn-lg);
-        margin: 2px 2px var(--s-3);
-        font: 700 22px / 1 var(--font);
+        min-height: var(--h-btn);
+        padding: 0;
+        border: 0;
+        background: none;
+        color: #fff;
+        font: 700 21px / 1 var(--font);
         letter-spacing: -0.02em;
       }
-      .brand svg {
-        width: 40px;
-        height: 40px;
+      .appbar .home svg {
+        width: 38px;
+        height: 38px;
         flex: none;
       }
+      .appbar .sp {
+        flex: 1;
+      }
+      .appbar .ib {
+        position: relative;
+        width: var(--h-btn);
+        height: var(--h-btn);
+        padding: 0;
+        border: 0;
+        border-radius: var(--r-md);
+        background: none;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .appbar .ib.on {
+        background: rgba(255, 255, 255, 0.2);
+      }
+      .appbar .ib:disabled {
+        opacity: 0.5;
+      }
+      .appbar .ib svg {
+        width: 26px;
+        height: 26px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .appbar .ib .lk {
+        position: absolute;
+        right: 6px;
+        bottom: 6px;
+        width: 14px;
+        height: 14px;
+        stroke-width: 2.2;
+      }
+      .appbar .ib .lk rect {
+        fill: var(--bar);
+      }
+      /* the logo in the bar is inverted: white bubble, blue w, yellow umlaut */
       .logo-b {
-        fill: var(--accent);
+        fill: #fff;
       }
       .logo-l {
         fill: none;
-        stroke: var(--on-accent);
-        stroke-width: 8;
+        stroke: var(--bar);
+        stroke-width: 8.5;
         stroke-linecap: round;
         stroke-linejoin: round;
       }
@@ -848,7 +861,7 @@
         min-height: var(--h-btn);
       }
       .acts.col .link {
-        min-height: var(--h-btn-sm);
+        min-height: var(--h-btn);
       }
       .lst .stage .dots {
         flex: none;
@@ -1130,8 +1143,9 @@
       body.inround main {
         display: flex;
         flex-direction: column;
-        min-height: 100vh;
-        min-height: 100dvh;
+        /* the screen under the app bar */
+        min-height: calc(100vh - 64px - env(safe-area-inset-top));
+        min-height: calc(100dvh - 64px - env(safe-area-inset-top));
         padding-bottom: max(var(--s-4), env(safe-area-inset-bottom));
       }
       body.inround #view {
@@ -1176,8 +1190,8 @@
         align-items: center;
         text-align: center;
         gap: var(--s-4);
-        margin: max(var(--s-6), calc(35vh - 221px)) 0 var(--s-6);
-        margin-top: max(var(--s-6), calc(35dvh - 221px));
+        margin: max(var(--s-6), calc(35vh - 241px - env(safe-area-inset-top))) 0 var(--s-6);
+        margin-top: max(var(--s-6), calc(35dvh - 241px - env(safe-area-inset-top)));
       }
       .card.q > .qrow > div:not(.pic) {
         width: 100%;
@@ -1260,29 +1274,60 @@
         margin-top: var(--s-3);
       }
       .card.q > .acts.sub button {
-        min-height: 44px;
+        min-height: var(--h-btn);
         font-size: var(--fs-md);
       }
       /* answers and buttons sit at the bottom; last so it wins over the margins above */
       .card.q > .dock-push {
         margin-top: auto;
       }
+      /* typing: the picture gives its room to the keyboard */
+      .card.q.kb .pic {
+        display: none;
+      }
       @media (max-height: 720px) {
         .card.q .pic {
-          width: 64px;
-          min-width: 64px;
-          height: 64px;
-          font-size: 2.3rem;
+          width: 56px;
+          min-width: 56px;
+          height: 56px;
+          font-size: 2rem;
         }
         .card.q .pic.two {
-          font-size: 1.8rem;
+          font-size: 1.6rem;
+        }
+        /* the round gets denser so it fits under the app bar */
+        .card.q .top {
+          margin-bottom: var(--s-2);
+        }
+        .card.q button.back {
+          width: 44px;
+          height: 44px;
+          font-size: 1.5rem;
+        }
+        .card.q .rtitle small {
+          display: none;
+        }
+        .card.q .pb.rbar {
+          height: 10px;
+        }
+        .card.q > .qrow {
+          margin: var(--s-4) 0;
+          gap: var(--s-2);
+        }
+        .card.q .opts {
+          gap: var(--s-2);
         }
         .card.q .opts button {
-          min-height: var(--h-btn-lg);
+          min-height: 50px;
         }
-        /* typing on a short screen: the picture gives its room to the keyboard */
-        .card.q.kb .pic {
-          display: none;
+        .card.q > .acts {
+          margin-top: var(--s-4);
+        }
+        .card.q > .acts button {
+          min-height: 52px;
+        }
+        .card.q > .acts.slot {
+          height: 52px;
         }
       }
       button.back {
@@ -1297,33 +1342,76 @@
         background: var(--card);
         color: var(--accent);
       }
+      button.primary {
+        min-height: var(--h-btn);
+        font-weight: 600;
+      }
+      /* every other action looks the same: white with a blue border; no bare text links, no grey frames.
+         Answers, umlaut keys, block tiles and switches are choices, not actions, and keep their look. */
+      button.link,
+      .stage button:not(.primary),
+      .card .row button:not(.primary),
+      .acts button:not(.primary),
+      .exfoot button {
+        min-height: var(--h-btn);
+        padding: 0 var(--s-4);
+        background: var(--card);
+        border: 1.5px solid var(--accent);
+        border-radius: var(--r-sm);
+        color: var(--accent);
+        font: 500 var(--fs-md) var(--font);
+      }
+      /* an action that is not available yet: a grey plate */
+      .stage button:disabled,
+      .acts button:disabled {
+        opacity: 1;
+        background: var(--off-bg);
+        border: 1.5px solid var(--off-bg);
+        color: var(--mute);
+      }
+      .exfoot {
+        border-top: 0;
+      }
+      .exfoot button {
+        justify-content: center;
+        gap: var(--s-2);
+      }
+      .exfoot svg {
+        color: var(--accent);
+      }
     </style>
   </head>
   <body>
+    <header class="appbar" id="tabs">
+      <button id="tab-learn" class="home" aria-label="Wortzack, на главную" title="На главную">
+        <svg viewBox="4 10 92 84" aria-hidden="true">
+          <path
+            class="logo-b"
+            d="M22 14h56a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14H46l-18 16V76h-6A14 14 0 0 1 8 62V28a14 14 0 0 1 14-14z"
+          />
+          <polyline class="logo-l" points="22,40 33,65 50,45 67,65 78,40" />
+          <circle class="logo-d" cx="44" cy="27" r="4" />
+          <circle class="logo-d" cx="56" cy="27" r="4" /></svg
+        ><span>Wortzack</span>
+      </button>
+      <span class="sp"></span>
+      <button id="tab-stats" class="ib" aria-label="Статистика" title="Статистика">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-7" /></svg>
+      </button>
+      <button id="tab-set" class="ib" aria-label="Настройки" title="Настройки">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
+          <circle cx="16" cy="7" r="2" />
+          <circle cx="8" cy="17" r="2" />
+        </svg>
+      </button>
+    </header>
     <main>
       <h1 class="sr">Немецкие глаголы</h1>
 
       <div id="view"></div>
       <p id="status" hidden></p>
     </main>
-    <nav class="bnav" id="tabs" aria-label="Разделы">
-      <button id="tab-learn" class="on" aria-current="page">
-        <svg viewBox="0 0 24 24">
-          <path d="M4 6.5C6 5 9 5 12 7c3-2 6-2 8-.5V19c-2-1.5-5-1.5-8 .5-3-2-6-2-8-.5z" />
-          <path d="M12 7v12.5" /></svg
-        ><span>Учить</span>
-      </button>
-      <button id="tab-stats" aria-current="false">
-        <svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-7" /></svg><span>Статистика</span>
-      </button>
-      <button id="tab-set" aria-current="false">
-        <svg viewBox="0 0 24 24">
-          <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
-          <circle cx="16" cy="7" r="2" />
-          <circle cx="8" cy="17" r="2" /></svg
-        ><span>Настройки</span>
-      </button>
-    </nav>
     <script type="application/json" id="verbs-data">
       [
         {
@@ -6025,18 +6113,7 @@
           return start(ri.sec, shuffle(blockItems(ri.sec, ri.b, ri.m)), ri.m, ri.b);
         render();
       }
-      // the logo, coloured by the theme (accent bubble, spark umlaut)
-      const LOGO_SVG =
-        '<svg viewBox="4 10 92 84" aria-hidden="true"><path class="logo-b" d="M22 14h56a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14H46l-18 16V76h-6A14 14 0 0 1 8 62V28a14 14 0 0 1 14-14z"/>' +
-        '<polyline class="logo-l" points="20,41 28.5,63 37,47 45.5,63 54,41 80,41 58,63 81,63"/>' +
-        '<circle class="logo-d" cx="31.5" cy="29" r="4.5"/><circle class="logo-d" cx="42.5" cy="29" r="4.5"/></svg>';
-      function brand() {
-        const b = el("div", { className: "brand" }, el("span", { textContent: "Wortzack" }));
-        if (b.insertAdjacentHTML) b.insertAdjacentHTML("afterbegin", LOGO_SVG);
-        return b;
-      }
       function renderHome(view) {
-        view.append(brand());
         if (loaded) {
           const h = moveHint();
           if (h) view.append(h);
@@ -6330,13 +6407,12 @@
         cdList = [];
         const learnPage = tab === "home" || String(tab).startsWith("pos:");
         const inRound = !!round && tab !== "stats" && tab !== "set" && !learnPage;
-        $("tabs").hidden = inRound;
         document.body && document.body.classList && document.body.classList.toggle("inround", inRound);
         const cur = tab === "stats" ? "stats" : tab === "set" ? "set" : "learn";
         for (const k of ["learn", "stats", "set"]) {
           const b = $("tab-" + k);
           b.setAttribute("aria-current", k === cur ? "page" : "false");
-          b.className = k === cur ? "on" : "";
+          if (k !== "learn") b.className = k === cur ? "ib on" : "ib";
         }
         if (tab === "stats") renderStats(view);
         else if (tab === "set") renderSettings(view);
@@ -6367,7 +6443,7 @@
         window.scrollTo && window.scrollTo(0, 0);
       }
       $("tab-learn").onclick = () => go("home");
-      // statistics is closed for now: the tab stays, greyed out with a lock
+      // statistics is closed for now: the button stays, dimmed, with a lock
       const STATS_LOCKED = true;
       const statsTab = $("tab-stats");
       statsTab.onclick = () => go("stats");
@@ -6375,8 +6451,7 @@
         statsTab.disabled = true;
         statsTab.title = "Статистика — в разработке";
         statsTab.setAttribute("aria-label", "Статистика, в разработке");
-        const lbl = statsTab.querySelector && statsTab.querySelector("span");
-        if (lbl && lbl.insertAdjacentHTML) lbl.insertAdjacentHTML("afterbegin", lockSvg);
+        if (statsTab.insertAdjacentHTML) statsTab.insertAdjacentHTML("beforeend", lockSvg);
       }
       $("tab-set").onclick = () => go("set");
 

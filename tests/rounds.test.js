@@ -55,17 +55,14 @@ test("typed answers in every block and section are accepted", async () => {
     for (let b = 0; b < s.BLOCKS; b++) {
       s.go(sec);
       s.start(sec, s.blockItems(sec, b, "type"), "type", b);
-      assert.equal(app.ids.tabs.hidden, true, "bottom tabs hidden during a round");
       playRound(app, {
         typed: (item) => (sec === "inf" ? item.de : sec === "per" ? item.show : "er " + item.de),
       });
       const wrong = s.round.results.filter((r) => !r.ok).map((r) => r.v.q + " = " + r.v.de);
       assert.deepEqual(wrong, [], `${sec} block ${b}`);
       s.render();
-      assert.equal(app.ids.tabs.hidden, true, "tabs hidden on result screen");
       s.round = null;
       s.render();
-      assert.equal(app.ids.tabs.hidden, false, "tabs back after leaving");
     }
 });
 
