@@ -213,3 +213,47 @@ test("mistakes from all blocks can be repeated", async () => {
   assert.equal(s.round.kind, "err");
   assert.equal(s.round.list.length, 10);
 });
+
+test("words added to A1 move the A2 block numbers; an earlier pass stays with its words", async () => {
+  const before = await loadApp();
+  const b0 = before.scope.blocksOf("inf").findIndex((x) => x.level === "A2");
+  const words = before.scope.blocksOf("inf")[b0].words.map((v) => v.n);
+  const pass = {
+    section: "inf",
+    mode: "choice",
+    block: b0,
+    kind: "block",
+    lv: 2,
+    size: words.length,
+    list: words,
+    at: 1,
+    answers: words.map((n) => ({ n, ok: true, m: "choice", t: 1 })),
+  };
+  // 20 more A1 verbs at the end of the list: two more A1 blocks before the first A2 one
+  const more = (file, data) =>
+    file === "data/verbs.json"
+      ? [...data, ...data.slice(0, 20).map((v, i) => ({ ...v, de: v.de + "x" + i, level: "A1" }))]
+      : data;
+  const after = await loadApp({ serve: more });
+  const s = after.scope;
+  const b1 = s.blocksOf("inf").findIndex((x) => x.level === "A2");
+  assert.ok(b1 > b0, "the first A2 block has a higher number now");
+  s.rounds.r_old = pass;
+  assert.equal(s.passes("inf", b1, "choice"), 1, "the pass counts for the block with its words");
+  assert.equal(s.passes("inf", b0, "choice"), 0, "and not for the block that has its old number");
+  // the last A1 block got new words: a pass of its old words no longer makes a block
+  const lastA1 = before.scope.blocksOf("inf")[b0 - 1].words.map((v) => v.n);
+  s.rounds.r_tail = {
+    ...pass,
+    block: b0 - 1,
+    list: lastA1,
+    answers: lastA1.map((n) => ({ n, ok: true, t: 1 })),
+  };
+  assert.equal(s.roundBlock(s.rounds.r_tail), -1);
+  // new passes are saved with today's numbering
+  s.go("inf");
+  s.start("inf", s.blockItems("inf", b1, "choice"), "choice", b1);
+  s.answer(s.round.list[0].de);
+  assert.equal(s.rounds[s.round.id].lv, s.BLOCK_V);
+  assert.equal(s.rounds[s.round.id].block, b1);
+});

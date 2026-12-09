@@ -2317,7 +2317,11 @@
             : VERBS;
       // blocks go by level: the A1 words first, then A2 (B1 words join A2 for now: B1 shows as a closed tile); ROUND words a block,
       // a tail of fewer than half a block joins the block before it, and so does a level that small
-      const BLOCK_V = 2; // block rounds saved before the split by level have no lv and no longer count
+      // block rounds name their block by number, with the version of the numbering in lv:
+      // none — saved before the split by level, no longer counted;
+      // 2 — before words were added to an earlier level (which moves the numbers): found by their words;
+      // 3 — now.
+      const BLOCK_V = 3;
       const LEVELS = ["A1", "A2"];
       const blockCache = {};
       function blocksOf(sec) {
@@ -2345,6 +2349,42 @@
         blockCache[sec] = { len: l.length, list: out };
         return out;
       }
+      // the block of a saved block round, by today's numbering; -1 if its words no longer make one block
+      const blockByWords = {};
+      const wordsOf = (sec, keys) =>
+        [...new Set(keys.map((k) => (sec === "per" ? Math.floor(k / 10) : k)))]
+          .sort((a, b) => a - b)
+          .join(",");
+      function roundBlock(r) {
+        if (!r) return -1;
+        // early records have no kind: they are block rounds
+        if (r.kind && r.kind !== "block") return r.block;
+        if (r.lv === BLOCK_V) return r.block;
+        // without a list (early records): the words answered; a finished pass has answered them all
+        const keys = Array.isArray(r.list)
+          ? r.list
+          : Array.isArray(r.answers)
+            ? r.answers.map((a) => a.n)
+            : null;
+        if (r.lv !== 2 || !keys) return -1;
+        const sec = r.section,
+          list = blocksOf(sec);
+        let m = blockByWords[sec];
+        if (!m || m.list !== list) {
+          m = blockByWords[sec] = { list, at: {} };
+          list.forEach(
+            (x, i) =>
+              (m.at[
+                wordsOf(
+                  sec,
+                  x.words.map((v) => v.n),
+                )
+              ] = i),
+          );
+        }
+        const b = m.at[wordsOf(sec, keys)];
+        return b === undefined ? -1 : b;
+      }
       const nBlocks = (sec) => blocksOf(sec).length;
       const blockWords = (sec, b) => (blocksOf(sec)[b] || { words: [] }).words;
       const blockRange = (sec, b) => {
@@ -2367,8 +2407,8 @@
           Object.values(rounds).filter(
             (r) =>
               r.section === sec &&
-              r.lv === BLOCK_V &&
-              r.block === b &&
+              (!r.kind || r.kind === "block") &&
+              roundBlock(r) === b &&
               r.mode === m &&
               new Set(r.answers.map((a) => a.n)).size >= (r.size || ROUND),
           ).length,
@@ -2388,12 +2428,12 @@
               Array.isArray(r.list) &&
               MODES[r.mode] &&
               !r.abandoned &&
-              (r.kind !== "block" || r.lv === BLOCK_V) &&
+              (r.kind !== "block" || roundBlock(r) >= 0) &&
               done(r) < r.size &&
               r.list.every((k) => BYKEY[sec][k]),
           )
           .sort((a, b) => b[1].at - a[1].at)
-          .map(([id, r]) => ({ id, ...r }));
+          .map(([id, r]) => ({ id, ...r, block: r.kind === "block" ? roundBlock(r) : r.block }));
       }
       const openFor = (sec, b, m) =>
         openRounds(sec).find((r) => r.kind === "block" && r.block === b && r.mode === m);
@@ -2437,9 +2477,8 @@
             r &&
             r.section === sec &&
             r.kind === "block" &&
-            r.lv === BLOCK_V &&
             MODES[r.mode] &&
-            r.block === b &&
+            roundBlock(r) === b &&
             Array.isArray(r.answers) &&
             r.answers.length &&
             done(r) >= r.size
@@ -2512,7 +2551,7 @@
           sec,
           list,
           mode: r.mode,
-          block: r.block,
+          block: r.kind === "block" ? roundBlock(r) : r.block,
           kind: r.kind,
           i: Math.min(done(r), list.length),
           result: null,
