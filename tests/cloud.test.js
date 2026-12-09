@@ -31,7 +31,7 @@ test("canon: the order of keys does not matter", async () => {
 });
 
 test("answers mark what goes to the cloud; nothing is sent without a signed-in user", async () => {
-  const app = await loadApp();
+  const app = await loadApp({ signedIn: false });
   const s = app.scope;
   s.start("inf", s.blockItems("inf", 0, "type"), "type", 0);
   s.answer(s.round.list[0].de);

@@ -106,9 +106,11 @@ function walk(node, out = []) {
  * @param {object} [opts]
  * @param {boolean} [opts.unlock=true]  open the sections hidden behind LOCKED
  * @param {object|null} [opts.storage]  localStorage stand-in; null = no storage at all
+ * @param {boolean} [opts.signedIn=true]  act as a signed-in user (favourites are only for them)
  */
 async function loadApp({
   unlock = true,
+  signedIn = true,
   storage = new MemoryStorage(),
   serve = (file, data, cache) => data,
 } = {}) {
@@ -154,6 +156,7 @@ async function loadApp({
     },
   );
   await new Promise((r) => setTimeout(r, 0));
+  if (signedIn) scope.cloudUser = { uid: "test-user", name: "", email: "" };
 
   const nodes = () => walk(view);
   const buttons = () => nodes().filter((e) => e.tag === "button");

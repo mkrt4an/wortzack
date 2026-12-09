@@ -1285,6 +1285,64 @@
         background: transparent;
         color: var(--accent);
       }
+      .favc {
+        padding: var(--s-3) var(--s-4);
+      }
+      .favc p {
+        margin: var(--s-2) 0;
+        font-size: var(--fs-sm);
+      }
+      .favc .fhead {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        font-size: var(--fs-md);
+      }
+      .favc .chips {
+        margin: var(--s-2) 0;
+      }
+      .fchip {
+        border: 1px solid var(--line);
+        border-radius: var(--r-pill);
+        padding: 2px var(--s-3);
+        font-size: var(--fs-sm);
+      }
+      .fmodes {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--s-2);
+        margin-top: var(--s-3);
+      }
+      .fmodes button {
+        padding: 0 var(--s-1);
+        font-size: var(--fs-sm);
+      }
+      .lockh {
+        display: flex;
+        align-items: center;
+        gap: var(--s-2);
+        color: var(--mute);
+      }
+      .wrow {
+        display: flex;
+        align-items: center;
+        gap: var(--s-2);
+        min-height: 44px;
+        border-top: 1px solid var(--line);
+      }
+      .wrow:first-child {
+        border-top: 0;
+      }
+      .wrow .wde {
+        flex: 0 0 40%;
+        font-weight: 500;
+      }
+      .wrow .wru {
+        flex: 1;
+        min-width: 0;
+        color: var(--mute);
+        font-size: var(--fs-sm);
+      }
       .chips {
         display: flex;
         flex-wrap: wrap;
@@ -2323,7 +2381,35 @@
         dirty.add(id);
         flush();
       }
-      function starBtn(v) {
+      // favourites are for signed-in users; inside Claude there is no sign-in, so there they stay open
+      const favOn = () => !local || !!cloudUser;
+      // what a guest sees in place of the favourites
+      function favGuest() {
+        const b = btn(fb ? "Войти через Google" : "Загружаю…", signIn, "primary");
+        b.disabled = !fb;
+        if (!fb)
+          loadFirebase().then(
+            () => {
+              b.textContent = "Войти через Google";
+              b.disabled = false;
+            },
+            () => (b.textContent = "Нет связи"),
+          );
+        const h = el("div", { className: "lockh" });
+        h.innerHTML = lockSvg;
+        h.append(el("b", { textContent: "Избранное — после входа" }));
+        return [
+          h,
+          el("p", {
+            className: "mute",
+            textContent:
+              "Отмечайте трудные слова звёздочкой ☆ и тренируйте их отдельным раундом. Избранное хранится в аккаунте и есть на всех устройствах.",
+          }),
+          el("div", { className: "acts" }, b),
+        ];
+      }
+      function starBtn(v, after) {
+        if (!favOn()) return null;
         const n = v.vn || v.n;
         const b = el("button", { type: "button", className: "star" });
         const upd = () => {
@@ -2337,6 +2423,7 @@
         b.onclick = () => {
           toggleFav(n, v.sec);
           upd();
+          if (after) after();
         };
         return b;
       }
@@ -2777,6 +2864,7 @@
         cloudOff = null;
         cloudUser = user ? { uid: user.uid, name: user.displayName || "", email: user.email || "" } : null;
         if (onlineTimer) tickOnline();
+        if (!round) render();
         if (!user) return cloudSay("");
         setCloudWanted(true);
         cloudSay("Синхронизирую…");
@@ -3621,63 +3709,75 @@
                 btn("Повторить", () => start(sec, shuffle(bad).slice(0, ROUND), "choice", null, "err")),
               ),
             );
+          // the block's words, each with its star (for those who may keep favourites)
           const det = el("details", { className: "more" }),
-            sum = el("summary"),
-            body = el("div");
-          det.append(sum, body);
+            words = blockWords(sec, b);
+          det.append(
+            el(
+              "summary",
+              {},
+              el("span", { textContent: "Слова блока" }),
+              el("span", { textContent: String(words.length) }),
+            ),
+            el(
+              "div",
+              { className: "wlist" },
+              ...words.map((v) =>
+                el(
+                  "div",
+                  { className: "wrow" },
+                  el("span", { className: "wde", lang: "de", textContent: v.de }),
+                  el("span", { className: "wru", textContent: v.ru }),
+                  favOn() ? starBtn({ sec, n: v.n }, () => updFavCard()) : null,
+                ),
+              ),
+            ),
+          );
+          more.append(det);
+          // favourites: a section of their own, right under the block
+          const favCard = el("div", { className: "card favc" });
           function fillFav() {
+            favCard.textContent = "";
+            if (!favOn()) return favCard.append(...favGuest());
             const fw = favWords(sec);
-            sum.textContent = "";
-            sum.append(
-              el("span", { textContent: "Слова блока и избранное" }),
-              el("span", { textContent: fw.length ? "★ " + fw.length : "" }),
-            );
-            body.textContent = "";
-            body.append(
-              el("div", {
-                className: "mute",
-                textContent: "Нажми на слово, чтобы добавить его в избранное или убрать.",
-              }),
+            if (!fw.length) {
+              favCard.append(
+                el("p", {
+                  className: "mute",
+                  textContent:
+                    "Отмечайте трудные слова звёздочкой ☆ в «Словах блока» или в раунде — они соберутся здесь из всех блоков.",
+                }),
+              );
+              return;
+            }
+            favCard.append(
+              el(
+                "div",
+                { className: "fhead" },
+                el("span", { textContent: ruNum(fw.length, "слово", "слова", "слов") }),
+                el("small", { className: "mute", textContent: "из всех блоков" }),
+              ),
               el(
                 "div",
                 { className: "chips" },
-                ...blockWords(sec, b).map((v) => {
-                  const c = el("button", { type: "button", className: "chip", lang: "de" });
-                  const upd = () => {
-                    const on = favSet(sec).has(v.n);
-                    c.textContent = (on ? "★ " : "") + v.de;
-                    c.setAttribute("aria-pressed", on);
-                  };
-                  upd();
-                  c.onclick = () => {
-                    toggleFav(v.n, sec);
-                    upd();
-                    updFavCard();
-                  };
-                  return c;
-                }),
+                ...fw.map((v) => el("span", { className: "fchip", lang: "de", textContent: "★ " + v.de })),
               ),
-            );
-            if (!fw.length) return;
-            body.append(
-              el("div", { className: "mute", lang: "de", textContent: fw.map((v) => v.de).join(", ") }),
-              el("div", {
+              el("p", {
                 className: "mute",
                 textContent:
                   sec === "per"
                     ? "Раунд: до " + FAV_ROUND + " вопросов, каждый глагол в двух случайных лицах."
-                    : "Раунд берёт до " + FAV_ROUND + " слов в случайном порядке.",
+                    : "Раунд берёт до " + FAV_ROUND + " слов вперемешку.",
               }),
               el(
                 "div",
-                { className: "row", style: "margin-top:8px" },
-                ...Object.keys(MODES).map((m) =>
-                  btn("★ " + MODES[m], () => start(sec, favList(sec), m, null, "fav")),
+                { className: "acts fmodes" },
+                ...Object.keys(MODES).map((m, i) =>
+                  btn(MODES[m], () => start(sec, favList(sec), m, null, "fav"), i ? "" : "primary"),
                 ),
               ),
             );
           }
-          more.append(det);
           const pp = posOf(sec);
           view.append(
             pp.topics.length > 1
@@ -3686,6 +3786,8 @@
             grid,
             el("div", { className: "sec" }, "Блок " + blockName(sec, b), el("i", { textContent: hint })),
             card,
+            el("div", { className: "sec", textContent: "★ Избранное" }),
+            favCard,
           );
           view.append(el("div", { className: "sec", textContent: "Ещё" }), more);
           updFavCard = fillFav;
@@ -3995,7 +4097,7 @@
             blockWords(sec, b).forEach((v) => {
               const x = s[v.n],
                 k = state(x),
-                fav = favSet(sec).has(v.n),
+                fav = favOn() && favSet(sec).has(v.n),
                 about =
                   v.de + " — " + v.ru + ": " + WORD[k] + (x.seen ? ", верно " + x.ok + " из " + x.seen : "");
               const q = btn(
@@ -4033,7 +4135,10 @@
           );
           VERBS.forEach((v) => {
             g.append(
-              el("div", { className: "cell", textContent: (favSet(sec).has(v.n) ? "★ " : "") + v.de }),
+              el("div", {
+                className: "cell",
+                textContent: (favOn() && favSet(sec).has(v.n) ? "★ " : "") + v.de,
+              }),
             );
             for (let p = 0; p < 6; p++) {
               const it = BYKEY.per[v.n * 10 + p],
