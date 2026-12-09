@@ -18,7 +18,9 @@ test("toggling favourites", async () => {
   s.toggleFav(7);
   s.toggleFav(11);
   assert.deepEqual([...s.favSet()], [3, 11]);
-  assert.deepEqual(JSON.parse(JSON.stringify(s.rounds.favorites)), { section: "fav", list: [3, 11] });
+  const { u, ...fav } = JSON.parse(JSON.stringify(s.rounds.favorites));
+  assert.deepEqual(fav, { section: "fav", list: [3, 11] });
+  assert.ok(u > 0, "the time of the change, for syncing devices");
 });
 
 test("the block screen lists favourites and starts rounds from them", async () => {

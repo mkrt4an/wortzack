@@ -771,6 +771,9 @@
         background: transparent;
         cursor: default;
       }
+      .card.acct {
+        margin-bottom: var(--s-6);
+      }
       button.row2.off {
         cursor: pointer;
       }
@@ -2059,7 +2062,7 @@
         const f = favSet(sec),
           id = favDoc(sec);
         f.has(n) ? f.delete(n) : f.add(n);
-        rounds[id] = { section: "fav", list: [...f].sort((a, b) => a - b) };
+        rounds[id] = { section: "fav", list: [...f].sort((a, b) => a - b), u: Date.now() };
         dirty.add(id);
         flush();
       }
@@ -2230,6 +2233,7 @@
         const r = rounds[id];
         if (!r) return;
         r.abandoned = true;
+        r.u = Date.now();
         dirty.add(id);
         flush();
       }
@@ -2294,7 +2298,11 @@
         }
       }
       async function flush() {
-        if (local) return saveLocal();
+        if (local) {
+          dirty.forEach((id) => cloudDirty.add(id));
+          saveLocal();
+          return pushCloud();
+        }
         if (!db || !uid || saving) return;
         saving = true;
         while (dirty.size) {
@@ -2313,6 +2321,225 @@
           }
         }
         saving = false;
+      }
+
+      // ---- cloud: Google sign-in and Firestore (Firebase). The browser copy stays the main one;
+      // the cloud copy follows it and brings in what other devices saved. The SDK loads only when needed.
+      const FB_VER = "13.4.0";
+      const FB_CONFIG = {
+        apiKey: "AIzaSyBnqI_tTsfAqM6nJTwetgopJE_LJA_FJLE",
+        authDomain: "wortzack.firebaseapp.com",
+        projectId: "wortzack",
+        storageBucket: "wortzack.firebasestorage.app",
+        messagingSenderId: "255318842478",
+        appId: "1:255318842478:web:f3872b6a8cf5341c90da7f",
+      };
+      const CLOUD_KEY = "wortzack.cloud";
+      const cloudDirty = new Set();
+      let fb = null,
+        fbLoading = null,
+        cloudUser = null,
+        cloudOff = null,
+        cloudNote = "",
+        updAccount = () => {};
+      // the same record as text, whatever the order of its keys
+      const canon = (o) =>
+        JSON.stringify(o, (k, v) =>
+          v && typeof v === "object" && !Array.isArray(v)
+            ? Object.fromEntries(
+                Object.keys(v)
+                  .sort()
+                  .map((x) => [x, v[x]]),
+              )
+            : v,
+        );
+      // two copies of one record: the later edit wins; without a time, the one with more answers;
+      // favourites without a time: both lists together
+      function pickDoc(a, b) {
+        if (!a) return b;
+        if (!b) return a;
+        if (a.u || b.u) return (a.u || 0) >= (b.u || 0) ? a : b;
+        if (a.section === "fav" && b.section === "fav" && Array.isArray(a.list) && Array.isArray(b.list))
+          return { ...a, list: [...new Set([...a.list, ...b.list])].sort((x, y) => x - y) };
+        const n = (r) => (Array.isArray(r.answers) ? r.answers.length : 0);
+        return n(a) > n(b) ? a : n(b) > n(a) ? b : b.abandoned ? b : a;
+      }
+      const cloudWanted = () => {
+        try {
+          return localStorage.getItem(CLOUD_KEY) === "1";
+        } catch (e) {
+          return false;
+        }
+      };
+      const setCloudWanted = (on) => {
+        try {
+          on ? localStorage.setItem(CLOUD_KEY, "1") : localStorage.removeItem(CLOUD_KEY);
+        } catch (e) {}
+      };
+      function cloudSay(t) {
+        cloudNote = t;
+        updAccount();
+      }
+      function authError(e) {
+        const c = (e && e.code) || "";
+        if (c === "auth/unauthorized-domain") return "Этот адрес не разрешён в настройках Firebase.";
+        if (c === "auth/network-request-failed")
+          return "Нет связи. Попробуй ещё раз, когда появится интернет.";
+        return "Не получилось войти" + (c ? " (" + c + ")" : "") + ".";
+      }
+      function loadFirebase() {
+        if (!fbLoading) {
+          const base = "https://www.gstatic.com/firebasejs/" + FB_VER + "/firebase-";
+          fbLoading = Promise.all(["app", "auth", "firestore"].map((m) => import(base + m + ".js"))).then(
+            ([a, au, fs]) => {
+              const app = a.initializeApp(FB_CONFIG);
+              let store;
+              try {
+                // Firestore keeps its own copy on the device: writes made offline are sent later
+                store = fs.initializeFirestore(app, {
+                  localCache: fs.persistentLocalCache({ tabManager: fs.persistentMultipleTabManager() }),
+                });
+              } catch (e) {
+                store = fs.getFirestore(app);
+              }
+              fb = { au, fs, store, auth: au.getAuth(app) };
+              au.onAuthStateChanged(fb.auth, onUser);
+              au.getRedirectResult(fb.auth).catch((e) => cloudSay(authError(e)));
+              return fb;
+            },
+          );
+          fbLoading.catch(() => (fbLoading = null));
+        }
+        return fbLoading;
+      }
+      function startCloud() {
+        loadFirebase().catch(() => cloudSay("Нет связи с облаком. Синхронизирую, когда появится интернет."));
+      }
+      function saveLocalQuiet() {
+        try {
+          localStorage.setItem(LSKEY, JSON.stringify(rounds));
+        } catch (e) {}
+      }
+      function pushCloud() {
+        if (!fb || !cloudUser) return;
+        const { fs, store } = fb,
+          uidNow = cloudUser.uid;
+        for (const id of [...cloudDirty]) {
+          cloudDirty.delete(id);
+          if (!rounds[id]) continue;
+          // queued by Firestore when offline; sent when the connection is back
+          fs.setDoc(fs.doc(store, "data", "users", uidNow, id), JSON.parse(JSON.stringify(rounds[id]))).catch(
+            (e) => {
+              cloudDirty.add(id);
+              cloudSay("Не удалось сохранить в облако" + (e && e.code ? " (" + e.code + ")" : "") + ".");
+            },
+          );
+        }
+      }
+      function onUser(user) {
+        if (cloudOff) cloudOff();
+        cloudOff = null;
+        cloudUser = user ? { uid: user.uid, name: user.displayName || "", email: user.email || "" } : null;
+        if (!user) return cloudSay("");
+        setCloudWanted(true);
+        cloudSay("Синхронизирую…");
+        const { fs, store } = fb;
+        let first = true;
+        cloudOff = fs.onSnapshot(
+          fs.collection(store, "data", "users", user.uid),
+          (snap) => {
+            let changed = false;
+            snap.docs.forEach((d) => {
+              const id = d.id,
+                c = d.data(),
+                l = rounds[id];
+              // the record being answered right now, or not yet sent: this device knows better
+              if (cloudDirty.has(id) || dirty.has(id) || (round && round.id === id)) return;
+              const w = pickDoc(l, c);
+              if (canon(w) !== canon(c)) cloudDirty.add(id);
+              if (!l || canon(w) !== canon(l)) {
+                rounds[id] = JSON.parse(JSON.stringify(w));
+                changed = true;
+              }
+            });
+            // first answer from the server: what only this device has goes up
+            if (first && !snap.metadata.fromCache) {
+              first = false;
+              const there = new Set(snap.docs.map((d) => d.id));
+              Object.keys(rounds).forEach((id) => there.has(id) || cloudDirty.add(id));
+            }
+            if (changed) {
+              saveLocalQuiet();
+              if (!round) render();
+            }
+            pushCloud();
+            if (!snap.metadata.fromCache) cloudSay("");
+          },
+          (e) => cloudSay("Не удалось синхронизировать" + (e && e.code ? " (" + e.code + ")" : "") + "."),
+        );
+      }
+      function signIn() {
+        if (!fb) return;
+        const p = new fb.au.GoogleAuthProvider();
+        // called straight from the tap, so Safari does not block the window
+        fb.au.signInWithPopup(fb.auth, p).catch((e) => {
+          const c = (e && e.code) || "";
+          if (c === "auth/popup-blocked" || c === "auth/operation-not-supported-in-this-environment") {
+            setCloudWanted(true);
+            return fb.au.signInWithRedirect(fb.auth, p).catch((x) => cloudSay(authError(x)));
+          }
+          if (c !== "auth/popup-closed-by-user" && c !== "auth/cancelled-popup-request")
+            cloudSay(authError(e));
+        });
+      }
+      function signOut() {
+        setCloudWanted(false);
+        if (fb) fb.au.signOut(fb.auth);
+      }
+      if (window.addEventListener)
+        window.addEventListener("online", () => {
+          if (cloudWanted() && !fb) startCloud();
+        });
+      function accountCard() {
+        const box = el("div", { className: "card dcard acct" });
+        const fill = () => {
+          box.textContent = "";
+          if (cloudUser) {
+            box.append(
+              el("div", {
+                className: "m",
+                textContent: "Вход выполнен: " + [cloudUser.name, cloudUser.email].filter(Boolean).join(", "),
+              }),
+              el("div", {
+                className: "m",
+                textContent:
+                  cloudNote || "Прогресс сохраняется в облаке и есть на всех устройствах, где ты вошёл.",
+              }),
+              el("div", { className: "acts" }, btn("Выйти", signOut)),
+            );
+            return;
+          }
+          const b = btn(fb ? "Войти через Google" : "Загружаю…", signIn, "primary");
+          b.disabled = !fb;
+          box.append(
+            el("div", {
+              className: "m",
+              textContent:
+                "Войди, чтобы прогресс сохранялся в облаке и был на всех твоих устройствах. Без входа он хранится только в этом браузере.",
+            }),
+            el("div", { className: "acts" }, b),
+          );
+          if (cloudNote) box.append(el("div", { className: "m", textContent: cloudNote }));
+        };
+        fill();
+        updAccount = fill;
+        // load the SDK now, so the tap on "Войти" can open Google's window at once
+        if (!fb)
+          loadFirebase().then(
+            () => updAccount(),
+            () => cloudSay("Нет связи: войти можно, когда появится интернет."),
+          );
+        return box;
       }
 
       function start(sec, list, mode, block, kind) {
@@ -2368,6 +2595,7 @@
           t: Date.now(),
         });
         round.results.push({ v, ok, text });
+        rec.u = Date.now();
         dirty.add(round.id);
         flush();
       }
@@ -3758,9 +3986,11 @@
           { className: "card dcard" },
           el("div", {
             className: "m",
-            textContent: local
-              ? "Прогресс хранится в этом браузере. На iPhone у Safari и у приложения на экране «Домой» он разный. Чтобы перенести: здесь «Скопировать», там «Вставить»."
-              : "Прогресс хранится в облаке. Копия нужна для резервной копии или переноса.",
+            textContent: cloudUser
+              ? "Прогресс в облаке. Здесь можно сделать резервную копию в файл или перенести его без входа."
+              : local
+                ? "Прогресс хранится в этом браузере. На iPhone у Safari и у приложения на экране «Домой» он разный. Чтобы перенести: здесь «Скопировать», там «Вставить»."
+                : "Прогресс хранится в облаке. Копия нужна для резервной копии или переноса.",
           }),
           el("div", { className: "acts" }, copy, paste),
           el("div", { className: "acts" }, save, open),
@@ -3813,9 +4043,12 @@
               : backFromSet === "home"
                 ? "главная"
                 : String(backFromSet).startsWith("pos:")
-                  ? "Глаголы"
+                  ? (POS.find((p) => "pos:" + p.id === backFromSet) || POS[0]).name
                   : "блоки",
           ),
+          // the cloud: only on the site, not inside Claude (which keeps its own database)
+          local ? el("div", { className: "sec", textContent: "Аккаунт" }) : null,
+          local ? accountCard() : null,
           toggles(),
           el("div", { className: "sec", textContent: "Данные" }),
           dataCard(),
@@ -3912,6 +4145,7 @@
               } catch (e) {}
               if (saved && typeof saved === "object") rounds = saved;
               local = true;
+              if (cloudWanted()) startCloud();
               return ready("Статистика сохраняется.");
             } catch (e) {
               return ready(none);

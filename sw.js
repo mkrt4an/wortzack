@@ -1,7 +1,7 @@
 // Wortzack service worker: the app works offline.
 // The page and its files: network first, so a new version arrives as soon as there is a connection;
-// the cache answers when offline. Google Fonts: from the cache, refreshed in the background.
-const CACHE = "wortzack-v7";
+// the cache answers when offline. Google Fonts and the Firebase SDK: from the cache, refreshed in the background.
+const CACHE = "wortzack-v8";
 const FILES = [
   "./",
   "index.html",
@@ -19,7 +19,8 @@ const FILES = [
   "icons/favicon-32.png",
   "icons/favicon-96.png",
 ];
-const FONTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
+// Google Fonts and the Firebase SDK (its address carries the version)
+const CDN = /^https:\/\/(fonts\.(googleapis|gstatic)\.com|www\.gstatic\.com\/firebasejs)\//;
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
@@ -38,7 +39,7 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
-  if (FONTS.test(req.url)) {
+  if (CDN.test(req.url)) {
     e.respondWith(
       caches.open(CACHE).then((c) =>
         c.match(req).then((hit) => {
