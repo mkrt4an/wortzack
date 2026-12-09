@@ -2,7 +2,7 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Wortzack</title>
     <!-- logo: speech bubble with "wz" drawn as one zigzag and an umlaut over the w -->
     <link
@@ -10,6 +10,12 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 10 92 84'%3E%3Cpath d='M22 14h56a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14H46l-18 16V76h-6A14 14 0 0 1 8 62V28a14 14 0 0 1 14-14z' fill='%232f4bb5'/%3E%3Cpolyline points='20,41 28.5,63 37,47 45.5,63 54,41 80,41 58,63 81,63' fill='none' stroke='%23fff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='31.5' cy='29' r='4.5' fill='%23f5b700'/%3E%3Ccircle cx='42.5' cy='29' r='4.5' fill='%23f5b700'/%3E%3C/svg%3E"
     />
+    <!-- installable app (PWA): manifest, home screen icons, offline via sw.js -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Wortzack" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="theme-color" content="#eef0f4" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#12141d" media="(prefers-color-scheme: dark)" />
     <meta
@@ -110,7 +116,7 @@
       main {
         max-width: 640px;
         margin: 0 auto;
-        padding: var(--s-3) var(--s-3) 96px;
+        padding: max(var(--s-3), env(safe-area-inset-top)) var(--s-3) 96px;
       }
       h2 {
         font: 700 var(--fs-lg) var(--font);
@@ -6036,6 +6042,11 @@
         }
       }
       init();
+      // offline and installable: only on a real site (https or localhost), not inside Claude or from a file
+      const sw = window.navigator && window.navigator.serviceWorker,
+        loc = window.location;
+      if (sw && loc && !window.claude && (loc.protocol === "https:" || loc.hostname === "localhost"))
+        window.addEventListener("load", () => sw.register("sw.js").catch(() => {}));
     </script>
   </body>
 </html>

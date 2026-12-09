@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- app icon: white Wortzack bubble on the accent; the bubble fits the maskable safe zone -->
+  <rect width="100" height="100" fill="#2f4bb5" />
+  <g transform="translate(20.0 18.2) scale(0.6)">
+    <path d="M22 14h56a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14H46l-18 16V76h-6A14 14 0 0 1 8 62V28a14 14 0 0 1 14-14z" fill="#ffffff" />
+    <polyline
+      points="20,41 28.5,63 37,47 45.5,63 54,41 80,41 58,63 81,63"
+      fill="none"
+      stroke="#2f4bb5"
+      stroke-width="8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <circle cx="31.5" cy="29" r="4.5" fill="#f5b700" />
+    <circle cx="42.5" cy="29" r="4.5" fill="#f5b700" />
+  </g>
+</svg>
