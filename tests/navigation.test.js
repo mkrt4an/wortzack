@@ -10,7 +10,9 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
   const has = (t) => app.text().includes(t);
 
   assert.equal(s.tab, "home");
-  for (const t of ["Части речи", "Глаголы", "Скоро", "Существительные"]) assert.ok(has(t), t);
+  for (const t of ["Части речи", "Глаголы", "Существительные", "Предлоги", "Прилагательные"])
+    assert.ok(has(t), t);
+  assert.ok(!has("Скоро"), "every part of speech is open");
   assert.ok(app.button("Начать"), "start button without history");
   assert.ok(app.ids["tab-learn"].onclick && app.ids["tab-set"].onclick, "logo and settings in the app bar");
   assert.equal(app.ids["tab-stats"].disabled, true, "statistics is locked for now");
@@ -161,11 +163,6 @@ test("nouns: two topics; the article is required, the plural may be typed withou
   const app = await loadApp({ unlock: false });
   const s = app.scope;
   const has = (t) => app.text().includes(t);
-
-  assert.ok(
-    !has("Скоро") || !app.text().split("Скоро")[1].includes("Существительные"),
-    "no longer coming soon",
-  );
   app.button("Существительные").click();
   assert.equal(s.tab, "pos:noun");
   assert.ok(has("С артиклем") && has("Множественное число"));
@@ -194,4 +191,50 @@ test("nouns: two topics; the article is required, the plural may be typed withou
   s.answer("die Apfel");
   assert.equal(s.round.result.ok, false);
   assert.equal(s.favWords("plur").length, 0);
+});
+
+test("adjectives: words and comparison; favourites shared by both topics", async () => {
+  const app = await loadApp({ unlock: false });
+  const s = app.scope;
+  const has = (t) => app.text().includes(t);
+
+  app.button("Прилагательные").click();
+  assert.equal(s.tab, "pos:adj");
+  assert.ok(has("Слова") && has("Сравнение"));
+  app.button("Сравнение").click();
+  assert.equal(s.tab, "comp");
+
+  const gross = s.ITEMS.comp.find((x) => x.word === "groß");
+  assert.equal(gross.de, "größer");
+  assert.match(gross.ex, /am größten/);
+  const opts = s.options(gross).map((o) => o.de);
+  assert.ok(opts.includes("größer") && opts.includes("großer"), "the -er without umlaut is offered");
+
+  s.start("comp", [gross], "type", null, "err");
+  s.answer("groesser");
+  assert.equal(s.round.result.ok, true, "oe for ö");
+
+  const nass = s.ITEMS.comp.find((x) => x.word === "nass");
+  s.start("comp", [nass], "type", null, "err");
+  s.answer("nässer");
+  assert.equal(s.round.result.ok, true, "both comparatives of nass");
+
+  s.toggleFav(gross.n, "comp");
+  assert.deepEqual(
+    s.favWords("adj").map((v) => v.de),
+    ["groß"],
+    "starred in comparison, seen in words",
+  );
+  assert.equal(s.ITEMS.adj.find((x) => x.de === "rot").ex, "", "colours: no comparison line");
+});
+
+test("no umlaut inside eu: neu and teuer get plausible wrong comparatives", async () => {
+  const { scope: s } = await loadApp();
+  for (const w of ["neu", "teuer"]) {
+    const v = s.ITEMS.comp.find((x) => x.word === w);
+    for (let i = 0; i < 10; i++)
+      assert.ok(!s.options(v).some((o) => o.de.includes("eü")), w + ": " + s.options(v).map((o) => o.de));
+  }
+  assert.equal(s.umlaut("Haus"), "Häus");
+  assert.equal(s.umlaut("neu"), "neu");
 });

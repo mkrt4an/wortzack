@@ -1438,10 +1438,10 @@
           if (!r.ok) throw new Error(f + ": " + r.status);
           return r.json();
         });
-      let VERB_DATA, PREP_DATA, NOUN_DATA;
+      let VERB_DATA, PREP_DATA, NOUN_DATA, ADJ_DATA;
       try {
-        [VERB_DATA, PREP_DATA, NOUN_DATA] = await Promise.all(
-          ["data/verbs.json", "data/preps.json", "data/nouns.json"].map(loadJson),
+        [VERB_DATA, PREP_DATA, NOUN_DATA, ADJ_DATA] = await Promise.all(
+          ["data/verbs.json", "data/preps.json", "data/nouns.json", "data/adjs.json"].map(loadJson),
         );
       } catch (e) {
         document.getElementById("view").textContent =
@@ -1475,6 +1475,8 @@
         prep: "Предлоги",
         noun: "С артиклем",
         plur: "Множественное число",
+        adj: "Слова",
+        comp: "Сравнение",
       };
       // разделы в разработке: поставить false, чтобы открыть
       const LOCKED = { per: true, perf: true };
@@ -1532,7 +1534,39 @@
         })),
         noun: [],
         plur: [],
+        adj: [],
+        comp: [],
       };
+      // adjectives: "Слова" asks for the German word, "Сравнение" for the comparative (not every adjective has one)
+      ADJ_DATA.forEach((d, i) => {
+        const base = { n: i + 1, key: i + 1, word: d.de, ru: d.ru, en: d.en, pic: d.pic };
+        const ex = { sde: d.example.de, sru: d.example.ru, alt: [] };
+        const forms = d.comp ? d.comp + " · am " + d.sup : "";
+        ITEMS.adj.push({
+          ...base,
+          ...ex,
+          sec: "adj",
+          de: d.de,
+          show: d.de,
+          q: d.ru,
+          sub: "",
+          ex: forms,
+          also: [],
+        });
+        if (d.comp)
+          ITEMS.comp.push({
+            ...base,
+            ...ex,
+            sec: "comp",
+            de: d.comp,
+            show: d.comp,
+            sup: d.sup,
+            q: d.de,
+            sub: d.ru + " (" + d.en + ")",
+            ex: "превосходная: am " + d.sup,
+            also: d.compAlso || [],
+          });
+      });
       // nouns: "С артиклем" asks for der/die/das + the word, "Множественное число" for the plural
       NOUN_DATA.forEach((d, i) => {
         const one = d.art + " " + d.de,
@@ -1635,11 +1669,20 @@
           also: alsoAux ? [alsoAux + " " + mid + part] : [],
         });
       });
-      const BYKEY = { inf: {}, per: {}, perf: {}, prep: {}, noun: {}, plur: {} };
+      const BYKEY = { inf: {}, per: {}, perf: {}, prep: {}, noun: {}, plur: {}, adj: {}, comp: {} };
       for (const s in ITEMS) ITEMS[s].forEach((it) => (BYKEY[s][it.key] = it));
 
       let updFavCard = () => {};
-      const selected = { inf: null, per: null, perf: null, prep: null, noun: null, plur: null };
+      const selected = {
+        inf: null,
+        per: null,
+        perf: null,
+        prep: null,
+        noun: null,
+        plur: null,
+        adj: null,
+        comp: null,
+      };
       let auto = true;
       try {
         auto = localStorage.getItem("autoNext") !== "0";
@@ -1704,7 +1747,7 @@
       }
       // line under the Russian word: English only when switched on
       const subText = (v) =>
-        v.sec === "inf" || v.sec === "prep" || v.sec === "noun"
+        v.sec === "inf" || v.sec === "prep" || v.sec === "noun" || v.sec === "adj"
           ? showEn
             ? v.en
             : ""
@@ -1959,7 +2002,13 @@
       }
       // favourites: one list for the verbs (all their sections), one for the prepositions
       const favDoc = (sec) =>
-        sec === "prep" ? "favprep" : sec === "noun" || sec === "plur" ? "favnoun" : "favorites";
+        sec === "prep"
+          ? "favprep"
+          : sec === "noun" || sec === "plur"
+            ? "favnoun"
+            : sec === "adj" || sec === "comp"
+              ? "favadj"
+              : "favorites";
       const favSet = (sec = "inf") => new Set((rounds[favDoc(sec)] && rounds[favDoc(sec)].list) || []);
       const favWords = (sec = "inf") => {
         const f = favSet(sec);
@@ -1992,7 +2041,11 @@
       }
       // the words a section's blocks are cut from: verbs, or the prepositions themselves
       const pool = (sec) =>
-        sec === "prep" ? ITEMS.prep : sec === "noun" || sec === "plur" ? ITEMS.noun : VERBS;
+        sec === "prep" || sec === "adj" || sec === "comp"
+          ? ITEMS[sec]
+          : sec === "noun" || sec === "plur"
+            ? ITEMS.noun
+            : VERBS;
       const nBlocks = (sec) => Math.ceil(pool(sec).length / ROUND);
       const blockWords = (sec, b) => pool(sec).slice(b * ROUND, (b + 1) * ROUND);
       const blockName = (b) => b * ROUND + 1 + "–" + (b + 1) * ROUND;
@@ -2348,9 +2401,10 @@
         return shuffle([v, ...picks.map((x) => ({ key: "x" + x, de: x }))]);
       }
       // the plural: the same word with other endings and umlauts
+      // the "u" of "eu" (neu, teuer) is not a stem vowel
       const umlaut = (w) =>
         w.replace(
-          /(au|a|o|u)(?!.*[aou])/i,
+          /(au|(?<![eE])[aou])(?!.*[aou])/i,
           (m) => ({ au: "äu", a: "ä", o: "ö", u: "ü", A: "Ä", O: "Ö", U: "Ü" })[m] || m,
         );
       function plurOptions(v) {
@@ -2390,10 +2444,23 @@
         const other = shuffle(ITEMS.noun.filter((o) => o.key !== v.key))[0];
         return shuffle([v, ...arts.map((x) => ({ key: "x" + x, de: x })), other]);
       }
+      // the comparative: regular and umlauted -er, "mehr …", the base form
+      function compOptions(v) {
+        const w = v.word,
+          b = /e$/.test(w) ? w.slice(0, -1) : w,
+          u = umlaut(b);
+        const ok = (x) => x !== v.de && !v.also.includes(x);
+        const all = (l) => [...new Set(l)].filter(ok);
+        let picks = shuffle(all([b + "er", u + "er", "mehr " + w, w + "er"]));
+        if (picks.length < 3)
+          picks = [...picks, ...all([u + "erer", b + "erer", w]).filter((x) => !picks.includes(x))];
+        return shuffle([v, ...picks.slice(0, 3).map((x) => ({ key: "x" + x, de: x }))]);
+      }
       function options(v) {
         if (v.sec === "perf") return perfOptions(v);
         if (v.sec === "plur") return plurOptions(v);
         if (v.sec === "noun") return nounOptions(v);
+        if (v.sec === "comp") return compOptions(v);
         if (v.sec === "per") {
           const forms = [...new Set(CONJ[VERBS[v.vn - 1].de])].filter((x) => x !== v.de);
           const more = shuffle(VERBS.filter((o) => o.n !== v.vn).map((o) => CONJ[o.de][v.p])).filter(
@@ -2675,7 +2742,9 @@
                     ? " · ответ с артиклем: der Tisch"
                     : sec === "plur"
                       ? " · ответ: die Tische"
-                      : "";
+                      : sec === "comp"
+                        ? " · ответ: größer"
+                        : "";
           const card = el("div", { className: "card lst" }),
             more = el("div", { className: "card lst" });
           const openNote = (r) =>
@@ -3268,9 +3337,18 @@
           unit: "слов",
         },
         { id: "prep", name: "Предлоги", pic: "🧭", topics: ["prep"], open: true, unit: "предлогов" },
-        { id: "adj", name: "Прилагательные", pic: "🎨" },
+        { id: "adj", name: "Прилагательные", pic: "🎨", topics: ["adj", "comp"], open: true, unit: "слов" },
       ];
-      const TOPIC_PIC = { inf: "🔤", per: "👤", perf: "⏪", prep: "🧭", noun: "🏷️", plur: "👥" };
+      const TOPIC_PIC = {
+        inf: "🔤",
+        per: "👤",
+        perf: "⏪",
+        prep: "🧭",
+        noun: "🏷️",
+        plur: "👥",
+        adj: "🎨",
+        comp: "📈",
+      };
       const TOPIC_SUB = {
         inf: "150 слов",
         per: "900 форм: 150 глаголов × 6 лиц",
@@ -3278,6 +3356,8 @@
         prep: "30 предлогов A1–A2",
         noun: "150 слов: der, die, das",
         plur: "150 слов",
+        adj: "100 слов",
+        comp: "85 слов: größer, am größten",
       };
       const posOf = (sec) => POS.find((p) => p.topics && p.topics.includes(sec)) || POS[0];
       // "Глаголы · Инфинитив", or just "Предлоги" when the part of speech has one topic

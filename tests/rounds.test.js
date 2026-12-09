@@ -51,13 +51,13 @@ test("typed answers in every block and section are accepted", async () => {
   const app = await loadApp();
   const s = app.scope;
   s.cool = 0;
-  for (const sec of ["inf", "per", "perf", "prep", "noun", "plur"])
+  for (const sec of ["inf", "per", "perf", "prep", "noun", "plur", "adj", "comp"])
     for (let b = 0; b < s.nBlocks(sec); b++) {
       s.go(sec);
       s.start(sec, s.blockItems(sec, b, "type"), "type", b);
       playRound(app, {
         typed: (item) =>
-          ["inf", "prep", "noun", "plur"].includes(sec)
+          ["inf", "prep", "noun", "plur", "adj", "comp"].includes(sec)
             ? item.de
             : sec === "per"
               ? item.show

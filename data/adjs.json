@@ -1,0 +1,1175 @@
+[
+  {
+    "de": "gut",
+    "ru": "хороший",
+    "en": "good",
+    "pic": "👍",
+    "comp": "besser",
+    "sup": "besten",
+    "example": {
+      "de": "Das Essen ist sehr gut.",
+      "ru": "Еда очень хорошая."
+    }
+  },
+  {
+    "de": "schlecht",
+    "ru": "плохой",
+    "en": "bad",
+    "pic": "👎",
+    "comp": "schlechter",
+    "sup": "schlechtesten",
+    "example": {
+      "de": "Das Wetter ist schlecht.",
+      "ru": "Погода плохая."
+    }
+  },
+  {
+    "de": "groß",
+    "ru": "большой",
+    "en": "big",
+    "pic": "🐘",
+    "comp": "größer",
+    "sup": "größten",
+    "example": {
+      "de": "Unser Haus ist groß.",
+      "ru": "Наш дом большой."
+    }
+  },
+  {
+    "de": "klein",
+    "ru": "маленький",
+    "en": "small",
+    "pic": "🐭",
+    "comp": "kleiner",
+    "sup": "kleinsten",
+    "example": {
+      "de": "Die Wohnung ist klein.",
+      "ru": "Квартира маленькая."
+    }
+  },
+  {
+    "de": "alt",
+    "ru": "старый",
+    "en": "old",
+    "pic": "👴",
+    "comp": "älter",
+    "sup": "ältesten",
+    "example": {
+      "de": "Mein Auto ist alt.",
+      "ru": "Моя машина старая."
+    }
+  },
+  {
+    "de": "neu",
+    "ru": "новый",
+    "en": "new",
+    "pic": "✨",
+    "comp": "neuer",
+    "sup": "neuesten",
+    "example": {
+      "de": "Das Handy ist neu.",
+      "ru": "Телефон новый."
+    }
+  },
+  {
+    "de": "jung",
+    "ru": "молодой",
+    "en": "young",
+    "pic": "🧒",
+    "comp": "jünger",
+    "sup": "jüngsten",
+    "example": {
+      "de": "Meine Schwester ist jung.",
+      "ru": "Моя сестра молодая."
+    }
+  },
+  {
+    "de": "lang",
+    "ru": "длинный",
+    "en": "long",
+    "pic": "📏",
+    "comp": "länger",
+    "sup": "längsten",
+    "example": {
+      "de": "Der Weg ist lang.",
+      "ru": "Путь длинный."
+    }
+  },
+  {
+    "de": "kurz",
+    "ru": "короткий",
+    "en": "short",
+    "pic": "✂️",
+    "comp": "kürzer",
+    "sup": "kürzesten",
+    "example": {
+      "de": "Der Film ist kurz.",
+      "ru": "Фильм короткий."
+    }
+  },
+  {
+    "de": "schön",
+    "ru": "красивый",
+    "en": "beautiful",
+    "pic": "🌸",
+    "comp": "schöner",
+    "sup": "schönsten",
+    "example": {
+      "de": "Die Stadt ist schön.",
+      "ru": "Город красивый."
+    }
+  },
+  {
+    "de": "hoch",
+    "ru": "высокий",
+    "en": "high",
+    "pic": "🏔️",
+    "comp": "höher",
+    "sup": "höchsten",
+    "example": {
+      "de": "Der Berg ist sehr hoch.",
+      "ru": "Гора очень высокая."
+    }
+  },
+  {
+    "de": "niedrig",
+    "ru": "низкий",
+    "en": "low",
+    "pic": "⬇️",
+    "comp": "niedriger",
+    "sup": "niedrigsten",
+    "example": {
+      "de": "Der Tisch ist zu niedrig.",
+      "ru": "Стол слишком низкий."
+    }
+  },
+  {
+    "de": "breit",
+    "ru": "широкий",
+    "en": "wide",
+    "pic": "↔️",
+    "comp": "breiter",
+    "sup": "breitesten",
+    "example": {
+      "de": "Die Straße ist breit.",
+      "ru": "Улица широкая."
+    }
+  },
+  {
+    "de": "schmal",
+    "ru": "узкий",
+    "en": "narrow",
+    "pic": "🚪",
+    "comp": "schmaler",
+    "sup": "schmalsten",
+    "example": {
+      "de": "Der Weg ist schmal.",
+      "ru": "Дорожка узкая."
+    },
+    "compAlso": ["schmäler"]
+  },
+  {
+    "de": "dick",
+    "ru": "толстый",
+    "en": "thick, fat",
+    "pic": "🍔",
+    "comp": "dicker",
+    "sup": "dicksten",
+    "example": {
+      "de": "Das Buch ist dick.",
+      "ru": "Книга толстая."
+    }
+  },
+  {
+    "de": "dünn",
+    "ru": "тонкий, худой",
+    "en": "thin",
+    "pic": "🥢",
+    "comp": "dünner",
+    "sup": "dünnsten",
+    "example": {
+      "de": "Er ist sehr dünn.",
+      "ru": "Он очень худой."
+    }
+  },
+  {
+    "de": "schwer",
+    "ru": "тяжёлый",
+    "en": "heavy",
+    "pic": "🏋️",
+    "comp": "schwerer",
+    "sup": "schwersten",
+    "example": {
+      "de": "Der Koffer ist schwer.",
+      "ru": "Чемодан тяжёлый."
+    }
+  },
+  {
+    "de": "leicht",
+    "ru": "лёгкий",
+    "en": "light, easy",
+    "pic": "🪶",
+    "comp": "leichter",
+    "sup": "leichtesten",
+    "example": {
+      "de": "Die Tasche ist leicht.",
+      "ru": "Сумка лёгкая."
+    }
+  },
+  {
+    "de": "stark",
+    "ru": "сильный",
+    "en": "strong",
+    "pic": "💪",
+    "comp": "stärker",
+    "sup": "stärksten",
+    "example": {
+      "de": "Mein Bruder ist stark.",
+      "ru": "Мой брат сильный."
+    }
+  },
+  {
+    "de": "schwach",
+    "ru": "слабый",
+    "en": "weak",
+    "pic": "🥀",
+    "comp": "schwächer",
+    "sup": "schwächsten",
+    "example": {
+      "de": "Ich fühle mich schwach.",
+      "ru": "Я чувствую себя слабым."
+    }
+  },
+  {
+    "de": "warm",
+    "ru": "тёплый",
+    "en": "warm",
+    "pic": "🧣",
+    "comp": "wärmer",
+    "sup": "wärmsten",
+    "example": {
+      "de": "Heute ist es warm.",
+      "ru": "Сегодня тепло."
+    }
+  },
+  {
+    "de": "kalt",
+    "ru": "холодный",
+    "en": "cold",
+    "pic": "🥶",
+    "comp": "kälter",
+    "sup": "kältesten",
+    "example": {
+      "de": "Das Wasser ist kalt.",
+      "ru": "Вода холодная."
+    }
+  },
+  {
+    "de": "heiß",
+    "ru": "горячий, жаркий",
+    "en": "hot",
+    "pic": "🔥",
+    "comp": "heißer",
+    "sup": "heißesten",
+    "example": {
+      "de": "Der Tee ist heiß.",
+      "ru": "Чай горячий."
+    }
+  },
+  {
+    "de": "kühl",
+    "ru": "прохладный",
+    "en": "cool",
+    "pic": "🍃",
+    "comp": "kühler",
+    "sup": "kühlsten",
+    "example": {
+      "de": "Der Abend ist kühl.",
+      "ru": "Вечер прохладный."
+    }
+  },
+  {
+    "de": "nass",
+    "ru": "мокрый",
+    "en": "wet",
+    "pic": "💧",
+    "comp": "nasser",
+    "sup": "nassesten",
+    "example": {
+      "de": "Meine Schuhe sind nass.",
+      "ru": "Мои ботинки мокрые."
+    },
+    "compAlso": ["nässer"]
+  },
+  {
+    "de": "trocken",
+    "ru": "сухой",
+    "en": "dry",
+    "pic": "🏜️",
+    "comp": "trockener",
+    "sup": "trockensten",
+    "example": {
+      "de": "Die Wäsche ist trocken.",
+      "ru": "Бельё сухое."
+    }
+  },
+  {
+    "de": "hell",
+    "ru": "светлый",
+    "en": "bright",
+    "pic": "💡",
+    "comp": "heller",
+    "sup": "hellsten",
+    "example": {
+      "de": "Das Zimmer ist hell.",
+      "ru": "Комната светлая."
+    }
+  },
+  {
+    "de": "dunkel",
+    "ru": "тёмный",
+    "en": "dark",
+    "pic": "🌑",
+    "comp": "dunkler",
+    "sup": "dunkelsten",
+    "example": {
+      "de": "Im Winter ist es früh dunkel.",
+      "ru": "Зимой рано темнеет."
+    }
+  },
+  {
+    "de": "laut",
+    "ru": "громкий",
+    "en": "loud",
+    "pic": "📢",
+    "comp": "lauter",
+    "sup": "lautesten",
+    "example": {
+      "de": "Die Musik ist zu laut.",
+      "ru": "Музыка слишком громкая."
+    }
+  },
+  {
+    "de": "leise",
+    "ru": "тихий (о звуке)",
+    "en": "quiet",
+    "pic": "🤫",
+    "comp": "leiser",
+    "sup": "leisesten",
+    "example": {
+      "de": "Sprich bitte leise!",
+      "ru": "Говори, пожалуйста, тихо!"
+    }
+  },
+  {
+    "de": "schnell",
+    "ru": "быстрый",
+    "en": "fast",
+    "pic": "🏎️",
+    "comp": "schneller",
+    "sup": "schnellsten",
+    "example": {
+      "de": "Der Zug ist schnell.",
+      "ru": "Поезд быстрый."
+    }
+  },
+  {
+    "de": "langsam",
+    "ru": "медленный",
+    "en": "slow",
+    "pic": "🐢",
+    "comp": "langsamer",
+    "sup": "langsamsten",
+    "example": {
+      "de": "Bitte sprechen Sie langsam.",
+      "ru": "Пожалуйста, говорите медленно."
+    }
+  },
+  {
+    "de": "früh",
+    "ru": "ранний, рано",
+    "en": "early",
+    "pic": "🌅",
+    "comp": "früher",
+    "sup": "frühesten",
+    "example": {
+      "de": "Ich stehe früh auf.",
+      "ru": "Я рано встаю."
+    }
+  },
+  {
+    "de": "spät",
+    "ru": "поздний, поздно",
+    "en": "late",
+    "pic": "🌙",
+    "comp": "später",
+    "sup": "spätesten",
+    "example": {
+      "de": "Es ist schon spät.",
+      "ru": "Уже поздно."
+    }
+  },
+  {
+    "de": "nah",
+    "ru": "близкий, близко",
+    "en": "near",
+    "pic": "📍",
+    "comp": "näher",
+    "sup": "nächsten",
+    "example": {
+      "de": "Der Bahnhof ist nah.",
+      "ru": "Вокзал близко."
+    }
+  },
+  {
+    "de": "weit",
+    "ru": "далёкий, далеко",
+    "en": "far",
+    "pic": "🔭",
+    "comp": "weiter",
+    "sup": "weitesten",
+    "example": {
+      "de": "Die Schule ist weit.",
+      "ru": "Школа далеко."
+    }
+  },
+  {
+    "de": "viel",
+    "ru": "много",
+    "en": "much, many",
+    "pic": "🧺",
+    "comp": "mehr",
+    "sup": "meisten",
+    "example": {
+      "de": "Ich habe viel Arbeit.",
+      "ru": "У меня много работы."
+    }
+  },
+  {
+    "de": "wenig",
+    "ru": "мало",
+    "en": "little, few",
+    "pic": "🤏",
+    "comp": "weniger",
+    "sup": "wenigsten",
+    "example": {
+      "de": "Wir haben wenig Zeit.",
+      "ru": "У нас мало времени."
+    }
+  },
+  {
+    "de": "voll",
+    "ru": "полный",
+    "en": "full",
+    "pic": "🈵",
+    "comp": "voller",
+    "sup": "vollsten",
+    "example": {
+      "de": "Der Bus ist voll.",
+      "ru": "Автобус полный."
+    }
+  },
+  {
+    "de": "leer",
+    "ru": "пустой",
+    "en": "empty",
+    "pic": "🫙",
+    "comp": "leerer",
+    "sup": "leersten",
+    "example": {
+      "de": "Der Kühlschrank ist leer.",
+      "ru": "Холодильник пустой."
+    }
+  },
+  {
+    "de": "teuer",
+    "ru": "дорогой",
+    "en": "expensive",
+    "pic": "💎",
+    "comp": "teurer",
+    "sup": "teuersten",
+    "example": {
+      "de": "Das Hotel ist teuer.",
+      "ru": "Гостиница дорогая."
+    }
+  },
+  {
+    "de": "billig",
+    "ru": "дешёвый",
+    "en": "cheap",
+    "pic": "🏷️",
+    "comp": "billiger",
+    "sup": "billigsten",
+    "example": {
+      "de": "Das T-Shirt ist billig.",
+      "ru": "Футболка дешёвая."
+    }
+  },
+  {
+    "de": "reich",
+    "ru": "богатый",
+    "en": "rich",
+    "pic": "💰",
+    "comp": "reicher",
+    "sup": "reichsten",
+    "example": {
+      "de": "Er ist sehr reich.",
+      "ru": "Он очень богатый."
+    }
+  },
+  {
+    "de": "arm",
+    "ru": "бедный",
+    "en": "poor",
+    "pic": "🪙",
+    "comp": "ärmer",
+    "sup": "ärmsten",
+    "example": {
+      "de": "Die Familie ist arm.",
+      "ru": "Семья бедная."
+    }
+  },
+  {
+    "de": "richtig",
+    "ru": "правильный",
+    "en": "right",
+    "pic": "✅",
+    "example": {
+      "de": "Die Antwort ist richtig.",
+      "ru": "Ответ правильный."
+    }
+  },
+  {
+    "de": "falsch",
+    "ru": "неправильный",
+    "en": "wrong",
+    "pic": "❌",
+    "example": {
+      "de": "Das ist falsch.",
+      "ru": "Это неправильно."
+    }
+  },
+  {
+    "de": "einfach",
+    "ru": "простой",
+    "en": "simple",
+    "pic": "🙂",
+    "comp": "einfacher",
+    "sup": "einfachsten",
+    "example": {
+      "de": "Die Aufgabe ist einfach.",
+      "ru": "Задание простое."
+    }
+  },
+  {
+    "de": "schwierig",
+    "ru": "трудный",
+    "en": "difficult",
+    "pic": "🧩",
+    "comp": "schwieriger",
+    "sup": "schwierigsten",
+    "example": {
+      "de": "Deutsch ist schwierig.",
+      "ru": "Немецкий трудный."
+    }
+  },
+  {
+    "de": "wichtig",
+    "ru": "важный",
+    "en": "important",
+    "pic": "❗",
+    "comp": "wichtiger",
+    "sup": "wichtigsten",
+    "example": {
+      "de": "Der Termin ist wichtig.",
+      "ru": "Встреча важная."
+    }
+  },
+  {
+    "de": "sicher",
+    "ru": "безопасный; уверенный",
+    "en": "safe, sure",
+    "pic": "🛡️",
+    "comp": "sicherer",
+    "sup": "sichersten",
+    "example": {
+      "de": "Bist du sicher?",
+      "ru": "Ты уверен?"
+    }
+  },
+  {
+    "de": "glücklich",
+    "ru": "счастливый",
+    "en": "happy",
+    "pic": "😊",
+    "comp": "glücklicher",
+    "sup": "glücklichsten",
+    "example": {
+      "de": "Ich bin sehr glücklich.",
+      "ru": "Я очень счастлив."
+    }
+  },
+  {
+    "de": "traurig",
+    "ru": "грустный",
+    "en": "sad",
+    "pic": "😢",
+    "comp": "trauriger",
+    "sup": "traurigsten",
+    "example": {
+      "de": "Warum bist du traurig?",
+      "ru": "Почему ты грустный?"
+    }
+  },
+  {
+    "de": "müde",
+    "ru": "уставший",
+    "en": "tired",
+    "pic": "😴",
+    "comp": "müder",
+    "sup": "müdesten",
+    "example": {
+      "de": "Ich bin heute müde.",
+      "ru": "Я сегодня устал."
+    }
+  },
+  {
+    "de": "wach",
+    "ru": "не спящий, бодрый",
+    "en": "awake",
+    "pic": "👀",
+    "comp": "wacher",
+    "sup": "wachsten",
+    "example": {
+      "de": "Bist du schon wach?",
+      "ru": "Ты уже проснулся?"
+    }
+  },
+  {
+    "de": "krank",
+    "ru": "больной",
+    "en": "ill",
+    "pic": "🤒",
+    "comp": "kränker",
+    "sup": "kränksten",
+    "example": {
+      "de": "Mein Kind ist krank.",
+      "ru": "Мой ребёнок болен."
+    }
+  },
+  {
+    "de": "gesund",
+    "ru": "здоровый",
+    "en": "healthy",
+    "pic": "🥦",
+    "comp": "gesünder",
+    "sup": "gesündesten",
+    "example": {
+      "de": "Obst ist gesund.",
+      "ru": "Фрукты полезны."
+    },
+    "compAlso": ["gesunder"]
+  },
+  {
+    "de": "ruhig",
+    "ru": "спокойный",
+    "en": "calm",
+    "pic": "🧘",
+    "comp": "ruhiger",
+    "sup": "ruhigsten",
+    "example": {
+      "de": "Die Straße ist ruhig.",
+      "ru": "Улица спокойная."
+    }
+  },
+  {
+    "de": "nervös",
+    "ru": "нервный",
+    "en": "nervous",
+    "pic": "😬",
+    "comp": "nervöser",
+    "sup": "nervösesten",
+    "example": {
+      "de": "Vor der Prüfung bin ich nervös.",
+      "ru": "Перед экзаменом я нервничаю."
+    }
+  },
+  {
+    "de": "froh",
+    "ru": "радостный, довольный",
+    "en": "glad",
+    "pic": "😄",
+    "comp": "froher",
+    "sup": "frohesten",
+    "example": {
+      "de": "Ich bin froh, dass du da bist.",
+      "ru": "Я рад, что ты здесь."
+    }
+  },
+  {
+    "de": "böse",
+    "ru": "злой, сердитый",
+    "en": "angry",
+    "pic": "😠",
+    "comp": "böser",
+    "sup": "bösesten",
+    "example": {
+      "de": "Bist du böse auf mich?",
+      "ru": "Ты на меня сердишься?"
+    }
+  },
+  {
+    "de": "nett",
+    "ru": "милый, приятный",
+    "en": "nice",
+    "pic": "🥰",
+    "comp": "netter",
+    "sup": "nettesten",
+    "example": {
+      "de": "Die Nachbarin ist nett.",
+      "ru": "Соседка милая."
+    }
+  },
+  {
+    "de": "freundlich",
+    "ru": "дружелюбный",
+    "en": "friendly",
+    "pic": "🤗",
+    "comp": "freundlicher",
+    "sup": "freundlichsten",
+    "example": {
+      "de": "Der Verkäufer ist freundlich.",
+      "ru": "Продавец дружелюбный."
+    }
+  },
+  {
+    "de": "lustig",
+    "ru": "весёлый, смешной",
+    "en": "funny",
+    "pic": "😂",
+    "comp": "lustiger",
+    "sup": "lustigsten",
+    "example": {
+      "de": "Der Film ist lustig.",
+      "ru": "Фильм смешной."
+    }
+  },
+  {
+    "de": "ernst",
+    "ru": "серьёзный",
+    "en": "serious",
+    "pic": "😐",
+    "comp": "ernster",
+    "sup": "ernstesten",
+    "example": {
+      "de": "Das ist ein ernstes Problem.",
+      "ru": "Это серьёзная проблема."
+    }
+  },
+  {
+    "de": "klug",
+    "ru": "умный",
+    "en": "clever",
+    "pic": "🧠",
+    "comp": "klüger",
+    "sup": "klügsten",
+    "example": {
+      "de": "Sie ist sehr klug.",
+      "ru": "Она очень умная."
+    }
+  },
+  {
+    "de": "dumm",
+    "ru": "глупый",
+    "en": "stupid",
+    "pic": "🤪",
+    "comp": "dümmer",
+    "sup": "dümmsten",
+    "example": {
+      "de": "Das war eine dumme Idee.",
+      "ru": "Это была глупая идея."
+    }
+  },
+  {
+    "de": "fleißig",
+    "ru": "прилежный",
+    "en": "hard-working",
+    "pic": "🐝",
+    "comp": "fleißiger",
+    "sup": "fleißigsten",
+    "example": {
+      "de": "Er ist ein fleißiger Schüler.",
+      "ru": "Он прилежный ученик."
+    }
+  },
+  {
+    "de": "faul",
+    "ru": "ленивый",
+    "en": "lazy",
+    "pic": "🦥",
+    "comp": "fauler",
+    "sup": "faulsten",
+    "example": {
+      "de": "Am Sonntag bin ich faul.",
+      "ru": "В воскресенье я ленюсь."
+    }
+  },
+  {
+    "de": "höflich",
+    "ru": "вежливый",
+    "en": "polite",
+    "pic": "🎩",
+    "comp": "höflicher",
+    "sup": "höflichsten",
+    "example": {
+      "de": "Das Kind ist höflich.",
+      "ru": "Ребёнок вежливый."
+    }
+  },
+  {
+    "de": "ehrlich",
+    "ru": "честный",
+    "en": "honest",
+    "pic": "🤞",
+    "comp": "ehrlicher",
+    "sup": "ehrlichsten",
+    "example": {
+      "de": "Sei bitte ehrlich!",
+      "ru": "Будь, пожалуйста, честным!"
+    }
+  },
+  {
+    "de": "frisch",
+    "ru": "свежий",
+    "en": "fresh",
+    "pic": "🥬",
+    "comp": "frischer",
+    "sup": "frischesten",
+    "example": {
+      "de": "Das Brot ist frisch.",
+      "ru": "Хлеб свежий."
+    }
+  },
+  {
+    "de": "süß",
+    "ru": "сладкий",
+    "en": "sweet",
+    "pic": "🍬",
+    "comp": "süßer",
+    "sup": "süßesten",
+    "example": {
+      "de": "Der Kuchen ist sehr süß.",
+      "ru": "Торт очень сладкий."
+    }
+  },
+  {
+    "de": "sauer",
+    "ru": "кислый",
+    "en": "sour",
+    "pic": "🍋",
+    "comp": "saurer",
+    "sup": "sauersten",
+    "example": {
+      "de": "Die Zitrone ist sauer.",
+      "ru": "Лимон кислый."
+    }
+  },
+  {
+    "de": "salzig",
+    "ru": "солёный",
+    "en": "salty",
+    "pic": "🧂",
+    "comp": "salziger",
+    "sup": "salzigsten",
+    "example": {
+      "de": "Die Suppe ist zu salzig.",
+      "ru": "Суп слишком солёный."
+    }
+  },
+  {
+    "de": "scharf",
+    "ru": "острый",
+    "en": "spicy, sharp",
+    "pic": "🌶️",
+    "comp": "schärfer",
+    "sup": "schärfsten",
+    "example": {
+      "de": "Das Essen ist scharf.",
+      "ru": "Еда острая."
+    }
+  },
+  {
+    "de": "lecker",
+    "ru": "вкусный",
+    "en": "tasty",
+    "pic": "😋",
+    "comp": "leckerer",
+    "sup": "leckersten",
+    "example": {
+      "de": "Die Pizza ist lecker.",
+      "ru": "Пицца вкусная."
+    }
+  },
+  {
+    "de": "sauber",
+    "ru": "чистый",
+    "en": "clean",
+    "pic": "🧼",
+    "comp": "sauberer",
+    "sup": "saubersten",
+    "example": {
+      "de": "Die Küche ist sauber.",
+      "ru": "Кухня чистая."
+    }
+  },
+  {
+    "de": "schmutzig",
+    "ru": "грязный",
+    "en": "dirty",
+    "pic": "🐷",
+    "comp": "schmutziger",
+    "sup": "schmutzigsten",
+    "example": {
+      "de": "Die Hose ist schmutzig.",
+      "ru": "Брюки грязные."
+    }
+  },
+  {
+    "de": "bequem",
+    "ru": "удобный",
+    "en": "comfortable",
+    "pic": "🛋️",
+    "comp": "bequemer",
+    "sup": "bequemsten",
+    "example": {
+      "de": "Das Sofa ist bequem.",
+      "ru": "Диван удобный."
+    }
+  },
+  {
+    "de": "praktisch",
+    "ru": "практичный",
+    "en": "practical",
+    "pic": "🧰",
+    "comp": "praktischer",
+    "sup": "praktischsten",
+    "example": {
+      "de": "Die Tasche ist praktisch.",
+      "ru": "Сумка практичная."
+    }
+  },
+  {
+    "de": "rot",
+    "ru": "красный",
+    "en": "red",
+    "pic": "🔴",
+    "example": {
+      "de": "Die Tomate ist rot.",
+      "ru": "Помидор красный."
+    }
+  },
+  {
+    "de": "blau",
+    "ru": "синий",
+    "en": "blue",
+    "pic": "🔵",
+    "example": {
+      "de": "Der Himmel ist blau.",
+      "ru": "Небо синее."
+    }
+  },
+  {
+    "de": "grün",
+    "ru": "зелёный",
+    "en": "green",
+    "pic": "🟢",
+    "example": {
+      "de": "Das Gras ist grün.",
+      "ru": "Трава зелёная."
+    }
+  },
+  {
+    "de": "gelb",
+    "ru": "жёлтый",
+    "en": "yellow",
+    "pic": "🟡",
+    "example": {
+      "de": "Die Banane ist gelb.",
+      "ru": "Банан жёлтый."
+    }
+  },
+  {
+    "de": "schwarz",
+    "ru": "чёрный",
+    "en": "black",
+    "pic": "⚫",
+    "example": {
+      "de": "Meine Katze ist schwarz.",
+      "ru": "Моя кошка чёрная."
+    }
+  },
+  {
+    "de": "weiß",
+    "ru": "белый",
+    "en": "white",
+    "pic": "⚪",
+    "example": {
+      "de": "Der Schnee ist weiß.",
+      "ru": "Снег белый."
+    }
+  },
+  {
+    "de": "grau",
+    "ru": "серый",
+    "en": "grey",
+    "pic": "🩶",
+    "example": {
+      "de": "Der Himmel ist heute grau.",
+      "ru": "Небо сегодня серое."
+    }
+  },
+  {
+    "de": "braun",
+    "ru": "коричневый",
+    "en": "brown",
+    "pic": "🟤",
+    "example": {
+      "de": "Der Tisch ist braun.",
+      "ru": "Стол коричневый."
+    }
+  },
+  {
+    "de": "bunt",
+    "ru": "разноцветный",
+    "en": "colourful",
+    "pic": "🌈",
+    "example": {
+      "de": "Das Kleid ist bunt.",
+      "ru": "Платье разноцветное."
+    }
+  },
+  {
+    "de": "rosa",
+    "ru": "розовый",
+    "en": "pink",
+    "pic": "🩷",
+    "example": {
+      "de": "Sie trägt eine rosa Jacke.",
+      "ru": "Она носит розовую куртку."
+    }
+  },
+  {
+    "de": "interessant",
+    "ru": "интересный",
+    "en": "interesting",
+    "pic": "🤔",
+    "comp": "interessanter",
+    "sup": "interessantesten",
+    "example": {
+      "de": "Das Buch ist interessant.",
+      "ru": "Книга интересная."
+    }
+  },
+  {
+    "de": "langweilig",
+    "ru": "скучный",
+    "en": "boring",
+    "pic": "🥱",
+    "comp": "langweiliger",
+    "sup": "langweiligsten",
+    "example": {
+      "de": "Der Film war langweilig.",
+      "ru": "Фильм был скучным."
+    }
+  },
+  {
+    "de": "modern",
+    "ru": "современный",
+    "en": "modern",
+    "pic": "🏙️",
+    "comp": "moderner",
+    "sup": "modernsten",
+    "example": {
+      "de": "Die Küche ist modern.",
+      "ru": "Кухня современная."
+    }
+  },
+  {
+    "de": "fremd",
+    "ru": "чужой, незнакомый",
+    "en": "foreign, strange",
+    "pic": "🧳",
+    "comp": "fremder",
+    "sup": "fremdesten",
+    "example": {
+      "de": "Ich bin hier fremd.",
+      "ru": "Я здесь чужой."
+    }
+  },
+  {
+    "de": "bekannt",
+    "ru": "известный, знакомый",
+    "en": "known",
+    "pic": "📰",
+    "comp": "bekannter",
+    "sup": "bekanntesten",
+    "example": {
+      "de": "Das Lied ist sehr bekannt.",
+      "ru": "Песня очень известная."
+    }
+  },
+  {
+    "de": "berühmt",
+    "ru": "знаменитый",
+    "en": "famous",
+    "pic": "⭐",
+    "comp": "berühmter",
+    "sup": "berühmtesten",
+    "example": {
+      "de": "Er ist ein berühmter Sänger.",
+      "ru": "Он знаменитый певец."
+    }
+  },
+  {
+    "de": "gefährlich",
+    "ru": "опасный",
+    "en": "dangerous",
+    "pic": "⚠️",
+    "comp": "gefährlicher",
+    "sup": "gefährlichsten",
+    "example": {
+      "de": "Die Straße ist gefährlich.",
+      "ru": "Улица опасная."
+    }
+  },
+  {
+    "de": "ledig",
+    "ru": "холостой, незамужняя",
+    "en": "single",
+    "pic": "🙋",
+    "example": {
+      "de": "Ich bin ledig.",
+      "ru": "Я не в браке."
+    }
+  },
+  {
+    "de": "verheiratet",
+    "ru": "женатый, замужняя",
+    "en": "married",
+    "pic": "💍",
+    "example": {
+      "de": "Meine Eltern sind verheiratet.",
+      "ru": "Мои родители женаты."
+    }
+  },
+  {
+    "de": "kaputt",
+    "ru": "сломанный",
+    "en": "broken",
+    "pic": "🔨",
+    "example": {
+      "de": "Mein Handy ist kaputt.",
+      "ru": "Мой телефон сломан."
+    }
+  }
+]
