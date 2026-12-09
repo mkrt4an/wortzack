@@ -1,6 +1,7 @@
 [
   {
     "de": "in",
+    "level": "A1",
     "ru": "в (внутри)",
     "en": "in",
     "case": "W",
@@ -12,6 +13,7 @@
   },
   {
     "de": "auf",
+    "level": "A1",
     "ru": "на (сверху)",
     "en": "on",
     "case": "W",
@@ -23,6 +25,7 @@
   },
   {
     "de": "an",
+    "level": "A1",
     "ru": "на, у (сбоку)",
     "en": "at, on",
     "case": "W",
@@ -34,6 +37,7 @@
   },
   {
     "de": "mit",
+    "level": "A1",
     "ru": "с (вместе с)",
     "en": "with",
     "case": "D",
@@ -45,6 +49,7 @@
   },
   {
     "de": "von",
+    "level": "A1",
     "ru": "от",
     "en": "from, of",
     "case": "D",
@@ -56,6 +61,7 @@
   },
   {
     "de": "zu",
+    "level": "A1",
     "ru": "к (к кому-то, куда-то)",
     "en": "to",
     "case": "D",
@@ -67,6 +73,7 @@
   },
   {
     "de": "nach",
+    "level": "A1",
     "ru": "в (город, страну); после",
     "en": "to, after",
     "case": "D",
@@ -78,6 +85,7 @@
   },
   {
     "de": "aus",
+    "level": "A1",
     "ru": "из",
     "en": "out of, from",
     "case": "D",
@@ -89,6 +97,7 @@
   },
   {
     "de": "bei",
+    "level": "A1",
     "ru": "у (кого-то), при",
     "en": "at, near",
     "case": "D",
@@ -100,6 +109,7 @@
   },
   {
     "de": "für",
+    "level": "A1",
     "ru": "для",
     "en": "for",
     "case": "A",
@@ -111,6 +121,7 @@
   },
   {
     "de": "um",
+    "level": "A1",
     "ru": "в (о часах); вокруг",
     "en": "at, around",
     "case": "A",
@@ -122,6 +133,7 @@
   },
   {
     "de": "bis",
+    "level": "A1",
     "ru": "до",
     "en": "until, up to",
     "case": "A",
@@ -133,6 +145,7 @@
   },
   {
     "de": "ohne",
+    "level": "A1",
     "ru": "без",
     "en": "without",
     "case": "A",
@@ -144,6 +157,7 @@
   },
   {
     "de": "gegen",
+    "level": "A1",
     "ru": "против; около (о времени)",
     "en": "against",
     "case": "A",
@@ -155,6 +169,7 @@
   },
   {
     "de": "durch",
+    "level": "A1",
     "ru": "через, сквозь",
     "en": "through",
     "case": "A",
@@ -166,6 +181,7 @@
   },
   {
     "de": "seit",
+    "level": "A1",
     "ru": "с (какого-то времени), уже",
     "en": "since, for",
     "case": "D",
@@ -177,6 +193,7 @@
   },
   {
     "de": "ab",
+    "level": "A1",
     "ru": "с (с этого момента, места)",
     "en": "from (on)",
     "case": "D",
@@ -188,6 +205,7 @@
   },
   {
     "de": "unter",
+    "level": "A1",
     "ru": "под",
     "en": "under",
     "case": "W",
@@ -199,6 +217,7 @@
   },
   {
     "de": "über",
+    "level": "A1",
     "ru": "над; о (чём-то)",
     "en": "over, about",
     "case": "W",
@@ -210,6 +229,7 @@
   },
   {
     "de": "vor",
+    "level": "A1",
     "ru": "перед; (столько-то) назад",
     "en": "in front of, ago",
     "case": "W",
@@ -221,6 +241,7 @@
   },
   {
     "de": "hinter",
+    "level": "A2",
     "ru": "за, позади",
     "en": "behind",
     "case": "W",
@@ -232,6 +253,7 @@
   },
   {
     "de": "neben",
+    "level": "A2",
     "ru": "рядом с",
     "en": "next to",
     "case": "W",
@@ -243,6 +265,7 @@
   },
   {
     "de": "zwischen",
+    "level": "A1",
     "ru": "между",
     "en": "between",
     "case": "W",
@@ -254,6 +277,7 @@
   },
   {
     "de": "gegenüber",
+    "level": "A2",
     "ru": "напротив",
     "en": "opposite",
     "case": "D",
@@ -265,6 +289,7 @@
   },
   {
     "de": "außer",
+    "level": "A2",
     "ru": "кроме",
     "en": "except",
     "case": "D",
@@ -276,6 +301,7 @@
   },
   {
     "de": "pro",
+    "level": "A2",
     "ru": "за каждый, на каждого",
     "en": "per",
     "case": "A",
@@ -287,6 +313,7 @@
   },
   {
     "de": "während",
+    "level": "B1",
     "ru": "во время",
     "en": "during",
     "case": "G",
@@ -298,6 +325,7 @@
   },
   {
     "de": "wegen",
+    "level": "A2",
     "ru": "из-за",
     "en": "because of",
     "case": "G",
@@ -309,6 +337,7 @@
   },
   {
     "de": "trotz",
+    "level": "B1",
     "ru": "несмотря на",
     "en": "despite",
     "case": "G",
@@ -320,6 +349,7 @@
   },
   {
     "de": "statt",
+    "level": "B1",
     "ru": "вместо",
     "en": "instead of",
     "case": "G",

@@ -15,7 +15,7 @@ test("verbs-data: every record has the expected shape", () => {
   for (const v of VERB_DATA) {
     const where = v.de;
     const extra = keysOf(v).filter(
-      (k) => !["de", "ru", "en", "pic", "example", "present", "perfekt", "synonyms"].includes(k),
+      (k) => !["de", "level", "ru", "en", "pic", "example", "present", "perfekt", "synonyms"].includes(k),
     );
     assert.deepEqual(extra, [], `${where}: unknown fields`);
     for (const f of ["de", "ru", "en", "pic"]) assert.ok(nonEmpty(v[f]), `${where}: ${f}`);
@@ -65,12 +65,40 @@ test("item counts", async () => {
   assert.equal(s.ITEMS.inf.length, 150);
   assert.equal(s.ITEMS.per.length, 900);
   assert.equal(s.ITEMS.perf.length, 150);
-  assert.equal(s.nBlocks("inf") * s.ROUND, s.VERBS.length, "blocks cover all verbs");
+  for (const sec of ["inf", "prep", "noun", "adj", "comp", "wfrag"]) {
+    const words = s.blocksOf(sec).flatMap((b) => b.words);
+    assert.equal(words.length, s.pool(sec).length, sec + ": blocks cover every word once");
+    assert.equal(new Set(words).size, words.length, sec + ": no word twice");
+    for (const b of s.blocksOf(sec))
+      assert.ok(b.words.length >= 5 && b.words.length < 15, sec + " block size");
+  }
+  assert.deepEqual(
+    s.blocksOf("inf").map((b) => s.blockName("inf", s.blocksOf("inf").indexOf(b))),
+    [
+      ...[
+        "1–10",
+        "11–20",
+        "21–30",
+        "31–40",
+        "41–50",
+        "51–60",
+        "61–70",
+        "71–80",
+        "81–90",
+        "91–100",
+        "101–111",
+      ].map((r) => "A1 · " + r),
+      ...["1–10", "11–20", "21–30", "31–39"].map((r) => "A2 · " + r),
+    ],
+    "A1 blocks first, then A2; a short tail joins the block before it",
+  );
   assert.equal(s.ITEMS.prep.length, 30);
   assert.equal(s.nBlocks("prep"), 3);
+  assert.equal(s.nBlocks("wfrag"), 2, "a lone A2 word joins the last A1 block");
   assert.equal(s.ITEMS.noun.length, 150);
   assert.equal(s.ITEMS.plur.length, 150);
   assert.equal(s.nBlocks("noun"), 15);
+  assert.equal(s.nBlocks("adj"), 10);
   assert.equal(s.ITEMS.adj.length, 100);
   assert.equal(s.ITEMS.comp.length, 85, "colours and a few others have no comparative");
   assert.equal(s.nBlocks("comp"), 9);
@@ -125,4 +153,11 @@ test("pronoun is optional in the persons section", async () => {
   const geht = s.BYKEY.per[11 * 10 + 2];
   assert.equal(s.strip(geht, "Er geht"), "geht");
   assert.equal(s.strip(s.BYKEY.per[100 * 10 + 5], "sie weinen"), "weinen");
+});
+
+test("every word has a level and every item carries it", async () => {
+  for (const f of ["verbs.json", "nouns.json", "adjs.json", "preps.json", "questions.json"])
+    for (const d of readData(f)) assert.ok(["A1", "A2", "B1"].includes(d.level), f + ": " + d.de);
+  const { scope: s } = await loadApp();
+  for (const sec of SECTIONS) for (const v of s.ITEMS[sec]) assert.ok(v.level, sec + ": " + v.de);
 });

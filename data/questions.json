@@ -1,6 +1,7 @@
 [
   {
     "de": "wer",
+    "level": "A1",
     "ru": "кто?",
     "en": "who",
     "pic": "🧑",
@@ -12,6 +13,7 @@
   },
   {
     "de": "was",
+    "level": "A1",
     "ru": "что?",
     "en": "what",
     "pic": "❓",
@@ -22,6 +24,7 @@
   },
   {
     "de": "wo",
+    "level": "A1",
     "ru": "где?",
     "en": "where",
     "pic": "📍",
@@ -33,6 +36,7 @@
   },
   {
     "de": "wohin",
+    "level": "A1",
     "ru": "куда?",
     "en": "where to",
     "pic": "➡️",
@@ -44,6 +48,7 @@
   },
   {
     "de": "woher",
+    "level": "A1",
     "ru": "откуда?",
     "en": "where from",
     "pic": "⬅️",
@@ -55,6 +60,7 @@
   },
   {
     "de": "wann",
+    "level": "A1",
     "ru": "когда?",
     "en": "when",
     "pic": "📅",
@@ -65,6 +71,7 @@
   },
   {
     "de": "warum",
+    "level": "A1",
     "ru": "почему?",
     "en": "why",
     "pic": "🤷",
@@ -77,6 +84,7 @@
   },
   {
     "de": "wie",
+    "level": "A1",
     "ru": "как?",
     "en": "how",
     "pic": "🛠️",
@@ -87,6 +95,7 @@
   },
   {
     "de": "wie viel",
+    "level": "A1",
     "ru": "сколько? (денег, времени)",
     "en": "how much",
     "pic": "💶",
@@ -98,6 +107,7 @@
   },
   {
     "de": "wie viele",
+    "level": "A1",
     "ru": "сколько? (штук)",
     "en": "how many",
     "pic": "🔢",
@@ -109,6 +119,7 @@
   },
   {
     "de": "wen",
+    "level": "A1",
     "ru": "кого?",
     "en": "whom",
     "pic": "👉",
@@ -120,6 +131,7 @@
   },
   {
     "de": "wem",
+    "level": "A1",
     "ru": "кому?",
     "en": "to whom",
     "pic": "🎁",
@@ -131,6 +143,7 @@
   },
   {
     "de": "welcher",
+    "level": "A2",
     "ru": "который? какой (из)?",
     "en": "which",
     "pic": "☝️",
@@ -143,6 +156,7 @@
   },
   {
     "de": "was für ein",
+    "level": "A1",
     "ru": "что за? какой (по типу)?",
     "en": "what kind of",
     "pic": "🧐",
@@ -155,6 +169,7 @@
   },
   {
     "de": "wie alt",
+    "level": "A1",
     "ru": "сколько лет?",
     "en": "how old",
     "pic": "🎂",
@@ -166,6 +181,7 @@
   },
   {
     "de": "wie lange",
+    "level": "A1",
     "ru": "как долго?",
     "en": "how long",
     "pic": "⏳",
@@ -176,6 +192,7 @@
   },
   {
     "de": "wie oft",
+    "level": "A1",
     "ru": "как часто?",
     "en": "how often",
     "pic": "🔁",
@@ -186,6 +203,7 @@
   },
   {
     "de": "um wie viel Uhr",
+    "level": "A1",
     "ru": "во сколько? (в котором часу)",
     "en": "at what time",
     "pic": "🕗",
@@ -197,6 +215,7 @@
   },
   {
     "de": "seit wann",
+    "level": "A1",
     "ru": "с каких пор?",
     "en": "since when",
     "pic": "🗓️",
@@ -208,6 +227,7 @@
   },
   {
     "de": "bis wann",
+    "level": "A1",
     "ru": "до какого времени?",
     "en": "until when",
     "pic": "🏁",

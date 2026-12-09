@@ -33,18 +33,22 @@ test("persons: first pass asks ich and du", async () => {
   assert.deepEqual([...persons].sort(), [0, 1]);
 });
 
-test("record of an older version without list still counts as a pass", async () => {
+test("record without list still counts as a pass; one from before the levels does not", async () => {
   const { scope: s } = await loadApp();
   s.rounds.r_old = {
     section: "inf",
     mode: "choice",
     block: 0,
+    lv: 2,
     at: 1,
     answers: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => ({ n, ok: true, m: "choice", t: 1 })),
   };
   assert.equal(s.passes("inf", 0, "choice"), 1);
   s.rounds.r_old.answers.length = 5;
   assert.equal(s.passes("inf", 0, "choice"), 0, "half a pass is not a pass");
+  s.rounds.r_old.answers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => ({ n, ok: true, m: "choice", t: 1 }));
+  delete s.rounds.r_old.lv;
+  assert.equal(s.passes("inf", 0, "choice"), 0, "blocks had other words before the levels");
 });
 
 test("typed answers in every block and section are accepted", async () => {

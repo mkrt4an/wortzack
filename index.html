@@ -507,6 +507,26 @@
         gap: var(--s-2);
         margin: 0 0 var(--s-3);
       }
+      .blv {
+        grid-column: 1 / -1;
+        color: var(--mute);
+        font-size: var(--fs-xs);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .blv:not(:first-child) {
+        margin-top: var(--s-2);
+      }
+      .lvl {
+        display: inline-block;
+        margin-right: var(--s-2);
+        padding: 0 var(--s-2);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        font-size: var(--fs-xs);
+        font-weight: 700;
+        vertical-align: 1px;
+      }
       .blocks button {
         padding: var(--s-2) 0;
         line-height: 1.25;
@@ -1462,7 +1482,14 @@
         throw e;
       }
       // a verb's number n is its position in the list (1-based); statistics are stored by it
-      const VERBS = VERB_DATA.map((d, i) => ({ n: i + 1, de: d.de, ru: d.ru, en: d.en, ex: d.example.de }));
+      const VERBS = VERB_DATA.map((d, i) => ({
+        n: i + 1,
+        de: d.de,
+        level: d.level,
+        ru: d.ru,
+        en: d.en,
+        ex: d.example.de,
+      }));
       const byVerb = (f) => Object.fromEntries(VERB_DATA.map((d) => [d.de, f(d)]));
       const CONJ = byVerb((d) => d.present);
       const PIC = byVerb((d) => d.pic);
@@ -1537,6 +1564,7 @@
           n: i + 1,
           key: i + 1,
           de: d.de,
+          level: d.level,
           ru: d.ru,
           en: d.en,
           q: d.ru,
@@ -1563,6 +1591,7 @@
           n: i + 1,
           key: i + 1,
           de: d.de,
+          level: d.level,
           ru: d.ru,
           en: d.en,
           q: d.ru,
@@ -1578,7 +1607,7 @@
       };
       // adjectives: "Слова" asks for the German word, "Сравнение" for the comparative (not every adjective has one)
       ADJ_DATA.forEach((d, i) => {
-        const base = { n: i + 1, key: i + 1, word: d.de, ru: d.ru, en: d.en, pic: d.pic };
+        const base = { n: i + 1, key: i + 1, word: d.de, level: d.level, ru: d.ru, en: d.en, pic: d.pic };
         const ex = { sde: d.example.de, sru: d.example.ru, alt: [] };
         const forms = d.comp ? d.comp + " · am " + d.sup : "";
         ITEMS.adj.push({
@@ -1610,7 +1639,17 @@
       NOUN_DATA.forEach((d, i) => {
         const one = d.art + " " + d.de,
           many = "die " + d.pl,
-          base = { n: i + 1, key: i + 1, word: d.de, art: d.art, pl: d.pl, ru: d.ru, en: d.en, pic: d.pic };
+          base = {
+            n: i + 1,
+            key: i + 1,
+            word: d.de,
+            level: d.level,
+            art: d.art,
+            pl: d.pl,
+            ru: d.ru,
+            en: d.en,
+            pic: d.pic,
+          };
         const ex = { sde: d.example.de, sru: d.example.ru, alt: [] };
         ITEMS.noun.push({
           ...base,
@@ -1644,6 +1683,7 @@
             sec: "per",
             n: v.n,
             vn: v.n,
+            level: v.level,
             p,
             key: v.n * 10 + p,
             de: x,
@@ -1682,6 +1722,7 @@
           sec: "perf",
           n: v.n,
           vn: v.n,
+          level: v.level,
           key: v.n,
           aux,
           part,
@@ -1786,6 +1827,30 @@
           { className: "auto" },
           box,
           el("span", { textContent: "Показывать английский перевод" }),
+        );
+      }
+      let showLvl = false;
+      try {
+        showLvl = localStorage.getItem("lvl") === "1";
+      } catch (e) {}
+      function lvlToggle() {
+        const box = el("input", { type: "checkbox", id: "lvl", checked: showLvl });
+        box.onchange = () => {
+          showLvl = box.checked;
+          try {
+            localStorage.setItem("lvl", showLvl ? "1" : "0");
+          } catch (e) {}
+          const a = $("answer"),
+            t = a ? a.value : "";
+          render();
+          const b = $("answer");
+          if (b && t && !(round && round.result)) b.value = t;
+        };
+        return el(
+          "label",
+          { className: "auto" },
+          box,
+          el("span", { textContent: "Показывать уровень слова" }),
         );
       }
       // line under the Russian word: English only when switched on
@@ -1957,7 +2022,7 @@
           el("div", { className: "sec", textContent: "Текст" }),
           el("div", { className: "card lst" }, sizeSetting()),
           el("div", { className: "sec", textContent: "Тренировка" }),
-          el("div", { className: "card lst" }, autoToggle(), picToggle(), enToggle()),
+          el("div", { className: "card lst" }, autoToggle(), picToggle(), enToggle(), lvlToggle()),
           el("div", { className: "sec", textContent: "Тест и примеры" }),
           el("div", { className: "card lst" }, numToggle(), exToggle()),
           el("div", { className: "sec", textContent: "Блоки" }),
@@ -2091,9 +2156,46 @@
           : sec === "noun" || sec === "plur"
             ? ITEMS.noun
             : VERBS;
-      const nBlocks = (sec) => Math.ceil(pool(sec).length / ROUND);
-      const blockWords = (sec, b) => pool(sec).slice(b * ROUND, (b + 1) * ROUND);
-      const blockName = (b) => b * ROUND + 1 + "–" + (b + 1) * ROUND;
+      // blocks go by level: the A1 words first, then A2 (B1 words join A2); ROUND words a block,
+      // a tail of fewer than half a block joins the block before it, and so does a level that small
+      const BLOCK_V = 2; // block rounds saved before the split by level have no lv and no longer count
+      const LEVELS = ["A1", "A2"];
+      const blockCache = {};
+      function blocksOf(sec) {
+        const l = pool(sec);
+        if (blockCache[sec] && blockCache[sec].len === l.length) return blockCache[sec].list;
+        const out = [];
+        for (const lv of LEVELS) {
+          const words = l.filter((v) => (v.level === "A1" ? "A1" : "A2") === lv);
+          if (!words.length) continue;
+          const last = out[out.length - 1];
+          if (words.length < ROUND / 2 && last) {
+            last.words.push(...words);
+            last.to += words.length;
+            continue;
+          }
+          for (let i = 0; i < words.length; i += ROUND) {
+            const part = words.slice(i, i + ROUND),
+              prev = out[out.length - 1];
+            if (i && part.length < ROUND / 2) {
+              prev.words.push(...part);
+              prev.to += part.length;
+            } else out.push({ level: lv, from: i + 1, to: i + part.length, words: part });
+          }
+        }
+        blockCache[sec] = { len: l.length, list: out };
+        return out;
+      }
+      const nBlocks = (sec) => blocksOf(sec).length;
+      const blockWords = (sec, b) => (blocksOf(sec)[b] || { words: [] }).words;
+      const blockRange = (sec, b) => {
+        const x = blocksOf(sec)[b];
+        return x ? x.from + "–" + x.to : "";
+      };
+      const blockName = (sec, b) => {
+        const x = blocksOf(sec)[b];
+        return x ? x.level + " · " + x.from + "–" + x.to : "";
+      };
       const shuffle = (l) =>
         l
           .map((v) => [v, Math.random()])
@@ -2106,6 +2208,7 @@
           Object.values(rounds).filter(
             (r) =>
               r.section === sec &&
+              r.lv === BLOCK_V &&
               r.block === b &&
               r.mode === m &&
               new Set(r.answers.map((a) => a.n)).size >= (r.size || ROUND),
@@ -2126,6 +2229,7 @@
               Array.isArray(r.list) &&
               MODES[r.mode] &&
               !r.abandoned &&
+              (r.kind !== "block" || r.lv === BLOCK_V) &&
               done(r) < r.size &&
               r.list.every((k) => BYKEY[sec][k]),
           )
@@ -2174,6 +2278,7 @@
             r &&
             r.section === sec &&
             r.kind === "block" &&
+            r.lv === BLOCK_V &&
             MODES[r.mode] &&
             r.block === b &&
             Array.isArray(r.answers) &&
@@ -2579,6 +2684,7 @@
             mode: round.mode,
             block: round.block,
             kind: round.kind,
+            lv: round.kind === "block" ? BLOCK_V : undefined,
             size: round.list.length,
             list: round.list.map((v) => v.key),
             at: round.at,
@@ -2772,7 +2878,7 @@
             ? "Избранное"
             : round.kind === "err"
               ? "Повторение ошибок"
-              : "Блок " + blockName(round.block);
+              : "Блок " + blockName(round.sec, round.block);
         return el(
           "div",
           { className: "top" },
@@ -2805,7 +2911,14 @@
             "div",
             {},
             el("div", { className: "wline" }, el("div", { className: "ru", textContent: v.q }), starBtn(v)),
-            subText(v) ? el("div", { className: "mute", textContent: subText(v) }) : null,
+            subText(v) || (showLvl && v.level)
+              ? el(
+                  "div",
+                  { className: "mute" },
+                  showLvl && v.level ? el("span", { className: "lvl", textContent: v.level }) : null,
+                  subText(v) || null,
+                )
+              : null,
           ),
         ),
         null,
@@ -2966,8 +3079,11 @@
             bad = badItems(sec);
           const grid = el("div", { className: "blocks" });
           for (let i = 0; i < nBlocks(sec); i++) {
+            const lv = blocksOf(sec)[i].level;
+            if (!i || blocksOf(sec)[i - 1].level !== lv)
+              grid.append(el("div", { className: "blv", textContent: lv }));
             const x = btn(
-              blockName(i),
+              blockRange(sec, i),
               () => {
                 selected[sec] = i;
                 render();
@@ -2980,11 +3096,11 @@
               cnt = t === all ? "✓" : "\u00a0",
               small = el("small", { textContent: cnt }),
               left = cdLeft(sec, i);
-            x.setAttribute("aria-label", "Блок " + blockName(i) + ", прогонов " + t + " из " + all);
+            x.setAttribute("aria-label", "Блок " + blockName(sec, i) + ", прогонов " + t + " из " + all);
             if (left > 0) {
               x.className = (x.className + " cooling").trim();
               small.textContent = "❄ " + fmtShort(left);
-              x.setAttribute("aria-label", "Блок " + blockName(i) + " отдыхает");
+              x.setAttribute("aria-label", "Блок " + blockName(sec, i) + " отдыхает");
               cdList.push({
                 el: small,
                 sec,
@@ -2993,7 +3109,10 @@
                 restore: () => {
                   x.className = x.className.replace(/\s*cooling/, "");
                   small.textContent = cnt;
-                  x.setAttribute("aria-label", "Блок " + blockName(i) + ", прогонов " + t + " из " + all);
+                  x.setAttribute(
+                    "aria-label",
+                    "Блок " + blockName(sec, i) + ", прогонов " + t + " из " + all,
+                  );
                 },
               });
             }
@@ -3191,7 +3310,7 @@
               ? pageTop(SECS[sec], pp.name, "pos:" + pp.id, pp.name)
               : pageTop(pp.name, TOPIC_SUB[sec], "home", "Учить"),
             grid,
-            el("div", { className: "sec" }, "Блок " + blockName(b), el("i", { textContent: hint })),
+            el("div", { className: "sec" }, "Блок " + blockName(sec, b), el("i", { textContent: hint })),
             card,
           );
           view.append(el("div", { className: "sec", textContent: "Ещё" }), more);
@@ -3209,7 +3328,7 @@
               : round.block === null
                 ? "Повторение ошибок"
                 : "Блок " +
-                  blockName(round.block) +
+                  blockName(rs, round.block) +
                   ", " +
                   MODES[round.mode] +
                   ": пройдено " +
@@ -3264,7 +3383,7 @@
                     "primary",
                   );
                   // another block: said under the label, so the button stays one line
-                  if (target !== b) go.append(el("small", { textContent: "блок " + blockName(target) }));
+                  if (target !== b) go.append(el("small", { textContent: "блок " + blockName(rs, target) }));
                   return go;
                 })(),
               );
@@ -3496,7 +3615,7 @@
             const row = el(
               "div",
               { className: "brow" },
-              el("span", { className: "bl", textContent: blockName(b) }),
+              el("span", { className: "bl", textContent: blockName(sec, b) }),
             );
             let pick = null;
             blockWords(sec, b).forEach((v) => {
@@ -3712,7 +3831,7 @@
             run: open,
             sub:
               "Блок " +
-              blockName(open.block) +
+              blockName(sec, open.block) +
               " · " +
               MODES[open.mode] +
               ", " +
@@ -3730,7 +3849,7 @@
           m,
           sub:
             "Блок " +
-            blockName(b) +
+            blockName(sec, b) +
             " · " +
             (m ? MODES[m] + ", прогон " + (passes(sec, b, m) + 1) + " из " + PASSES : "всё пройдено"),
           prog: fill(sec, b),

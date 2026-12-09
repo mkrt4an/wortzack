@@ -146,8 +146,13 @@ test("prepositions: straight from home to their blocks; the case comes with the 
       .buttons()
       .filter((b) => /^\d+–\d+/.test(b.textContent))
       .map((b) => b.textContent.split(/\s/)[0]),
-    ["1–10", "11–20", "21–30"],
-    "30 words in 3 blocks",
+    ["1–10", "11–21", "1–9"],
+    "21 A1 words in 2 blocks, then 9 A2 words",
+  );
+  assert.deepEqual(
+    app.byClass("blv").map((x) => x.textContent),
+    ["A1", "A2"],
+    "a heading before each level",
   );
   assert.ok(
     app.buttons().some((b) => b.title === "Назад: Учить"),
@@ -274,4 +279,18 @@ test("question words: open from Местоимения; synonyms and other forms
   s.answer("wie  viel");
   assert.equal(s.round.result.ok, true, "extra spaces do not matter");
   assert.match(q("wem").ex, /Dativ/);
+});
+
+test("the level badge on the card follows its setting", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  s.go("inf");
+  s.start("inf", s.blockItems("inf", 0, "choice"), "choice", 0);
+  assert.equal(app.byClass("lvl").length, 0, "off by default");
+  s.showLvl = true;
+  s.render();
+  assert.deepEqual(
+    app.byClass("lvl").map((x) => x.textContent),
+    [s.round.list[0].level],
+  );
 });

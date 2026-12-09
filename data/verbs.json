@@ -1,6 +1,7 @@
 [
   {
     "de": "sein",
+    "level": "A1",
     "ru": "быть",
     "en": "to be",
     "pic": "😊",
@@ -21,6 +22,7 @@
   },
   {
     "de": "haben",
+    "level": "A1",
     "ru": "иметь",
     "en": "to have",
     "pic": "🎁",
@@ -40,6 +42,7 @@
   },
   {
     "de": "werden",
+    "level": "A1",
     "ru": "становиться",
     "en": "to become",
     "pic": "🦋",
@@ -60,6 +63,7 @@
   },
   {
     "de": "können",
+    "level": "A1",
     "ru": "мочь, уметь",
     "en": "can",
     "pic": "💪",
@@ -79,6 +83,7 @@
   },
   {
     "de": "müssen",
+    "level": "A1",
     "ru": "быть должным (необходимость)",
     "en": "must, have to",
     "pic": "⏰",
@@ -98,6 +103,7 @@
   },
   {
     "de": "wollen",
+    "level": "A1",
     "ru": "хотеть",
     "en": "to want",
     "pic": "🌟",
@@ -117,6 +123,7 @@
   },
   {
     "de": "sollen",
+    "level": "A1",
     "ru": "следует (по требованию)",
     "en": "should, be supposed to",
     "pic": "📝",
@@ -136,6 +143,7 @@
   },
   {
     "de": "dürfen",
+    "level": "A1",
     "ru": "иметь разрешение",
     "en": "may, be allowed to",
     "pic": "🟢",
@@ -155,6 +163,7 @@
   },
   {
     "de": "mögen",
+    "level": "A1",
     "ru": "любить, нравиться",
     "en": "to like",
     "pic": "🥰",
@@ -175,6 +184,7 @@
   },
   {
     "de": "machen",
+    "level": "A1",
     "ru": "делать",
     "en": "to do, make",
     "pic": "🛠️",
@@ -194,6 +204,7 @@
   },
   {
     "de": "gehen",
+    "level": "A1",
     "ru": "идти",
     "en": "to go",
     "pic": "🚶",
@@ -215,6 +226,7 @@
   },
   {
     "de": "kommen",
+    "level": "A1",
     "ru": "приходить",
     "en": "to come",
     "pic": "👋",
@@ -236,6 +248,7 @@
   },
   {
     "de": "sagen",
+    "level": "A1",
     "ru": "сказать",
     "en": "to say",
     "pic": "💬",
@@ -255,6 +268,7 @@
   },
   {
     "de": "geben",
+    "level": "A1",
     "ru": "давать",
     "en": "to give",
     "pic": "🤲",
@@ -274,6 +288,7 @@
   },
   {
     "de": "sehen",
+    "level": "A1",
     "ru": "видеть",
     "en": "to see",
     "pic": "👀",
@@ -293,6 +308,7 @@
   },
   {
     "de": "wissen",
+    "level": "A1",
     "ru": "знать (факт)",
     "en": "to know (a fact)",
     "pic": "🧠",
@@ -312,6 +328,7 @@
   },
   {
     "de": "kennen",
+    "level": "A1",
     "ru": "быть знакомым",
     "en": "to know (be familiar)",
     "pic": "🙋",
@@ -331,6 +348,7 @@
   },
   {
     "de": "nehmen",
+    "level": "A1",
     "ru": "брать",
     "en": "to take",
     "pic": "✋",
@@ -350,6 +368,7 @@
   },
   {
     "de": "finden",
+    "level": "A1",
     "ru": "находить",
     "en": "to find",
     "pic": "✨🔍",
@@ -369,6 +388,7 @@
   },
   {
     "de": "stehen",
+    "level": "A1",
     "ru": "стоять",
     "en": "to stand",
     "pic": "🧍",
@@ -389,6 +409,7 @@
   },
   {
     "de": "liegen",
+    "level": "A1",
     "ru": "лежать",
     "en": "to lie",
     "pic": "🛌",
@@ -409,6 +430,7 @@
   },
   {
     "de": "bleiben",
+    "level": "A1",
     "ru": "оставаться",
     "en": "to stay",
     "pic": "🏠",
@@ -429,6 +451,7 @@
   },
   {
     "de": "lassen",
+    "level": "A2",
     "ru": "оставлять, позволять",
     "en": "to leave, let",
     "pic": "🙌",
@@ -448,6 +471,7 @@
   },
   {
     "de": "heißen",
+    "level": "A1",
     "ru": "называться",
     "en": "to be called",
     "pic": "🏷️",
@@ -467,6 +491,7 @@
   },
   {
     "de": "denken",
+    "level": "A2",
     "ru": "думать",
     "en": "to think",
     "pic": "🤔",
@@ -486,6 +511,7 @@
   },
   {
     "de": "fahren",
+    "level": "A1",
     "ru": "ехать",
     "en": "to drive, go",
     "pic": "🚗",
@@ -507,6 +533,7 @@
   },
   {
     "de": "sprechen",
+    "level": "A1",
     "ru": "говорить",
     "en": "to speak",
     "pic": "🗣️",
@@ -526,6 +553,7 @@
   },
   {
     "de": "bringen",
+    "level": "A1",
     "ru": "приносить",
     "en": "to bring",
     "pic": "📦",
@@ -546,6 +574,7 @@
   },
   {
     "de": "leben",
+    "level": "A1",
     "ru": "жить (существовать)",
     "en": "to live",
     "pic": "🌱",
@@ -566,6 +595,7 @@
   },
   {
     "de": "wohnen",
+    "level": "A1",
     "ru": "проживать (иметь жильё)",
     "en": "to reside, live",
     "pic": "🏡",
@@ -586,6 +616,7 @@
   },
   {
     "de": "arbeiten",
+    "level": "A1",
     "ru": "работать",
     "en": "to work",
     "pic": "💼",
@@ -605,6 +636,7 @@
   },
   {
     "de": "lernen",
+    "level": "A1",
     "ru": "учить(ся)",
     "en": "to learn",
     "pic": "📚",
@@ -625,6 +657,7 @@
   },
   {
     "de": "fragen",
+    "level": "A1",
     "ru": "спрашивать",
     "en": "to ask",
     "pic": "❓",
@@ -644,6 +677,7 @@
   },
   {
     "de": "brauchen",
+    "level": "A1",
     "ru": "нуждаться",
     "en": "to need",
     "pic": "🧰",
@@ -663,6 +697,7 @@
   },
   {
     "de": "spielen",
+    "level": "A1",
     "ru": "играть",
     "en": "to play",
     "pic": "🎲",
@@ -682,6 +717,7 @@
   },
   {
     "de": "kaufen",
+    "level": "A1",
     "ru": "покупать",
     "en": "to buy",
     "pic": "🛒",
@@ -702,6 +738,7 @@
   },
   {
     "de": "bezahlen",
+    "level": "A1",
     "ru": "платить",
     "en": "to pay",
     "pic": "💳",
@@ -721,6 +758,7 @@
   },
   {
     "de": "suchen",
+    "level": "A1",
     "ru": "искать",
     "en": "to look for",
     "pic": "🔎",
@@ -740,6 +778,7 @@
   },
   {
     "de": "essen",
+    "level": "A1",
     "ru": "есть (кушать)",
     "en": "to eat",
     "pic": "🍎",
@@ -759,6 +798,7 @@
   },
   {
     "de": "trinken",
+    "level": "A1",
     "ru": "пить",
     "en": "to drink",
     "pic": "🧃",
@@ -778,6 +818,7 @@
   },
   {
     "de": "schlafen",
+    "level": "A1",
     "ru": "спать",
     "en": "to sleep",
     "pic": "😴",
@@ -797,6 +838,7 @@
   },
   {
     "de": "lesen",
+    "level": "A1",
     "ru": "читать",
     "en": "to read",
     "pic": "📖",
@@ -816,6 +858,7 @@
   },
   {
     "de": "schreiben",
+    "level": "A1",
     "ru": "писать",
     "en": "to write",
     "pic": "✏️",
@@ -835,6 +878,7 @@
   },
   {
     "de": "hören",
+    "level": "A1",
     "ru": "слышать, слушать",
     "en": "to hear, listen",
     "pic": "👂",
@@ -855,6 +899,7 @@
   },
   {
     "de": "verstehen",
+    "level": "A1",
     "ru": "понимать",
     "en": "to understand",
     "pic": "💡",
@@ -874,6 +919,7 @@
   },
   {
     "de": "helfen",
+    "level": "A1",
     "ru": "помогать (+ Dativ)",
     "en": "to help",
     "pic": "🤝",
@@ -893,6 +939,7 @@
   },
   {
     "de": "beginnen",
+    "level": "A1",
     "ru": "начинать",
     "en": "to begin",
     "pic": "🏁",
@@ -913,6 +960,7 @@
   },
   {
     "de": "treffen",
+    "level": "A1",
     "ru": "встречать",
     "en": "to meet",
     "pic": "👫",
@@ -932,6 +980,7 @@
   },
   {
     "de": "anrufen",
+    "level": "A1",
     "ru": "звонить",
     "en": "to call",
     "pic": "📞",
@@ -952,6 +1001,7 @@
   },
   {
     "de": "aufstehen",
+    "level": "A1",
     "ru": "вставать",
     "en": "to get up",
     "pic": "🌅",
@@ -972,6 +1022,7 @@
   },
   {
     "de": "schwimmen",
+    "level": "A1",
     "ru": "плавать",
     "en": "to swim",
     "pic": "🏊",
@@ -994,6 +1045,7 @@
   },
   {
     "de": "laufen",
+    "level": "A1",
     "ru": "бегать, идти пешком",
     "en": "to run, walk",
     "pic": "🏃",
@@ -1015,6 +1067,7 @@
   },
   {
     "de": "tragen",
+    "level": "A2",
     "ru": "носить",
     "en": "to carry, wear",
     "pic": "🎒",
@@ -1034,6 +1087,7 @@
   },
   {
     "de": "halten",
+    "level": "A1",
     "ru": "держать, останавливаться",
     "en": "to hold, stop",
     "pic": "🚏",
@@ -1053,6 +1107,7 @@
   },
   {
     "de": "waschen",
+    "level": "A1",
     "ru": "мыть, стирать",
     "en": "to wash",
     "pic": "🧼",
@@ -1073,6 +1128,7 @@
   },
   {
     "de": "fallen",
+    "level": "A2",
     "ru": "падать",
     "en": "to fall",
     "pic": "🍂",
@@ -1093,6 +1149,7 @@
   },
   {
     "de": "einladen",
+    "level": "A1",
     "ru": "приглашать",
     "en": "to invite",
     "pic": "💌",
@@ -1112,6 +1169,7 @@
   },
   {
     "de": "fernsehen",
+    "level": "A1",
     "ru": "смотреть телевизор",
     "en": "to watch TV",
     "pic": "📺",
@@ -1131,6 +1189,7 @@
   },
   {
     "de": "einkaufen",
+    "level": "A1",
     "ru": "делать покупки",
     "en": "to go shopping",
     "pic": "🛍️",
@@ -1151,6 +1210,7 @@
   },
   {
     "de": "aufmachen",
+    "level": "A2",
     "ru": "открывать (окно, дверь)",
     "en": "to open",
     "pic": "📂",
@@ -1171,6 +1231,7 @@
   },
   {
     "de": "zumachen",
+    "level": "A2",
     "ru": "закрывать (окно, дверь)",
     "en": "to close",
     "pic": "📁",
@@ -1191,6 +1252,7 @@
   },
   {
     "de": "anfangen",
+    "level": "A1",
     "ru": "начинать(ся)",
     "en": "to start",
     "pic": "🚀",
@@ -1211,6 +1273,7 @@
   },
   {
     "de": "mitkommen",
+    "level": "A1",
     "ru": "идти вместе",
     "en": "to come along",
     "pic": "👭",
@@ -1231,6 +1294,7 @@
   },
   {
     "de": "ankommen",
+    "level": "A1",
     "ru": "прибывать",
     "en": "to arrive",
     "pic": "🛬",
@@ -1252,6 +1316,7 @@
   },
   {
     "de": "abfahren",
+    "level": "A1",
     "ru": "отправляться",
     "en": "to depart",
     "pic": "🚂",
@@ -1273,6 +1338,7 @@
   },
   {
     "de": "einsteigen",
+    "level": "A1",
     "ru": "садиться (в транспорт)",
     "en": "to get on",
     "pic": "🚪🚌",
@@ -1293,6 +1359,7 @@
   },
   {
     "de": "aussteigen",
+    "level": "A1",
     "ru": "выходить (из транспорта)",
     "en": "to get off",
     "pic": "🚌👋",
@@ -1313,6 +1380,7 @@
   },
   {
     "de": "umziehen",
+    "level": "A1",
     "ru": "переезжать",
     "en": "to move (house)",
     "pic": "🚚",
@@ -1333,6 +1401,7 @@
   },
   {
     "de": "aufräumen",
+    "level": "A2",
     "ru": "убирать, наводить порядок",
     "en": "to tidy up",
     "pic": "🧹",
@@ -1353,6 +1422,7 @@
   },
   {
     "de": "kochen",
+    "level": "A1",
     "ru": "готовить",
     "en": "to cook",
     "pic": "🍳",
@@ -1372,6 +1442,7 @@
   },
   {
     "de": "putzen",
+    "level": "A2",
     "ru": "чистить, убирать",
     "en": "to clean",
     "pic": "🧽",
@@ -1392,6 +1463,7 @@
   },
   {
     "de": "öffnen",
+    "level": "A1",
     "ru": "открывать (банк, магазин)",
     "en": "to open",
     "pic": "🔓",
@@ -1412,6 +1484,7 @@
   },
   {
     "de": "schließen",
+    "level": "A1",
     "ru": "закрывать (магазин, банк)",
     "en": "to close",
     "pic": "🔒",
@@ -1432,6 +1505,7 @@
   },
   {
     "de": "warten",
+    "level": "A1",
     "ru": "ждать",
     "en": "to wait",
     "pic": "⏳",
@@ -1451,6 +1525,7 @@
   },
   {
     "de": "antworten",
+    "level": "A1",
     "ru": "отвечать",
     "en": "to answer",
     "pic": "📩",
@@ -1470,6 +1545,7 @@
   },
   {
     "de": "erzählen",
+    "level": "A1",
     "ru": "рассказывать",
     "en": "to tell",
     "pic": "📖🗣️",
@@ -1489,6 +1565,7 @@
   },
   {
     "de": "erklären",
+    "level": "A1",
     "ru": "объяснять",
     "en": "to explain",
     "pic": "🏫",
@@ -1508,6 +1585,7 @@
   },
   {
     "de": "bestellen",
+    "level": "A1",
     "ru": "заказывать",
     "en": "to order",
     "pic": "🍕",
@@ -1527,6 +1605,7 @@
   },
   {
     "de": "besuchen",
+    "level": "A1",
     "ru": "навещать, посещать",
     "en": "to visit",
     "pic": "👵",
@@ -1546,6 +1625,7 @@
   },
   {
     "de": "bekommen",
+    "level": "A1",
     "ru": "получать",
     "en": "to get, receive",
     "pic": "📬",
@@ -1565,6 +1645,7 @@
   },
   {
     "de": "vergessen",
+    "level": "A2",
     "ru": "забывать",
     "en": "to forget",
     "pic": "🙈",
@@ -1584,6 +1665,7 @@
   },
   {
     "de": "verlieren",
+    "level": "A2",
     "ru": "терять, проигрывать",
     "en": "to lose",
     "pic": "😅🔑",
@@ -1603,6 +1685,7 @@
   },
   {
     "de": "gewinnen",
+    "level": "A1",
     "ru": "выигрывать",
     "en": "to win",
     "pic": "🏆",
@@ -1622,6 +1705,7 @@
   },
   {
     "de": "verkaufen",
+    "level": "A1",
     "ru": "продавать",
     "en": "to sell",
     "pic": "💰",
@@ -1641,6 +1725,7 @@
   },
   {
     "de": "mieten",
+    "level": "A1",
     "ru": "арендовать",
     "en": "to rent",
     "pic": "🔑",
@@ -1660,6 +1745,7 @@
   },
   {
     "de": "reisen",
+    "level": "A1",
     "ru": "путешествовать",
     "en": "to travel",
     "pic": "🧳",
@@ -1680,6 +1766,7 @@
   },
   {
     "de": "fliegen",
+    "level": "A1",
     "ru": "летать",
     "en": "to fly",
     "pic": "✈️",
@@ -1700,6 +1787,7 @@
   },
   {
     "de": "sitzen",
+    "level": "A1",
     "ru": "сидеть",
     "en": "to sit",
     "pic": "🪑",
@@ -1720,6 +1808,7 @@
   },
   {
     "de": "stellen",
+    "level": "A1",
     "ru": "ставить",
     "en": "to put (upright)",
     "pic": "🍾",
@@ -1739,6 +1828,7 @@
   },
   {
     "de": "legen",
+    "level": "A1",
     "ru": "класть",
     "en": "to put, lay",
     "pic": "📥",
@@ -1758,6 +1848,7 @@
   },
   {
     "de": "zeigen",
+    "level": "A2",
     "ru": "показывать",
     "en": "to show",
     "pic": "👉",
@@ -1777,6 +1868,7 @@
   },
   {
     "de": "lieben",
+    "level": "A1",
     "ru": "любить",
     "en": "to love",
     "pic": "❤️",
@@ -1797,6 +1889,7 @@
   },
   {
     "de": "lachen",
+    "level": "A1",
     "ru": "смеяться",
     "en": "to laugh",
     "pic": "😂",
@@ -1816,6 +1909,7 @@
   },
   {
     "de": "tanzen",
+    "level": "A1",
     "ru": "танцевать",
     "en": "to dance",
     "pic": "💃",
@@ -1835,6 +1929,7 @@
   },
   {
     "de": "singen",
+    "level": "A2",
     "ru": "петь",
     "en": "to sing",
     "pic": "🎤",
@@ -1854,6 +1949,7 @@
   },
   {
     "de": "glauben",
+    "level": "A1",
     "ru": "верить, полагать",
     "en": "to believe",
     "pic": "🙏",
@@ -1873,6 +1969,7 @@
   },
   {
     "de": "hoffen",
+    "level": "A2",
     "ru": "надеяться",
     "en": "to hope",
     "pic": "🤞",
@@ -1892,6 +1989,7 @@
   },
   {
     "de": "studieren",
+    "level": "A1",
     "ru": "учиться в вузе",
     "en": "to study",
     "pic": "🎓",
@@ -1912,6 +2010,7 @@
   },
   {
     "de": "gefallen",
+    "level": "A1",
     "ru": "нравиться (+ Dativ)",
     "en": "to please, to like",
     "pic": "👍",
@@ -1932,6 +2031,7 @@
   },
   {
     "de": "weinen",
+    "level": "A2",
     "ru": "плакать",
     "en": "to cry",
     "pic": "😢",
@@ -1951,6 +2051,7 @@
   },
   {
     "de": "holen",
+    "level": "A1",
     "ru": "сходить за, принести (что-то)",
     "en": "to fetch, get",
     "pic": "🧺",
@@ -1971,6 +2072,7 @@
   },
   {
     "de": "abholen",
+    "level": "A1",
     "ru": "забирать (кого-то, что-то)",
     "en": "to pick up",
     "pic": "🚕",
@@ -1991,6 +2093,7 @@
   },
   {
     "de": "mitbringen",
+    "level": "A1",
     "ru": "принести с собой",
     "en": "to bring along",
     "pic": "🍰",
@@ -2011,6 +2114,7 @@
   },
   {
     "de": "schicken",
+    "level": "A1",
     "ru": "посылать, отправлять",
     "en": "to send",
     "pic": "✉️",
@@ -2030,6 +2134,7 @@
   },
   {
     "de": "schenken",
+    "level": "A2",
     "ru": "дарить",
     "en": "to give (as a gift)",
     "pic": "🎀",
@@ -2049,6 +2154,7 @@
   },
   {
     "de": "leihen",
+    "level": "A2",
     "ru": "одалживать (дать или взять взаймы)",
     "en": "to lend, borrow",
     "pic": "🔄",
@@ -2068,6 +2174,7 @@
   },
   {
     "de": "rufen",
+    "level": "A2",
     "ru": "звать, кричать",
     "en": "to call, shout",
     "pic": "📣",
@@ -2087,6 +2194,7 @@
   },
   {
     "de": "anbieten",
+    "level": "A1",
     "ru": "предлагать",
     "en": "to offer",
     "pic": "🍪",
@@ -2106,6 +2214,7 @@
   },
   {
     "de": "kosten",
+    "level": "A1",
     "ru": "стоить",
     "en": "to cost",
     "pic": "💶",
@@ -2125,6 +2234,7 @@
   },
   {
     "de": "verdienen",
+    "level": "A1",
     "ru": "зарабатывать",
     "en": "to earn",
     "pic": "🪙",
@@ -2144,6 +2254,7 @@
   },
   {
     "de": "telefonieren",
+    "level": "A1",
     "ru": "разговаривать по телефону",
     "en": "to phone",
     "pic": "📱",
@@ -2164,6 +2275,7 @@
   },
   {
     "de": "zuhören",
+    "level": "A2",
     "ru": "слушать (внимательно, + Dativ)",
     "en": "to listen to",
     "pic": "🎧",
@@ -2184,6 +2296,7 @@
   },
   {
     "de": "wiederholen",
+    "level": "A1",
     "ru": "повторять",
     "en": "to repeat",
     "pic": "🔁",
@@ -2203,6 +2316,7 @@
   },
   {
     "de": "vorbereiten",
+    "level": "A2",
     "ru": "подготавливать (урок, встречу)",
     "en": "to prepare",
     "pic": "📋",
@@ -2229,6 +2343,7 @@
   },
   {
     "de": "benutzen",
+    "level": "A1",
     "ru": "использовать, пользоваться",
     "en": "to use",
     "pic": "🔧",
@@ -2248,6 +2363,7 @@
   },
   {
     "de": "buchen",
+    "level": "A2",
     "ru": "бронировать",
     "en": "to book",
     "pic": "🗓️",
@@ -2267,6 +2383,7 @@
   },
   {
     "de": "planen",
+    "level": "A2",
     "ru": "планировать",
     "en": "to plan",
     "pic": "🗺️",
@@ -2286,6 +2403,7 @@
   },
   {
     "de": "versuchen",
+    "level": "A2",
     "ru": "пробовать, пытаться",
     "en": "to try",
     "pic": "🎯",
@@ -2305,6 +2423,7 @@
   },
   {
     "de": "ausfüllen",
+    "level": "A1",
     "ru": "заполнять (анкету, форму)",
     "en": "to fill in",
     "pic": "🧾",
@@ -2324,6 +2443,7 @@
   },
   {
     "de": "unterschreiben",
+    "level": "A1",
     "ru": "подписывать",
     "en": "to sign",
     "pic": "✍️",
@@ -2350,6 +2470,7 @@
   },
   {
     "de": "feiern",
+    "level": "A1",
     "ru": "праздновать",
     "en": "to celebrate",
     "pic": "🎉",
@@ -2369,6 +2490,7 @@
   },
   {
     "de": "gratulieren",
+    "level": "A1",
     "ru": "поздравлять (+ Dativ)",
     "en": "to congratulate",
     "pic": "🥳",
@@ -2388,6 +2510,7 @@
   },
   {
     "de": "übernachten",
+    "level": "A1",
     "ru": "ночевать",
     "en": "to stay overnight",
     "pic": "🌙",
@@ -2407,6 +2530,7 @@
   },
   {
     "de": "fotografieren",
+    "level": "A2",
     "ru": "фотографировать",
     "en": "to photograph",
     "pic": "📷",
@@ -2433,6 +2557,7 @@
   },
   {
     "de": "rauchen",
+    "level": "A1",
     "ru": "курить",
     "en": "to smoke",
     "pic": "💨",
@@ -2452,6 +2577,7 @@
   },
   {
     "de": "funktionieren",
+    "level": "B1",
     "ru": "работать (о приборе), функционировать",
     "en": "to work, function",
     "pic": "⚙️",
@@ -2478,6 +2604,7 @@
   },
   {
     "de": "reparieren",
+    "level": "A1",
     "ru": "ремонтировать, чинить",
     "en": "to repair",
     "pic": "🔨",
@@ -2497,6 +2624,7 @@
   },
   {
     "de": "bauen",
+    "level": "A2",
     "ru": "строить",
     "en": "to build",
     "pic": "🧱",
@@ -2516,6 +2644,7 @@
   },
   {
     "de": "bedeuten",
+    "level": "A1",
     "ru": "значить, означать",
     "en": "to mean",
     "pic": "🔤",
@@ -2535,6 +2664,7 @@
   },
   {
     "de": "aussehen",
+    "level": "A1",
     "ru": "выглядеть",
     "en": "to look (like)",
     "pic": "😎",
@@ -2554,6 +2684,7 @@
   },
   {
     "de": "passieren",
+    "level": "A2",
     "ru": "происходить, случаться",
     "en": "to happen",
     "pic": "🎈",
@@ -2574,6 +2705,7 @@
   },
   {
     "de": "verpassen",
+    "level": "A2",
     "ru": "пропускать, опоздать (на транспорт)",
     "en": "to miss",
     "pic": "🚌💨",
@@ -2593,6 +2725,7 @@
   },
   {
     "de": "zurückkommen",
+    "level": "B1",
     "ru": "возвращаться",
     "en": "to come back",
     "pic": "🔙",
@@ -2620,6 +2753,7 @@
   },
   {
     "de": "aufhören",
+    "level": "A1",
     "ru": "прекращать, переставать",
     "en": "to stop",
     "pic": "🛑",
@@ -2639,6 +2773,7 @@
   },
   {
     "de": "teilnehmen",
+    "level": "A2",
     "ru": "участвовать",
     "en": "to take part",
     "pic": "🧑‍🤝‍🧑",
@@ -2658,6 +2793,7 @@
   },
   {
     "de": "schneiden",
+    "level": "A2",
     "ru": "резать",
     "en": "to cut",
     "pic": "✂️",
@@ -2677,6 +2813,7 @@
   },
   {
     "de": "sparen",
+    "level": "A2",
     "ru": "экономить, копить",
     "en": "to save",
     "pic": "🐷",
@@ -2696,6 +2833,7 @@
   },
   {
     "de": "erlauben",
+    "level": "A1",
     "ru": "разрешать",
     "en": "to allow",
     "pic": "👌",
@@ -2715,6 +2853,7 @@
   },
   {
     "de": "fehlen",
+    "level": "A1",
     "ru": "не хватать, отсутствовать (+ Dativ)",
     "en": "to be missing",
     "pic": "🧩",
@@ -2734,6 +2873,7 @@
   },
   {
     "de": "gehören",
+    "level": "A1",
     "ru": "принадлежать (+ Dativ)",
     "en": "to belong to",
     "pic": "🔖",
@@ -2753,6 +2893,7 @@
   },
   {
     "de": "sich freuen",
+    "level": "A1",
     "ru": "радоваться",
     "en": "to be glad",
     "pic": "😄",
@@ -2772,6 +2913,7 @@
   },
   {
     "de": "sich setzen",
+    "level": "A2",
     "ru": "садиться",
     "en": "to sit down",
     "pic": "💺",
@@ -2791,6 +2933,7 @@
   },
   {
     "de": "sich fühlen",
+    "level": "A2",
     "ru": "чувствовать себя",
     "en": "to feel",
     "pic": "💗",
@@ -2810,6 +2953,7 @@
   },
   {
     "de": "sich interessieren",
+    "level": "A2",
     "ru": "интересоваться (für + Akk.)",
     "en": "to be interested",
     "pic": "🧐",
@@ -2836,6 +2980,7 @@
   },
   {
     "de": "sich erinnern",
+    "level": "A2",
     "ru": "помнить, вспоминать (an + Akk.)",
     "en": "to remember",
     "pic": "💭",
@@ -2862,6 +3007,7 @@
   },
   {
     "de": "sich beeilen",
+    "level": "A2",
     "ru": "торопиться, спешить",
     "en": "to hurry",
     "pic": "⏩",
@@ -2881,6 +3027,7 @@
   },
   {
     "de": "sich ärgern",
+    "level": "A2",
     "ru": "злиться, сердиться",
     "en": "to be annoyed",
     "pic": "😤",
@@ -2900,6 +3047,7 @@
   },
   {
     "de": "sich entscheiden",
+    "level": "B1",
     "ru": "решаться, выбирать",
     "en": "to decide",
     "pic": "⚖️",
@@ -2926,6 +3074,7 @@
   },
   {
     "de": "passen",
+    "level": "A2",
     "ru": "подходить (по размеру, по времени)",
     "en": "to fit, suit",
     "pic": "👟",
@@ -2945,6 +3094,7 @@
   },
   {
     "de": "schmecken",
+    "level": "A1",
     "ru": "быть вкусным (+ Dativ)",
     "en": "to taste",
     "pic": "😋",

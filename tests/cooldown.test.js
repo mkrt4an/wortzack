@@ -39,7 +39,7 @@ test("the result screen offers the next block that is not resting", async () => 
   s.render();
   const next = app.button("Дальше:");
   assert.match(next.textContent, /^Дальше: \S+ · прогон \d$/, "short label");
-  assert.match(next.kids.map((k) => k.textContent).join(" "), /блок 11–20/, "the block under it");
+  assert.match(next.kids.map((k) => k.textContent).join(" "), /блок A1 · 11–20/, "the block under it");
 });
 
 test("rest ends after the time has passed", async () => {

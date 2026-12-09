@@ -1,6 +1,7 @@
 [
   {
     "de": "Mann",
+    "level": "A1",
     "art": "der",
     "pl": "Männer",
     "ru": "мужчина, муж",
@@ -13,6 +14,7 @@
   },
   {
     "de": "Frau",
+    "level": "A1",
     "art": "die",
     "pl": "Frauen",
     "ru": "женщина, жена",
@@ -25,6 +27,7 @@
   },
   {
     "de": "Kind",
+    "level": "A1",
     "art": "das",
     "pl": "Kinder",
     "ru": "ребёнок",
@@ -37,6 +40,7 @@
   },
   {
     "de": "Vater",
+    "level": "A1",
     "art": "der",
     "pl": "Väter",
     "ru": "отец",
@@ -49,6 +53,7 @@
   },
   {
     "de": "Mutter",
+    "level": "A1",
     "art": "die",
     "pl": "Mütter",
     "ru": "мать",
@@ -61,6 +66,7 @@
   },
   {
     "de": "Bruder",
+    "level": "A1",
     "art": "der",
     "pl": "Brüder",
     "ru": "брат",
@@ -73,6 +79,7 @@
   },
   {
     "de": "Schwester",
+    "level": "A1",
     "art": "die",
     "pl": "Schwestern",
     "ru": "сестра",
@@ -85,6 +92,7 @@
   },
   {
     "de": "Sohn",
+    "level": "A1",
     "art": "der",
     "pl": "Söhne",
     "ru": "сын",
@@ -97,6 +105,7 @@
   },
   {
     "de": "Tochter",
+    "level": "A1",
     "art": "die",
     "pl": "Töchter",
     "ru": "дочь",
@@ -109,6 +118,7 @@
   },
   {
     "de": "Freund",
+    "level": "A1",
     "art": "der",
     "pl": "Freunde",
     "ru": "друг",
@@ -121,6 +131,7 @@
   },
   {
     "de": "Haus",
+    "level": "A1",
     "art": "das",
     "pl": "Häuser",
     "ru": "дом",
@@ -133,6 +144,7 @@
   },
   {
     "de": "Wohnung",
+    "level": "A1",
     "art": "die",
     "pl": "Wohnungen",
     "ru": "квартира",
@@ -145,6 +157,7 @@
   },
   {
     "de": "Zimmer",
+    "level": "A1",
     "art": "das",
     "pl": "Zimmer",
     "ru": "комната",
@@ -157,6 +170,7 @@
   },
   {
     "de": "Küche",
+    "level": "A1",
     "art": "die",
     "pl": "Küchen",
     "ru": "кухня",
@@ -169,6 +183,7 @@
   },
   {
     "de": "Bad",
+    "level": "A1",
     "art": "das",
     "pl": "Bäder",
     "ru": "ванная",
@@ -181,6 +196,7 @@
   },
   {
     "de": "Tisch",
+    "level": "A1",
     "art": "der",
     "pl": "Tische",
     "ru": "стол",
@@ -193,6 +209,7 @@
   },
   {
     "de": "Stuhl",
+    "level": "A2",
     "art": "der",
     "pl": "Stühle",
     "ru": "стул",
@@ -205,6 +222,7 @@
   },
   {
     "de": "Bett",
+    "level": "A1",
     "art": "das",
     "pl": "Betten",
     "ru": "кровать",
@@ -217,6 +235,7 @@
   },
   {
     "de": "Tür",
+    "level": "A2",
     "art": "die",
     "pl": "Türen",
     "ru": "дверь",
@@ -229,6 +248,7 @@
   },
   {
     "de": "Fenster",
+    "level": "A2",
     "art": "das",
     "pl": "Fenster",
     "ru": "окно",
@@ -241,6 +261,7 @@
   },
   {
     "de": "Apfel",
+    "level": "A1",
     "art": "der",
     "pl": "Äpfel",
     "ru": "яблоко",
@@ -253,6 +274,7 @@
   },
   {
     "de": "Banane",
+    "level": "A1",
     "art": "die",
     "pl": "Bananen",
     "ru": "банан",
@@ -265,6 +287,7 @@
   },
   {
     "de": "Ei",
+    "level": "A1",
     "art": "das",
     "pl": "Eier",
     "ru": "яйцо",
@@ -277,6 +300,7 @@
   },
   {
     "de": "Kuchen",
+    "level": "A1",
     "art": "der",
     "pl": "Kuchen",
     "ru": "пирог, торт",
@@ -289,6 +313,7 @@
   },
   {
     "de": "Tomate",
+    "level": "A1",
     "art": "die",
     "pl": "Tomaten",
     "ru": "помидор",
@@ -301,6 +326,7 @@
   },
   {
     "de": "Kartoffel",
+    "level": "A1",
     "art": "die",
     "pl": "Kartoffeln",
     "ru": "картофель",
@@ -313,6 +339,7 @@
   },
   {
     "de": "Brot",
+    "level": "A1",
     "art": "das",
     "pl": "Brote",
     "ru": "хлеб",
@@ -325,6 +352,7 @@
   },
   {
     "de": "Fisch",
+    "level": "A1",
     "art": "der",
     "pl": "Fische",
     "ru": "рыба",
@@ -337,6 +365,7 @@
   },
   {
     "de": "Suppe",
+    "level": "A2",
     "art": "die",
     "pl": "Suppen",
     "ru": "суп",
@@ -349,6 +378,7 @@
   },
   {
     "de": "Getränk",
+    "level": "A1",
     "art": "das",
     "pl": "Getränke",
     "ru": "напиток",
@@ -361,6 +391,7 @@
   },
   {
     "de": "Stadt",
+    "level": "A1",
     "art": "die",
     "pl": "Städte",
     "ru": "город",
@@ -373,6 +404,7 @@
   },
   {
     "de": "Straße",
+    "level": "A1",
     "art": "die",
     "pl": "Straßen",
     "ru": "улица",
@@ -385,6 +417,7 @@
   },
   {
     "de": "Bahnhof",
+    "level": "A1",
     "art": "der",
     "pl": "Bahnhöfe",
     "ru": "вокзал",
@@ -397,6 +430,7 @@
   },
   {
     "de": "Platz",
+    "level": "A1",
     "art": "der",
     "pl": "Plätze",
     "ru": "площадь, место",
@@ -409,6 +443,7 @@
   },
   {
     "de": "Kirche",
+    "level": "A2",
     "art": "die",
     "pl": "Kirchen",
     "ru": "церковь",
@@ -421,6 +456,7 @@
   },
   {
     "de": "Geschäft",
+    "level": "A1",
     "art": "das",
     "pl": "Geschäfte",
     "ru": "магазин",
@@ -433,6 +469,7 @@
   },
   {
     "de": "Bank",
+    "level": "A1",
     "art": "die",
     "pl": "Banken",
     "ru": "банк",
@@ -445,6 +482,7 @@
   },
   {
     "de": "Apotheke",
+    "level": "A2",
     "art": "die",
     "pl": "Apotheken",
     "ru": "аптека",
@@ -457,6 +495,7 @@
   },
   {
     "de": "Hotel",
+    "level": "A1",
     "art": "das",
     "pl": "Hotels",
     "ru": "гостиница",
@@ -469,6 +508,7 @@
   },
   {
     "de": "Park",
+    "level": "A2",
     "art": "der",
     "pl": "Parks",
     "ru": "парк",
@@ -481,6 +521,7 @@
   },
   {
     "de": "Auto",
+    "level": "A1",
     "art": "das",
     "pl": "Autos",
     "ru": "машина",
@@ -493,6 +534,7 @@
   },
   {
     "de": "Bus",
+    "level": "A1",
     "art": "der",
     "pl": "Busse",
     "ru": "автобус",
@@ -505,6 +547,7 @@
   },
   {
     "de": "Zug",
+    "level": "A1",
     "art": "der",
     "pl": "Züge",
     "ru": "поезд",
@@ -517,6 +560,7 @@
   },
   {
     "de": "Fahrrad",
+    "level": "A1",
     "art": "das",
     "pl": "Fahrräder",
     "ru": "велосипед",
@@ -529,6 +573,7 @@
   },
   {
     "de": "Flugzeug",
+    "level": "A1",
     "art": "das",
     "pl": "Flugzeuge",
     "ru": "самолёт",
@@ -541,6 +586,7 @@
   },
   {
     "de": "Taxi",
+    "level": "A1",
     "art": "das",
     "pl": "Taxis",
     "ru": "такси",
@@ -553,6 +599,7 @@
   },
   {
     "de": "Fahrkarte",
+    "level": "A1",
     "art": "die",
     "pl": "Fahrkarten",
     "ru": "билет (на транспорт)",
@@ -565,6 +612,7 @@
   },
   {
     "de": "Haltestelle",
+    "level": "A1",
     "art": "die",
     "pl": "Haltestellen",
     "ru": "остановка",
@@ -577,6 +625,7 @@
   },
   {
     "de": "Weg",
+    "level": "A2",
     "art": "der",
     "pl": "Wege",
     "ru": "путь, дорога",
@@ -589,6 +638,7 @@
   },
   {
     "de": "Reise",
+    "level": "A1",
     "art": "die",
     "pl": "Reisen",
     "ru": "путешествие, поездка",
@@ -601,6 +651,7 @@
   },
   {
     "de": "Tag",
+    "level": "A1",
     "art": "der",
     "pl": "Tage",
     "ru": "день",
@@ -613,6 +664,7 @@
   },
   {
     "de": "Woche",
+    "level": "A1",
     "art": "die",
     "pl": "Wochen",
     "ru": "неделя",
@@ -625,6 +677,7 @@
   },
   {
     "de": "Monat",
+    "level": "A1",
     "art": "der",
     "pl": "Monate",
     "ru": "месяц",
@@ -637,6 +690,7 @@
   },
   {
     "de": "Jahr",
+    "level": "A1",
     "art": "das",
     "pl": "Jahre",
     "ru": "год",
@@ -649,6 +703,7 @@
   },
   {
     "de": "Stunde",
+    "level": "A1",
     "art": "die",
     "pl": "Stunden",
     "ru": "час",
@@ -661,6 +716,7 @@
   },
   {
     "de": "Minute",
+    "level": "A1",
     "art": "die",
     "pl": "Minuten",
     "ru": "минута",
@@ -673,6 +729,7 @@
   },
   {
     "de": "Morgen",
+    "level": "A1",
     "art": "der",
     "pl": "Morgen",
     "ru": "утро",
@@ -685,6 +742,7 @@
   },
   {
     "de": "Abend",
+    "level": "A1",
     "art": "der",
     "pl": "Abende",
     "ru": "вечер",
@@ -697,6 +755,7 @@
   },
   {
     "de": "Nacht",
+    "level": "A1",
     "art": "die",
     "pl": "Nächte",
     "ru": "ночь",
@@ -709,6 +768,7 @@
   },
   {
     "de": "Uhr",
+    "level": "A1",
     "art": "die",
     "pl": "Uhren",
     "ru": "часы",
@@ -721,6 +781,7 @@
   },
   {
     "de": "Büro",
+    "level": "A2",
     "art": "das",
     "pl": "Büros",
     "ru": "офис",
@@ -733,6 +794,7 @@
   },
   {
     "de": "Beruf",
+    "level": "A1",
     "art": "der",
     "pl": "Berufe",
     "ru": "профессия",
@@ -745,6 +807,7 @@
   },
   {
     "de": "Firma",
+    "level": "A1",
     "art": "die",
     "pl": "Firmen",
     "ru": "фирма",
@@ -757,6 +820,7 @@
   },
   {
     "de": "Chef",
+    "level": "A1",
     "art": "der",
     "pl": "Chefs",
     "ru": "начальник",
@@ -769,6 +833,7 @@
   },
   {
     "de": "Kollege",
+    "level": "A1",
     "art": "der",
     "pl": "Kollegen",
     "ru": "коллега",
@@ -781,6 +846,7 @@
   },
   {
     "de": "Schule",
+    "level": "A1",
     "art": "die",
     "pl": "Schulen",
     "ru": "школа",
@@ -793,6 +859,7 @@
   },
   {
     "de": "Lehrer",
+    "level": "A1",
     "art": "der",
     "pl": "Lehrer",
     "ru": "учитель",
@@ -805,6 +872,7 @@
   },
   {
     "de": "Kurs",
+    "level": "A1",
     "art": "der",
     "pl": "Kurse",
     "ru": "курс",
@@ -817,6 +885,7 @@
   },
   {
     "de": "Prüfung",
+    "level": "A1",
     "art": "die",
     "pl": "Prüfungen",
     "ru": "экзамен",
@@ -829,6 +898,7 @@
   },
   {
     "de": "Buch",
+    "level": "A1",
     "art": "das",
     "pl": "Bücher",
     "ru": "книга",
@@ -841,6 +911,7 @@
   },
   {
     "de": "Kopf",
+    "level": "A1",
     "art": "der",
     "pl": "Köpfe",
     "ru": "голова",
@@ -853,6 +924,7 @@
   },
   {
     "de": "Auge",
+    "level": "A1",
     "art": "das",
     "pl": "Augen",
     "ru": "глаз",
@@ -865,6 +937,7 @@
   },
   {
     "de": "Hand",
+    "level": "A1",
     "art": "die",
     "pl": "Hände",
     "ru": "рука (кисть)",
@@ -877,6 +950,7 @@
   },
   {
     "de": "Fuß",
+    "level": "A1",
     "art": "der",
     "pl": "Füße",
     "ru": "нога (ступня)",
@@ -889,6 +963,7 @@
   },
   {
     "de": "Bein",
+    "level": "A1",
     "art": "das",
     "pl": "Beine",
     "ru": "нога (целиком)",
@@ -901,6 +976,7 @@
   },
   {
     "de": "Bauch",
+    "level": "A1",
     "art": "der",
     "pl": "Bäuche",
     "ru": "живот",
@@ -913,6 +989,7 @@
   },
   {
     "de": "Arzt",
+    "level": "A1",
     "art": "der",
     "pl": "Ärzte",
     "ru": "врач",
@@ -925,6 +1002,7 @@
   },
   {
     "de": "Krankenhaus",
+    "level": "B1",
     "art": "das",
     "pl": "Krankenhäuser",
     "ru": "больница",
@@ -937,6 +1015,7 @@
   },
   {
     "de": "Tablette",
+    "level": "A2",
     "art": "die",
     "pl": "Tabletten",
     "ru": "таблетка",
@@ -949,6 +1028,7 @@
   },
   {
     "de": "Termin",
+    "level": "A1",
     "art": "der",
     "pl": "Termine",
     "ru": "приём, встреча (по записи)",
@@ -961,6 +1041,7 @@
   },
   {
     "de": "Hose",
+    "level": "A2",
     "art": "die",
     "pl": "Hosen",
     "ru": "брюки",
@@ -973,6 +1054,7 @@
   },
   {
     "de": "Hemd",
+    "level": "A2",
     "art": "das",
     "pl": "Hemden",
     "ru": "рубашка",
@@ -985,6 +1067,7 @@
   },
   {
     "de": "Rock",
+    "level": "A2",
     "art": "der",
     "pl": "Röcke",
     "ru": "юбка",
@@ -997,6 +1080,7 @@
   },
   {
     "de": "Kleid",
+    "level": "A2",
     "art": "das",
     "pl": "Kleider",
     "ru": "платье",
@@ -1009,6 +1093,7 @@
   },
   {
     "de": "Jacke",
+    "level": "A1",
     "art": "die",
     "pl": "Jacken",
     "ru": "куртка",
@@ -1021,6 +1106,7 @@
   },
   {
     "de": "Schuh",
+    "level": "A1",
     "art": "der",
     "pl": "Schuhe",
     "ru": "ботинок, туфля",
@@ -1033,6 +1119,7 @@
   },
   {
     "de": "Tasche",
+    "level": "A1",
     "art": "die",
     "pl": "Taschen",
     "ru": "сумка",
@@ -1045,6 +1132,7 @@
   },
   {
     "de": "Preis",
+    "level": "A1",
     "art": "der",
     "pl": "Preise",
     "ru": "цена",
@@ -1057,6 +1145,7 @@
   },
   {
     "de": "Supermarkt",
+    "level": "A2",
     "art": "der",
     "pl": "Supermärkte",
     "ru": "супермаркет",
@@ -1069,6 +1158,7 @@
   },
   {
     "de": "Größe",
+    "level": "A1",
     "art": "die",
     "pl": "Größen",
     "ru": "размер",
@@ -1081,6 +1171,7 @@
   },
   {
     "de": "Baum",
+    "level": "A1",
     "art": "der",
     "pl": "Bäume",
     "ru": "дерево",
@@ -1093,6 +1184,7 @@
   },
   {
     "de": "Blume",
+    "level": "A1",
     "art": "die",
     "pl": "Blumen",
     "ru": "цветок",
@@ -1105,6 +1197,7 @@
   },
   {
     "de": "Berg",
+    "level": "A2",
     "art": "der",
     "pl": "Berge",
     "ru": "гора",
@@ -1117,6 +1210,7 @@
   },
   {
     "de": "See",
+    "level": "A1",
     "art": "der",
     "pl": "Seen",
     "ru": "озеро",
@@ -1129,6 +1223,7 @@
   },
   {
     "de": "Meer",
+    "level": "A1",
     "art": "das",
     "pl": "Meere",
     "ru": "море",
@@ -1141,6 +1236,7 @@
   },
   {
     "de": "Fluss",
+    "level": "A2",
     "art": "der",
     "pl": "Flüsse",
     "ru": "река",
@@ -1153,6 +1249,7 @@
   },
   {
     "de": "Garten",
+    "level": "A1",
     "art": "der",
     "pl": "Gärten",
     "ru": "сад",
@@ -1165,6 +1262,7 @@
   },
   {
     "de": "Tier",
+    "level": "A2",
     "art": "das",
     "pl": "Tiere",
     "ru": "животное",
@@ -1177,6 +1275,7 @@
   },
   {
     "de": "Hund",
+    "level": "A1",
     "art": "der",
     "pl": "Hunde",
     "ru": "собака",
@@ -1189,6 +1288,7 @@
   },
   {
     "de": "Katze",
+    "level": "A2",
     "art": "die",
     "pl": "Katzen",
     "ru": "кошка",
@@ -1201,6 +1301,7 @@
   },
   {
     "de": "Teller",
+    "level": "A2",
     "art": "der",
     "pl": "Teller",
     "ru": "тарелка",
@@ -1213,6 +1314,7 @@
   },
   {
     "de": "Tasse",
+    "level": "A2",
     "art": "die",
     "pl": "Tassen",
     "ru": "чашка",
@@ -1225,6 +1327,7 @@
   },
   {
     "de": "Glas",
+    "level": "A1",
     "art": "das",
     "pl": "Gläser",
     "ru": "стакан",
@@ -1237,6 +1340,7 @@
   },
   {
     "de": "Flasche",
+    "level": "A1",
     "art": "die",
     "pl": "Flaschen",
     "ru": "бутылка",
@@ -1249,6 +1353,7 @@
   },
   {
     "de": "Löffel",
+    "level": "A2",
     "art": "der",
     "pl": "Löffel",
     "ru": "ложка",
@@ -1261,6 +1366,7 @@
   },
   {
     "de": "Messer",
+    "level": "A2",
     "art": "das",
     "pl": "Messer",
     "ru": "нож",
@@ -1273,6 +1379,7 @@
   },
   {
     "de": "Gabel",
+    "level": "A2",
     "art": "die",
     "pl": "Gabeln",
     "ru": "вилка",
@@ -1285,6 +1392,7 @@
   },
   {
     "de": "Restaurant",
+    "level": "A1",
     "art": "das",
     "pl": "Restaurants",
     "ru": "ресторан",
@@ -1297,6 +1405,7 @@
   },
   {
     "de": "Rechnung",
+    "level": "A1",
     "art": "die",
     "pl": "Rechnungen",
     "ru": "счёт",
@@ -1309,6 +1418,7 @@
   },
   {
     "de": "Speisekarte",
+    "level": "A1",
     "art": "die",
     "pl": "Speisekarten",
     "ru": "меню",
@@ -1321,6 +1431,7 @@
   },
   {
     "de": "Handy",
+    "level": "A1",
     "art": "das",
     "pl": "Handys",
     "ru": "мобильный телефон",
@@ -1333,6 +1444,7 @@
   },
   {
     "de": "Computer",
+    "level": "A1",
     "art": "der",
     "pl": "Computer",
     "ru": "компьютер",
@@ -1345,6 +1457,7 @@
   },
   {
     "de": "Brief",
+    "level": "A1",
     "art": "der",
     "pl": "Briefe",
     "ru": "письмо",
@@ -1357,6 +1470,7 @@
   },
   {
     "de": "E-Mail",
+    "level": "A1",
     "art": "die",
     "pl": "E-Mails",
     "ru": "электронное письмо",
@@ -1369,6 +1483,7 @@
   },
   {
     "de": "Telefon",
+    "level": "A1",
     "art": "das",
     "pl": "Telefone",
     "ru": "телефон",
@@ -1381,6 +1496,7 @@
   },
   {
     "de": "Nachricht",
+    "level": "A2",
     "art": "die",
     "pl": "Nachrichten",
     "ru": "сообщение",
@@ -1393,6 +1509,7 @@
   },
   {
     "de": "Adresse",
+    "level": "A1",
     "art": "die",
     "pl": "Adressen",
     "ru": "адрес",
@@ -1405,6 +1522,7 @@
   },
   {
     "de": "Nummer",
+    "level": "A1",
     "art": "die",
     "pl": "Nummern",
     "ru": "номер",
@@ -1417,6 +1535,7 @@
   },
   {
     "de": "Wort",
+    "level": "A1",
     "art": "das",
     "pl": "Wörter",
     "ru": "слово",
@@ -1430,6 +1549,7 @@
   },
   {
     "de": "Frage",
+    "level": "A1",
     "art": "die",
     "pl": "Fragen",
     "ru": "вопрос",
@@ -1442,6 +1562,7 @@
   },
   {
     "de": "Hobby",
+    "level": "A1",
     "art": "das",
     "pl": "Hobbys",
     "ru": "хобби",
@@ -1454,6 +1575,7 @@
   },
   {
     "de": "Film",
+    "level": "A1",
     "art": "der",
     "pl": "Filme",
     "ru": "фильм",
@@ -1466,6 +1588,7 @@
   },
   {
     "de": "Kino",
+    "level": "A1",
     "art": "das",
     "pl": "Kinos",
     "ru": "кинотеатр",
@@ -1478,6 +1601,7 @@
   },
   {
     "de": "Lied",
+    "level": "A1",
     "art": "das",
     "pl": "Lieder",
     "ru": "песня",
@@ -1490,6 +1614,7 @@
   },
   {
     "de": "Spiel",
+    "level": "A2",
     "art": "das",
     "pl": "Spiele",
     "ru": "игра",
@@ -1502,6 +1627,7 @@
   },
   {
     "de": "Fest",
+    "level": "A2",
     "art": "das",
     "pl": "Feste",
     "ru": "праздник",
@@ -1514,6 +1640,7 @@
   },
   {
     "de": "Urlaub",
+    "level": "A1",
     "art": "der",
     "pl": "Urlaube",
     "ru": "отпуск",
@@ -1526,6 +1653,7 @@
   },
   {
     "de": "Party",
+    "level": "A1",
     "art": "die",
     "pl": "Partys",
     "ru": "вечеринка",
@@ -1538,6 +1666,7 @@
   },
   {
     "de": "Foto",
+    "level": "A1",
     "art": "das",
     "pl": "Fotos",
     "ru": "фотография",
@@ -1550,6 +1679,7 @@
   },
   {
     "de": "Ausflug",
+    "level": "A1",
     "art": "der",
     "pl": "Ausflüge",
     "ru": "экскурсия, вылазка",
@@ -1562,6 +1692,7 @@
   },
   {
     "de": "Mensch",
+    "level": "A1",
     "art": "der",
     "pl": "Menschen",
     "ru": "человек",
@@ -1574,6 +1705,7 @@
   },
   {
     "de": "Nachbar",
+    "level": "A2",
     "art": "der",
     "pl": "Nachbarn",
     "ru": "сосед",
@@ -1586,6 +1718,7 @@
   },
   {
     "de": "Gast",
+    "level": "A1",
     "art": "der",
     "pl": "Gäste",
     "ru": "гость",
@@ -1598,6 +1731,7 @@
   },
   {
     "de": "Baby",
+    "level": "A1",
     "art": "das",
     "pl": "Babys",
     "ru": "младенец",
@@ -1610,6 +1744,7 @@
   },
   {
     "de": "Junge",
+    "level": "A1",
     "art": "der",
     "pl": "Jungen",
     "ru": "мальчик",
@@ -1622,6 +1757,7 @@
   },
   {
     "de": "Mädchen",
+    "level": "A1",
     "art": "das",
     "pl": "Mädchen",
     "ru": "девочка",
@@ -1634,6 +1770,7 @@
   },
   {
     "de": "Familie",
+    "level": "A1",
     "art": "die",
     "pl": "Familien",
     "ru": "семья",
@@ -1646,6 +1783,7 @@
   },
   {
     "de": "Name",
+    "level": "A1",
     "art": "der",
     "pl": "Namen",
     "ru": "имя",
@@ -1658,6 +1796,7 @@
   },
   {
     "de": "Land",
+    "level": "A1",
     "art": "das",
     "pl": "Länder",
     "ru": "страна",
@@ -1670,6 +1809,7 @@
   },
   {
     "de": "Sprache",
+    "level": "A1",
     "art": "die",
     "pl": "Sprachen",
     "ru": "язык",
@@ -1682,6 +1822,7 @@
   },
   {
     "de": "Schlüssel",
+    "level": "A1",
     "art": "der",
     "pl": "Schlüssel",
     "ru": "ключ",
@@ -1694,6 +1835,7 @@
   },
   {
     "de": "Lampe",
+    "level": "A2",
     "art": "die",
     "pl": "Lampen",
     "ru": "лампа",
@@ -1706,6 +1848,7 @@
   },
   {
     "de": "Sofa",
+    "level": "A1",
     "art": "das",
     "pl": "Sofas",
     "ru": "диван",
@@ -1718,6 +1861,7 @@
   },
   {
     "de": "Schrank",
+    "level": "A1",
     "art": "der",
     "pl": "Schränke",
     "ru": "шкаф",
@@ -1730,6 +1874,7 @@
   },
   {
     "de": "Kühlschrank",
+    "level": "A1",
     "art": "der",
     "pl": "Kühlschränke",
     "ru": "холодильник",
@@ -1742,6 +1887,7 @@
   },
   {
     "de": "Treppe",
+    "level": "A1",
     "art": "die",
     "pl": "Treppen",
     "ru": "лестница",
@@ -1754,6 +1900,7 @@
   },
   {
     "de": "Balkon",
+    "level": "A1",
     "art": "der",
     "pl": "Balkone",
     "ru": "балкон",
@@ -1767,6 +1914,7 @@
   },
   {
     "de": "Wand",
+    "level": "B1",
     "art": "die",
     "pl": "Wände",
     "ru": "стена",
@@ -1779,6 +1927,7 @@
   },
   {
     "de": "Boden",
+    "level": "B1",
     "art": "der",
     "pl": "Böden",
     "ru": "пол",
@@ -1791,6 +1940,7 @@
   },
   {
     "de": "Problem",
+    "level": "A1",
     "art": "das",
     "pl": "Probleme",
     "ru": "проблема",
