@@ -5142,23 +5142,26 @@
         if (x.streak >= 3) return "good";
         return x.lastOk ? "mid" : "bad";
       }
-      const favSet = () => new Set((rounds.favorites && rounds.favorites.list) || []);
-      const favWords = () => {
-        const f = favSet();
-        return VERBS.filter((v) => f.has(v.n));
+      // favourites: one list for the verbs (all their sections), one for the prepositions
+      const favDoc = (sec) => (sec === "prep" ? "favprep" : "favorites");
+      const favSet = (sec = "inf") => new Set((rounds[favDoc(sec)] && rounds[favDoc(sec)].list) || []);
+      const favWords = (sec = "inf") => {
+        const f = favSet(sec);
+        return pool(sec).filter((v) => f.has(v.n));
       };
-      function toggleFav(n) {
-        const f = favSet();
+      function toggleFav(n, sec = "inf") {
+        const f = favSet(sec),
+          id = favDoc(sec);
         f.has(n) ? f.delete(n) : f.add(n);
-        rounds.favorites = { section: "fav", list: [...f].sort((a, b) => a - b) };
-        dirty.add("favorites");
+        rounds[id] = { section: "fav", list: [...f].sort((a, b) => a - b) };
+        dirty.add(id);
         flush();
       }
       function starBtn(v) {
-        if (!v.vn) return null; // favourites are for verbs only
+        const n = v.vn || v.n;
         const b = el("button", { type: "button", className: "star" });
         const upd = () => {
-          const on = favSet().has(v.vn);
+          const on = favSet(v.sec).has(n);
           b.textContent = on ? "★" : "☆";
           b.setAttribute("aria-pressed", on);
           b.setAttribute("aria-label", on ? "Убрать из избранного" : "Добавить в избранное");
@@ -5166,7 +5169,7 @@
         };
         upd();
         b.onclick = () => {
-          toggleFav(v.vn);
+          toggleFav(n, v.sec);
           upd();
         };
         return b;
@@ -5360,7 +5363,7 @@
         return blockWords(sec, b).flatMap((v) => pair.map((p) => BYKEY.per[v.n * 10 + p]));
       }
       function favItems(sec) {
-        const fw = favWords();
+        const fw = favWords(sec);
         if (sec !== "per") return fw.map((v) => BYKEY[sec][v.n]);
         return fw.flatMap((v) =>
           shuffle([0, 1, 2, 3, 4, 5])
@@ -5917,7 +5920,7 @@
             body = el("div");
           det.append(sum, body);
           function fillFav() {
-            const fw = favWords();
+            const fw = favWords(sec);
             sum.textContent = "";
             sum.append(
               el("span", { textContent: "Слова блока и избранное" }),
@@ -5935,13 +5938,13 @@
                 ...blockWords(sec, b).map((v) => {
                   const c = el("button", { type: "button", className: "chip", lang: "de" });
                   const upd = () => {
-                    const on = favSet().has(v.n);
+                    const on = favSet(sec).has(v.n);
                     c.textContent = (on ? "★ " : "") + v.de;
                     c.setAttribute("aria-pressed", on);
                   };
                   upd();
                   c.onclick = () => {
-                    toggleFav(v.n);
+                    toggleFav(v.n, sec);
                     upd();
                     updFavCard();
                   };
@@ -5968,8 +5971,7 @@
               ),
             );
           }
-          // favourites are kept for verbs only
-          if (sec !== "prep") more.append(det);
+          more.append(det);
           const pp = posOf(sec);
           view.append(
             pp.topics.length > 1
@@ -5979,9 +5981,7 @@
             el("div", { className: "sec" }, "Блок " + blockName(b), el("i", { textContent: hint })),
             card,
           );
-          // "Ещё" only when there is something in it
-          if (sec !== "prep" || bad.length || openRounds(sec).some((r) => r.kind !== "block"))
-            view.append(el("div", { className: "sec", textContent: "Ещё" }), more);
+          view.append(el("div", { className: "sec", textContent: "Ещё" }), more);
           updFavCard = fillFav;
           fillFav();
           return;
@@ -6289,7 +6289,7 @@
             blockWords(sec, b).forEach((v) => {
               const x = s[v.n],
                 k = state(x),
-                fav = favSet().has(v.n),
+                fav = favSet(sec).has(v.n),
                 about =
                   v.de + " — " + v.ru + ": " + WORD[k] + (x.seen ? ", верно " + x.ok + " из " + x.seen : "");
               const q = btn(
@@ -6326,7 +6326,9 @@
             ...PERSONS.map((p) => el("div", { className: "mute", textContent: p[0] })),
           );
           VERBS.forEach((v) => {
-            g.append(el("div", { className: "cell", textContent: (favSet().has(v.n) ? "★ " : "") + v.de }));
+            g.append(
+              el("div", { className: "cell", textContent: (favSet(sec).has(v.n) ? "★ " : "") + v.de }),
+            );
             for (let p = 0; p < 6; p++) {
               const it = BYKEY.per[v.n * 10 + p],
                 x = s[it.key],

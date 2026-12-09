@@ -136,7 +136,11 @@ test("prepositions: straight from home to their blocks; the case comes with the 
   const v = s.round.list[0];
   assert.equal(v.sec, "prep");
   assert.ok(has("Предлоги"), "where you are, in the round header");
-  assert.equal(app.byClass("star").length, 0, "no favourites for prepositions");
+  assert.equal(app.byClass("star").length, 1, "a star by the word");
+  app.byClass("star")[0].click();
+  assert.deepEqual([...s.favSet("prep")], [v.n], "starred in the prepositions list");
+  assert.deepEqual([...s.favSet()], [], "the verbs list is untouched");
+  assert.equal(s.favItems("prep")[0], v, "a favourites round takes it");
   app.button("Показать ответ").click();
   assert.ok(has(v.de) && has(v.ex), "the word and its case");
   assert.match(v.ex, /Akkusativ|Dativ|Genitiv/);
