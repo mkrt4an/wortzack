@@ -189,3 +189,36 @@ test("online: signed in before and the SDK still loading: no guest mark meanwhil
   assert.ok(!got.some((g) => g.url.includes(":commit")));
   assert.equal(app.ids.online.textContent, "2");
 });
+
+test("sync: the server's answer is heard even when it only confirms the cache", async () => {
+  const app = await loadApp({ signedIn: false });
+  const s = app.scope;
+  let opts, next;
+  const sent = [];
+  s.fb = {
+    store: {},
+    fs: {
+      collection: (store, ...p) => p.join("/"),
+      onSnapshot: (ref, o, n) => {
+        opts = o;
+        next = n;
+        return () => {};
+      },
+      doc: (store, ...p) => p.join("/"),
+      setDoc: async (ref, data) => sent.push(ref),
+      serverTimestamp: () => "T",
+    },
+  };
+  s.rounds.favorites = { section: "fav", list: [3], u: 5 };
+  s.onUser({ uid: "u1", displayName: "", email: "" });
+  assert.deepEqual(opts, { includeMetadataChanges: true });
+  assert.equal(s.cloudNote, "Синхронизирую…");
+  next({ docs: [], metadata: { fromCache: true } });
+  assert.equal(s.cloudNote, "Синхронизирую…", "the cache alone is not the server");
+  next({ docs: [], metadata: { fromCache: false } });
+  assert.equal(s.cloudNote, "", "the server answered");
+  assert.ok(
+    s.cloudDirty.has("favorites") || sent.some((r) => r.includes("favorites")),
+    "what only this device has goes up",
+  );
+});

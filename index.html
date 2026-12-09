@@ -2938,8 +2938,12 @@
         cloudSay("Синхронизирую…");
         const { fs, store } = fb;
         let first = true;
+        // with the local cache the first answer comes from it; when the server then agrees, only the
+        // metadata changes, and without includeMetadataChanges that answer never comes: "Синхронизирую…"
+        // would stay, and what only this device has would never go up
         cloudOff = fs.onSnapshot(
           fs.collection(store, "data", "users", user.uid),
+          { includeMetadataChanges: true },
           (snap) => {
             let changed = false;
             snap.docs.forEach((d) => {
