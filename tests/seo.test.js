@@ -23,6 +23,13 @@ test("title, description and canonical address", () => {
   for (const p of ["og:title", "og:description", "og:url", "og:image", "og:locale"])
     assert.ok(meta("property", p), p);
   assert.equal(meta("property", "og:url"), URL);
+  assert.equal(meta("property", "og:image"), URL + "icons/og-image.png");
+  const png = fs.readFileSync(path.join(ROOT, "icons/og-image.png"));
+  assert.deepEqual(
+    [png.readUInt32BE(16), png.readUInt32BE(20)],
+    [1200, 630],
+    "the preview picture is 1200×630",
+  );
 });
 
 test("structured data is valid JSON for a free web app", () => {
