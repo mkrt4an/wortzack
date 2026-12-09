@@ -30,6 +30,8 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
   app.button("Глаголы").click();
   assert.equal(s.tab, "pos:verb");
   assert.ok(has("Инфинитив") && has("Лица") && has("в разработке"));
+  assert.ok(has("Модальные глаголы"), "modal verbs: a planned topic");
+  assert.equal(app.button("Модальные глаголы"), undefined, "locked");
   assert.equal(app.button("Лица"), undefined, "locked topic is not a button");
 
   app.button("Инфинитив").click();

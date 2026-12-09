@@ -1475,6 +1475,7 @@
         inf: "Инфинитив",
         per: "Лица",
         perf: "Perfekt",
+        modal: "Модальные глаголы",
         prep: "Предлоги",
         noun: "С артиклем",
         plur: "Множественное число",
@@ -1485,7 +1486,7 @@
         wfrag: "Вопросительные слова",
       };
       // разделы в разработке: поставить false, чтобы открыть
-      const LOCKED = { per: true, perf: true, ppers: true, pposs: true, wfrag: true };
+      const LOCKED = { per: true, perf: true, modal: true, ppers: true, pposs: true, wfrag: true };
       const ROUND = 10;
       const MODES = { cards: "Карточки", choice: "Тест", type: "Ввод" };
       const CORE = ["cards", "choice", "type"];
@@ -1542,7 +1543,8 @@
         plur: [],
         adj: [],
         comp: [],
-        // pronouns: topics planned, no words yet
+        // planned topics, no words yet
+        modal: [],
         ppers: [],
         pposs: [],
         wfrag: [],
@@ -1692,6 +1694,7 @@
         plur: null,
         adj: null,
         comp: null,
+        modal: null,
         ppers: null,
         pposs: null,
         wfrag: null,
@@ -3340,7 +3343,14 @@
       let settingsOpen = false;
       // ---- navigation: home (parts of speech) -> topics -> blocks
       const POS = [
-        { id: "verb", name: "Глаголы", pic: "🏃", topics: ["inf", "per", "perf"], open: true, unit: "слов" },
+        {
+          id: "verb",
+          name: "Глаголы",
+          pic: "🏃",
+          topics: ["inf", "per", "perf", "modal"],
+          open: true,
+          unit: "слов",
+        },
         {
           id: "noun",
           name: "Существительные",
@@ -3366,6 +3376,7 @@
         plur: "👥",
         adj: "🎨",
         comp: "📈",
+        modal: "🔑",
         ppers: "🙋",
         pposs: "👜",
         wfrag: "❓",
