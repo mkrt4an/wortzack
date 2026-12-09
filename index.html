@@ -1325,6 +1325,24 @@
         background: transparent;
         color: var(--accent);
       }
+      a.lrow {
+        display: flex;
+        align-items: center;
+        gap: var(--s-2);
+        min-height: 48px;
+        border-top: 1px solid var(--line);
+        color: inherit;
+        text-decoration: none;
+        font-size: var(--fs-md);
+      }
+      a.lrow span:first-child {
+        flex: 1;
+      }
+      a.lrow::after {
+        content: "›";
+        color: var(--mute);
+        font-size: 1.3em;
+      }
       .favc {
         padding: var(--s-3) var(--s-4);
       }
@@ -1739,6 +1757,7 @@
             <li>Блоки по 10 слов, три прохода, повторение ошибок и избранное</li>
             <li>Бесплатно, без установки и без сети; прогресс сохраняется в аккаунте Google</li>
           </ul>
+          <p><a href="words.html">Все глаголы A1–A2 списком: перевод, Perfekt, примеры</a></p>
           <p class="mute">Загружаю слова…</p>
         </section>
       </div>
@@ -3806,6 +3825,18 @@
             ),
           );
           more.append(det);
+          // the whole list as a page of its own (words.html, for search too)
+          if (sec === "inf") {
+            const n = VERBS.filter((v) => v.level === "A1" || v.level === "A2").length;
+            more.append(
+              el(
+                "a",
+                { className: "lrow", href: "words.html#verbs" },
+                el("span", { textContent: "Все глаголы A1–A2 списком" }),
+                el("span", { className: "mute", textContent: String(n) }),
+              ),
+            );
+          }
           // favourites: a section of their own, right under the block
           const favCard = el("div", { className: "card favc" });
           function fillFav() {

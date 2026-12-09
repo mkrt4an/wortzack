@@ -51,6 +51,42 @@ test("the static text before the app is drawn names the real number of verbs", (
 test("the sitemap lists the pages by their full address", () => {
   const sm = read("sitemap.xml");
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual(locs, [URL, URL + "privacy.html"]);
-  for (const f of ["index.html", "privacy.html"]) assert.ok(fs.existsSync(path.join(ROOT, f)));
+  assert.deepEqual(locs, [URL, URL + "words.html", URL + "privacy.html"]);
+  for (const f of ["index.html", "words.html", "privacy.html"]) assert.ok(fs.existsSync(path.join(ROOT, f)));
+});
+
+test("words.html is built from the data as it is now", () => {
+  const { build } = require("../tools/build-words.js");
+  assert.equal(read("words.html"), build(), "run: node tools/build-words.js");
+});
+
+test("words.html: every A1 and A2 verb, and its questions as structured data", () => {
+  const page = read("words.html");
+  const verbs = JSON.parse(read("data/verbs.json"));
+  const shown = verbs.filter((v) => v.level === "A1" || v.level === "A2");
+  const rows = [...page.matchAll(/<td lang="de" class="de">([^<]+)<\/td>/g)].map((m) => m[1]);
+  assert.deepEqual(
+    rows,
+    [...shown.filter((v) => v.level === "A1"), ...shown.filter((v) => v.level === "A2")].map((v) => v.de),
+  );
+  const ld = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(ld[0]["@type"], "FAQPage");
+  for (const q of ld[0].mainEntity) assert.ok(page.includes(q.name) && q.acceptedAnswer.text.length > 20);
+  assert.match(page, new RegExp(`<link rel="canonical" href="${URL}words.html"`));
+});
+
+test("llms.txt names the real number of verbs and the pages", () => {
+  const llms = read("llms.txt");
+  const verbs = JSON.parse(read("data/verbs.json")).length;
+  assert.ok(llms.startsWith("# Wortzack\n"));
+  assert.ok(llms.includes(verbs + " глагол"));
+  for (const p of ["", "words.html", "privacy.html"]) assert.ok(llms.includes("(" + URL + p + ")"), p);
+});
+
+test("the app links the word list from the static text and from the Infinitiv topic", async () => {
+  assert.ok(html.includes('<a href="words.html">'));
+  const { loadApp } = require("./helpers/app");
+  const app = await loadApp();
+  app.scope.go("inf");
+  assert.ok(app.nodes().some((e) => e.tag === "a" && e.href === "words.html#verbs"));
 });
