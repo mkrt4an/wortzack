@@ -897,6 +897,19 @@
       .lst .stage > span:first-child {
         white-space: nowrap;
       }
+      .online {
+        margin: var(--s-3) var(--s-1) 0;
+      }
+      .online::before {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--good);
+        margin-right: var(--s-2);
+        vertical-align: 1px;
+      }
       .sec {
         font: 600 var(--fs-xs) var(--font);
         letter-spacing: 0.08em;
@@ -2556,7 +2569,11 @@
         if (cloudOff) cloudOff();
         cloudOff = null;
         cloudUser = user ? { uid: user.uid, name: user.displayName || "", email: user.email || "" } : null;
-        if (!user) return cloudSay("");
+        if (!user) {
+          stopOnline();
+          return cloudSay("");
+        }
+        startOnline();
         setCloudWanted(true);
         cloudSay("Синхронизирую…");
         const { fs, store } = fb;
@@ -2610,8 +2627,68 @@
       }
       function signOut() {
         setCloudWanted(false);
-        if (fb) fb.au.signOut(fb.auth);
+        if (!fb) return;
+        // the mark "online" goes first, while the rules still know who it is; offline it may not
+        const f = fb;
+        Promise.race([leaveOnline(), new Promise((r) => setTimeout(r, 2000))]).then(() =>
+          f.au.signOut(f.auth),
+        );
       }
+
+      // ---- who is online: only the number. A signed-in device keeps presence/{uid} = { t: server time }
+      // fresh while the page is in view; the count asks the server how many marks are recent.
+      // No names or e-mails: the mark holds nothing but the time.
+      const ONLINE_BEAT = 60000,
+        ONLINE_WINDOW = 150000;
+      let online = null,
+        onlineTimer = null,
+        onlineEl = null;
+      const pageHidden = () => !!document && document.visibilityState === "hidden";
+      function onlineText() {
+        return cloudUser && online ? "Сейчас онлайн: " + online : "";
+      }
+      function showOnline() {
+        if (!onlineEl) return;
+        onlineEl.textContent = onlineText();
+        onlineEl.hidden = !onlineText();
+      }
+      function beat() {
+        if (!fb || !cloudUser || pageHidden()) return Promise.resolve();
+        const { fs, store } = fb;
+        fs.setDoc(fs.doc(store, "presence", cloudUser.uid), { t: fs.serverTimestamp() }).catch(() => {});
+        const recent = fs.query(
+          fs.collection(store, "presence"),
+          fs.where("t", ">", fs.Timestamp.fromMillis(Date.now() - ONLINE_WINDOW)),
+        );
+        return fs.getCountFromServer(recent).then(
+          (r) => {
+            if (!cloudUser) return;
+            // this device is online even if its own mark has not reached the server yet
+            online = Math.max(1, r.data().count);
+            showOnline();
+          },
+          () => {},
+        );
+      }
+      function startOnline() {
+        stopOnline();
+        beat();
+        onlineTimer = setInterval(beat, ONLINE_BEAT);
+      }
+      function stopOnline() {
+        if (onlineTimer) clearInterval(onlineTimer);
+        onlineTimer = null;
+        online = null;
+        showOnline();
+      }
+      function leaveOnline() {
+        if (!fb || !cloudUser) return Promise.resolve();
+        const { fs, store } = fb;
+        return fs.deleteDoc(fs.doc(store, "presence", cloudUser.uid)).catch(() => {});
+      }
+      if (document && document.addEventListener)
+        document.addEventListener("visibilitychange", () => (pageHidden() ? leaveOnline() : beat()));
+      if (window.addEventListener) window.addEventListener("pagehide", () => leaveOnline());
       if (window.addEventListener)
         window.addEventListener("online", () => {
           if (cloudWanted() && !fb) startCloud();
@@ -3893,6 +3970,10 @@
             ),
           );
         } else view.append(el("div", { className: "card", textContent: "Загружаю прогресс…" }));
+        // how many people are here now: only for a signed-in user, filled in when the count comes
+        onlineEl = el("div", { className: "mute online" });
+        view.append(onlineEl);
+        showOnline();
         view.append(el("div", { className: "sec", textContent: "Части речи" }));
         POS.filter((p) => p.open).forEach((p) => {
           const k = p.topics.find((t) => !LOCKED[t]) || p.topics[0],
