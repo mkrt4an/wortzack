@@ -902,6 +902,19 @@
       .stage > .row button.link {
         height: var(--h-btn-sm);
       }
+      .sizes {
+        padding: var(--s-3) 0;
+      }
+      .sizes > span {
+        display: block;
+      }
+      .sizes small {
+        display: block;
+        font-size: var(--fs-xs);
+      }
+      .sizes .segc {
+        margin: var(--s-3) 0 0;
+      }
       .segc {
         display: flex;
         gap: 2px;
@@ -4707,10 +4720,57 @@
         }
         return wrap;
       }
+      // text size in rounds: the word and the answers (options, field, umlaut keys) together
+      const SIZES = [
+        ["s", "Обычный", 28, 20],
+        ["m", "Крупнее", 32, 24],
+        ["l", "Крупный", 36, 28],
+      ];
+      let size = "s";
+      try {
+        size = localStorage.getItem("size") || "s";
+      } catch (e) {}
+      function applySize() {
+        const z = SIZES.find((x) => x[0] === size) || SIZES[0];
+        const st = document.documentElement && document.documentElement.style;
+        if (!st || !st.setProperty) return;
+        st.setProperty("--fs-word", z[2] + "px");
+        st.setProperty("--fs-answer", z[3] + "px");
+      }
+      applySize();
+      function sizeSetting() {
+        const row = el("div", { className: "segc" });
+        SIZES.forEach(([k, t]) => {
+          const x = btn(t, () => {
+            size = k;
+            try {
+              localStorage.setItem("size", k);
+            } catch (e) {}
+            applySize();
+            render();
+          });
+          x.setAttribute("aria-pressed", size === k);
+          row.append(x);
+        });
+        const z = SIZES.find((x) => x[0] === size) || SIZES[0];
+        return el(
+          "div",
+          { className: "sizes" },
+          el(
+            "span",
+            {},
+            "Размер текста в упражнениях",
+            el("small", { className: "mute", textContent: "Слово " + z[2] + " px, ответы " + z[3] + " px" }),
+          ),
+          row,
+        );
+      }
       const toggles = () =>
         el(
           "div",
           { className: "setts" },
+          el("div", { className: "sec", textContent: "Текст" }),
+          el("div", { className: "card lst" }, sizeSetting()),
           el("div", { className: "sec", textContent: "Тренировка" }),
           el("div", { className: "card lst" }, autoToggle(), picToggle(), enToggle()),
           el("div", { className: "sec", textContent: "Тест и примеры" }),
@@ -4736,6 +4796,7 @@
         rounds = {},
         round = null,
         tab = "home",
+        backFromSet = "home",
         statSec = "inf",
         statPick = null,
         loaded = false,
@@ -6389,7 +6450,18 @@
       }
       function renderSettings(view) {
         view.append(
-          el("div", { className: "h1", textContent: "Настройки" }),
+          pageTop(
+            "Настройки",
+            "",
+            backFromSet,
+            round
+              ? "упражнение"
+              : backFromSet === "home"
+                ? "главная"
+                : String(backFromSet).startsWith("pos:")
+                  ? "Глаголы"
+                  : "блоки",
+          ),
           toggles(),
           el("div", { className: "sec", textContent: "Данные" }),
           dataCard(),
@@ -6439,7 +6511,9 @@
         if (target) target.classList.add("dock-push");
       }
       function go(t) {
-        if (round && round.sec !== t) round = null;
+        if (t === "set" && tab !== "set") backFromSet = tab;
+        // settings and statistics keep a round open, so you come back into it
+        if (round && round.sec !== t && t !== "set" && t !== "stats") round = null;
         tab = t;
         render();
         window.scrollTo && window.scrollTo(0, 0);
@@ -6455,7 +6529,8 @@
         statsTab.setAttribute("aria-label", "Статистика, в разработке");
         if (statsTab.insertAdjacentHTML) statsTab.insertAdjacentHTML("beforeend", lockSvg);
       }
-      $("tab-set").onclick = () => go("set");
+      // settings open on top of where you are; the back arrow or the same button returns there
+      $("tab-set").onclick = () => (tab === "set" ? go(backFromSet) : go("set"));
 
       function ready(msg) {
         const first = !loaded;

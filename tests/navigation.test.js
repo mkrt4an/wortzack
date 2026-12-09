@@ -92,3 +92,21 @@ test("statistics: one row per block, a tap shows the word", async () => {
   squares()[0].click();
   assert.equal(app.byClass("pick").length, 0, "a second tap hides it");
 });
+
+test("settings open over a round and the back arrow returns into it; text size is adjustable", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  s.go("inf");
+  s.start("inf", s.blockItems("inf", 0, "choice"), "choice", 0);
+  const run = s.round;
+  s.go("set");
+  assert.ok(app.text().includes("Размер текста"));
+  app.button("Крупнее").click();
+  assert.equal(s.size, "m");
+  app
+    .buttons()
+    .find((b) => b.title === "Назад: упражнение")
+    .click();
+  assert.equal(s.tab, "inf");
+  assert.equal(s.round, run, "the same round is still open");
+});
