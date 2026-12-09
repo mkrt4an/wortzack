@@ -75,5 +75,7 @@ test("statistics marks favourites", async () => {
   const s = app.scope;
   s.toggleFav(1);
   s.go("stats");
-  assert.ok(app.nodes().some((e) => e.className.startsWith("cell") && e._t.startsWith("★ ")));
+  assert.ok(
+    app.nodes().some((e) => e.className.startsWith("sq") && e.className.includes("fav") && e._t === "★"),
+  );
 });

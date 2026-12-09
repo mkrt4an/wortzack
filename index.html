@@ -297,7 +297,7 @@
         margin-top: 2px;
       }
       .acts.sub button {
-        min-height: var(--h-btn-sm);
+        min-height: 44px;
       }
       .keys {
         display: flex;
@@ -382,10 +382,64 @@
         font: 700 var(--fs-2xl) var(--font);
         font-variant-numeric: tabular-nums;
       }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+      .bgrid {
+        padding: var(--s-2) var(--s-4);
+      }
+      .brow {
+        display: flex;
+        align-items: center;
         gap: var(--s-1);
+        padding: 3px 0;
+      }
+      .brow .bl {
+        width: 60px;
+        flex: none;
+        font-size: var(--fs-xs);
+        color: var(--mute);
+        font-variant-numeric: tabular-nums;
+      }
+      button.sq {
+        flex: 1;
+        max-width: 30px;
+        min-width: 0;
+        aspect-ratio: 1;
+        padding: 0;
+        border-radius: var(--r-xs);
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--accent);
+        font-size: 11px;
+        line-height: 1;
+      }
+      button.sq.good {
+        background: var(--good);
+        border-color: var(--good);
+      }
+      button.sq.mid {
+        background: var(--mid);
+        border-color: var(--mid);
+      }
+      button.sq.bad {
+        background: var(--bad);
+        border-color: var(--bad);
+      }
+      button.sq.good,
+      button.sq.mid,
+      button.sq.bad {
+        color: var(--card);
+      }
+      button.sq[aria-pressed="true"] {
+        outline: 2px solid var(--ink);
+        outline-offset: 1px;
+      }
+      .pick {
+        padding: var(--s-1) 0 var(--s-2) 64px;
+        font-size: var(--fs-sm);
+      }
+      .pick small {
+        display: block;
+        color: var(--mute);
+        font-size: var(--fs-xs);
       }
       .cell {
         font-size: var(--fs-sm);
@@ -469,7 +523,7 @@
       .stage.open .row {
         flex: 1 0 100%;
       }
-      .stage.open .row .primary {
+      .stage.open .row button:not(.link) {
         flex: 1;
       }
       .blocks small {
@@ -500,7 +554,7 @@
       }
       .dots {
         letter-spacing: 3px;
-        color: var(--accent);
+        color: var(--good);
       }
       .bnav {
         position: fixed;
@@ -553,7 +607,8 @@
         gap: 2px;
         font-size: var(--fs-sm);
         color: var(--mute);
-        margin: 0 0 var(--s-2);
+        /* links are 44px tall: pull the row up and left so the text keeps its place */
+        margin: calc(-1 * var(--s-2)) 0 0 calc(-1 * var(--s-1));
       }
       .crumb b {
         color: var(--ink);
@@ -568,7 +623,8 @@
         flex: none;
       }
       .crumb button.link {
-        padding: var(--s-1) 2px;
+        min-height: 44px;
+        padding: 0 var(--s-1);
         font-size: var(--fs-sm);
       }
       .crumb .sepc {
@@ -639,8 +695,32 @@
       .pb.acc i {
         background: var(--accent);
       }
-      .top .pb {
+      .rtitle {
         flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        line-height: 1.25;
+      }
+      .rtitle b {
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .rtitle small {
+        font-size: var(--fs-xs);
+        color: var(--mute);
+      }
+      .pb.rbar {
+        height: 4px;
+        margin: 0 0 var(--s-2);
+      }
+      .acts.col button small {
+        display: block;
+        font-size: var(--fs-xs);
+        font-weight: 400;
+        opacity: 0.85;
       }
       .pb.split {
         margin: var(--s-4) 0 var(--s-2);
@@ -804,8 +884,8 @@
         border-top: 0;
       }
       .stage > button,
-      .stage .row .primary {
-        min-width: 116px;
+      .stage .row button:not(.link) {
+        min-width: 136px;
         height: var(--h-btn-sm);
         padding: 0 var(--s-3);
       }
@@ -855,10 +935,6 @@
       }
       .nums3 .num {
         padding: var(--s-3) var(--s-3);
-      }
-      .nums3 .num b small {
-        font: 500 var(--fs-xs) var(--font);
-        color: var(--mute);
       }
       .nums3 .num span {
         font-size: var(--fs-xs);
@@ -1103,9 +1179,6 @@
         height: var(--h-btn);
         font-size: 1.7rem;
         padding: 0;
-      }
-      .card.q > .crumb {
-        margin: 0 0 var(--s-2);
       }
     </style>
   </head>
@@ -4457,6 +4530,7 @@
         round = null,
         tab = "home",
         statSec = "inf",
+        statPick = null,
         loaded = false,
         saving = false,
         local = false;
@@ -4909,53 +4983,50 @@
         d.setAttribute("aria-hidden", "true");
         return d;
       }
-      function roundCrumb() {
-        const sec = round.sec;
-        const leave = (to) => () => {
-          round = null;
-          go(to);
-        };
-        const last =
+      // round header: back to the blocks, where you are, the count and the star; the progress bar under it
+      function roundTop(v) {
+        const back = Object.assign(
+          btn(
+            "←",
+            () => {
+              round = null;
+              render();
+            },
+            "back",
+          ),
+          { title: "К блокам" },
+        );
+        back.setAttribute("aria-label", "К блокам");
+        const what =
           round.kind === "fav"
             ? "Избранное"
             : round.kind === "err"
               ? "Повторение ошибок"
-              : "Блок " + blockName(round.block) + " · " + MODES[round.mode];
+              : "Блок " + blockName(round.block);
         return el(
           "div",
-          { className: "crumb" },
-          btn(POS[0].name, leave("pos:verb"), "link"),
-          el("span", { className: "sepc", textContent: "›" }),
-          btn(SECS[sec], leave(sec), "link"),
-          el("span", { className: "sepc", textContent: "›" }),
-          el("b", { textContent: last }),
+          { className: "top" },
+          back,
+          el(
+            "div",
+            { className: "rtitle" },
+            el("b", { textContent: what + " · " + MODES[round.mode] }),
+            el("small", { textContent: POS[0].name + " · " + SECS[round.sec] }),
+          ),
+          v
+            ? el("span", { className: "mute cnt", textContent: round.i + 1 + "/" + round.list.length })
+            : null,
+          v ? starBtn(v) : null,
         );
       }
       const header = (v) => [
-        roundCrumb(),
+        roundTop(v),
         el(
           "div",
-          { className: "top" },
-          Object.assign(
-            btn(
-              "←",
-              () => {
-                round = null;
-                render();
-              },
-              "back",
-            ),
-            { title: "К блокам" },
-          ),
-          el(
-            "div",
-            { className: "pb acc" },
-            el("i", {
-              style: "width:" + ((round.i + (round.result ? 1 : 0)) / round.list.length) * 100 + "%",
-            }),
-          ),
-          el("span", { className: "mute cnt", textContent: round.i + 1 + "/" + round.list.length }),
-          starBtn(v),
+          { className: "pb acc rbar" },
+          el("i", {
+            style: "width:" + ((round.i + (round.result ? 1 : 0)) / round.list.length) * 100 + "%",
+          }),
         ),
         el(
           "div",
@@ -5135,9 +5206,12 @@
               total(sec, i) === PASSES * CORE.length ? "done" : "",
             );
             x.setAttribute("style", "--fill:" + Math.round(fill(sec, i) * 100) + "%");
-            const cnt = total(sec, i) + "/" + PASSES * CORE.length,
+            const t = total(sec, i),
+              all = PASSES * CORE.length,
+              cnt = t === all ? "✓" : "\u00a0",
               small = el("small", { textContent: cnt }),
               left = cdLeft(sec, i);
+            x.setAttribute("aria-label", "Блок " + blockName(i) + ", прогонов " + t + " из " + all);
             if (left > 0) {
               x.className = (x.className + " cooling").trim();
               small.textContent = "❄ " + fmtShort(left);
@@ -5150,6 +5224,7 @@
                 restore: () => {
                   x.className = x.className.replace(/\s*cooling/, "");
                   small.textContent = cnt;
+                  x.setAttribute("aria-label", "Блок " + blockName(i) + ", прогонов " + t + " из " + all);
                 },
               });
             }
@@ -5167,9 +5242,12 @@
             more = el("div", { className: "card lst" });
           const openNote = (r) =>
             el("small", { className: "unf", textContent: "Не закончен: " + done(r) + " из " + r.size });
+          // one primary button: an unfinished pass of the next mode, else any unfinished one, else the next pass
+          const openOf = Object.fromEntries(Object.keys(MODES).map((m) => [m, openFor(sec, b, m)]));
+          const lead = openOf[todo] ? todo : Object.keys(MODES).find((m) => openOf[m]) || todo;
           Object.keys(MODES).forEach((m, i) => {
             const n = passes(sec, b, m),
-              o = openFor(sec, b, m);
+              o = openOf[m];
             const extra =
               sec === "per" && n < PASSES
                 ? " (" + PERSONS[PAIRS[n][0]][0] + ", " + PERSONS[PAIRS[n][1]][0] + ")"
@@ -5200,7 +5278,7 @@
                           selected[sec] = b;
                           resume(o.id);
                         },
-                        "primary",
+                        m === lead ? "primary" : "",
                       ),
                       btn("Заново", fresh, "link"),
                     )
@@ -5208,7 +5286,7 @@
                       btn(
                         n >= PASSES ? "Ещё раз" : "Прогон " + (n + 1) + extra,
                         fresh,
-                        m === todo ? "primary" : "",
+                        m === lead ? "primary" : "",
                       ),
                       sec,
                       b,
@@ -5233,7 +5311,7 @@
                   el(
                     "div",
                     { className: "row" },
-                    btn("Продолжить", () => resume(r.id), "primary"),
+                    btn("Продолжить", () => resume(r.id)),
                     btn(
                       "Сбросить",
                       () => {
@@ -5362,7 +5440,7 @@
           const card = el(
             "div",
             { className: "card" },
-            roundCrumb(),
+            roundTop(null),
             el("div", { className: "score", textContent: good + " из " + round.results.length }),
             el("div", { className: "mute cap", textContent: SECS[rs] + " · " + label }),
           );
@@ -5397,18 +5475,19 @@
             if (target !== undefined) {
               const m = nextMode(rs, target);
               row.append(
-                btn(
-                  "Дальше: " +
-                    MODES[m] +
-                    ", прогон " +
-                    (passes(rs, target, m) + 1) +
-                    (target !== b ? ", блок " + blockName(target) : ""),
-                  () => {
-                    selected[rs] = target;
-                    start(rs, shuffle(blockItems(rs, target, m)), m, target);
-                  },
-                  "primary",
-                ),
+                (() => {
+                  const go = btn(
+                    "Дальше: " + MODES[m] + " · прогон " + (passes(rs, target, m) + 1),
+                    () => {
+                      selected[rs] = target;
+                      start(rs, shuffle(blockItems(rs, target, m)), m, target);
+                    },
+                    "primary",
+                  );
+                  // another block: said under the label, so the button stays one line
+                  if (target !== b) go.append(el("small", { textContent: "блок " + blockName(target) }));
+                  return go;
+                })(),
               );
             } else if (nextMode(rs, b) && cdLeft(rs, b) > 0)
               card.append(
@@ -5598,7 +5677,7 @@
           el(
             "div",
             { className: "nums3" },
-            num3("выучено", [String(cg), el("small", { textContent: " / " + N })]),
+            num3("выучено из " + N, [String(cg)]),
             num3("верных", [seen ? Math.round((ok / seen) * 100) + "%" : "—"]),
             num3("ответов", [String(seen)]),
           ),
@@ -5619,18 +5698,53 @@
           el("div", { className: "sec", textContent: sec === "per" ? "Все формы" : "Все глаголы" }),
         );
         if (sec !== "per") {
-          const grid = el("div", { className: "grid" });
-          VERBS.forEach((v) => {
-            const x = s[v.n],
-              k = state(x);
-            grid.append(
-              el("div", {
-                className: "cell " + k,
-                title: v.ru + ": верно " + x.ok + " из " + x.seen,
-                textContent: (favSet().has(v.n) ? "★ " : "") + (k === "new" ? v.n + ". ?" : v.de),
-              }),
+          // one row per block, one square per word; a tap shows the word under its row
+          const WORD = {
+            good: "выучено",
+            mid: "в процессе",
+            bad: "последний ответ неверный",
+            new: "ещё не было",
+          };
+          const grid = el("div", { className: "card lst bgrid" });
+          for (let b = 0; b < BLOCKS; b++) {
+            const row = el(
+              "div",
+              { className: "brow" },
+              el("span", { className: "bl", textContent: blockName(b) }),
             );
-          });
+            let pick = null;
+            blockVerbs(b).forEach((v) => {
+              const x = s[v.n],
+                k = state(x),
+                fav = favSet().has(v.n),
+                about =
+                  v.de + " — " + v.ru + ": " + WORD[k] + (x.seen ? ", верно " + x.ok + " из " + x.seen : "");
+              const q = btn(
+                fav ? "★" : "",
+                () => {
+                  statPick = statPick === v.n ? null : v.n;
+                  render();
+                },
+                "sq " + k + (fav ? " fav" : ""),
+              );
+              q.title = about;
+              q.setAttribute("aria-label", about);
+              q.setAttribute("aria-pressed", statPick === v.n);
+              row.append(q);
+              if (statPick === v.n)
+                pick = el(
+                  "div",
+                  { className: "pick" },
+                  el("b", { lang: "de", textContent: v.de }),
+                  " — " + v.ru,
+                  el("small", {
+                    textContent: WORD[k] + (x.seen ? " · верно " + x.ok + " из " + x.seen : ""),
+                  }),
+                );
+            });
+            grid.append(row);
+            if (pick) grid.append(pick);
+          }
           view.append(grid);
         } else {
           const g = el("div", { className: "pers" });
@@ -5802,7 +5916,7 @@
             el(
               "div",
               { className: "card cont" },
-              el("div", { className: "cap", textContent: ri.label === "Начать" ? "Начать" : "Продолжить" }),
+              el("div", { className: "cap", textContent: "Следующий шаг" }),
               el("div", { className: "t", textContent: POS[0].name + " · " + SECS[ri.sec] }),
               el("div", { className: "s", textContent: ri.sub }),
               bar(ri.prog),

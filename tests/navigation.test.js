@@ -78,3 +78,17 @@ test("statistics for every section", async () => {
     "list of mistakes",
   );
 });
+
+test("statistics: one row per block, a tap shows the word", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  s.go("stats");
+  const squares = () => app.nodes().filter((e) => e.className.startsWith("sq"));
+  assert.equal(app.byClass("brow").length, s.BLOCKS);
+  assert.equal(squares().length, s.VERBS.length);
+  squares()[0].click();
+  assert.equal(app.byClass("pick").length, 1);
+  assert.ok(app.text().includes(s.VERBS[0].de), "the word under its row");
+  squares()[0].click();
+  assert.equal(app.byClass("pick").length, 0, "a second tap hides it");
+});

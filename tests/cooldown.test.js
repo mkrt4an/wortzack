@@ -37,7 +37,9 @@ test("the result screen offers the next block that is not resting", async () => 
   finishPass(s, 0, "choice");
   s.round.i = s.round.list.length;
   s.render();
-  assert.match(app.button("Дальше:").textContent, /блок 11–20/);
+  const next = app.button("Дальше:");
+  assert.match(next.textContent, /^Дальше: \S+ · прогон \d$/, "short label");
+  assert.match(next.kids.map((k) => k.textContent).join(" "), /блок 11–20/, "the block under it");
 });
 
 test("rest ends after the time has passed", async () => {
