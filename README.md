@@ -61,18 +61,22 @@
 
 ### Сколько человек онлайн
 
-Все, в том числе без входа, видят в правом углу шапки зелёный кружок с числом людей онлайн. Число берётся одним запросом к REST API Firestore (`runAggregationQuery`), без загрузки Firebase SDK; поправка на неверные часы устройства — по времени сервера из прошлого ответа. Пока страница открыта и на экране, приложение раз в минуту записывает `presence/{uid}` = `{ t: время сервера }`; онлайн — отметки моложе 2,5 минуты. Когда страницу скрывают или закрывают и когда пользователь выходит, отметка удаляется. Имён и почты в отметке нет. Отмечаются только вошедшие через Google: гости число видят, но в нём не учитываются.
+Все, в том числе без входа, видят в правом углу шапки зелёный кружок с числом людей онлайн, и все в нём учитываются. Пока страница открыта и на экране, каждое устройство раз в минуту обновляет отметку `presence/{id}` = `{ t: время сервера }`: вошедший через Google — под своим uid (через SDK), гость — под случайным id устройства `g_` + 20 букв и цифр (хранится в localStorage; запрос к REST API Firestore, SDK для этого не грузится). Онлайн — отметки моложе 2,5 минуты; число берётся одним запросом подсчёта (`runAggregationQuery`) через REST API. Поправка на неверные часы устройства — по времени сервера из прошлого ответа. Когда страницу скрывают или закрывают и когда пользователь выходит, отметка удаляется. Имён и почты в отметке нет.
 
 Правило для этой коллекции в консоли Firebase (Firestore → Rules), рядом с правилом для `data/users`:
 
 ```
-match /presence/{uid} {
+match /presence/{id} {
   allow read: if true;
-  allow create, update: if request.auth != null && request.auth.uid == uid
-    && request.resource.data.keys().hasOnly(['t']) && request.resource.data.t == request.time;
-  allow delete: if request.auth != null && request.auth.uid == uid;
+  // only the server time; a signed-in user under their uid, a guest under "g_" + 20 letters or digits
+  allow create, update: if request.resource.data.keys().hasOnly(['t'])
+    && request.resource.data.t == request.time
+    && ((request.auth != null && request.auth.uid == id) || id.matches('g_[A-Za-z0-9]{20}'));
+  allow delete: if (request.auth != null && request.auth.uid == id) || id.matches('g_[A-Za-z0-9]{20}');
 }
 ```
+
+Отметку гостя может поставить кто угодно, так что число можно накрутить; ничего, кроме счётчика, это не задевает.
 
 ## Разработка
 

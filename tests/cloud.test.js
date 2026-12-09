@@ -51,11 +51,17 @@ function fakeFs() {
   };
   return { fs, calls };
 }
-// Firestore's REST API answering a count; returns the requests it got
+// Firestore's REST API: answers a count; returns every request it got
 function fakeCount(count, readTime = new Date().toISOString()) {
   const got = [];
   globalThis.fetch = async (url, opts) => {
-    got.push({ url, body: JSON.parse(opts.body) });
+    got.push({
+      url,
+      method: opts.method,
+      body: opts.body && JSON.parse(opts.body),
+      keepalive: opts.keepalive,
+    });
+    if (!url.includes(":runAggregationQuery")) return { ok: true, json: async () => ({}) };
     return {
       ok: true,
       json: async () => [{ result: { aggregateFields: { n: { integerValue: String(count) } } }, readTime }],
@@ -63,6 +69,7 @@ function fakeCount(count, readTime = new Date().toISOString()) {
   };
   return got;
 }
+const counts = (got) => got.filter((g) => g.url.includes(":runAggregationQuery"));
 
 test("online: everyone sees the number, without signing in and without the Firebase SDK", async () => {
   const app = await loadApp();
@@ -73,10 +80,10 @@ test("online: everyone sees the number, without signing in and without the Fireb
   await s.tickOnline();
   assert.equal(s.fb, null, "the SDK is not loaded for this");
   assert.match(
-    got[0].url,
+    counts(got)[0].url,
     /^https:\/\/firestore\.googleapis\.com\/v1\/projects\/wortzack\/.*:runAggregationQuery\?key=/,
   );
-  const q = got[0].body.structuredAggregationQuery.structuredQuery;
+  const q = counts(got)[0].body.structuredAggregationQuery.structuredQuery;
   assert.deepEqual(q.from, [{ collectionId: "presence" }]);
   const since = Date.parse(q.where.fieldFilter.value.timestampValue);
   assert.ok(Math.abs(Date.now() - s.ONLINE_WINDOW - since) < 1000, "only recent marks are counted");
@@ -94,7 +101,7 @@ test("online: a wrong clock on this device does not change which marks are recen
   const got = fakeCount(2);
   await s.tickOnline();
   const since = Date.parse(
-    got[0].body.structuredAggregationQuery.structuredQuery.where.fieldFilter.value.timestampValue,
+    counts(got)[0].body.structuredAggregationQuery.structuredQuery.where.fieldFilter.value.timestampValue,
   );
   assert.ok(Math.abs(Date.now() + 600000 - s.ONLINE_WINDOW - since) < 1000);
 });
@@ -123,4 +130,62 @@ test("online: no answer, no number", async () => {
   };
   await s.tickOnline();
   assert.ok(!app.ids.online || app.ids.online.hidden);
+});
+
+test("online: a guest is counted too: a mark under a random id kept on the device, removed on leaving", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  const got = fakeCount(5);
+  await s.tickOnline();
+  const id = app.storage.getItem("wortzack.guest");
+  assert.match(id, /^g_[A-Za-z0-9]{20}$/);
+  const commit = got.find((g) => g.url.includes(":commit"));
+  assert.match(commit.url, /\/v1\/projects\/wortzack\/databases\/\(default\)\/documents:commit\?key=/);
+  assert.deepEqual(commit.body.writes, [
+    {
+      update: { name: "projects/wortzack/databases/(default)/documents/presence/" + id, fields: {} },
+      updateTransforms: [{ fieldPath: "t", setToServerValue: "REQUEST_TIME" }],
+    },
+  ]);
+  assert.equal(app.ids.online.textContent, "5");
+
+  await s.tickOnline();
+  assert.equal(
+    got
+      .filter((g) => g.url.includes(":commit"))
+      .at(-1)
+      .body.writes[0].update.name.split("/")
+      .at(-1),
+    id,
+    "the same id next time",
+  );
+
+  await s.leaveOnline();
+  const del = got.at(-1);
+  assert.equal(del.method, "DELETE");
+  assert.ok(del.url.includes("/documents/presence/" + id + "?key="));
+  assert.equal(del.keepalive, true, "still sent while the page closes");
+
+  // after signing in with Google the guest mark goes and the uid's mark takes over
+  await s.tickOnline();
+  const { fs, calls } = fakeFs();
+  s.fb = { fs, store: {} };
+  s.cloudUser = { uid: "u1" };
+  await s.tickOnline();
+  assert.ok(
+    got.some((g) => g.method === "DELETE" && g.url.includes(id)),
+    "guest mark removed",
+  );
+  assert.deepEqual(calls[0], ["set", "presence/u1", { t: "SERVER_TIME" }]);
+  assert.equal(got.filter((g) => g.url.includes(":commit")).length, 3, "no guest mark while signed in");
+});
+
+test("online: signed in before and the SDK still loading: no guest mark meanwhile", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  app.storage.setItem("wortzack.cloud", "1");
+  const got = fakeCount(2);
+  await s.tickOnline();
+  assert.ok(!got.some((g) => g.url.includes(":commit")));
+  assert.equal(app.ids.online.textContent, "2");
 });
