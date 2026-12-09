@@ -35,7 +35,7 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
   }
   assert.ok(app.button("Начать"), "start button without history");
   assert.ok(app.ids["tab-learn"].onclick && app.ids["tab-set"].onclick, "logo and settings in the app bar");
-  assert.equal(app.ids["tab-stats"].disabled, true, "statistics is locked for now");
+  assert.notEqual(app.ids["tab-stats"].disabled, true, "statistics is open");
 
   app.button("Глаголы").click();
   assert.equal(s.tab, "pos:verb");
@@ -79,7 +79,32 @@ test("locked sections cannot be opened from statistics", async () => {
   s.statSec = "per";
   s.go("stats");
   assert.equal(s.statSec, "inf");
-  assert.equal(app.buttons().find((b) => b.textContent === "Лица").disabled, true);
+  assert.equal(
+    app.buttons().find((b) => b.textContent === "Лица"),
+    undefined,
+    "locked topics are not offered",
+  );
+  assert.ok(
+    app.text().includes("Глаголы · Инфинитив"),
+    "with one open topic, its name instead of a switcher",
+  );
+});
+
+test("statistics: the level once as a heading, a block's numbers on its row", async () => {
+  const app = await loadApp({ unlock: false });
+  const s = app.scope;
+  s.go("stats");
+  const levels = app
+    .nodes()
+    .filter((e) => e.className === "blv")
+    .map((e) => e._t);
+  assert.deepEqual(levels, ["A1", "A2"]);
+  const rows = app
+    .nodes()
+    .filter((e) => e.className === "bl")
+    .map((e) => e._t);
+  assert.equal(rows[0], "1–10");
+  assert.equal(rows.length, s.nBlocks("inf"));
 });
 
 test("statistics for every section", async () => {

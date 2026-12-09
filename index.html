@@ -461,10 +461,30 @@
         padding: var(--s-2) var(--s-4);
       }
       .brow {
-        display: flex;
+        display: grid;
+        grid-template-columns: 56px repeat(var(--n, 10), minmax(0, 30px));
         align-items: center;
         gap: var(--s-1);
         padding: 3px 0;
+      }
+      .mute.sub {
+        margin: calc(-1 * var(--s-2)) var(--s-1) var(--s-3);
+        font-size: var(--fs-sm);
+      }
+      .blv {
+        font: 600 var(--fs-xs) var(--font);
+        letter-spacing: 0.06em;
+        color: var(--mute);
+        padding: var(--s-2) 0 var(--s-1);
+      }
+      .blv:not(:first-child) {
+        margin-top: var(--s-2);
+        border-top: 1px solid var(--line);
+      }
+      .num b small {
+        font-size: var(--fs-sm);
+        font-weight: 500;
+        color: var(--mute);
       }
       .brow .bl {
         width: 60px;
@@ -474,8 +494,7 @@
         font-variant-numeric: tabular-nums;
       }
       button.sq {
-        flex: 1;
-        max-width: 30px;
+        width: 100%;
         min-width: 0;
         aspect-ratio: 1;
         padding: 0;
@@ -4120,21 +4139,20 @@
           s = stats(sec),
           all = Object.values(s),
           items = ITEMS[sec];
-        const seg = el("div", { className: "segc" });
-        Object.keys(SECS).forEach((k) => {
-          const x = btn(SECS[k], () => {
-            statSec = k;
-            render();
+        // only the open topics; with one of them there is nothing to switch
+        const open = Object.keys(SECS).filter((k) => !LOCKED[k]);
+        if (open.length > 1) {
+          const seg = el("div", { className: "segc" });
+          open.forEach((k) => {
+            const x = btn(SECS[k], () => {
+              statSec = k;
+              render();
+            });
+            x.setAttribute("aria-pressed", k === sec);
+            seg.append(x);
           });
-          x.setAttribute("aria-pressed", k === sec);
-          if (LOCKED[k]) {
-            x.disabled = true;
-            x.title = "В разработке";
-            x.insertAdjacentHTML && x.insertAdjacentHTML("afterbegin", lockSvg);
-          }
-          seg.append(x);
-        });
-        view.append(seg);
+          view.append(seg);
+        } else view.append(el("div", { className: "mute sub", textContent: secLabel(sec) }));
         const seen = all.reduce((a, x) => a + x.seen, 0),
           ok = all.reduce((a, x) => a + x.ok, 0);
         const count = (k) => all.filter((x) => state(x) === k).length;
@@ -4161,7 +4179,7 @@
           el(
             "div",
             { className: "nums3" },
-            num3("выучено из " + N, [String(cg)]),
+            num3("выучено", [String(cg), el("small", { textContent: " из " + N })]),
             num3("верных", [seen ? Math.round((ok / seen) * 100) + "%" : "—"]),
             num3("ответов", [String(seen)]),
           ),
@@ -4189,12 +4207,21 @@
             bad: "последний ответ неверный",
             new: "ещё не было",
           };
-          const grid = el("div", { className: "card lst bgrid" });
+          // one column a word, as many as the biggest block: a short block keeps its squares' size
+          let most = 0;
+          for (let b = 0; b < nBlocks(sec); b++) most = Math.max(most, blockWords(sec, b).length);
+          const grid = el("div", { className: "card lst bgrid", style: "--n:" + most });
+          let lvl = null;
           for (let b = 0; b < nBlocks(sec); b++) {
+            // "A1 · 11–20": the level once as a heading, the numbers on the row
+            const name = blockName(sec, b),
+              cut = name.indexOf(" · "),
+              l = cut > 0 ? name.slice(0, cut) : "";
+            if (l && l !== lvl) grid.append(el("div", { className: "blv", textContent: (lvl = l) }));
             const row = el(
               "div",
               { className: "brow" },
-              el("span", { className: "bl", textContent: blockName(sec, b) }),
+              el("span", { className: "bl", textContent: cut > 0 ? name.slice(cut + 3) : name }),
             );
             let pick = null;
             blockWords(sec, b).forEach((v) => {
@@ -5013,7 +5040,7 @@
       }
       $("tab-learn").onclick = () => go("home");
       // statistics is closed for now: the button stays, dimmed, with a lock
-      const STATS_LOCKED = true;
+      const STATS_LOCKED = false;
       const statsTab = $("tab-stats");
       statsTab.onclick = () => go("stats");
       if (STATS_LOCKED) {
