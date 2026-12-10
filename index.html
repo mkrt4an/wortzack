@@ -4543,7 +4543,7 @@
                     " · выучено " +
                     learned +
                     " (" +
-                    Math.round((learned / all) * 100) +
+                    (learned && learned / all < 0.005 ? "<1" : Math.round((learned / all) * 100)) +
                     "%)",
                 }),
                 bar(learned / all),

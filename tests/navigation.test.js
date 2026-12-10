@@ -517,6 +517,5 @@ test("home: the part of speech shows how many words are learned, and the share i
     s.round = null;
   }
   s.go("home");
-  const share = Math.round((1 / s.ITEMS.inf.length) * 100);
-  assert.ok(app.text().includes(`выучено 1 (${share}%)`), app.text());
+  assert.ok(app.text().includes("выучено 1 (<1%)"), "one word of many is not shown as 0%");
 });
