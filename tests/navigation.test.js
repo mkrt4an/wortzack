@@ -518,5 +518,8 @@ test("home: the part of speech shows how many words are learned, and the share i
     s.round = null;
   }
   s.go("home");
-  assert.ok(app.text().includes("выучено 1 (<1%)"), "one word of many is not shown as 0%");
+  assert.ok(app.text().includes("выучено 1 (0,4%)"), "tenths of a percent, a comma");
+  assert.equal(s.pct(0), "0%");
+  assert.equal(s.pct(0.5), "50%");
+  assert.equal(s.pct(35 / 275), "12,7%");
 });

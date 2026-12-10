@@ -4423,6 +4423,8 @@
         if (m.insertAdjacentHTML) m.insertAdjacentHTML("afterbegin", lockSvg);
         return m;
       }
+      // a share as percent with tenths, a comma, no ",0": 0%, 0,4%, 12,7%, 50%
+      const pct = (f) => String(Math.round(f * 1000) / 10).replace(".", ",") + "%";
       const bar = (f) =>
         el("div", { className: "pb" }, el("i", { style: "width:" + Math.round(f * 100) + "%" }));
       // page header for nested screens: back like in a round, a big title, where you are under it
@@ -4536,15 +4538,7 @@
                 el("div", { className: "n", textContent: p.name }),
                 el("div", {
                   className: "m",
-                  textContent:
-                    all +
-                    " " +
-                    p.unit +
-                    " · выучено " +
-                    learned +
-                    " (" +
-                    (learned && learned / all < 0.005 ? "<1" : Math.round((learned / all) * 100)) +
-                    "%)",
+                  textContent: all + " " + p.unit + " · выучено " + learned + " (" + pct(learned / all) + ")",
                 }),
                 bar(learned / all),
               ),
