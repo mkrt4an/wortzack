@@ -923,6 +923,9 @@
       .rtitle small {
         font-size: var(--fs-xs);
         color: var(--mute);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .pb.rbar {
         height: 4px;
@@ -3464,8 +3467,9 @@
           el(
             "div",
             { className: "rtitle" },
-            el("b", { textContent: what + " · " + MODES[round.mode] }),
-            el("small", { textContent: secLabel(round.sec) }),
+            // the block on the first line (it fits a phone with its level), the mode and the topic under it
+            el("b", { textContent: what }),
+            el("small", { textContent: MODES[round.mode] + " · " + SECS[round.sec] }),
           ),
           v
             ? el("span", { className: "mute cnt", textContent: round.i + 1 + "/" + round.list.length })
