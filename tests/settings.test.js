@@ -217,8 +217,8 @@ const openAnswer = (app, de) => {
 };
 const settle = () => new Promise((r) => setTimeout(r, 20));
 
-test("pronunciation: the pill plays the recording of the word", async () => {
-  await withSound(async (app, { played, spoken, fetched, real }) => {
+test("pronunciation: taps alternate between normal and slow, the icon shows the next one", async () => {
+  await withSound(async (app, { played, spoken, fetched }) => {
     globalThis.fetch = async (url) => {
       fetched.push(String(url));
       return { ok: true, status: 200, blob: async () => ({ tag: String(url) }) };
@@ -229,20 +229,21 @@ test("pronunciation: the pill plays the recording of the word", async () => {
     assert.equal(pill.textContent, "🔊 [ˈvɔlən]");
     pill.click();
     await settle();
-    assert.deepEqual(
-      fetched.filter((u) => u.startsWith("audio/")),
-      ["audio/wollen.mp3"],
-    );
-    assert.deepEqual(played, ["blob:audio/wollen.mp3"]);
-    assert.equal(spoken.length, 0, "no synthetic voice when there is a recording");
+    assert.deepEqual(played, ["blob:audio/wollen.mp3"], "first tap: normal");
+    assert.equal(pill.textContent, "🐢 [ˈvɔlən]", "next tap: slow");
     pill.click();
     await settle();
-    assert.equal(
-      fetched.filter((u) => u.startsWith("audio/")).length,
-      1,
-      "the second tap does not fetch again",
+    assert.deepEqual(played.slice(1), ["blob:audio/slow/wollen.mp3"], "second tap: slow");
+    assert.equal(pill.textContent, "🔊 [ˈvɔlən]");
+    pill.click();
+    await settle();
+    assert.equal(played[2], "blob:audio/wollen.mp3", "third tap: normal again");
+    assert.deepEqual(
+      fetched.filter((u) => u.startsWith("audio/")),
+      ["audio/wollen.mp3", "audio/slow/wollen.mp3"],
+      "each file is fetched once",
     );
-    assert.equal(played.length, 2);
+    assert.equal(spoken.length, 0, "no synthetic voice when there is a recording");
   });
 });
 
@@ -257,6 +258,10 @@ test("pronunciation: no recording means the device's own voice", async () => {
     assert.equal(spoken[0].text, "wollen");
     assert.equal(spoken[0].lang, "de-DE");
     assert.equal(spoken[0].voice.name, "German");
+    assert.equal(spoken[0].rate, undefined, "normal speed first");
+    pillOf(app).click();
+    await settle();
+    assert.equal(spoken[1].rate, 0.6, "then slow");
   });
 });
 
@@ -266,15 +271,17 @@ test("pronunciation: every verb has a recording and the file names agree with th
   const { scope: s } = await loadApp();
   const names = s.VERBS.map((v) => s.audioName(v.de));
   assert.equal(new Set(names).size, names.length, "no two words share a file");
-  for (const n of names) {
-    const file = path.join(__dirname, "..", "audio", n + ".mp3");
-    assert.ok(fs.existsSync(file) && fs.statSync(file).size > 1000, n);
-  }
+  for (const n of names)
+    for (const dir of ["audio", "audio/slow"]) {
+      const file = path.join(__dirname, "..", dir, n + ".mp3");
+      assert.ok(fs.existsSync(file) && fs.statSync(file).size > 1000, dir + "/" + n);
+    }
   assert.equal(s.audioName("sich ärgern"), "sich_aergern");
   assert.equal(s.audioName("schließen"), "schliessen");
-  assert.equal(
-    fs.readdirSync(path.join(__dirname, "..", "audio")).filter((f) => f.endsWith(".mp3")).length,
-    names.length,
-    "no stray files",
-  );
+  for (const dir of ["audio", "audio/slow"])
+    assert.equal(
+      fs.readdirSync(path.join(__dirname, "..", dir)).filter((f) => f.endsWith(".mp3")).length,
+      names.length,
+      dir + ": no stray files",
+    );
 });

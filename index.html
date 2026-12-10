@@ -2276,8 +2276,8 @@
           typeof SpeechSynthesisUtterance === "function");
       const audioCache = new Map();
       let playing = null;
-      async function playWord(de) {
-        const url = "audio/" + audioName(de) + ".mp3";
+      async function playWord(de, slow) {
+        const url = "audio/" + (slow ? "slow/" : "") + audioName(de) + ".mp3";
         let src = audioCache.get(url);
         if (!src) {
           // fetched as a whole (not as a media stream): the service worker answers it offline too
@@ -2290,31 +2290,38 @@
         playing = new Audio(src);
         await playing.play();
       }
-      function speakSynth(text) {
+      function speakSynth(text, slow) {
         try {
           const synth = window.speechSynthesis,
             u = new SpeechSynthesisUtterance(text);
           u.lang = "de-DE";
+          if (slow) u.rate = 0.6;
           const voice = (synth.getVoices() || []).find((x) => /^de[-_]/i.test(x.lang));
           if (voice) u.voice = voice;
           synth.cancel();
           synth.speak(u);
         } catch (e) {}
       }
-      function speak(de) {
-        playWord(de).catch(() => speakSynth(de));
+      function speak(de, slow) {
+        playWord(de, slow).catch(() => speakSynth(de, slow));
       }
-      // the pronunciation as a pill: with a speaker, a tap plays the word
+      // the pronunciation as a pill: a tap plays the word at the speed shown by the icon,
+      // then the icon turns to the other speed: 🔊 normal, 🐢 slow, and so on
       function ipaChip(v) {
         if (!ipaOf(v)) return null;
         if (!canSpeak()) return el("div", { className: "ipa", textContent: ipaOf(v) });
-        const b = el("button", {
-          type: "button",
-          className: "ipachip",
-          textContent: "🔊 " + ipaOf(v),
-          onclick: () => speak(v.de),
-        });
-        b.setAttribute("aria-label", "Произнести: " + v.de);
+        let slow = false;
+        const b = el("button", { type: "button", className: "ipachip" });
+        const paint = () => {
+          b.textContent = (slow ? "🐢 " : "🔊 ") + ipaOf(v);
+          b.setAttribute("aria-label", (slow ? "Произнести медленно: " : "Произнести: ") + v.de);
+        };
+        b.onclick = () => {
+          speak(v.de, slow);
+          slow = !slow;
+          paint();
+        };
+        paint();
         return b;
       }
       let showLvl = false;
