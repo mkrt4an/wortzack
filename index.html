@@ -988,6 +988,13 @@
         font-size: 1.3rem;
         color: var(--mute);
       }
+      .card.q > .ctr {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        margin: var(--s-4) 0;
+      }
       .score {
         font: 700 var(--fs-3xl)/1.1 var(--font);
         text-align: center;
@@ -1544,14 +1551,21 @@
         height: 14px;
         margin: 0;
       }
-      /* the word sits on one line in every mode: a third of the screen down, at least 24 below the bar */
+      /* the picture and the word (in cards, the answer too) sit in the middle of the free space
+         between the bar and the buttons, which are docked at the bottom (thumb zone) */
       .card.q > .qrow {
+        flex: 1;
         flex-direction: column;
+        justify-content: center;
         align-items: center;
         text-align: center;
         gap: var(--s-4);
-        margin: max(var(--s-6), calc(35vh - 241px - env(safe-area-inset-top))) 0 var(--s-6);
-        margin-top: max(var(--s-6), calc(35dvh - 241px - env(safe-area-inset-top)));
+        margin: var(--s-4) 0;
+      }
+      .card.q > .qrow > .fb {
+        align-self: stretch;
+        text-align: center;
+        margin-top: var(--s-2);
       }
       .card.q > .qrow > div:not(.pic) {
         width: 100%;
@@ -1638,10 +1652,6 @@
         min-height: var(--h-btn);
         font-size: var(--fs-md);
       }
-      /* answers and buttons sit at the bottom; last so it wins over the margins above */
-      .card.q > .dock-push {
-        margin-top: auto;
-      }
       /* typing: the picture gives its room to the keyboard */
       .card.q.kb .pic {
         display: none;
@@ -1671,9 +1681,8 @@
         .card.q .pb.rbar {
           height: 10px;
         }
-        /* the picture keeps air above it: Safari with its toolbar lands here too */
         .card.q > .qrow {
-          margin: var(--s-8) 0 var(--s-4);
+          margin: var(--s-2) 0;
           gap: var(--s-2);
         }
         .card.q .opts {
@@ -3550,7 +3559,9 @@
       const nextBtn = () => Object.assign(btn("Дальше", next, "primary"), { id: "next" });
 
       function renderCard(view, v) {
-        const card = el("div", { className: "card" }, ...header(v));
+        const parts = header(v),
+          group = parts[2];
+        const card = el("div", { className: "card" }, ...parts);
         const answerBox = (cls) =>
           el(
             "div",
@@ -3567,16 +3578,14 @@
             },
             "primary",
           );
-          // the answer takes its place already, invisible: the word does not move when it opens
-          const slot = answerBox("fb ans slot");
-          slot.setAttribute("aria-hidden", "true");
-          card.append(slot, el("div", { className: "acts" }, show), exFoot());
+          card.append(el("div", { className: "acts" }, show), exFoot());
           view.append(card);
           show.focus();
           return;
         }
+        // the answer appears under the word; the pair stays in the middle
+        group.append(answerBox("fb ans"));
         card.append(
-          answerBox("fb ans"),
           el(
             "div",
             { className: "acts" },
@@ -3947,14 +3956,15 @@
                   passes(rs, round.block, round.mode) +
                   " из " +
                   PASSES;
-          const card = el(
+          // the score, the note and the mistakes sit in the middle of the free space, the buttons at the bottom
+          const mid = el(
             "div",
-            { className: "card" },
-            roundTop(null),
+            { className: "ctr" },
             el("div", { className: "score", textContent: good + " из " + round.results.length }),
             el("div", { className: "mute cap", textContent: SECS[rs] + " · " + label }),
           );
-          if (!miss.length) card.append(el("div", { className: "cap good", textContent: "Без ошибок" }));
+          const card = el("div", { className: "card" }, roundTop(null), mid);
+          if (!miss.length) mid.append(el("div", { className: "cap good", textContent: "Без ошибок" }));
           if (miss.length) {
             const list = el("div", { className: "errs" });
             miss.forEach((r) =>
@@ -3972,7 +3982,7 @@
                 ),
               ),
             );
-            card.append(el("div", { className: "sec", textContent: "Ошибки" }), list);
+            mid.append(el("div", { className: "sec", textContent: "Ошибки" }), list);
           }
           const again = miss.map((r) => r.v),
             mode = round.mode,
@@ -4000,7 +4010,7 @@
                 })(),
               );
             } else if (nextMode(rs, b) && cdLeft(rs, b) > 0)
-              card.append(
+              mid.append(
                 el("div", {
                   className: "mute",
                   textContent: "Следующий прогон этого блока через " + fmtLeft(cdLeft(rs, b)) + ".",
@@ -5043,20 +5053,11 @@
         renderConsent(inRound);
         trackScreen();
       }
-      // round screens: the word on a fixed line, answers and buttons at the bottom (thumb zone)
+      // round screens: the word in the middle of the free space, answers and buttons at the bottom (thumb zone)
       function dockActions(view) {
         if (!view.querySelector) return;
         const card = view.querySelector(".card");
-        if (!card || !card.children) return;
-        card.classList.add("q");
-        const kids = card.children;
-        let target = null;
-        if (card.querySelector(".score")) target = card.querySelector(".acts");
-        else if (!(round && round.mode === "type")) {
-          // typing: the field stays near the keyboard, before and after the answer
-          target = kids[3] || null;
-        }
-        if (target) target.classList.add("dock-push");
+        if (card && card.classList) card.classList.add("q");
       }
       function go(t) {
         // one over the other, both lead back to where you came from, not to each other
