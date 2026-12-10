@@ -2259,11 +2259,38 @@
       const ipaOf = (v) => (showIpa && v.ipa ? "[" + v.ipa + "]" : "");
       const ipaEl = (v) => (ipaOf(v) ? el("div", { className: "ipa", textContent: ipaOf(v) }) : null);
       // the German word read aloud by the device's own voice, where there is one
+      // the recording of a word: audio/<word>.mp3 (umlauts spelled out, spaces as _); the device's own voice if it fails
+      const audioName = (de) =>
+        de
+          .toLowerCase()
+          .replace(/ä/g, "ae")
+          .replace(/ö/g, "oe")
+          .replace(/ü/g, "ue")
+          .replace(/ß/g, "ss")
+          .replace(/[^a-z0-9]+/g, "_")
+          .replace(/^_+|_+$/g, "");
       const canSpeak = () =>
-        typeof window !== "undefined" &&
-        !!window.speechSynthesis &&
-        typeof SpeechSynthesisUtterance === "function";
-      function speak(text) {
+        typeof Audio === "function" ||
+        (typeof window !== "undefined" &&
+          !!window.speechSynthesis &&
+          typeof SpeechSynthesisUtterance === "function");
+      const audioCache = new Map();
+      let playing = null;
+      async function playWord(de) {
+        const url = "audio/" + audioName(de) + ".mp3";
+        let src = audioCache.get(url);
+        if (!src) {
+          // fetched as a whole (not as a media stream): the service worker answers it offline too
+          const r = await fetch(url);
+          if (!r.ok) throw new Error(url + " " + r.status);
+          src = URL.createObjectURL(await r.blob());
+          audioCache.set(url, src);
+        }
+        if (playing) playing.pause();
+        playing = new Audio(src);
+        await playing.play();
+      }
+      function speakSynth(text) {
         try {
           const synth = window.speechSynthesis,
             u = new SpeechSynthesisUtterance(text);
@@ -2274,7 +2301,10 @@
           synth.speak(u);
         } catch (e) {}
       }
-      // the pronunciation as a pill: with a speaker, a tap reads the word aloud
+      function speak(de) {
+        playWord(de).catch(() => speakSynth(de));
+      }
+      // the pronunciation as a pill: with a speaker, a tap plays the word
       function ipaChip(v) {
         if (!ipaOf(v)) return null;
         if (!canSpeak()) return el("div", { className: "ipa", textContent: ipaOf(v) });
@@ -4980,7 +5010,7 @@
             { className: "hint" },
             "Слова и уровни сверены с этими списками. Переводы, примеры и картинки составлены для приложения. Транскрипция (IPA) — из ",
             el("a", { href: "https://de.wiktionary.org/", target: "_blank", rel: "noopener" }, "Викисловаря"),
-            ", лицензия CC BY-SA 4.0.",
+            ", лицензия CC BY-SA 4.0. Озвучка — синтез голоса Thorsten (проект Piper, CC0).",
           ),
         );
       }

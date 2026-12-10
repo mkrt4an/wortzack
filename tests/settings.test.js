@@ -172,10 +172,18 @@ test("pronunciation (IPA): after a choice answer and in the block word list", as
   assert.ok(app.text().includes("["), "the word list shows it");
 });
 
-test("pronunciation (IPA): a pill with a speaker reads the word aloud", async () => {
-  const spoken = [];
+// the pill with the speaker: a recording from audio/, the device's own voice when there is none
+async function withSound(run) {
+  const played = [],
+    spoken = [],
+    fetched = [];
+  const saved = { fetch: globalThis.fetch, createObjectURL: URL.createObjectURL };
   const app = await loadApp();
-  const s = app.scope;
+  const real = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    fetched.push(String(url));
+    return real(url, opts);
+  };
   globalThis.window.speechSynthesis = {
     getVoices: () => [{ lang: "en-US" }, { lang: "de-DE", name: "German" }],
     cancel: () => {},
@@ -184,21 +192,89 @@ test("pronunciation (IPA): a pill with a speaker reads the word aloud", async ()
   globalThis.SpeechSynthesisUtterance = function (text) {
     this.text = text;
   };
+  globalThis.Audio = function (src) {
+    this.src = src;
+    this.pause = () => {};
+    this.play = async () => played.push(src);
+  };
+  URL.createObjectURL = (b) => "blob:" + b.tag;
   try {
-    const v = s.ITEMS.inf.find((x) => x.de === "wollen");
-    s.go("inf");
-    s.start("inf", [v], "cards", 0);
-    app.button("Показать ответ").click();
-    const pill = app.nodes().find((e) => e.tag === "button" && /(^| )ipachip( |$)/.test(e.className));
+    await run(app, { played, spoken, fetched, real });
+  } finally {
+    globalThis.fetch = saved.fetch;
+    URL.createObjectURL = saved.createObjectURL;
+    delete globalThis.window.speechSynthesis;
+    delete globalThis.SpeechSynthesisUtterance;
+    delete globalThis.Audio;
+  }
+}
+const pillOf = (app) => app.nodes().find((e) => e.tag === "button" && /(^| )ipachip( |$)/.test(e.className));
+const openAnswer = (app, de) => {
+  const s = app.scope;
+  s.go("inf");
+  s.start("inf", [s.ITEMS.inf.find((x) => x.de === de)], "cards", 0);
+  app.button("Показать ответ").click();
+};
+const settle = () => new Promise((r) => setTimeout(r, 20));
+
+test("pronunciation: the pill plays the recording of the word", async () => {
+  await withSound(async (app, { played, spoken, fetched, real }) => {
+    globalThis.fetch = async (url) => {
+      fetched.push(String(url));
+      return { ok: true, status: 200, blob: async () => ({ tag: String(url) }) };
+    };
+    openAnswer(app, "wollen");
+    const pill = pillOf(app);
     assert.ok(pill, "the pill is a button");
     assert.equal(pill.textContent, "🔊 [ˈvɔlən]");
     pill.click();
+    await settle();
+    assert.deepEqual(
+      fetched.filter((u) => u.startsWith("audio/")),
+      ["audio/wollen.mp3"],
+    );
+    assert.deepEqual(played, ["blob:audio/wollen.mp3"]);
+    assert.equal(spoken.length, 0, "no synthetic voice when there is a recording");
+    pill.click();
+    await settle();
+    assert.equal(
+      fetched.filter((u) => u.startsWith("audio/")).length,
+      1,
+      "the second tap does not fetch again",
+    );
+    assert.equal(played.length, 2);
+  });
+});
+
+test("pronunciation: no recording means the device's own voice", async () => {
+  await withSound(async (app, { played, spoken }) => {
+    globalThis.fetch = async () => ({ ok: false, status: 404 });
+    openAnswer(app, "wollen");
+    pillOf(app).click();
+    await settle();
+    assert.equal(played.length, 0);
     assert.equal(spoken.length, 1);
     assert.equal(spoken[0].text, "wollen");
     assert.equal(spoken[0].lang, "de-DE");
     assert.equal(spoken[0].voice.name, "German");
-  } finally {
-    delete globalThis.window.speechSynthesis;
-    delete globalThis.SpeechSynthesisUtterance;
+  });
+});
+
+test("pronunciation: every verb has a recording and the file names agree with the page", async () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const { scope: s } = await loadApp();
+  const names = s.VERBS.map((v) => s.audioName(v.de));
+  assert.equal(new Set(names).size, names.length, "no two words share a file");
+  for (const n of names) {
+    const file = path.join(__dirname, "..", "audio", n + ".mp3");
+    assert.ok(fs.existsSync(file) && fs.statSync(file).size > 1000, n);
   }
+  assert.equal(s.audioName("sich ärgern"), "sich_aergern");
+  assert.equal(s.audioName("schließen"), "schliessen");
+  assert.equal(
+    fs.readdirSync(path.join(__dirname, "..", "audio")).filter((f) => f.endsWith(".mp3")).length,
+    names.length,
+    "no stray files",
+  );
 });

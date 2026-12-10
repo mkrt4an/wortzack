@@ -63,7 +63,7 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     fetch(req)
       .then((res) => {
-        if (res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone()));
+        if (res.ok && res.status === 200) caches.open(CACHE).then((c) => c.put(req, res.clone()));
         return res;
       })
       .catch(() =>
