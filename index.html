@@ -1444,6 +1444,20 @@
       .fb.ans .ipa {
         margin-top: 2px;
       }
+      .ipachip {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--s-2);
+        height: 36px;
+        margin-top: var(--s-2);
+        padding: 0 14px;
+        border: 1.5px solid var(--accent);
+        border-radius: 18px;
+        background: var(--card);
+        color: var(--accent);
+        font-size: var(--fs-sm);
+        font-weight: 500;
+      }
       .wrow .wru {
         flex: 1;
         min-width: 0;
@@ -2244,6 +2258,35 @@
       }
       const ipaOf = (v) => (showIpa && v.ipa ? "[" + v.ipa + "]" : "");
       const ipaEl = (v) => (ipaOf(v) ? el("div", { className: "ipa", textContent: ipaOf(v) }) : null);
+      // the German word read aloud by the device's own voice, where there is one
+      const canSpeak = () =>
+        typeof window !== "undefined" &&
+        !!window.speechSynthesis &&
+        typeof SpeechSynthesisUtterance === "function";
+      function speak(text) {
+        try {
+          const synth = window.speechSynthesis,
+            u = new SpeechSynthesisUtterance(text);
+          u.lang = "de-DE";
+          const voice = (synth.getVoices() || []).find((x) => /^de[-_]/i.test(x.lang));
+          if (voice) u.voice = voice;
+          synth.cancel();
+          synth.speak(u);
+        } catch (e) {}
+      }
+      // the pronunciation as a pill: with a speaker, a tap reads the word aloud
+      function ipaChip(v) {
+        if (!ipaOf(v)) return null;
+        if (!canSpeak()) return el("div", { className: "ipa", textContent: ipaOf(v) });
+        const b = el("button", {
+          type: "button",
+          className: "ipachip",
+          textContent: "🔊 " + ipaOf(v),
+          onclick: () => speak(v.de),
+        });
+        b.setAttribute("aria-label", "Произнести: " + v.de);
+        return b;
+      }
       let showLvl = false;
       try {
         showLvl = localStorage.getItem("lvl") === "1";
@@ -3615,7 +3658,7 @@
             "div",
             { className: cls },
             el("b", { lang: "de", textContent: v.show }),
-            ipaEl(v),
+            ipaChip(v),
             v.ex ? el("span", { lang: "de", textContent: v.ex }) : null,
           );
         if (!round.open) {

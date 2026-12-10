@@ -171,3 +171,34 @@ test("pronunciation (IPA): after a choice answer and in the block word list", as
   s.render();
   assert.ok(app.text().includes("["), "the word list shows it");
 });
+
+test("pronunciation (IPA): a pill with a speaker reads the word aloud", async () => {
+  const spoken = [];
+  const app = await loadApp();
+  const s = app.scope;
+  globalThis.window.speechSynthesis = {
+    getVoices: () => [{ lang: "en-US" }, { lang: "de-DE", name: "German" }],
+    cancel: () => {},
+    speak: (u) => spoken.push(u),
+  };
+  globalThis.SpeechSynthesisUtterance = function (text) {
+    this.text = text;
+  };
+  try {
+    const v = s.ITEMS.inf.find((x) => x.de === "wollen");
+    s.go("inf");
+    s.start("inf", [v], "cards", 0);
+    app.button("Показать ответ").click();
+    const pill = app.nodes().find((e) => e.tag === "button" && /(^| )ipachip( |$)/.test(e.className));
+    assert.ok(pill, "the pill is a button");
+    assert.equal(pill.textContent, "🔊 [ˈvɔlən]");
+    pill.click();
+    assert.equal(spoken.length, 1);
+    assert.equal(spoken[0].text, "wollen");
+    assert.equal(spoken[0].lang, "de-DE");
+    assert.equal(spoken[0].voice.name, "German");
+  } finally {
+    delete globalThis.window.speechSynthesis;
+    delete globalThis.SpeechSynthesisUtterance;
+  }
+});
