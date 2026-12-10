@@ -509,6 +509,7 @@ test("home: the part of speech shows how many words are learned, and the share i
   const s = app.scope;
   s.go("home");
   assert.ok(app.text().includes("выучено 0 (0%)"));
+  assert.ok(app.text().includes("3 верных ответа подряд в режиме «Написание»"), "what learned means");
   // three right typed answers in a row make a word learned
   const word = s.ITEMS.inf[0];
   for (let i = 0; i < 3; i++) {

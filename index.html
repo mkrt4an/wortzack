@@ -4552,6 +4552,12 @@
             ),
           );
         });
+        view.append(
+          el("p", {
+            className: "foot mute",
+            textContent: "Выучено — 3 верных ответа подряд в режиме «Написание» без подсказки.",
+          }),
+        );
         // the parts still in the works: dimmed rows with a lock, like a locked topic;
         // one with planned topics opens to show them
         POS.filter((p) => !posOpen(p)).forEach((p) => {
