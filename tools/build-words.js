@@ -38,7 +38,7 @@ function build() {
   const shown = n("A1") + n("A2");
   const perf = (v) => v.perfekt.aux + " " + (v.de.startsWith("sich ") ? "sich " : "") + v.perfekt.participle;
   const row = (v) =>
-    `<tr><td lang="de" class="de">${esc(v.de)}</td><td class="ru">${esc(v.ru)}</td>` +
+    `<tr><td lang="de" class="de">${esc(v.de)}${v.ipa ? `<span class="ipa">[${esc(v.ipa)}]</span>` : ""}</td><td class="ru">${esc(v.ru)}</td>` +
     `<td lang="de" class="pf">${esc(perf(v))}</td>` +
     `<td class="ex"><span lang="de">${esc(v.example.de)}</span> <span class="mute">${esc(v.example.ru)}</span></td></tr>`;
   const table = (list) =>
@@ -111,6 +111,7 @@ table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d5d9
 th{text-align:left;color:#5d6580;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:10px 12px}
 td{padding:10px 12px;border-top:1px solid #d5d9e4;vertical-align:top}
 td.de{font-weight:600}
+td.de .ipa{display:block;font-weight:400;font-size:14px;color:#5d6580}
 td.pf{white-space:nowrap}
 td.ex{font-size:14px}
 td.ex .mute{display:block}
@@ -158,7 +159,7 @@ ${levels
 ${faq.map(([q, a], i) => `<details${i ? "" : " open"}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n")}
 </div>
 <div class="cta"><b>Выучить эти слова: карточки, выбор, написание</b><a href="./">Начать бесплатно</a></div>
-<p class="src">Источники: ${SOURCES.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join(", ")}.</p>
+<p class="src">Источники: ${SOURCES.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join(", ")}. Транскрипция (IPA) — <a href="https://de.wiktionary.org/">Викисловарь</a>, лицензия CC BY-SA 4.0.</p>
 </main>
 </body>
 </html>

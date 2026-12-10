@@ -64,7 +64,9 @@ test("words.html: every A1 and A2 verb, and its questions as structured data", (
   const page = read("words.html");
   const verbs = JSON.parse(read("data/verbs.json"));
   const shown = verbs.filter((v) => v.level === "A1" || v.level === "A2");
-  const rows = [...page.matchAll(/<td lang="de" class="de">([^<]+)<\/td>/g)].map((m) => m[1]);
+  const rows = [
+    ...page.matchAll(/<td lang="de" class="de">([^<]+)(?:<span class="ipa">[^<]*<\/span>)?<\/td>/g),
+  ].map((m) => m[1]);
   assert.deepEqual(
     rows,
     [...shown.filter((v) => v.level === "A1"), ...shown.filter((v) => v.level === "A2")].map((v) => v.de),

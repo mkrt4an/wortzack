@@ -10,7 +10,7 @@ const pictures = (app) => app.nodes().filter((e) => /(^| )pic( |$)/.test(e.class
 test("settings screen has all switches", async () => {
   const app = await loadApp();
   app.scope.go("set");
-  for (const id of ["auto", "pics", "en", "num", "exbtn", "coolOn"]) assert.ok(checkbox(app, id), id);
+  for (const id of ["auto", "pics", "en", "ipa", "num", "exbtn", "coolOn"]) assert.ok(checkbox(app, id), id);
   assert.ok(app.text().includes("Нумерация вариантов"));
   assert.ok(app.text().includes("Показывать английский перевод"));
 });
@@ -128,4 +128,46 @@ test("example sentence button in every section and mode", async () => {
       }
       assert.equal(box().length, 0, `${where}: closed on the next question`);
     }
+});
+
+test("pronunciation (IPA): on by default, under the answer, switch is saved", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  const v = s.ITEMS.inf.find((x) => x.de === "wollen");
+  assert.equal(v.ipa, "ˈvɔlən");
+  assert.equal(s.showIpa, true);
+  s.go("inf");
+  s.start("inf", [v], "cards", 0);
+  assert.ok(!app.text().includes("[ˈvɔlən]"), "not before the answer");
+  app.button("Показать ответ").click();
+  assert.ok(app.text().includes("[ˈvɔlən]"), "under the answer");
+  s.showIpa = false;
+  s.render();
+  assert.ok(!app.text().includes("[ˈvɔlən]"), "switched off");
+  const reflexive = s.ITEMS.inf.find((x) => x.de === "sich freuen");
+  assert.ok(reflexive.ipa.startsWith("zɪç "), "the pronoun of a reflexive verb is part of it");
+});
+
+test("pronunciation (IPA): the switch is read back from storage", async () => {
+  const storage = new MemoryStorage();
+  storage.setItem("ipa", "0");
+  const { scope: s } = await loadApp({ storage });
+  assert.equal(s.showIpa, false);
+});
+
+test("pronunciation (IPA): after a choice answer and in the block word list", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  const v = s.ITEMS.inf.find((x) => x.de === "wollen");
+  s.go("inf");
+  s.start("inf", [v], "choice", 0);
+  assert.ok(!app.text().includes("[ˈvɔlən]"));
+  app
+    .buttons()
+    .find((b) => b.textContent === "wollen")
+    .click();
+  assert.ok(app.text().includes("[ˈvɔlən]"));
+  s.round = null;
+  s.render();
+  assert.ok(app.text().includes("["), "the word list shows it");
 });

@@ -15,10 +15,16 @@ test("verbs-data: every record has the expected shape", () => {
   for (const v of VERB_DATA) {
     const where = v.de;
     const extra = keysOf(v).filter(
-      (k) => !["de", "level", "ru", "en", "pic", "example", "present", "perfekt", "synonyms"].includes(k),
+      (k) =>
+        !["de", "level", "ru", "en", "ipa", "pic", "example", "present", "perfekt", "synonyms"].includes(k),
     );
     assert.deepEqual(extra, [], `${where}: unknown fields`);
     for (const f of ["de", "ru", "en", "pic"]) assert.ok(nonEmpty(v[f]), `${where}: ${f}`);
+    // IPA from Wiktionary: stressed, no brackets or spaces except the pronoun of a reflexive verb
+    assert.ok(nonEmpty(v.ipa), `${where}: ipa`);
+    const body = v.de.startsWith("sich ") ? v.ipa.replace(/^zɪç /, "") : v.ipa;
+    assert.ok(!/[\s\[\]\/]/.test(body), `${where}: ipa ${v.ipa}`);
+    assert.ok(/ˈ|^[a-zçʁɪʊɛɔœøʏəɐŋʃʒɡːɑ̯̩͡]+$/.test(body), `${where}: ipa letters ${v.ipa}`);
     assert.deepEqual(keysOf(v.example), ["de", "ru"], `${where}: example`);
     assert.ok(nonEmpty(v.example.de) && nonEmpty(v.example.ru), `${where}: example text`);
     assert.equal(v.present.length, 6, `${where}: six present forms`);

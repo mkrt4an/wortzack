@@ -1433,6 +1433,17 @@
         flex: 0 0 40%;
         font-weight: 500;
       }
+      .ipa {
+        color: var(--mute);
+        font-size: var(--fs-sm);
+        font-weight: 400;
+      }
+      .wrow .ipa {
+        display: block;
+      }
+      .fb.ans .ipa {
+        margin-top: 2px;
+      }
       .wrow .wru {
         flex: 1;
         min-width: 0;
@@ -1845,6 +1856,7 @@
         ru: d.ru,
         en: d.en,
         ex: d.example.de,
+        ipa: d.ipa || "",
       }));
       const byVerb = (f) => Object.fromEntries(VERB_DATA.map((d) => [d.de, f(d)]));
       const CONJ = byVerb((d) => d.present);
@@ -2205,6 +2217,33 @@
           el("span", { textContent: "Показывать английский перевод" }),
         );
       }
+      // the pronunciation (IPA) under the German word: on unless switched off
+      let showIpa = true;
+      try {
+        showIpa = localStorage.getItem("ipa") !== "0";
+      } catch (e) {}
+      function ipaToggle() {
+        const box = el("input", { type: "checkbox", id: "ipa", checked: showIpa });
+        box.onchange = () => {
+          showIpa = box.checked;
+          try {
+            localStorage.setItem("ipa", showIpa ? "1" : "0");
+          } catch (e) {}
+          const a = $("answer"),
+            t = a ? a.value : "";
+          render();
+          const b = $("answer");
+          if (b && t && !(round && round.result)) b.value = t;
+        };
+        return el(
+          "label",
+          { className: "auto" },
+          box,
+          el("span", { textContent: "Показывать транскрипцию (IPA)" }),
+        );
+      }
+      const ipaOf = (v) => (showIpa && v.ipa ? "[" + v.ipa + "]" : "");
+      const ipaEl = (v) => (ipaOf(v) ? el("div", { className: "ipa", textContent: ipaOf(v) }) : null);
       let showLvl = false;
       try {
         showLvl = localStorage.getItem("lvl") === "1";
@@ -2398,7 +2437,15 @@
           el("div", { className: "sec", textContent: "Текст" }),
           el("div", { className: "card lst" }, sizeSetting()),
           el("div", { className: "sec", textContent: "Тренировка" }),
-          el("div", { className: "card lst" }, autoToggle(), picToggle(), enToggle(), lvlToggle()),
+          el(
+            "div",
+            { className: "card lst" },
+            autoToggle(),
+            picToggle(),
+            enToggle(),
+            ipaToggle(),
+            lvlToggle(),
+          ),
           el("div", { className: "sec", textContent: "Выбор и примеры" }),
           el("div", { className: "card lst" }, numToggle(), exToggle()),
           el("div", { className: "sec", textContent: "Блоки" }),
@@ -3554,6 +3601,7 @@
           { className: "fb " + (ok ? "good" : "bad") },
           el("span", { textContent: label }),
           el("b", { lang: "de", textContent: v.show }),
+          ipaEl(v),
           v.ex ? el("span", { lang: "de", textContent: v.ex }) : null,
         );
       const nextBtn = () => Object.assign(btn("Дальше", next, "primary"), { id: "next" });
@@ -3567,6 +3615,7 @@
             "div",
             { className: cls },
             el("b", { lang: "de", textContent: v.show }),
+            ipaEl(v),
             v.ex ? el("span", { lang: "de", textContent: v.ex }) : null,
           );
         if (!round.open) {
@@ -3619,10 +3668,13 @@
           b.disabled = !!res;
           box.append(b);
         });
+        const parts = header(v);
+        // after the answer, how the word sounds, under the Russian word
+        if (res && ipaOf(v)) parts[2].append(ipaEl(v));
         const card = el(
           "div",
           { className: "card" },
-          ...header(v),
+          ...parts,
           box,
           // the slot of "Дальше" is kept empty before the answer, so the options do not move
           res ? el("div", { className: "acts" }, nextBtn()) : el("div", { className: "acts slot" }),
@@ -3859,7 +3911,12 @@
                 el(
                   "div",
                   { className: "wrow" },
-                  el("span", { className: "wde", lang: "de", textContent: v.de }),
+                  el(
+                    "span",
+                    { className: "wde", lang: "de" },
+                    v.de,
+                    ipaOf(v) ? el("small", { className: "ipa", textContent: ipaOf(v) }) : null,
+                  ),
                   el("span", { className: "wru", textContent: v.ru }),
                   favOn() ? starBtn({ sec, n: v.n }, () => updFavCard()) : null,
                 ),
@@ -4875,11 +4932,13 @@
               el("i", { ariaHidden: "true", textContent: "↗" }),
             ),
           ),
-          el("p", {
-            className: "hint",
-            textContent:
-              "Слова и уровни сверены с этими списками. Переводы, примеры и картинки составлены для приложения.",
-          }),
+          el(
+            "p",
+            { className: "hint" },
+            "Слова и уровни сверены с этими списками. Переводы, примеры и картинки составлены для приложения. Транскрипция (IPA) — из ",
+            el("a", { href: "https://de.wiktionary.org/", target: "_blank", rel: "noopener" }, "Викисловаря"),
+            ", лицензия CC BY-SA 4.0.",
+          ),
         );
       }
 

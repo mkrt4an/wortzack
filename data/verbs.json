@@ -4,6 +4,7 @@
     "level": "A1",
     "ru": "быть",
     "en": "to be",
+    "ipa": "zaɪ̯n",
     "pic": "😊",
     "example": {
       "de": "Ich bin müde.",
@@ -25,6 +26,7 @@
     "level": "A1",
     "ru": "иметь",
     "en": "to have",
+    "ipa": "ˈhaːbn̩",
     "pic": "🎁",
     "example": {
       "de": "Ich habe einen Hund.",
@@ -45,6 +47,7 @@
     "level": "A1",
     "ru": "становиться",
     "en": "to become",
+    "ipa": "ˈveːɐ̯dn̩",
     "pic": "🦋",
     "example": {
       "de": "Es wird kalt.",
@@ -66,6 +69,7 @@
     "level": "A1",
     "ru": "мочь, уметь",
     "en": "can",
+    "ipa": "ˈkœnən",
     "pic": "💪",
     "example": {
       "de": "Ich kann schwimmen.",
@@ -86,6 +90,7 @@
     "level": "A1",
     "ru": "быть должным (необходимость)",
     "en": "must, have to",
+    "ipa": "ˈmʏsn̩",
     "pic": "⏰",
     "example": {
       "de": "Ich muss heute arbeiten.",
@@ -106,6 +111,7 @@
     "level": "A1",
     "ru": "хотеть",
     "en": "to want",
+    "ipa": "ˈvɔlən",
     "pic": "🌟",
     "example": {
       "de": "Wir wollen nach Italien fahren.",
@@ -126,6 +132,7 @@
     "level": "A1",
     "ru": "следует (по требованию)",
     "en": "should, be supposed to",
+    "ipa": "ˈzɔlən",
     "pic": "📝",
     "example": {
       "de": "Du sollst mehr schlafen.",
@@ -146,6 +153,7 @@
     "level": "A1",
     "ru": "иметь разрешение",
     "en": "may, be allowed to",
+    "ipa": "ˈdʏʁfn̩",
     "pic": "🟢",
     "example": {
       "de": "Hier darf man nicht rauchen.",
@@ -166,6 +174,7 @@
     "level": "A1",
     "ru": "любить, нравиться",
     "en": "to like",
+    "ipa": "ˈmøːɡn̩",
     "pic": "🥰",
     "example": {
       "de": "Ich mag Kaffee.",
@@ -187,6 +196,7 @@
     "level": "A1",
     "ru": "делать",
     "en": "to do, make",
+    "ipa": "ˈmaxn̩",
     "pic": "🛠️",
     "example": {
       "de": "Was machst du heute?",
@@ -208,6 +218,7 @@
     "level": "A1",
     "ru": "идти",
     "en": "to go",
+    "ipa": "ˈɡeːən",
     "pic": "🚶",
     "example": {
       "de": "Ich gehe nach Hause.",
@@ -230,6 +241,7 @@
     "level": "A1",
     "ru": "приходить",
     "en": "to come",
+    "ipa": "ˈkɔmən",
     "pic": "👋",
     "example": {
       "de": "Woher kommst du?",
@@ -252,6 +264,7 @@
     "level": "A1",
     "ru": "сказать",
     "en": "to say",
+    "ipa": "ˈzaːɡn̩",
     "pic": "💬",
     "example": {
       "de": "Sag mir die Wahrheit.",
@@ -272,6 +285,7 @@
     "level": "A1",
     "ru": "давать",
     "en": "to give",
+    "ipa": "ˈɡeːbn̩",
     "pic": "🤲",
     "example": {
       "de": "Gib mir bitte das Salz.",
@@ -292,6 +306,7 @@
     "level": "A1",
     "ru": "видеть",
     "en": "to see",
+    "ipa": "ˈzeːən",
     "pic": "👀",
     "example": {
       "de": "Ich sehe dich nicht.",
@@ -312,6 +327,7 @@
     "level": "A1",
     "ru": "знать (факт)",
     "en": "to know (a fact)",
+    "ipa": "ˈvɪsn̩",
     "pic": "🧠",
     "example": {
       "de": "Ich weiß es nicht.",
@@ -332,6 +348,7 @@
     "level": "A1",
     "ru": "быть знакомым",
     "en": "to know (be familiar)",
+    "ipa": "ˈkɛnən",
     "pic": "🙋",
     "example": {
       "de": "Kennst du Anna?",
@@ -352,6 +369,7 @@
     "level": "A1",
     "ru": "брать",
     "en": "to take",
+    "ipa": "ˈneːmən",
     "pic": "✋",
     "example": {
       "de": "Ich nehme den Bus.",
@@ -372,6 +390,7 @@
     "level": "A1",
     "ru": "находить",
     "en": "to find",
+    "ipa": "ˈfɪndn̩",
     "pic": "✨🔍",
     "example": {
       "de": "Ich finde meinen Schlüssel nicht.",
@@ -392,6 +411,7 @@
     "level": "A1",
     "ru": "стоять",
     "en": "to stand",
+    "ipa": "ˈʃteːən",
     "pic": "🧍",
     "example": {
       "de": "Das Auto steht vor dem Haus.",
@@ -413,6 +433,7 @@
     "level": "A1",
     "ru": "лежать",
     "en": "to lie",
+    "ipa": "ˈliːɡn̩",
     "pic": "🛌",
     "example": {
       "de": "Das Buch liegt auf dem Tisch.",
@@ -434,6 +455,7 @@
     "level": "A1",
     "ru": "оставаться",
     "en": "to stay",
+    "ipa": "ˈblaɪ̯bn̩",
     "pic": "🏠",
     "example": {
       "de": "Ich bleibe heute zu Hause.",
@@ -455,6 +477,7 @@
     "level": "A2",
     "ru": "оставлять, позволять",
     "en": "to leave, let",
+    "ipa": "ˈlasn̩",
     "pic": "🙌",
     "example": {
       "de": "Lass die Tür offen.",
@@ -475,6 +498,7 @@
     "level": "A1",
     "ru": "называться",
     "en": "to be called",
+    "ipa": "ˈhaɪ̯sn̩",
     "pic": "🏷️",
     "example": {
       "de": "Ich heiße Peter.",
@@ -495,6 +519,7 @@
     "level": "A2",
     "ru": "думать",
     "en": "to think",
+    "ipa": "ˈdɛŋkn̩",
     "pic": "🤔",
     "example": {
       "de": "Ich denke an dich.",
@@ -516,6 +541,7 @@
     "level": "A1",
     "ru": "ехать",
     "en": "to drive, go",
+    "ipa": "ˈfaːʁən",
     "pic": "🚗",
     "example": {
       "de": "Er fährt mit dem Zug.",
@@ -538,6 +564,7 @@
     "level": "A1",
     "ru": "говорить",
     "en": "to speak",
+    "ipa": "ˈʃpʁɛçn̩",
     "pic": "🗣️",
     "example": {
       "de": "Sprechen Sie Englisch?",
@@ -559,6 +586,7 @@
     "level": "A1",
     "ru": "приносить",
     "en": "to bring",
+    "ipa": "ˈbʁɪŋən",
     "pic": "📦",
     "example": {
       "de": "Bringst du Brot mit?",
@@ -580,6 +608,7 @@
     "level": "A1",
     "ru": "жить (существовать)",
     "en": "to live",
+    "ipa": "ˈleːbn̩",
     "pic": "🌱",
     "example": {
       "de": "Meine Eltern leben in Spanien.",
@@ -601,6 +630,7 @@
     "level": "A1",
     "ru": "проживать (иметь жильё)",
     "en": "to reside, live",
+    "ipa": "ˈvoːnən",
     "pic": "🏡",
     "example": {
       "de": "Ich wohne in Berlin.",
@@ -622,6 +652,7 @@
     "level": "A1",
     "ru": "работать",
     "en": "to work",
+    "ipa": "ˈaʁbaɪ̯tn̩",
     "pic": "💼",
     "example": {
       "de": "Sie arbeitet bei einer Bank.",
@@ -642,6 +673,7 @@
     "level": "A1",
     "ru": "учить(ся)",
     "en": "to learn",
+    "ipa": "ˈlɛʁnən",
     "pic": "📚",
     "example": {
       "de": "Ich lerne Deutsch.",
@@ -663,6 +695,7 @@
     "level": "A1",
     "ru": "спрашивать",
     "en": "to ask",
+    "ipa": "ˈfʁaːɡn̩",
     "pic": "❓",
     "example": {
       "de": "Darf ich etwas fragen?",
@@ -683,6 +716,7 @@
     "level": "A1",
     "ru": "нуждаться",
     "en": "to need",
+    "ipa": "ˈbʁaʊ̯xn̩",
     "pic": "🧰",
     "example": {
       "de": "Ich brauche Hilfe.",
@@ -703,6 +737,7 @@
     "level": "A1",
     "ru": "играть",
     "en": "to play",
+    "ipa": "ˈʃpiːlən",
     "pic": "🎲",
     "example": {
       "de": "Die Kinder spielen im Park.",
@@ -723,6 +758,7 @@
     "level": "A1",
     "ru": "покупать",
     "en": "to buy",
+    "ipa": "ˈkaʊ̯fn̩",
     "pic": "🛒",
     "example": {
       "de": "Ich kaufe Milch.",
@@ -744,6 +780,7 @@
     "level": "A1",
     "ru": "платить",
     "en": "to pay",
+    "ipa": "bəˈt͡saːlən",
     "pic": "💳",
     "example": {
       "de": "Kann ich mit Karte bezahlen?",
@@ -765,6 +802,7 @@
     "level": "A1",
     "ru": "искать",
     "en": "to look for",
+    "ipa": "ˈzuːxn̩",
     "pic": "🔎",
     "example": {
       "de": "Ich suche eine Wohnung.",
@@ -785,6 +823,7 @@
     "level": "A1",
     "ru": "есть (кушать)",
     "en": "to eat",
+    "ipa": "ˈɛsn̩",
     "pic": "🍎",
     "example": {
       "de": "Er isst einen Apfel.",
@@ -805,6 +844,7 @@
     "level": "A1",
     "ru": "пить",
     "en": "to drink",
+    "ipa": "ˈtʁɪŋkn̩",
     "pic": "🧃",
     "example": {
       "de": "Wir trinken Tee.",
@@ -825,6 +865,7 @@
     "level": "A1",
     "ru": "спать",
     "en": "to sleep",
+    "ipa": "ˈʃlaːfn̩",
     "pic": "😴",
     "example": {
       "de": "Das Baby schläft.",
@@ -845,6 +886,7 @@
     "level": "A1",
     "ru": "читать",
     "en": "to read",
+    "ipa": "ˈleːzn̩",
     "pic": "📖",
     "example": {
       "de": "Sie liest die Zeitung.",
@@ -865,6 +907,7 @@
     "level": "A1",
     "ru": "писать",
     "en": "to write",
+    "ipa": "ˈʃʁaɪ̯bn̩",
     "pic": "✏️",
     "example": {
       "de": "Ich schreibe eine E-Mail.",
@@ -885,6 +928,7 @@
     "level": "A1",
     "ru": "слышать, слушать",
     "en": "to hear, listen",
+    "ipa": "ˈhøːʁən",
     "pic": "👂",
     "example": {
       "de": "Ich höre gern Musik.",
@@ -906,6 +950,7 @@
     "level": "A1",
     "ru": "понимать",
     "en": "to understand",
+    "ipa": "fɛɐ̯ˈʃteːən",
     "pic": "💡",
     "example": {
       "de": "Ich verstehe das nicht.",
@@ -926,6 +971,7 @@
     "level": "A1",
     "ru": "помогать (+ Dativ)",
     "en": "to help",
+    "ipa": "ˈhɛlfn̩",
     "pic": "🤝",
     "example": {
       "de": "Kannst du mir helfen?",
@@ -946,6 +992,7 @@
     "level": "A1",
     "ru": "начинать",
     "en": "to begin",
+    "ipa": "bəˈɡɪnən",
     "pic": "🏁",
     "example": {
       "de": "Der Kurs beginnt um neun Uhr.",
@@ -967,6 +1014,7 @@
     "level": "A1",
     "ru": "встречать",
     "en": "to meet",
+    "ipa": "ˈtʁɛfn̩",
     "pic": "👫",
     "example": {
       "de": "Ich treffe heute Freunde.",
@@ -987,6 +1035,7 @@
     "level": "A1",
     "ru": "звонить",
     "en": "to call",
+    "ipa": "ˈanˌʁuːfn̩",
     "pic": "📞",
     "example": {
       "de": "Ich rufe dich morgen an.",
@@ -1008,6 +1057,7 @@
     "level": "A1",
     "ru": "вставать",
     "en": "to get up",
+    "ipa": "ˈaʊ̯fˌʃteːən",
     "pic": "🌅",
     "example": {
       "de": "Ich stehe um sieben Uhr auf.",
@@ -1029,6 +1079,7 @@
     "level": "A1",
     "ru": "плавать",
     "en": "to swim",
+    "ipa": "ˈʃvɪmən",
     "pic": "🏊",
     "example": {
       "de": "Wir schwimmen im See.",
@@ -1052,6 +1103,7 @@
     "level": "A1",
     "ru": "бегать, идти пешком",
     "en": "to run, walk",
+    "ipa": "ˈlaʊ̯fn̩",
     "pic": "🏃",
     "example": {
       "de": "Er läuft jeden Morgen.",
@@ -1074,6 +1126,7 @@
     "level": "A2",
     "ru": "носить",
     "en": "to carry, wear",
+    "ipa": "ˈtʁaːɡn̩",
     "pic": "🎒",
     "example": {
       "de": "Sie trägt eine Brille.",
@@ -1094,6 +1147,7 @@
     "level": "A1",
     "ru": "держать, останавливаться",
     "en": "to hold, stop",
+    "ipa": "ˈhaltn̩",
     "pic": "🚏",
     "example": {
       "de": "Der Bus hält hier.",
@@ -1114,6 +1168,7 @@
     "level": "A1",
     "ru": "мыть, стирать",
     "en": "to wash",
+    "ipa": "ˈvaʃn̩",
     "pic": "🧼",
     "example": {
       "de": "Er wäscht das Auto.",
@@ -1135,6 +1190,7 @@
     "level": "A2",
     "ru": "падать",
     "en": "to fall",
+    "ipa": "ˈfalən",
     "pic": "🍂",
     "example": {
       "de": "Im Herbst fallen die Blätter.",
@@ -1156,6 +1212,7 @@
     "level": "A1",
     "ru": "приглашать",
     "en": "to invite",
+    "ipa": "ˈaɪ̯nˌlaːdn̩",
     "pic": "💌",
     "example": {
       "de": "Ich lade dich zum Essen ein.",
@@ -1176,6 +1233,7 @@
     "level": "A1",
     "ru": "смотреть телевизор",
     "en": "to watch TV",
+    "ipa": "ˈfɛʁnˌzeːən",
     "pic": "📺",
     "example": {
       "de": "Abends sehe ich fern.",
@@ -1196,6 +1254,7 @@
     "level": "A1",
     "ru": "делать покупки",
     "en": "to go shopping",
+    "ipa": "ˈaɪ̯nˌkaʊ̯fn̩",
     "pic": "🛍️",
     "example": {
       "de": "Ich kaufe am Samstag ein.",
@@ -1217,6 +1276,7 @@
     "level": "A2",
     "ru": "открывать (окно, дверь)",
     "en": "to open",
+    "ipa": "ˈaʊ̯fˌmaxn̩",
     "pic": "📂",
     "example": {
       "de": "Mach bitte das Fenster auf.",
@@ -1238,6 +1298,7 @@
     "level": "A2",
     "ru": "закрывать (окно, дверь)",
     "en": "to close",
+    "ipa": "ˈt͡suːˌmaxn̩",
     "pic": "📁",
     "example": {
       "de": "Mach die Tür zu.",
@@ -1259,6 +1320,7 @@
     "level": "A1",
     "ru": "начинать(ся)",
     "en": "to start",
+    "ipa": "ˈanˌfaŋən",
     "pic": "🚀",
     "example": {
       "de": "Der Film fängt um acht an.",
@@ -1280,6 +1342,7 @@
     "level": "A1",
     "ru": "идти вместе",
     "en": "to come along",
+    "ipa": "ˈmɪtˌkɔmən",
     "pic": "👭",
     "example": {
       "de": "Kommst du mit?",
@@ -1301,6 +1364,7 @@
     "level": "A1",
     "ru": "прибывать",
     "en": "to arrive",
+    "ipa": "ˈanˌkɔmən",
     "pic": "🛬",
     "example": {
       "de": "Der Zug kommt um zehn an.",
@@ -1323,6 +1387,7 @@
     "level": "A1",
     "ru": "отправляться",
     "en": "to depart",
+    "ipa": "ˈapˌfaːʁən",
     "pic": "🚂",
     "example": {
       "de": "Der Bus fährt gleich ab.",
@@ -1345,6 +1410,7 @@
     "level": "A1",
     "ru": "садиться (в транспорт)",
     "en": "to get on",
+    "ipa": "ˈaɪ̯nˌʃtaɪ̯ɡn̩",
     "pic": "🚪🚌",
     "example": {
       "de": "Bitte steigen Sie ein.",
@@ -1366,6 +1432,7 @@
     "level": "A1",
     "ru": "выходить (из транспорта)",
     "en": "to get off",
+    "ipa": "ˈaʊ̯sˌʃtaɪ̯ɡn̩",
     "pic": "🚌👋",
     "example": {
       "de": "Ich steige hier aus.",
@@ -1387,6 +1454,7 @@
     "level": "A1",
     "ru": "переезжать",
     "en": "to move (house)",
+    "ipa": "ˈʊmˌt͡siːən",
     "pic": "🚚",
     "example": {
       "de": "Wir ziehen nächsten Monat um.",
@@ -1408,6 +1476,7 @@
     "level": "A2",
     "ru": "убирать, наводить порядок",
     "en": "to tidy up",
+    "ipa": "ˈaʊ̯fˌʁɔɪ̯mən",
     "pic": "🧹",
     "example": {
       "de": "Ich räume mein Zimmer auf.",
@@ -1429,6 +1498,7 @@
     "level": "A1",
     "ru": "готовить",
     "en": "to cook",
+    "ipa": "ˈkɔxn̩",
     "pic": "🍳",
     "example": {
       "de": "Er kocht eine Suppe.",
@@ -1449,6 +1519,7 @@
     "level": "A2",
     "ru": "чистить, убирать",
     "en": "to clean",
+    "ipa": "ˈpʊt͡sn̩",
     "pic": "🧽",
     "example": {
       "de": "Ich putze das Bad.",
@@ -1470,6 +1541,7 @@
     "level": "A1",
     "ru": "открывать (банк, магазин)",
     "en": "to open",
+    "ipa": "ˈœfnən",
     "pic": "🔓",
     "example": {
       "de": "Die Bank öffnet um neun Uhr.",
@@ -1491,6 +1563,7 @@
     "level": "A1",
     "ru": "закрывать (магазин, банк)",
     "en": "to close",
+    "ipa": "ˈʃliːsn̩",
     "pic": "🔒",
     "example": {
       "de": "Das Geschäft schließt um 20 Uhr.",
@@ -1512,6 +1585,7 @@
     "level": "A1",
     "ru": "ждать",
     "en": "to wait",
+    "ipa": "ˈvaʁtn̩",
     "pic": "⏳",
     "example": {
       "de": "Ich warte auf den Bus.",
@@ -1532,6 +1606,7 @@
     "level": "A1",
     "ru": "отвечать",
     "en": "to answer",
+    "ipa": "ˈantˌvɔʁtn̩",
     "pic": "📩",
     "example": {
       "de": "Er antwortet nicht.",
@@ -1553,6 +1628,7 @@
     "level": "A1",
     "ru": "рассказывать",
     "en": "to tell",
+    "ipa": "ɛɐ̯ˈt͡sɛːlən",
     "pic": "📖🗣️",
     "example": {
       "de": "Erzähl mir von deinem Urlaub.",
@@ -1573,6 +1649,7 @@
     "level": "A1",
     "ru": "объяснять",
     "en": "to explain",
+    "ipa": "ɛɐ̯ˈklɛːʁən",
     "pic": "🏫",
     "example": {
       "de": "Die Lehrerin erklärt die Grammatik.",
@@ -1593,6 +1670,7 @@
     "level": "A1",
     "ru": "заказывать",
     "en": "to order",
+    "ipa": "bəˈʃtɛlən",
     "pic": "🍕",
     "example": {
       "de": "Ich bestelle eine Pizza.",
@@ -1613,6 +1691,7 @@
     "level": "A1",
     "ru": "навещать, посещать",
     "en": "to visit",
+    "ipa": "bəˈzuːxn̩",
     "pic": "👵",
     "example": {
       "de": "Wir besuchen unsere Oma.",
@@ -1633,6 +1712,7 @@
     "level": "A1",
     "ru": "получать",
     "en": "to get, receive",
+    "ipa": "bəˈkɔmən",
     "pic": "📬",
     "example": {
       "de": "Ich bekomme morgen ein Paket.",
@@ -1654,6 +1734,7 @@
     "level": "A2",
     "ru": "забывать",
     "en": "to forget",
+    "ipa": "fɛɐ̯ˈɡɛsn̩",
     "pic": "🙈",
     "example": {
       "de": "Vergiss deinen Pass nicht.",
@@ -1674,6 +1755,7 @@
     "level": "A2",
     "ru": "терять, проигрывать",
     "en": "to lose",
+    "ipa": "fɛɐ̯ˈliːʁən",
     "pic": "😅🔑",
     "example": {
       "de": "Ich verliere oft meine Schlüssel.",
@@ -1694,6 +1776,7 @@
     "level": "A1",
     "ru": "выигрывать",
     "en": "to win",
+    "ipa": "ɡəˈvɪnən",
     "pic": "🏆",
     "example": {
       "de": "Unser Team gewinnt.",
@@ -1714,6 +1797,7 @@
     "level": "A1",
     "ru": "продавать",
     "en": "to sell",
+    "ipa": "fɛɐ̯ˈkaʊ̯fn̩",
     "pic": "💰",
     "example": {
       "de": "Er verkauft sein Fahrrad.",
@@ -1734,6 +1818,7 @@
     "level": "A1",
     "ru": "арендовать",
     "en": "to rent",
+    "ipa": "ˈmiːtn̩",
     "pic": "🔑",
     "example": {
       "de": "Wir mieten eine Wohnung.",
@@ -1754,6 +1839,7 @@
     "level": "A1",
     "ru": "путешествовать",
     "en": "to travel",
+    "ipa": "ˈʁaɪ̯zn̩",
     "pic": "🧳",
     "example": {
       "de": "Sie reist gern.",
@@ -1775,6 +1861,7 @@
     "level": "A1",
     "ru": "летать",
     "en": "to fly",
+    "ipa": "ˈfliːɡn̩",
     "pic": "✈️",
     "example": {
       "de": "Wir fliegen nach Spanien.",
@@ -1796,6 +1883,7 @@
     "level": "A1",
     "ru": "сидеть",
     "en": "to sit",
+    "ipa": "ˈzɪt͡sn̩",
     "pic": "🪑",
     "example": {
       "de": "Ich sitze am Fenster.",
@@ -1817,6 +1905,7 @@
     "level": "A1",
     "ru": "ставить",
     "en": "to put (upright)",
+    "ipa": "ˈʃtɛlən",
     "pic": "🍾",
     "example": {
       "de": "Ich stelle die Flasche auf den Tisch.",
@@ -1837,6 +1926,7 @@
     "level": "A1",
     "ru": "класть",
     "en": "to put, lay",
+    "ipa": "ˈleːɡn̩",
     "pic": "📥",
     "example": {
       "de": "Leg das Buch auf den Tisch.",
@@ -1857,6 +1947,7 @@
     "level": "A2",
     "ru": "показывать",
     "en": "to show",
+    "ipa": "ˈt͡saɪ̯ɡn̩",
     "pic": "👉",
     "example": {
       "de": "Kannst du mir den Weg zeigen?",
@@ -1877,6 +1968,7 @@
     "level": "A1",
     "ru": "любить",
     "en": "to love",
+    "ipa": "ˈliːbn̩",
     "pic": "❤️",
     "example": {
       "de": "Ich liebe meine Familie.",
@@ -1898,6 +1990,7 @@
     "level": "A1",
     "ru": "смеяться",
     "en": "to laugh",
+    "ipa": "ˈlaxn̩",
     "pic": "😂",
     "example": {
       "de": "Die Kinder lachen.",
@@ -1918,6 +2011,7 @@
     "level": "A1",
     "ru": "танцевать",
     "en": "to dance",
+    "ipa": "ˈtant͡sn̩",
     "pic": "💃",
     "example": {
       "de": "Wir tanzen die ganze Nacht.",
@@ -1938,6 +2032,7 @@
     "level": "A2",
     "ru": "петь",
     "en": "to sing",
+    "ipa": "ˈzɪŋən",
     "pic": "🎤",
     "example": {
       "de": "Sie singt sehr schön.",
@@ -1958,6 +2053,7 @@
     "level": "A1",
     "ru": "верить, полагать",
     "en": "to believe",
+    "ipa": "ˈɡlaʊ̯bn̩",
     "pic": "🙏",
     "example": {
       "de": "Ich glaube, er kommt später.",
@@ -1978,6 +2074,7 @@
     "level": "A2",
     "ru": "надеяться",
     "en": "to hope",
+    "ipa": "ˈhɔfn̩",
     "pic": "🤞",
     "example": {
       "de": "Ich hoffe, es geht dir gut.",
@@ -1998,6 +2095,7 @@
     "level": "A1",
     "ru": "учиться в вузе",
     "en": "to study",
+    "ipa": "ʃtuˈdiːʁən",
     "pic": "🎓",
     "example": {
       "de": "Er studiert in München.",
@@ -2019,6 +2117,7 @@
     "level": "A1",
     "ru": "нравиться (+ Dativ)",
     "en": "to please, to like",
+    "ipa": "ɡəˈfalən",
     "pic": "👍",
     "example": {
       "de": "Das Kleid gefällt mir.",
@@ -2040,6 +2139,7 @@
     "level": "A2",
     "ru": "плакать",
     "en": "to cry",
+    "ipa": "ˈvaɪ̯nən",
     "pic": "😢",
     "example": {
       "de": "Das Baby weint.",
@@ -2060,6 +2160,7 @@
     "level": "A1",
     "ru": "сходить за, принести (что-то)",
     "en": "to fetch, get",
+    "ipa": "ˈhoːlən",
     "pic": "🧺",
     "example": {
       "de": "Ich hole Brot vom Bäcker.",
@@ -2081,6 +2182,7 @@
     "level": "A1",
     "ru": "забирать (кого-то, что-то)",
     "en": "to pick up",
+    "ipa": "ˈapˌhoːlən",
     "pic": "🚕",
     "example": {
       "de": "Ich hole dich vom Bahnhof ab.",
@@ -2102,6 +2204,7 @@
     "level": "A1",
     "ru": "принести с собой",
     "en": "to bring along",
+    "ipa": "ˈmɪtˌbʁɪŋən",
     "pic": "🍰",
     "example": {
       "de": "Ich bringe meinen Bruder zur Party mit.",
@@ -2123,6 +2226,7 @@
     "level": "A1",
     "ru": "посылать, отправлять",
     "en": "to send",
+    "ipa": "ˈʃɪkn̩",
     "pic": "✉️",
     "example": {
       "de": "Ich schicke dir eine Nachricht.",
@@ -2143,6 +2247,7 @@
     "level": "A2",
     "ru": "дарить",
     "en": "to give (as a gift)",
+    "ipa": "ˈʃɛŋkn̩",
     "pic": "🎀",
     "example": {
       "de": "Wir schenken ihr ein Buch.",
@@ -2163,6 +2268,7 @@
     "level": "A2",
     "ru": "одалживать (дать или взять взаймы)",
     "en": "to lend, borrow",
+    "ipa": "ˈlaɪ̯ən",
     "pic": "🔄",
     "example": {
       "de": "Kannst du mir zehn Euro leihen?",
@@ -2183,6 +2289,7 @@
     "level": "A2",
     "ru": "звать, кричать",
     "en": "to call, shout",
+    "ipa": "ˈʁuːfn̩",
     "pic": "📣",
     "example": {
       "de": "Die Mutter ruft die Kinder.",
@@ -2203,6 +2310,7 @@
     "level": "A1",
     "ru": "предлагать",
     "en": "to offer",
+    "ipa": "ˈanˌbiːtn̩",
     "pic": "🍪",
     "example": {
       "de": "Darf ich Ihnen einen Kaffee anbieten?",
@@ -2223,6 +2331,7 @@
     "level": "A1",
     "ru": "стоить",
     "en": "to cost",
+    "ipa": "ˈkɔstn̩",
     "pic": "💶",
     "example": {
       "de": "Was kostet das Ticket?",
@@ -2243,6 +2352,7 @@
     "level": "A1",
     "ru": "зарабатывать",
     "en": "to earn",
+    "ipa": "fɛɐ̯ˈdiːnən",
     "pic": "🪙",
     "example": {
       "de": "Sie verdient gut.",
@@ -2263,6 +2373,7 @@
     "level": "A1",
     "ru": "разговаривать по телефону",
     "en": "to phone",
+    "ipa": "teləfoˈniːʁən",
     "pic": "📱",
     "example": {
       "de": "Ich telefoniere mit meiner Mutter.",
@@ -2284,6 +2395,7 @@
     "level": "A2",
     "ru": "слушать (внимательно, + Dativ)",
     "en": "to listen to",
+    "ipa": "ˈt͡suːˌhøːʁən",
     "pic": "🎧",
     "example": {
       "de": "Hörst du mir zu?",
@@ -2305,6 +2417,7 @@
     "level": "A1",
     "ru": "повторять",
     "en": "to repeat",
+    "ipa": "ˌviːdɐˈhoːlən",
     "pic": "🔁",
     "example": {
       "de": "Können Sie das bitte wiederholen?",
@@ -2325,6 +2438,7 @@
     "level": "A2",
     "ru": "подготавливать (урок, встречу)",
     "en": "to prepare",
+    "ipa": "ˈfoːɐ̯bəˌʁaɪ̯tn̩",
     "pic": "📋",
     "example": {
       "de": "Sie bereitet den Unterricht vor.",
@@ -2352,6 +2466,7 @@
     "level": "A1",
     "ru": "использовать, пользоваться",
     "en": "to use",
+    "ipa": "bəˈnʊt͡sn̩",
     "pic": "🔧",
     "example": {
       "de": "Darf ich dein Handy benutzen?",
@@ -2372,6 +2487,7 @@
     "level": "A2",
     "ru": "бронировать",
     "en": "to book",
+    "ipa": "ˈbuːxn̩",
     "pic": "🗓️",
     "example": {
       "de": "Wir buchen ein Hotel.",
@@ -2393,6 +2509,7 @@
     "level": "A2",
     "ru": "планировать",
     "en": "to plan",
+    "ipa": "ˈplaːnən",
     "pic": "🗺️",
     "example": {
       "de": "Wir planen eine Reise.",
@@ -2413,6 +2530,7 @@
     "level": "A2",
     "ru": "пробовать, пытаться",
     "en": "to try",
+    "ipa": "fɛɐ̯ˈzuːxn̩",
     "pic": "🎯",
     "example": {
       "de": "Ich versuche es noch einmal.",
@@ -2434,6 +2552,7 @@
     "level": "A1",
     "ru": "заполнять (анкету, форму)",
     "en": "to fill in",
+    "ipa": "ˈaʊ̯sˌfʏlən",
     "pic": "🧾",
     "example": {
       "de": "Bitte füllen Sie das Formular aus.",
@@ -2454,6 +2573,7 @@
     "level": "A1",
     "ru": "подписывать",
     "en": "to sign",
+    "ipa": "ˌʊntɐˈʃʁaɪ̯bn̩",
     "pic": "✍️",
     "example": {
       "de": "Hier müssen Sie unterschreiben.",
@@ -2481,6 +2601,7 @@
     "level": "A1",
     "ru": "праздновать",
     "en": "to celebrate",
+    "ipa": "ˈfaɪ̯ɐn",
     "pic": "🎉",
     "example": {
       "de": "Wir feiern meinen Geburtstag.",
@@ -2501,6 +2622,7 @@
     "level": "A1",
     "ru": "поздравлять (+ Dativ)",
     "en": "to congratulate",
+    "ipa": "ɡʁatuˈliːʁən",
     "pic": "🥳",
     "example": {
       "de": "Ich gratuliere dir zum Geburtstag.",
@@ -2521,6 +2643,7 @@
     "level": "A1",
     "ru": "ночевать",
     "en": "to stay overnight",
+    "ipa": "yːbɐˈnaxtn̩",
     "pic": "🌙",
     "example": {
       "de": "Wir übernachten im Hotel.",
@@ -2541,6 +2664,7 @@
     "level": "A2",
     "ru": "фотографировать",
     "en": "to photograph",
+    "ipa": "fotoɡʁaˈfiːʁən",
     "pic": "📷",
     "example": {
       "de": "Hier darf man nicht fotografieren.",
@@ -2568,6 +2692,7 @@
     "level": "A1",
     "ru": "курить",
     "en": "to smoke",
+    "ipa": "ˈʁaʊ̯xn̩",
     "pic": "💨",
     "example": {
       "de": "Rauchst du?",
@@ -2588,6 +2713,7 @@
     "level": "B1",
     "ru": "работать (о приборе), функционировать",
     "en": "to work, function",
+    "ipa": "fʊŋkt͡si̯oˈniːʁən",
     "pic": "⚙️",
     "example": {
       "de": "Der Computer funktioniert nicht.",
@@ -2615,6 +2741,7 @@
     "level": "A1",
     "ru": "ремонтировать, чинить",
     "en": "to repair",
+    "ipa": "ʁepaˈʁiːʁən",
     "pic": "🔨",
     "example": {
       "de": "Er repariert das Fahrrad.",
@@ -2635,6 +2762,7 @@
     "level": "A2",
     "ru": "строить",
     "en": "to build",
+    "ipa": "ˈbaʊ̯ən",
     "pic": "🧱",
     "example": {
       "de": "Sie bauen ein Haus.",
@@ -2655,6 +2783,7 @@
     "level": "A1",
     "ru": "значить, означать",
     "en": "to mean",
+    "ipa": "bəˈdɔɪ̯tn̩",
     "pic": "🔤",
     "example": {
       "de": "Was bedeutet das Wort?",
@@ -2675,6 +2804,7 @@
     "level": "A1",
     "ru": "выглядеть",
     "en": "to look (like)",
+    "ipa": "ˈaʊ̯sˌz̥eːən",
     "pic": "😎",
     "example": {
       "de": "Du siehst müde aus.",
@@ -2695,6 +2825,7 @@
     "level": "A2",
     "ru": "происходить, случаться",
     "en": "to happen",
+    "ipa": "paˈsiːʁən",
     "pic": "🎈",
     "example": {
       "de": "Was passiert hier?",
@@ -2716,6 +2847,7 @@
     "level": "A2",
     "ru": "пропускать, опоздать (на транспорт)",
     "en": "to miss",
+    "ipa": "fɛɐ̯ˈpasn̩",
     "pic": "🚌💨",
     "example": {
       "de": "Ich verpasse den Bus.",
@@ -2736,6 +2868,7 @@
     "level": "B1",
     "ru": "возвращаться",
     "en": "to come back",
+    "ipa": "t͡suˈʁʏkˌkɔmən",
     "pic": "🔙",
     "example": {
       "de": "Wann kommst du zurück?",
@@ -2764,6 +2897,7 @@
     "level": "A1",
     "ru": "прекращать, переставать",
     "en": "to stop",
+    "ipa": "ˈaʊ̯fˌhøːʁən",
     "pic": "🛑",
     "example": {
       "de": "Hör bitte auf!",
@@ -2784,6 +2918,7 @@
     "level": "A2",
     "ru": "участвовать",
     "en": "to take part",
+    "ipa": "ˈtaɪ̯lˌneːmən",
     "pic": "🧑‍🤝‍🧑",
     "example": {
       "de": "Ich nehme am Kurs teil.",
@@ -2805,6 +2940,7 @@
     "level": "A2",
     "ru": "резать",
     "en": "to cut",
+    "ipa": "ˈʃnaɪ̯dn̩",
     "pic": "✂️",
     "example": {
       "de": "Sie schneidet das Brot.",
@@ -2825,6 +2961,7 @@
     "level": "A2",
     "ru": "экономить, копить",
     "en": "to save",
+    "ipa": "ˈʃpaːʁən",
     "pic": "🐷",
     "example": {
       "de": "Wir sparen für den Urlaub.",
@@ -2845,6 +2982,7 @@
     "level": "A1",
     "ru": "разрешать",
     "en": "to allow",
+    "ipa": "ɛɐ̯ˈlaʊ̯bn̩",
     "pic": "👌",
     "example": {
       "de": "Mein Chef erlaubt das nicht.",
@@ -2865,6 +3003,7 @@
     "level": "A1",
     "ru": "не хватать, отсутствовать (+ Dativ)",
     "en": "to be missing",
+    "ipa": "ˈfeːlən",
     "pic": "🧩",
     "example": {
       "de": "Mir fehlt die Zeit.",
@@ -2885,6 +3024,7 @@
     "level": "A1",
     "ru": "принадлежать (+ Dativ)",
     "en": "to belong to",
+    "ipa": "ɡəˈhøːʁən",
     "pic": "🔖",
     "example": {
       "de": "Das Auto gehört meinem Vater.",
@@ -2905,6 +3045,7 @@
     "level": "A1",
     "ru": "радоваться",
     "en": "to be glad",
+    "ipa": "zɪç ˈfʁɔɪ̯ən",
     "pic": "😄",
     "example": {
       "de": "Ich freue mich auf den Urlaub.",
@@ -2925,6 +3066,7 @@
     "level": "A2",
     "ru": "садиться",
     "en": "to sit down",
+    "ipa": "zɪç ˈzɛt͡sn̩",
     "pic": "💺",
     "example": {
       "de": "Setzen Sie sich bitte.",
@@ -2945,6 +3087,7 @@
     "level": "A2",
     "ru": "чувствовать себя",
     "en": "to feel",
+    "ipa": "zɪç ˈfyːlən",
     "pic": "💗",
     "example": {
       "de": "Ich fühle mich heute gut.",
@@ -2965,6 +3108,7 @@
     "level": "A2",
     "ru": "интересоваться (für + Akk.)",
     "en": "to be interested",
+    "ipa": "zɪç ɪntəʁɛˈsiːʁən",
     "pic": "🧐",
     "example": {
       "de": "Ich interessiere mich für Musik.",
@@ -2992,6 +3136,7 @@
     "level": "A2",
     "ru": "помнить, вспоминать (an + Akk.)",
     "en": "to remember",
+    "ipa": "zɪç ɛɐ̯ˈʔɪnɐn",
     "pic": "💭",
     "example": {
       "de": "Ich erinnere mich an den Tag.",
@@ -3019,6 +3164,7 @@
     "level": "A2",
     "ru": "торопиться, спешить",
     "en": "to hurry",
+    "ipa": "zɪç bəˈʔaɪ̯lən",
     "pic": "⏩",
     "example": {
       "de": "Beeil dich, wir sind spät dran!",
@@ -3039,6 +3185,7 @@
     "level": "A2",
     "ru": "злиться, сердиться",
     "en": "to be annoyed",
+    "ipa": "zɪç ˈɛʁɡɐn",
     "pic": "😤",
     "example": {
       "de": "Ich ärgere mich über den Lärm.",
@@ -3059,6 +3206,7 @@
     "level": "B1",
     "ru": "решаться, выбирать",
     "en": "to decide",
+    "ipa": "zɪç ɛntˈʃaɪ̯dn̩",
     "pic": "⚖️",
     "example": {
       "de": "Ich kann mich nicht entscheiden.",
@@ -3086,6 +3234,7 @@
     "level": "A2",
     "ru": "подходить (по размеру, по времени)",
     "en": "to fit, suit",
+    "ipa": "ˈpasn̩",
     "pic": "👟",
     "example": {
       "de": "Die Jacke passt mir nicht.",
@@ -3106,6 +3255,7 @@
     "level": "A1",
     "ru": "быть вкусным (+ Dativ)",
     "en": "to taste",
+    "ipa": "ˈʃmɛkn̩",
     "pic": "😋",
     "example": {
       "de": "Die Suppe schmeckt gut.",
@@ -3126,6 +3276,7 @@
     "level": "A1",
     "ru": "вылетать (о самолёте)",
     "en": "to take off, to depart by plane",
+    "ipa": "ˈapˌfliːɡn̩",
     "pic": "🛫",
     "example": {
       "de": "Das Flugzeug fliegt um zehn Uhr ab.",
@@ -3147,6 +3298,7 @@
     "level": "A1",
     "ru": "сдавать (документ), отдавать",
     "en": "to hand in",
+    "ipa": "ˈapˌɡeːbn̩",
     "pic": "📤",
     "example": {
       "de": "Bitte geben Sie das Formular hier ab.",
@@ -3167,6 +3319,7 @@
     "level": "A1",
     "ru": "кликать, нажимать (мышкой)",
     "en": "to click on",
+    "ipa": "ˈanˌklɪkn̩",
     "pic": "🖱️",
     "example": {
       "de": "Klicken Sie bitte das Bild an.",
@@ -3187,6 +3340,7 @@
     "level": "A1",
     "ru": "отмечать крестиком",
     "en": "to tick, to mark with a cross",
+    "ipa": "ˈanˌkʁɔɪ̯t͡sn̩",
     "pic": "❎",
     "example": {
       "de": "Kreuzen Sie die richtige Antwort an.",
@@ -3207,6 +3361,7 @@
     "level": "A1",
     "ru": "включать (свет, прибор)",
     "en": "to switch on",
+    "ipa": "ˈanˌmaxn̩",
     "pic": "💡",
     "example": {
       "de": "Mach bitte das Licht an.",
@@ -3227,6 +3382,7 @@
     "level": "A1",
     "ru": "записывать, регистрировать (на курс, в ведомстве)",
     "en": "to register, to sign up",
+    "ipa": "ˈanˌmɛldn̩",
     "pic": "🗂️",
     "example": {
       "de": "Ich melde meine Tochter im Kurs an.",
@@ -3247,6 +3403,7 @@
     "level": "A1",
     "ru": "надевать (одежду)",
     "en": "to put on",
+    "ipa": "ˈanˌt͡siːən",
     "pic": "🧥",
     "example": {
       "de": "Zieh deine Jacke an, es ist kalt.",
@@ -3267,6 +3424,7 @@
     "level": "A1",
     "ru": "выключать (свет, прибор)",
     "en": "to switch off",
+    "ipa": "ˈaʊ̯sˌmaxn̩",
     "pic": "🔌",
     "example": {
       "de": "Mach bitte den Computer aus.",
@@ -3287,6 +3445,7 @@
     "level": "A1",
     "ru": "снимать (одежду); съезжать (с квартиры)",
     "en": "to take off; to move out",
+    "ipa": "ˈaʊ̯sˌt͡siːən",
     "pic": "🧦",
     "example": {
       "de": "Zieh bitte die Schuhe aus.",
@@ -3309,6 +3468,7 @@
     "level": "A1",
     "ru": "купаться, принимать ванну",
     "en": "to bathe, to swim",
+    "ipa": "ˈbaːdn̩",
     "pic": "🛁",
     "example": {
       "de": "Die Kinder baden im See.",
@@ -3329,6 +3489,7 @@
     "level": "A1",
     "ru": "осматривать (город, квартиру)",
     "en": "to visit, to view",
+    "ipa": "bəˈzɪçtɪɡn̩",
     "pic": "🏛️",
     "example": {
       "de": "Morgen besichtigen wir den Dom.",
@@ -3349,6 +3510,7 @@
     "level": "A1",
     "ru": "просить",
     "en": "to ask, to request",
+    "ipa": "ˈbɪtn̩",
     "pic": "🙏",
     "example": {
       "de": "Ich bitte dich um Hilfe.",
@@ -3369,6 +3531,7 @@
     "level": "A1",
     "ru": "произносить по буквам",
     "en": "to spell",
+    "ipa": "ˌbuːxʃtaˈbiːʁən",
     "pic": "🔠",
     "example": {
       "de": "Können Sie Ihren Namen buchstabieren?",
@@ -3396,6 +3559,7 @@
     "level": "A1",
     "ru": "благодарить (+ Dativ)",
     "en": "to thank",
+    "ipa": "ˈdaŋkn̩",
     "pic": "💐",
     "example": {
       "de": "Ich danke Ihnen für die Hilfe.",
@@ -3417,6 +3581,7 @@
     "level": "A1",
     "ru": "длиться",
     "en": "to last, to take (time)",
+    "ipa": "ˈdaʊ̯ɐn",
     "pic": "⏳",
     "example": {
       "de": "Der Kurs dauert drei Monate.",
@@ -3437,6 +3602,7 @@
     "level": "A1",
     "ru": "печатать (на принтере)",
     "en": "to print",
+    "ipa": "ˈdʁʊkn̩",
     "pic": "🖨️",
     "example": {
       "de": "Der Drucker druckt nicht.",
@@ -3457,6 +3623,7 @@
     "level": "A1",
     "ru": "нажимать (кнопку), давить",
     "en": "to press, to push",
+    "ipa": "ˈdʁʏkn̩",
     "pic": "🔘",
     "example": {
       "de": "Drücken Sie bitte die grüne Taste.",
@@ -3477,6 +3644,7 @@
     "level": "A1",
     "ru": "принимать душ",
     "en": "to take a shower",
+    "ipa": "ˈduːʃn̩",
     "pic": "🚿",
     "example": {
       "de": "Ich dusche jeden Morgen.",
@@ -3497,6 +3665,7 @@
     "level": "A1",
     "ru": "рекомендовать, советовать",
     "en": "to recommend",
+    "ipa": "ɛmˈp͡feːlən",
     "pic": "👍",
     "example": {
       "de": "Was empfehlen Sie heute?",
@@ -3517,6 +3686,7 @@
     "level": "A1",
     "ru": "заканчиваться",
     "en": "to end",
+    "ipa": "ˈɛndn̩",
     "pic": "🏁",
     "example": {
       "de": "Der Film endet um zehn Uhr.",
@@ -3537,6 +3707,7 @@
     "level": "A1",
     "ru": "извиняться",
     "en": "to apologize",
+    "ipa": "zɪç ɛntˈʃʊldɪɡn̩",
     "pic": "🙇",
     "example": {
       "de": "Ich entschuldige mich für die Verspätung.",
@@ -3564,6 +3735,7 @@
     "level": "A1",
     "ru": "завтракать",
     "en": "to have breakfast",
+    "ipa": "ˈfʁyːˌʃtʏkn̩",
     "pic": "🥐",
     "example": {
       "de": "Wir frühstücken um sieben Uhr.",
@@ -3584,6 +3756,7 @@
     "level": "A1",
     "ru": "жарить на гриле",
     "en": "to grill, to barbecue",
+    "ipa": "ˈɡʁɪlən",
     "pic": "🍖",
     "example": {
       "de": "Am Sonntag grillen wir im Garten.",
@@ -3604,6 +3777,7 @@
     "level": "A1",
     "ru": "жениться, выходить замуж",
     "en": "to marry",
+    "ipa": "ˈhaɪ̯ʁaːtn̩",
     "pic": "💍",
     "example": {
       "de": "Meine Schwester heiratet im Mai.",
@@ -3624,6 +3798,7 @@
     "level": "A1",
     "ru": "знакомиться",
     "en": "to get to know, to meet",
+    "ipa": "ˈkɛnənˌlɛʁnən",
     "pic": "🤝",
     "example": {
       "de": "Ich möchte deine Familie kennenlernen.",
@@ -3651,6 +3826,7 @@
     "level": "A1",
     "ru": "получать (разг.)",
     "en": "to get",
+    "ipa": "ˈkʁiːɡn̩",
     "pic": "📬",
     "example": {
       "de": "Kann ich noch einen Kaffee kriegen?",
@@ -3672,6 +3848,7 @@
     "level": "A1",
     "ru": "участвовать, присоединяться (разг.)",
     "en": "to join in, to take part",
+    "ipa": "ˈmɪtˌmaxn̩",
     "pic": "🙋",
     "example": {
       "de": "Machst du beim Spiel mit?",
@@ -3693,6 +3870,7 @@
     "level": "A1",
     "ru": "брать с собой",
     "en": "to take along",
+    "ipa": "ˈmɪtˌneːmən",
     "pic": "🎒",
     "example": {
       "de": "Nimm einen Regenschirm mit!",
@@ -3713,6 +3891,7 @@
     "level": "A1",
     "ru": "хотеть бы (вежливо)",
     "en": "would like",
+    "ipa": "ˈmœçtn̩",
     "pic": "☕",
     "example": {
       "de": "Ich möchte einen Kaffee, bitte.",
@@ -3734,6 +3913,7 @@
     "level": "A1",
     "ru": "идти (о дожде)",
     "en": "to rain",
+    "ipa": "ˈʁeːɡnən",
     "pic": "🌧️",
     "example": {
       "de": "Es regnet schon den ganzen Tag.",
@@ -3754,6 +3934,7 @@
     "level": "A1",
     "ru": "пахнуть, нюхать",
     "en": "to smell",
+    "ipa": "ˈʁiːçn̩",
     "pic": "👃",
     "example": {
       "de": "Die Suppe riecht gut.",
@@ -3774,6 +3955,7 @@
     "level": "A1",
     "ru": "светить (о солнце); казаться",
     "en": "to shine; to seem",
+    "ipa": "ˈʃaɪ̯nən",
     "pic": "☀️",
     "example": {
       "de": "Heute scheint die Sonne.",
@@ -3794,6 +3976,7 @@
     "level": "A1",
     "ru": "делать, поступать",
     "en": "to do",
+    "ipa": "tuːn",
     "pic": "🛠️",
     "example": {
       "de": "Was kann ich für Sie tun?",
@@ -3815,6 +3998,7 @@
     "level": "A1",
     "ru": "сдавать в аренду",
     "en": "to rent out",
+    "ipa": "fɛɐ̯ˈmiːtn̩",
     "pic": "🏘️",
     "example": {
       "de": "Wir vermieten ein Zimmer.",
@@ -3835,6 +4019,7 @@
     "level": "A1",
     "ru": "представлять (кого-то), знакомить",
     "en": "to introduce",
+    "ipa": "ˈfoːɐ̯ˌʃtɛlən",
     "pic": "🧑‍🤝‍🧑",
     "example": {
       "de": "Darf ich Ihnen meinen Mann vorstellen?",
@@ -3855,6 +4040,7 @@
     "level": "A1",
     "ru": "ходить в походы",
     "en": "to hike",
+    "ipa": "ˈvandɐn",
     "pic": "🥾",
     "example": {
       "de": "Am Wochenende wandern wir in den Bergen.",
@@ -3876,6 +4062,7 @@
     "level": "A1",
     "ru": "платить, расплачиваться",
     "en": "to pay",
+    "ipa": "ˈt͡saːlən",
     "pic": "💶",
     "example": {
       "de": "Zahlen Sie bar oder mit Karte?",
@@ -3897,6 +4084,7 @@
     "level": "A1",
     "ru": "переводить (деньги)",
     "en": "to transfer (money)",
+    "ipa": "ˌyːbɐˈvaɪ̯zn̩",
     "pic": "🏦",
     "example": {
       "de": "Ich überweise das Geld morgen.",
@@ -3917,6 +4105,7 @@
     "level": "A2",
     "ru": "запирать (на ключ); завершать",
     "en": "to lock; to complete",
+    "ipa": "ˈapˌʃliːsn̩",
     "pic": "🔐",
     "example": {
       "de": "Ich schließe die Tür immer ab.",
@@ -3937,6 +4126,7 @@
     "level": "A2",
     "ru": "смотреть, рассматривать",
     "en": "to look at, to watch",
+    "ipa": "ˈanˌzeːən",
     "pic": "👀",
     "example": {
       "de": "Sieh dir dieses Foto an!",
@@ -3957,6 +4147,7 @@
     "level": "A2",
     "ru": "следить, присматривать, быть внимательным",
     "en": "to pay attention, to look after",
+    "ipa": "ˈaʊ̯fˌpasn̩",
     "pic": "⚠️",
     "example": {
       "de": "Pass auf, das Auto kommt!",
@@ -3977,6 +4168,7 @@
     "level": "A2",
     "ru": "тратить (деньги)",
     "en": "to spend (money)",
+    "ipa": "ˈaʊ̯sˌɡeːbn̩",
     "pic": "💸",
     "example": {
       "de": "Wie viel Geld gibst du für Essen aus?",
@@ -3997,6 +4189,7 @@
     "level": "A2",
     "ru": "выходить (развлекаться), гулять вечером",
     "en": "to go out",
+    "ipa": "ˈaʊ̯sˌɡeːən",
     "pic": "🍸",
     "example": {
       "de": "Am Samstag gehen wir aus.",
@@ -4018,6 +4211,7 @@
     "level": "A2",
     "ru": "распаковывать",
     "en": "to unpack",
+    "ipa": "ˈaʊ̯sˌpakn̩",
     "pic": "📦",
     "example": {
       "de": "Ich packe den Koffer aus.",
@@ -4038,6 +4232,7 @@
     "level": "A2",
     "ru": "отдыхать (набираться сил)",
     "en": "to rest",
+    "ipa": "zɪç ˈaʊ̯sˌʁuːən",
     "pic": "🛋️",
     "example": {
       "de": "Nach der Arbeit ruhe ich mich aus.",
@@ -4065,6 +4260,7 @@
     "level": "A2",
     "ru": "произносить",
     "en": "to pronounce",
+    "ipa": "ˈaʊ̯sˌʃpʁɛçn̩",
     "pic": "🗣️",
     "example": {
       "de": "Wie spricht man dieses Wort aus?",
@@ -4085,6 +4281,7 @@
     "level": "A2",
     "ru": "разносить (газеты, почту)",
     "en": "to deliver (newspapers)",
+    "ipa": "ˈaʊ̯sˌtʁaːɡn̩",
     "pic": "🗞️",
     "example": {
       "de": "Mein Sohn trägt Zeitungen aus.",
@@ -4105,6 +4302,7 @@
     "level": "A2",
     "ru": "печь (выпечку)",
     "en": "to bake",
+    "ipa": "ˈbakn̩",
     "pic": "🎂",
     "example": {
       "de": "Ich backe einen Kuchen.",
@@ -4125,6 +4323,7 @@
     "level": "A2",
     "ru": "мастерить (своими руками)",
     "en": "to do crafts, to make",
+    "ipa": "ˈbastl̩n",
     "pic": "✂️",
     "example": {
       "de": "Die Kinder basteln einen Stern.",
@@ -4145,6 +4344,7 @@
     "level": "A2",
     "ru": "отвечать на (что-то)",
     "en": "to answer (sth)",
+    "ipa": "bəˈʔantvɔʁtn̩",
     "pic": "📝",
     "example": {
       "de": "Bitte beantworten Sie alle Fragen.",
@@ -4166,6 +4366,7 @@
     "level": "A2",
     "ru": "благодарить (за что-то)",
     "en": "to say thank you",
+    "ipa": "zɪç bəˈdaŋkn̩",
     "pic": "🌷",
     "example": {
       "de": "Ich bedanke mich für das Geschenk.",
@@ -4194,6 +4395,7 @@
     "level": "A2",
     "ru": "заканчивать, завершать (что-то)",
     "en": "to finish, to end (sth)",
+    "ipa": "bəˈʔɛndn̩",
     "pic": "🔚",
     "example": {
       "de": "Wir beenden das Gespräch.",
@@ -4214,6 +4416,7 @@
     "level": "A2",
     "ru": "обосновывать, объяснять причину",
     "en": "to give reasons for",
+    "ipa": "bəˈɡʁʏndn̩",
     "pic": "💬",
     "example": {
       "de": "Bitte begründen Sie Ihre Meinung.",
@@ -4234,6 +4437,7 @@
     "level": "A2",
     "ru": "консультировать, советовать",
     "en": "to advise",
+    "ipa": "bəˈʁaːtn̩",
     "pic": "💼",
     "example": {
       "de": "Die Verkäuferin berät die Kunden.",
@@ -4254,6 +4458,7 @@
     "level": "A2",
     "ru": "сообщать, рассказывать (о событии)",
     "en": "to report",
+    "ipa": "bəˈʁɪçtn̩",
     "pic": "📰",
     "example": {
       "de": "Die Zeitung berichtet über das Fest.",
@@ -4274,6 +4479,7 @@
     "level": "A2",
     "ru": "описывать",
     "en": "to describe",
+    "ipa": "bəˈʃʁaɪ̯bn̩",
     "pic": "🖊️",
     "example": {
       "de": "Beschreiben Sie bitte das Bild.",
@@ -4294,6 +4500,7 @@
     "level": "A2",
     "ru": "жаловаться",
     "en": "to complain",
+    "ipa": "zɪç bəˈʃveːʁən",
     "pic": "😤",
     "example": {
       "de": "Ich beschwere mich über den Lärm.",
@@ -4321,6 +4528,7 @@
     "level": "A2",
     "ru": "сдать (экзамен)",
     "en": "to pass (an exam)",
+    "ipa": "bəˈʃteːən",
     "pic": "🎓",
     "example": {
       "de": "Ich hoffe, ich bestehe die Prüfung.",
@@ -4341,6 +4549,7 @@
     "level": "A2",
     "ru": "подтверждать",
     "en": "to confirm",
+    "ipa": "bəˈʃtɛːtɪɡn̩",
     "pic": "✅",
     "example": {
       "de": "Bitte bestätigen Sie den Termin.",
@@ -4361,6 +4570,7 @@
     "level": "A2",
     "ru": "подавать заявку (на работу, место)",
     "en": "to apply",
+    "ipa": "zɪç bəˈvɛʁbn̩",
     "pic": "📄",
     "example": {
       "de": "Ich bewerbe mich um die Stelle.",
@@ -4388,6 +4598,7 @@
     "level": "A2",
     "ru": "жарить (на сковороде)",
     "en": "to fry",
+    "ipa": "ˈbʁaːtn̩",
     "pic": "🍳",
     "example": {
       "de": "Ich brate Kartoffeln.",
@@ -4408,6 +4619,7 @@
     "level": "A2",
     "ru": "переписываться в чате",
     "en": "to chat (online)",
+    "ipa": "ˈt͡ʃɛtn̩",
     "pic": "💬",
     "example": {
       "de": "Abends chatte ich mit Freunden.",
@@ -4428,6 +4640,7 @@
     "level": "A2",
     "ru": "обсуждать, дискутировать",
     "en": "to discuss",
+    "ipa": "dɪskuˈtiːʁən",
     "pic": "🗨️",
     "example": {
       "de": "Wir diskutieren über das Thema.",
@@ -4448,6 +4661,7 @@
     "level": "A2",
     "ru": "упаковывать, укладывать (в сумку)",
     "en": "to pack, to wrap",
+    "ipa": "ˈaɪ̯nˌpakn̩",
     "pic": "🎁",
     "example": {
       "de": "Ich packe das Geschenk ein.",
@@ -4469,6 +4683,7 @@
     "level": "A2",
     "ru": "вписывать (в форму, список)",
     "en": "to enter, to fill in",
+    "ipa": "ˈaɪ̯nˌtʁaːɡn̩",
     "pic": "📋",
     "example": {
       "de": "Tragen Sie hier Ihren Namen ein.",
@@ -4489,6 +4704,7 @@
     "level": "A2",
     "ru": "въезжать (в квартиру)",
     "en": "to move in",
+    "ipa": "ˈaɪ̯nˌt͡siːən",
     "pic": "🏠",
     "example": {
       "de": "Wir ziehen nächste Woche ein.",
@@ -4510,6 +4726,7 @@
     "level": "A2",
     "ru": "достигать; дозвониться, застать",
     "en": "to reach",
+    "ipa": "ɛɐ̯ˈʁaɪ̯çn̩",
     "pic": "🎯",
     "example": {
       "de": "Wie kann ich Sie erreichen?",
@@ -4530,6 +4747,7 @@
     "level": "A2",
     "ru": "производить, изготавливать",
     "en": "to produce, to manufacture",
+    "ipa": "ˈheːɐ̯ˌʃtɛlən",
     "pic": "🏭",
     "example": {
       "de": "Die Firma stellt Autos her.",
@@ -4550,6 +4768,7 @@
     "level": "A2",
     "ru": "скачивать",
     "en": "to download",
+    "ipa": "hɛˈʁʊntɐˌlaːdn̩",
     "pic": "⬇️",
     "example": {
       "de": "Ich lade die App herunter.",
@@ -4577,6 +4796,7 @@
     "level": "A2",
     "ru": "кашлять",
     "en": "to cough",
+    "ipa": "ˈhuːstn̩",
     "pic": "😷",
     "example": {
       "de": "Das Kind hustet seit gestern.",
@@ -4597,6 +4817,7 @@
     "level": "A2",
     "ru": "висеть; вешать",
     "en": "to hang",
+    "ipa": "ˈhɛŋən",
     "pic": "🖼️",
     "example": {
       "de": "Das Bild hängt an der Wand.",
@@ -4618,6 +4839,7 @@
     "level": "A2",
     "ru": "бегать трусцой",
     "en": "to jog",
+    "ipa": "ˈd͡ʒɔɡn̩",
     "pic": "🏃",
     "example": {
       "de": "Ich jogge jeden Morgen im Park.",
@@ -4640,6 +4862,7 @@
     "level": "A2",
     "ru": "получаться, удаваться (разг.)",
     "en": "to work out",
+    "ipa": "ˈklapn̩",
     "pic": "👌",
     "example": {
       "de": "Hoffentlich klappt es!",
@@ -4660,6 +4883,7 @@
     "level": "A2",
     "ru": "проверять, контролировать",
     "en": "to check, to control",
+    "ipa": "kɔntʁɔˈliːʁən",
     "pic": "🔍",
     "example": {
       "de": "Der Schaffner kontrolliert die Fahrkarten.",
@@ -4688,6 +4912,7 @@
     "level": "A2",
     "ru": "заботиться (um + Akk)",
     "en": "to take care of",
+    "ipa": "zɪç ˈkʏmɐn",
     "pic": "🤲",
     "example": {
       "de": "Ich kümmere mich um meine Mutter.",
@@ -4715,6 +4940,7 @@
     "level": "A2",
     "ru": "расторгать (договор), увольняться",
     "en": "to cancel, to quit",
+    "ipa": "ˈkʏndɪɡn̩",
     "pic": "✂️",
     "example": {
       "de": "Ich kündige meinen Handyvertrag.",
@@ -4735,6 +4961,7 @@
     "level": "A2",
     "ru": "доставлять",
     "en": "to deliver",
+    "ipa": "ˈliːfɐn",
     "pic": "🚚",
     "example": {
       "de": "Wir liefern die Möbel am Montag.",
@@ -4755,6 +4982,7 @@
     "level": "A2",
     "ru": "лгать, врать",
     "en": "to lie",
+    "ipa": "ˈlyːɡn̩",
     "pic": "🤥",
     "example": {
       "de": "Er lügt nie.",
@@ -4775,6 +5003,7 @@
     "level": "A2",
     "ru": "рисовать (красками)",
     "en": "to paint",
+    "ipa": "ˈmaːlən",
     "pic": "🎨",
     "example": {
       "de": "Meine Tochter malt gern.",
@@ -4796,6 +5025,7 @@
     "level": "A2",
     "ru": "считать, иметь в виду",
     "en": "to think, to mean",
+    "ipa": "ˈmaɪ̯nən",
     "pic": "🤔",
     "example": {
       "de": "Was meinst du dazu?",
@@ -4817,6 +5047,7 @@
     "level": "A2",
     "ru": "замечать; (sich D) запоминать",
     "en": "to notice; to remember",
+    "ipa": "ˈmɛʁkn̩",
     "pic": "🧠",
     "example": {
       "de": "Ich merke mir das neue Wort.",
@@ -4837,6 +5068,7 @@
     "level": "A2",
     "ru": "называть",
     "en": "to name, to call",
+    "ipa": "ˈnɛnən",
     "pic": "🏷️",
     "example": {
       "de": "Wir nennen unseren Hund Max.",
@@ -4857,6 +5089,7 @@
     "level": "A2",
     "ru": "записывать (заметку)",
     "en": "to note down",
+    "ipa": "noˈtiːʁən",
     "pic": "🗒️",
     "example": {
       "de": "Ich notiere mir die Adresse.",
@@ -4877,6 +5110,7 @@
     "level": "A2",
     "ru": "организовывать",
     "en": "to organize",
+    "ipa": "ɔʁɡaniˈziːʁən",
     "pic": "🗓️",
     "example": {
       "de": "Wer organisiert die Party?",
@@ -4897,6 +5131,7 @@
     "level": "A2",
     "ru": "паковать, собирать (вещи)",
     "en": "to pack",
+    "ipa": "ˈpakn̩",
     "pic": "🧳",
     "example": {
       "de": "Ich packe meinen Koffer.",
@@ -4918,6 +5153,7 @@
     "level": "A2",
     "ru": "парковать(ся)",
     "en": "to park",
+    "ipa": "ˈpaʁkn̩",
     "pic": "🅿️",
     "example": {
       "de": "Hier darf man nicht parken.",
@@ -4938,6 +5174,7 @@
     "level": "A2",
     "ru": "пробовать (на вкус); примерять",
     "en": "to try, to taste",
+    "ipa": "pʁoˈbiːʁən",
     "pic": "🥄",
     "example": {
       "de": "Probier mal die Suppe!",
@@ -4959,6 +5196,7 @@
     "level": "A2",
     "ru": "проверять; экзаменовать",
     "en": "to check, to test",
+    "ipa": "ˈpʁyːfn̩",
     "pic": "🧪",
     "example": {
       "de": "Bitte prüfen Sie die Rechnung.",
@@ -4980,6 +5218,7 @@
     "level": "A2",
     "ru": "советовать; угадывать",
     "en": "to advise; to guess",
+    "ipa": "ˈʁaːtn̩",
     "pic": "❓",
     "example": {
       "de": "Rate mal, wer kommt!",
@@ -5000,6 +5239,7 @@
     "level": "A2",
     "ru": "считать (вычислять)",
     "en": "to calculate",
+    "ipa": "ˈʁɛçnən",
     "pic": "🧮",
     "example": {
       "de": "Mein Sohn rechnet schon sehr gut.",
@@ -5020,6 +5260,7 @@
     "level": "A2",
     "ru": "разговаривать, говорить",
     "en": "to talk",
+    "ipa": "ˈʁeːdn̩",
     "pic": "💭",
     "example": {
       "de": "Wir müssen reden.",
@@ -5041,6 +5282,7 @@
     "level": "A2",
     "ru": "ездить верхом",
     "en": "to ride (a horse)",
+    "ipa": "ˈʁaɪ̯tn̩",
     "pic": "🐎",
     "example": {
       "de": "Meine Tochter reitet gern.",
@@ -5063,6 +5305,7 @@
     "level": "A2",
     "ru": "ремонтировать (квартиру, дом)",
     "en": "to renovate",
+    "ipa": "ʁenoˈviːʁən",
     "pic": "🪚",
     "example": {
       "de": "Wir renovieren die Küche.",
@@ -5083,6 +5326,7 @@
     "level": "A2",
     "ru": "резервировать, заказывать (столик, место)",
     "en": "to reserve",
+    "ipa": "ʁezɛʁˈviːʁən",
     "pic": "🍽️",
     "example": {
       "de": "Ich möchte einen Tisch reservieren.",
@@ -5104,6 +5348,7 @@
     "level": "A2",
     "ru": "собирать, коллекционировать",
     "en": "to collect",
+    "ipa": "ˈzaml̩n",
     "pic": "🐚",
     "example": {
       "de": "Mein Opa sammelt Briefmarken.",
@@ -5124,6 +5369,7 @@
     "level": "A2",
     "ru": "успевать, справляться",
     "en": "to manage",
+    "ipa": "ˈʃafn̩",
     "pic": "💪",
     "example": {
       "de": "Schaffst du das allein?",
@@ -5144,6 +5390,7 @@
     "level": "A2",
     "ru": "ругать(ся), браниться",
     "en": "to scold, to grumble",
+    "ipa": "ˈʃɪmp͡fn̩",
     "pic": "🗯️",
     "example": {
       "de": "Der Vater schimpft mit dem Kind.",
@@ -5164,6 +5411,7 @@
     "level": "A2",
     "ru": "идти (о снеге)",
     "en": "to snow",
+    "ipa": "ˈʃnaɪ̯ən",
     "pic": "❄️",
     "example": {
       "de": "Im Winter schneit es oft.",
@@ -5184,6 +5432,7 @@
     "level": "A2",
     "ru": "сохранять (файл, данные)",
     "en": "to save (data)",
+    "ipa": "ˈʃpaɪ̯çɐn",
     "pic": "💾",
     "example": {
       "de": "Vergiss nicht, die Datei zu speichern.",
@@ -5204,6 +5453,7 @@
     "level": "A2",
     "ru": "проходить, состояться",
     "en": "to take place",
+    "ipa": "ˈʃtatˌfɪndn̩",
     "pic": "🎪",
     "example": {
       "de": "Das Konzert findet im Park statt.",
@@ -5231,6 +5481,7 @@
     "level": "A2",
     "ru": "умирать",
     "en": "to die",
+    "ipa": "ˈʃtɛʁbn̩",
     "pic": "🥀",
     "example": {
       "de": "Viele Bäume sterben wegen der Hitze.",
@@ -5252,6 +5503,7 @@
     "level": "A2",
     "ru": "ссориться, спорить",
     "en": "to argue, to quarrel",
+    "ipa": "zɪç ˈʃtʁaɪ̯tn̩",
     "pic": "😠",
     "example": {
       "de": "Die Kinder streiten sich oft.",
@@ -5279,6 +5531,7 @@
     "level": "A2",
     "ru": "мешать, беспокоить",
     "en": "to disturb",
+    "ipa": "ˈʃtøːʁən",
     "pic": "🔕",
     "example": {
       "de": "Störe ich?",
@@ -5299,6 +5552,7 @@
     "level": "A2",
     "ru": "сидеть в интернете; заниматься сёрфингом",
     "en": "to surf",
+    "ipa": "ˈsœːɐ̯fn̩",
     "pic": "🏄",
     "example": {
       "de": "Er surft gern im Internet.",
@@ -5321,6 +5575,7 @@
     "level": "A2",
     "ru": "делить(ся)",
     "en": "to share, to divide",
+    "ipa": "ˈtaɪ̯lən",
     "pic": "🍕",
     "example": {
       "de": "Wir teilen die Pizza.",
@@ -5341,6 +5596,7 @@
     "level": "A2",
     "ru": "тренироваться",
     "en": "to train, to work out",
+    "ipa": "tʁɛˈniːʁən",
     "pic": "🏋️",
     "example": {
       "de": "Ich trainiere dreimal pro Woche.",
@@ -5362,6 +5618,7 @@
     "level": "A2",
     "ru": "мечтать; видеть сны",
     "en": "to dream",
+    "ipa": "ˈtʁɔɪ̯mən",
     "pic": "💭",
     "example": {
       "de": "Ich träume von einer Reise nach Italien.",
@@ -5382,6 +5639,7 @@
     "level": "A2",
     "ru": "делать пересадку",
     "en": "to change (trains)",
+    "ipa": "ˈʊmˌʃtaɪ̯ɡn̩",
     "pic": "🔄",
     "example": {
       "de": "In Köln müssen Sie umsteigen.",
@@ -5403,6 +5661,7 @@
     "level": "A2",
     "ru": "беседовать",
     "en": "to have a conversation",
+    "ipa": "zɪç ˌʊntɐˈhaltn̩",
     "pic": "☕",
     "example": {
       "de": "Wir unterhalten uns über den Urlaub.",
@@ -5430,6 +5689,7 @@
     "level": "A2",
     "ru": "предпринимать (что-то в свободное время)",
     "en": "to do (an activity)",
+    "ipa": "ˌʊntɐˈneːmən",
     "pic": "🎡",
     "example": {
       "de": "Was unternehmen wir am Wochenende?",
@@ -5450,6 +5710,7 @@
     "level": "A2",
     "ru": "обследовать, осматривать (о враче)",
     "en": "to examine",
+    "ipa": "ˌʊntɐˈzuːxn̩",
     "pic": "🩺",
     "example": {
       "de": "Der Arzt untersucht den Patienten.",
@@ -5470,6 +5731,7 @@
     "level": "A2",
     "ru": "договариваться (о встрече)",
     "en": "to arrange, to agree on",
+    "ipa": "fɛɐ̯ˈʔaɪ̯nbaːʁən",
     "pic": "📅",
     "example": {
       "de": "Ich möchte einen Termin vereinbaren.",
@@ -5490,6 +5752,7 @@
     "level": "A2",
     "ru": "сравнивать",
     "en": "to compare",
+    "ipa": "fɛɐ̯ˈɡlaɪ̯çn̩",
     "pic": "⚖️",
     "example": {
       "de": "Vergleichen Sie die Preise!",
@@ -5510,6 +5773,7 @@
     "level": "A2",
     "ru": "пораниться, получить травму",
     "en": "to get hurt",
+    "ipa": "zɪç fɛɐ̯ˈlɛt͡sn̩",
     "pic": "🩹",
     "example": {
       "de": "Pass auf, sonst verletzt du dich!",
@@ -5537,6 +5801,7 @@
     "level": "A2",
     "ru": "влюбляться",
     "en": "to fall in love",
+    "ipa": "zɪç fɛɐ̯ˈliːbn̩",
     "pic": "😍",
     "example": {
       "de": "Ich verliebe mich schnell.",
@@ -5564,6 +5829,7 @@
     "level": "A2",
     "ru": "уезжать (в поездку)",
     "en": "to go away (on a trip)",
+    "ipa": "fɛɐ̯ˈʁaɪ̯zn̩",
     "pic": "🧭",
     "example": {
       "de": "Im Sommer verreisen wir.",
@@ -5585,6 +5851,7 @@
     "level": "A2",
     "ru": "переносить (на другое время)",
     "en": "to postpone",
+    "ipa": "fɛɐ̯ˈʃiːbn̩",
     "pic": "⏭️",
     "example": {
       "de": "Können wir den Termin verschieben?",
@@ -5605,6 +5872,7 @@
     "level": "A2",
     "ru": "менять, обменивать",
     "en": "to change, to exchange",
+    "ipa": "ˈvɛksl̩n",
     "pic": "💱",
     "example": {
       "de": "Wo kann ich Geld wechseln?",
@@ -5625,6 +5893,7 @@
     "level": "A2",
     "ru": "будить",
     "en": "to wake (sb) up",
+    "ipa": "ˈvɛkn̩",
     "pic": "⏰",
     "example": {
       "de": "Weck mich bitte um sieben!",
@@ -5645,6 +5914,7 @@
     "level": "A2",
     "ru": "болеть (о части тела)",
     "en": "to hurt",
+    "ipa": "ˈveːˌtuːn",
     "pic": "🤕",
     "example": {
       "de": "Mir tut der Kopf weh.",
@@ -5665,6 +5935,7 @@
     "level": "A2",
     "ru": "выбирать; голосовать; набирать (номер)",
     "en": "to choose; to vote; to dial",
+    "ipa": "ˈvɛːlən",
     "pic": "🗳️",
     "example": {
       "de": "Wen wählst du?",
@@ -5685,6 +5956,7 @@
     "level": "A2",
     "ru": "рисовать (карандашом), чертить",
     "en": "to draw",
+    "ipa": "ˈt͡saɪ̯çnən",
     "pic": "✏️",
     "example": {
       "de": "Er zeichnet ein Haus.",
@@ -5706,6 +5978,7 @@
     "level": "A2",
     "ru": "изменять, менять",
     "en": "to change",
+    "ipa": "ˈɛndɐn",
     "pic": "🔁",
     "example": {
       "de": "Ich ändere meine Pläne.",
@@ -5726,6 +5999,7 @@
     "level": "A2",
     "ru": "упражняться, практиковать",
     "en": "to practise",
+    "ipa": "ˈyːbn̩",
     "pic": "🎹",
     "example": {
       "de": "Ich übe jeden Tag Klavier.",
@@ -5747,6 +6021,7 @@
     "level": "A2",
     "ru": "переводить (текст)",
     "en": "to translate",
+    "ipa": "ˌyːbɐˈzɛt͡sn̩",
     "pic": "🌐",
     "example": {
       "de": "Kannst du mir den Brief übersetzen?",
