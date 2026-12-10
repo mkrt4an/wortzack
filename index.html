@@ -450,6 +450,25 @@
         background: var(--bg);
         border-left: 3px solid var(--accent);
       }
+      .exline {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--s-2);
+      }
+      .exline .exde {
+        flex: 1;
+      }
+      .exfoot .exspeak {
+        flex: none;
+        width: 44px;
+        height: 44px;
+        margin: calc(-1 * var(--s-2)) calc(-1 * var(--s-2)) 0 0;
+        padding: 0;
+        border: 1.5px solid var(--accent);
+        border-radius: 50%;
+        background: var(--card);
+        font-size: 1.2rem;
+      }
       .exde {
         font: 600 var(--fs-lg)/1.35 var(--font);
         color: var(--ink);
@@ -2276,8 +2295,9 @@
           typeof SpeechSynthesisUtterance === "function");
       const audioCache = new Map();
       let playing = null;
-      async function playWord(de, slow) {
-        const url = "audio/" + (slow ? "slow/" : "") + audioName(de) + ".mp3";
+      // audio/<word>.mp3, audio/slow/…; the example sentence of the word: audio/ex/<word>.mp3, audio/ex/slow/…
+      async function playWord(de, slow, ex) {
+        const url = "audio/" + (ex ? "ex/" : "") + (slow ? "slow/" : "") + audioName(de) + ".mp3";
         let src = audioCache.get(url);
         if (!src) {
           // fetched as a whole (not as a media stream): the service worker answers it offline too
@@ -2302,28 +2322,37 @@
           synth.speak(u);
         } catch (e) {}
       }
-      function speak(de, slow) {
-        playWord(de, slow).catch(() => speakSynth(de, slow));
+      // `de` names the word; `text` is what the device's voice reads when there is no recording
+      function speak(de, slow, ex, text) {
+        playWord(de, slow, ex).catch(() => speakSynth(text || de, slow));
       }
-      // the pronunciation as a pill: a tap plays the word at the speed shown by the icon,
-      // then the icon turns to the other speed: 🔊 normal, 🐢 slow, and so on
-      function ipaChip(v) {
-        if (!ipaOf(v)) return null;
-        if (!canSpeak()) return el("div", { className: "ipa", textContent: ipaOf(v) });
+      // one button for both speeds: a tap plays at the speed its icon shows, then the icon turns to the other one
+      function speedBtn(className, label, play, text) {
         let slow = false;
-        const b = el("button", { type: "button", className: "ipachip" });
+        const b = el("button", { type: "button", className });
         const paint = () => {
-          b.textContent = (slow ? "🐢 " : "🔊 ") + ipaOf(v);
-          b.setAttribute("aria-label", (slow ? "Произнести медленно: " : "Произнести: ") + v.de);
+          b.textContent = (slow ? "🐢" : "🔊") + (text ? " " + text : "");
+          b.setAttribute("aria-label", slow ? label + " медленно" : label);
         };
         b.onclick = () => {
-          speak(v.de, slow);
+          play(slow);
           slow = !slow;
           paint();
         };
         paint();
         return b;
       }
+      // the pronunciation as a pill: 🔊 normal, 🐢 slow, and so on
+      function ipaChip(v) {
+        if (!ipaOf(v)) return null;
+        if (!canSpeak()) return el("div", { className: "ipa", textContent: ipaOf(v) });
+        return speedBtn("ipachip", "Произнести: " + v.de, (slow) => speak(v.de, slow, false), ipaOf(v));
+      }
+      // the example sentence read aloud (verbs only: they have the recordings)
+      const exSpeak = (v) =>
+        canSpeak() && v.sec === "inf"
+          ? speedBtn("exspeak", "Произнести пример", (slow) => speak(v.de, slow, true, v.sde))
+          : null;
       let showLvl = false;
       try {
         showLvl = localStorage.getItem("lvl") === "1";
@@ -3660,7 +3689,12 @@
             el(
               "div",
               { className: "exbox" },
-              el("div", { className: "exde", lang: "de", textContent: v.sde }),
+              el(
+                "div",
+                { className: "exline" },
+                el("div", { className: "exde", lang: "de", textContent: v.sde }),
+                exSpeak(v),
+              ),
               el("div", { className: "exru", textContent: v.sru }),
             ),
           );

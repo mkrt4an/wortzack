@@ -95,6 +95,7 @@ test("example sentence button in every section and mode", async () => {
   const s = app.scope;
   const box = () => app.byClass("exbox");
   s.showExBtn = true;
+  globalThis.Audio = function () {}; // a browser that can play: the speaker shows
   for (const sec of ["inf", "per", "perf"])
     for (const mode of ["cards", "choice", "type"]) {
       const where = `${sec} ${mode}`;
@@ -103,9 +104,12 @@ test("example sentence button in every section and mode", async () => {
       assert.equal(box().length, 0, `${where}: hidden at first`);
       app.button("Пример").click();
       assert.equal(box().length, 1, `${where}: shown`);
-      assert.ok(
-        box()[0].kids.every((k) => k.textContent),
-        `${where}: German and Russian text`,
+      assert.ok(app.byClass("exde")[0].textContent, `${where}: German text`);
+      assert.ok(app.byClass("exru")[0].textContent, `${where}: Russian text`);
+      assert.equal(
+        app.byClass("exspeak").length,
+        sec === "inf" ? 1 : 0,
+        `${where}: speaker only where there is audio`,
       );
       if (mode === "type") assert.equal(s.round.exSeen, true, `${where}: counts as a hint`);
       app.button("Пример").click();
@@ -128,6 +132,7 @@ test("example sentence button in every section and mode", async () => {
       }
       assert.equal(box().length, 0, `${where}: closed on the next question`);
     }
+  delete globalThis.Audio;
 });
 
 test("pronunciation (IPA): on by default, under the answer, switch is saved", async () => {
@@ -265,20 +270,61 @@ test("pronunciation: no recording means the device's own voice", async () => {
   });
 });
 
+test("pronunciation of the example sentence: the speaker alternates, files are audio/ex", async () => {
+  await withSound(async (app, { played, spoken, fetched }) => {
+    globalThis.fetch = async (url) => {
+      fetched.push(String(url));
+      return { ok: true, status: 200, blob: async () => ({ tag: String(url) }) };
+    };
+    const s = app.scope;
+    const v = s.ITEMS.inf.find((x) => x.de === "sich freuen");
+    s.showExBtn = true;
+    s.go("inf");
+    s.start("inf", [v], "cards", 0);
+    app.button("Пример").click();
+    const btn = app.byClass("exspeak")[0];
+    assert.equal(btn.textContent, "🔊");
+    btn.click();
+    await settle();
+    assert.equal(btn.textContent, "🐢");
+    btn.click();
+    await settle();
+    assert.deepEqual(played, ["blob:audio/ex/sich_freuen.mp3", "blob:audio/ex/slow/sich_freuen.mp3"]);
+    assert.equal(spoken.length, 0);
+  });
+});
+
+test("pronunciation of the example sentence: no recording means the device reads the sentence", async () => {
+  await withSound(async (app, { spoken }) => {
+    globalThis.fetch = async () => ({ ok: false, status: 404 });
+    const s = app.scope;
+    const v = s.ITEMS.inf.find((x) => x.de === "wollen");
+    s.showExBtn = true;
+    s.go("inf");
+    s.start("inf", [v], "cards", 0);
+    app.button("Пример").click();
+    app.byClass("exspeak")[0].click();
+    await settle();
+    assert.equal(spoken[0].text, v.sde);
+    assert.ok(v.sde.length > 5);
+  });
+});
+
 test("pronunciation: every verb has a recording and the file names agree with the page", async () => {
   const fs = require("node:fs");
   const path = require("node:path");
   const { scope: s } = await loadApp();
   const names = s.VERBS.map((v) => s.audioName(v.de));
   assert.equal(new Set(names).size, names.length, "no two words share a file");
+  const DIRS = ["audio", "audio/slow", "audio/ex", "audio/ex/slow"];
   for (const n of names)
-    for (const dir of ["audio", "audio/slow"]) {
+    for (const dir of DIRS) {
       const file = path.join(__dirname, "..", dir, n + ".mp3");
       assert.ok(fs.existsSync(file) && fs.statSync(file).size > 1000, dir + "/" + n);
     }
   assert.equal(s.audioName("sich ärgern"), "sich_aergern");
   assert.equal(s.audioName("schließen"), "schliessen");
-  for (const dir of ["audio", "audio/slow"])
+  for (const dir of DIRS)
     assert.equal(
       fs.readdirSync(path.join(__dirname, "..", dir)).filter((f) => f.endsWith(".mp3")).length,
       names.length,

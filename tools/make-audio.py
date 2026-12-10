@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Makes audio/<word>.mp3 and audio/slow/<word>.mp3 (the same word, spoken slowly) for every verb in data/verbs.json
-with the Piper voice Thorsten (CC0).
+"""Makes audio for every verb in data/verbs.json with the Piper voice Thorsten (CC0):
+  audio/<word>.mp3 and audio/slow/<word>.mp3          the word, normal and slow
+  audio/ex/<word>.mp3 and audio/ex/slow/<word>.mp3    its example sentence, normal and slow
 
 Set up once (any folder outside the repo):
   python3 -m venv pv && ./pv/bin/pip install piper-tts
@@ -18,8 +19,13 @@ from piper.config import SynthesisConfig
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "audio")
-# (folder, how much longer each sound lasts)
-SPEEDS = [(OUT, 1.0), (os.path.join(OUT, "slow"), 1.7)]
+# (folder, how much longer each sound lasts, where the text comes from)
+SPEEDS = [
+    (OUT, 1.0, lambda v: v["de"]),
+    (os.path.join(OUT, "slow"), 1.7, lambda v: v["de"]),
+    (os.path.join(OUT, "ex"), 1.0, lambda v: v["example"]["de"]),
+    (os.path.join(OUT, "ex", "slow"), 1.7, lambda v: v["example"]["de"]),
+]
 
 
 def slug(de):
@@ -32,23 +38,24 @@ def slug(de):
 def main():
     model = sys.argv[1]
     only_new = "--only-new" in sys.argv
-    for folder, _ in SPEEDS:
+    for folder, _, _ in SPEEDS:
         os.makedirs(folder, exist_ok=True)
     with open(os.path.join(ROOT, "data", "verbs.json"), encoding="utf-8") as f:
-        words = [v["de"] for v in json.load(f)]
+        verbs = json.load(f)
+    words = [v["de"] for v in verbs]
     names = [slug(w) for w in words]
     assert len(set(names)) == len(names), "two words share a file name"
     voice = PiperVoice.load(model)
     tmp = tempfile.mkdtemp()
     trim = "silenceremove=start_periods=1:start_threshold=-45dB"
-    for w, n in zip(words, names):
-        for folder, scale in SPEEDS:
+    for v, n in zip(verbs, names):
+        for folder, scale, text in SPEEDS:
             target = os.path.join(folder, n + ".mp3")
             if only_new and os.path.exists(target):
                 continue
             wav = os.path.join(tmp, n + ".wav")
             with wave.open(wav, "wb") as f:
-                voice.synthesize_wav(w, f, SynthesisConfig(length_scale=scale))
+                voice.synthesize_wav(text(v), f, SynthesisConfig(length_scale=scale))
             subprocess.run(
                 ["ffmpeg", "-y", "-v", "error", "-i", wav, "-af",
                  f"{trim},areverse,{trim},areverse,loudnorm=I=-18:TP=-2",
@@ -56,7 +63,7 @@ def main():
                 check=True,
             )
             os.remove(wav)
-    print("done", len(words))
+    print("done", len(verbs))
 
 
 main()
