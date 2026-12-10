@@ -503,3 +503,20 @@ test("statistics has a back arrow to where it was opened, and the button closes 
     .click();
   assert.equal(s.tab, "inf");
 });
+
+test("home: the part of speech shows how many words are learned, and the share in percent", async () => {
+  const app = await loadApp({ unlock: false });
+  const s = app.scope;
+  s.go("home");
+  assert.ok(app.text().includes("выучено 0 (0%)"));
+  // three right typed answers in a row make a word learned
+  const word = s.ITEMS.inf[0];
+  for (let i = 0; i < 3; i++) {
+    s.start("inf", [word], "type", 0);
+    s.answer(word.de);
+    s.round = null;
+  }
+  s.go("home");
+  const share = Math.round((1 / s.ITEMS.inf.length) * 100);
+  assert.ok(app.text().includes(`выучено 1 (${share}%)`), app.text());
+});

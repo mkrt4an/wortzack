@@ -4534,7 +4534,18 @@
                 "div",
                 { className: "b" },
                 el("div", { className: "n", textContent: p.name }),
-                el("div", { className: "m", textContent: all + " " + p.unit + " · выучено " + learned }),
+                el("div", {
+                  className: "m",
+                  textContent:
+                    all +
+                    " " +
+                    p.unit +
+                    " · выучено " +
+                    learned +
+                    " (" +
+                    Math.round((learned / all) * 100) +
+                    "%)",
+                }),
                 bar(learned / all),
               ),
               el("span", { className: "chv", textContent: "›" }),
