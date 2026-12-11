@@ -4,25 +4,29 @@ import { FB_CONFIG, FB_VER } from "./config.js";
 import { render } from "./main.js";
 import { leaveOnline, onlineTimer, tickOnline } from "./online.js";
 import { LSKEY, dirty, round, rounds } from "./state.js";
-import { btn, el } from "./util.js";
+import { btn, cmp, el } from "./util.js";
 
 // ---- cloud: Google sign-in and Firestore (Firebase). The browser copy stays the main one;
 // the cloud copy follows it and brings in what other devices saved. The SDK loads only when needed.
 const CLOUD_KEY = "wortzack.cloud";
 export const cloudDirty = new Set();
-export let fb = null,
-  fbLoading = null,
-  cloudUser = null,
-  cloudOff = null,
-  cloudNote = "",
-  updAccount = () => {};
+/** @type {Firebase | null} */
+export let fb = null;
+/** @type {Promise<Firebase> | null} */
+export let fbLoading = null;
+/** @type {{ uid: string, name: string, email: string } | null} */
+export let cloudUser = null;
+/** @type {(() => void) | null} stops listening to the cloud */
+export let cloudOff = null;
+export let cloudNote = "";
+export let updAccount = () => {};
 // the same record as text, whatever the order of its keys
 const canon = (o) =>
   JSON.stringify(o, (_key, v) =>
     v && typeof v === "object" && !Array.isArray(v)
       ? Object.fromEntries(
           Object.keys(v)
-            .sort()
+            .sort(cmp)
             .map((x) => [x, v[x]]),
         )
       : v,
@@ -112,6 +116,24 @@ export function pushCloud() {
     );
   }
 }
+// what the cloud has comes in, unless this device knows the record better; true if anything changed
+function mergeDocs(docs) {
+  let changed = false;
+  for (const d of docs) {
+    const id = d.id,
+      c = d.data(),
+      l = rounds[id];
+    // the record being answered right now, or not yet sent: this device knows better
+    if (cloudDirty.has(id) || dirty.has(id) || (round && round.id === id)) continue;
+    const w = pickDoc(l, c);
+    if (canon(w) !== canon(c)) cloudDirty.add(id);
+    if (!l || canon(w) !== canon(l)) {
+      rounds[id] = JSON.parse(JSON.stringify(w));
+      changed = true;
+    }
+  }
+  return changed;
+}
 function onUser(user) {
   if (cloudOff) cloudOff();
   cloudOff = null;
@@ -121,6 +143,7 @@ function onUser(user) {
   if (!user) return cloudSay("");
   setCloudWanted(true);
   cloudSay("Синхронизирую…");
+  if (!fb) return;
   const { fs, store } = fb;
   let first = true;
   // with the local cache the first answer comes from it; when the server then agrees, only the
@@ -130,20 +153,7 @@ function onUser(user) {
     fs.collection(store, "data", "users", user.uid),
     { includeMetadataChanges: true },
     (snap) => {
-      let changed = false;
-      snap.docs.forEach((d) => {
-        const id = d.id,
-          c = d.data(),
-          l = rounds[id];
-        // the record being answered right now, or not yet sent: this device knows better
-        if (cloudDirty.has(id) || dirty.has(id) || (round && round.id === id)) return;
-        const w = pickDoc(l, c);
-        if (canon(w) !== canon(c)) cloudDirty.add(id);
-        if (!l || canon(w) !== canon(l)) {
-          rounds[id] = JSON.parse(JSON.stringify(w));
-          changed = true;
-        }
-      });
+      const changed = mergeDocs(snap.docs);
       // first answer from the server: what only this device has goes up
       if (first && !snap.metadata.fromCache) {
         first = false;
@@ -164,11 +174,12 @@ export function signIn() {
   if (!fb) return;
   const p = new fb.au.GoogleAuthProvider();
   // called straight from the tap, so Safari does not block the window
-  fb.au.signInWithPopup(fb.auth, p).catch((e) => {
+  const f = fb;
+  f.au.signInWithPopup(f.auth, p).catch((e) => {
     const c = e?.code || "";
     if (c === "auth/popup-blocked" || c === "auth/operation-not-supported-in-this-environment") {
       setCloudWanted(true);
-      return fb.au.signInWithRedirect(fb.auth, p).catch((x) => cloudSay(authError(x)));
+      return f.au.signInWithRedirect(f.auth, p).catch((x) => cloudSay(authError(x)));
     }
     if (c !== "auth/popup-closed-by-user" && c !== "auth/cancelled-popup-request") cloudSay(authError(e));
   });

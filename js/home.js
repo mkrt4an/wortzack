@@ -25,6 +25,7 @@ import { loaded, rounds, setTab } from "./state.js";
 import { btn, el, svgEl } from "./util.js";
 
 // ---- navigation: home (parts of speech) -> topics -> blocks
+/** @type {{ id: string, name: string, pic: string, topics: string[], open?: boolean, unit?: string }[]} */
 export const POS = [
   {
     id: "verb",
@@ -53,9 +54,9 @@ export const POS = [
     open: true,
     unit: "слов",
   },
-  { id: "num", name: "Числительные", pic: "🔢" },
-  { id: "adv", name: "Наречия", pic: "⏱️" },
-  { id: "conj", name: "Союзы", pic: "🔗" },
+  { id: "num", name: "Числительные", pic: "🔢", topics: [] },
+  { id: "adv", name: "Наречия", pic: "⏱️", topics: [] },
+  { id: "conj", name: "Союзы", pic: "🔗", topics: [] },
 ];
 const TOPIC_PIC = {
   inf: "🔤",
@@ -96,7 +97,7 @@ export const TOPIC_SUB = {
 };
 // a part of speech is open while at least one of its topics is
 const posOpen = (p) => !!p.open && !!p.topics && p.topics.some((t) => !LOCKED[t]);
-export const posOf = (sec) => POS.find((p) => p.topics?.includes(sec)) || POS[0];
+export const posOf = (sec) => POS.find((p) => p.topics.includes(sec)) || POS[0];
 // "Глаголы · Инфинитив", or just "Предлоги" when the part of speech has one topic
 export const secLabel = (sec) => {
   const p = posOf(sec);
@@ -153,6 +154,7 @@ export function pageTop(title, sub, to, toName) {
   );
 }
 function resumeInfo() {
+  /** @type {StoredRound | null} */
   let best = null,
     bt = 0;
   for (const r of Object.values(rounds)) {
@@ -206,86 +208,84 @@ function goResume(ri) {
     return start(ri.sec, shuffle(blockItems(ri.sec, ri.b, ri.m)), ri.m, ri.b);
   render();
 }
+// "Следующий шаг": where to go on
+function resumeCard(ri) {
+  return el(
+    "div",
+    { className: "card cont" },
+    el("div", { className: "cap", textContent: "Следующий шаг" }),
+    el("div", { className: "t", textContent: secLabel(ri.sec) }),
+    el("div", { className: "s", textContent: ri.sub }),
+    bar(ri.prog),
+    btn(ri.label, () => goResume(ri), "primary"),
+  );
+}
+// a part of speech that is open: the share of what is learned
+function posRow(p) {
+  const k = p.topics.find((t) => !LOCKED[t]) || p.topics[0],
+    st = loaded ? stats(k) : {},
+    learned = Object.values(st).filter((x) => state(x) === "good").length,
+    all = ITEMS[k].length;
+  // one topic: straight to its blocks
+  const to = p.topics.length > 1 ? "pos:" + p.id : k;
+  return el(
+    "button",
+    { type: "button", className: "row2 pos", onclick: () => go(to) },
+    el("div", { className: "ico", textContent: p.pic }),
+    el(
+      "div",
+      { className: "b" },
+      el("div", { className: "n", textContent: p.name }),
+      el("div", {
+        className: "m",
+        textContent: all + " " + p.unit + " · выучено " + learned + " (" + pct(learned / all) + ")",
+      }),
+      bar(learned / all),
+    ),
+    el("span", { className: "chv", textContent: "›" }),
+  );
+}
+// a part still in the works: a dimmed row with a lock, like a locked topic;
+// one with planned topics opens to show them
+function plannedRow(p) {
+  const n = p.topics ? p.topics.length : 0;
+  return el(
+    n ? "button" : "div",
+    n
+      ? { type: "button", className: "row2 pos off", onclick: () => go("pos:" + p.id) }
+      : { className: "row2 pos off" },
+    el("div", { className: "ico", textContent: p.pic }),
+    el(
+      "div",
+      { className: "b" },
+      el("div", { className: "n", textContent: p.name }),
+      lockNote(
+        n ? "в разработке · " + n + " " + (n === 1 ? "тема" : n < 5 ? "темы" : "тем") : "в разработке",
+      ),
+    ),
+    n ? el("span", { className: "chv", textContent: "›" }) : null,
+  );
+}
 export function renderHome(view) {
   if (loaded) {
     const h = moveHint();
     if (h) view.append(h);
-  }
-  if (loaded) {
-    const ri = resumeInfo();
-    view.append(
-      el(
-        "div",
-        { className: "card cont" },
-        el("div", { className: "cap", textContent: "Следующий шаг" }),
-        el("div", { className: "t", textContent: secLabel(ri.sec) }),
-        el("div", { className: "s", textContent: ri.sub }),
-        bar(ri.prog),
-        btn(ri.label, () => goResume(ri), "primary"),
-      ),
-    );
+    view.append(resumeCard(resumeInfo()));
   } else view.append(el("div", { className: "card", textContent: "Загружаю прогресс…" }));
   view.append(el("div", { className: "sec", textContent: "Части речи" }));
-  POS.filter(posOpen).forEach((p) => {
-    const k = p.topics.find((t) => !LOCKED[t]) || p.topics[0],
-      st = loaded ? stats(k) : {},
-      learned = Object.values(st).filter((x) => state(x) === "good").length,
-      all = ITEMS[k].length;
-    // one topic: straight to its blocks
-    const to = p.topics.length > 1 ? "pos:" + p.id : k;
-    view.append(
-      el(
-        "button",
-        { type: "button", className: "row2 pos", onclick: () => go(to) },
-        el("div", { className: "ico", textContent: p.pic }),
-        el(
-          "div",
-          { className: "b" },
-          el("div", { className: "n", textContent: p.name }),
-          el("div", {
-            className: "m",
-            textContent: all + " " + p.unit + " · выучено " + learned + " (" + pct(learned / all) + ")",
-          }),
-          bar(learned / all),
-        ),
-        el("span", { className: "chv", textContent: "›" }),
-      ),
-    );
-  });
+  for (const p of POS.filter(posOpen)) view.append(posRow(p));
   view.append(
     el("p", {
       className: "foot mute",
       textContent: "Выучено — 3 верных ответа подряд в режиме «Написание» без подсказки.",
     }),
   );
-  // the parts still in the works: dimmed rows with a lock, like a locked topic;
-  // one with planned topics opens to show them
-  POS.filter((p) => !posOpen(p)).forEach((p) => {
-    const n = p.topics ? p.topics.length : 0;
-    view.append(
-      el(
-        n ? "button" : "div",
-        n
-          ? { type: "button", className: "row2 pos off", onclick: () => go("pos:" + p.id) }
-          : { className: "row2 pos off" },
-        el("div", { className: "ico", textContent: p.pic }),
-        el(
-          "div",
-          { className: "b" },
-          el("div", { className: "n", textContent: p.name }),
-          lockNote(
-            n ? "в разработке · " + n + " " + (n === 1 ? "тема" : n < 5 ? "темы" : "тем") : "в разработке",
-          ),
-        ),
-        n ? el("span", { className: "chv", textContent: "›" }) : null,
-      ),
-    );
-  });
+  for (const p of POS.filter((x) => !posOpen(x))) view.append(plannedRow(p));
 }
 export function renderTopics(view, id) {
   const p = POS.find((x) => x.id === id) || POS[0];
   view.append(pageTop(p.name, "", "home", "Учить"));
-  p.topics.forEach((k) => {
+  for (const k of p.topics) {
     if (LOCKED[k]) {
       view.append(
         el(
@@ -300,7 +300,7 @@ export function renderTopics(view, id) {
           ),
         ),
       );
-      return;
+      continue;
     }
     let f = 0;
     if (loaded) for (let b = 0; b < nBlocks(k); b++) f += fill(k, b);
@@ -323,5 +323,5 @@ export function renderTopics(view, id) {
         el("span", { className: "chv", textContent: "›" }),
       ),
     );
-  });
+  }
 }

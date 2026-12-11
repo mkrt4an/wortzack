@@ -10,9 +10,9 @@ import { $, norm, plain, strip } from "./util.js";
 
 // short pause so the green answer is visible; longer when the spelling differs
 export function advance() {
-  const r = round,
-    i = r.i;
-  if (!auto || !r.result.ok) return;
+  const r = round;
+  if (!r || !auto || !r.result?.ok) return;
+  const i = r.i;
   setTimeout(
     () => {
       if (round === r && r.i === i && r.result) next();
@@ -23,11 +23,10 @@ export function advance() {
 export function start(sec, list, mode, block, kind) {
   if (!list.length) return;
   const at = Date.now();
-  openRounds(sec)
-    .filter((r) => r.mode === mode && r.block === block && r.kind === (kind || "block"))
-    .forEach((r) => {
-      abandon(r.id);
-    });
+  const same = openRounds(sec).filter(
+    (x) => x.mode === mode && x.block === block && x.kind === (kind || "block"),
+  );
+  for (const r of same) abandon(r.id);
   let rid = "r_" + at,
     k = 0;
   while (rounds[rid]) rid = "r_" + at + "_" + ++k;
@@ -52,6 +51,7 @@ export function start(sec, list, mode, block, kind) {
   warmAudio(list);
 }
 export function save(v, ok, text) {
+  if (!round) return;
   if (!rounds[round.id])
     rounds[round.id] = {
       section: round.sec,
@@ -65,6 +65,7 @@ export function save(v, ok, text) {
       answers: [],
     };
   const rec = rounds[round.id];
+  rec.answers ??= [];
   rec.answers.push({
     n: v.key,
     vn: v.vn,
@@ -82,8 +83,8 @@ export function save(v, ok, text) {
   flush();
 }
 export function answer(text, skip) {
+  if (!round || round.result) return;
   const v = round.list[round.i];
-  if (round.result) return;
   if (!skip) {
     if (!norm(text)) return;
     if (v.alt.some((a) => plain(a) === plain(text))) {
@@ -109,6 +110,7 @@ export function answer(text, skip) {
   advance();
 }
 export function next() {
+  if (!round) return;
   round.i++;
   round.result = null;
   round.hint = false;
@@ -119,6 +121,7 @@ export function next() {
   render();
 }
 export function grade(knew) {
+  if (!round) return;
   save(round.list[round.i], knew, "");
   next();
 }

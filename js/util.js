@@ -58,3 +58,5 @@ export function svgEl(attrs, shapes) {
   for (const [tag, a] of shapes) svg.append(node(tag, a));
   return svg;
 }
+// the order of .sort() without an argument (by UTF-16 code), said out loud: numbers and strings alike
+export const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);

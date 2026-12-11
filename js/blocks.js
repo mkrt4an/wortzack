@@ -103,7 +103,7 @@ export function passes(sec, b, m) {
         (!r.kind || r.kind === "block") &&
         roundBlock(r) === b &&
         r.mode === m &&
-        new Set(r.answers.map((a) => a.n)).size >= (r.size || ROUND),
+        new Set((r.answers ?? []).map((a) => a.n)).size >= (r.size || ROUND),
     ).length,
   );
 }
@@ -122,10 +122,10 @@ export function openRounds(sec) {
         MODES[r.mode] &&
         !r.abandoned &&
         (r.kind !== "block" || roundBlock(r) >= 0) &&
-        done(r) < r.size &&
+        done(r) < (r.size ?? 0) &&
         r.list.every((k) => BYKEY[sec][k]),
     )
-    .sort((a, b) => b[1].at - a[1].at)
+    .sort((a, b) => (b[1].at ?? 0) - (a[1].at ?? 0))
     .map(([id, r]) => ({ id, ...r, block: r.kind === "block" ? roundBlock(r) : r.block }));
 }
 export const openFor = (sec, b, m) =>
@@ -137,7 +137,7 @@ export function fill(sec, b) {
     CORE.reduce((t, m) => {
       const n = passes(sec, b, m),
         o = open.find((r) => r.kind === "block" && r.block === b && r.mode === m);
-      return t + n + (o && n < PASSES ? done(o) / o.size : 0);
+      return t + n + (o && n < PASSES ? done(o) / (o.size ?? 1) : 0);
     }, 0) /
     (PASSES * CORE.length)
   );
@@ -153,7 +153,7 @@ function lastDone(sec, b) {
       roundBlock(r) === b &&
       Array.isArray(r.answers) &&
       r.answers.length &&
-      done(r) >= r.size
+      done(r) >= (r.size ?? Number.POSITIVE_INFINITY)
     )
       t = Math.max(t, ...r.answers.map((a) => a.t || 0));
   return t;
@@ -177,21 +177,18 @@ export function setCdList(v) {
   cdList = v;
 }
 
+function tickCooldowns() {
+  for (const c of cdList) {
+    const l = cdLeft(c.sec, c.b);
+    if (l > 0) c.el.textContent = c.text(l);
+    else if (!c.done) {
+      c.done = true;
+      c.restore();
+    }
+  }
+}
 // any: in Node (the tests) a timer has unref, in the browser it is a number
-const cdTimer = /** @type {any} */ (
-  setInterval(
-    () =>
-      cdList.forEach((c) => {
-        const l = cdLeft(c.sec, c.b);
-        if (l > 0) c.el.textContent = c.text(l);
-        else if (!c.done) {
-          c.done = true;
-          c.restore();
-        }
-      }),
-    1000,
-  )
-);
+const cdTimer = /** @type {any} */ (setInterval(tickCooldowns, 1000));
 if (cdTimer?.unref) cdTimer.unref();
 export function guard(button, sec, b) {
   const left = cdLeft(sec, b);
@@ -239,7 +236,7 @@ export function resume(id) {
     exSeen: false,
     open: false,
     options: null,
-    results: r.answers.map((a) => ({ v: BYKEY[sec][a.n], ok: !!a.ok, text: a.a || "" })),
+    results: (r.answers ?? []).map((a) => ({ v: BYKEY[sec][a.n], ok: !!a.ok, text: a.a || "" })),
   });
   render();
 }

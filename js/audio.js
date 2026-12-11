@@ -20,6 +20,7 @@ const canSpeak = () =>
     !!window.speechSynthesis &&
     typeof SpeechSynthesisUtterance === "function");
 const audioCache = new Map();
+/** @type {HTMLAudioElement | null} */
 let playing = null;
 // audio/<word>.mp3, audio/slow/…; the example sentence of the word: audio/ex/<word>.mp3, audio/ex/slow/…
 const audioUrl = (de, slow, ex) =>

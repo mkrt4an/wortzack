@@ -8,6 +8,7 @@
     "checkJs": true,
     "noEmit": true,
     "strict": false,
+    "strictNullChecks": true,
     "noImplicitThis": true,
     "strictFunctionTypes": true,
     "strictBindCallApply": true,

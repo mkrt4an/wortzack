@@ -72,7 +72,9 @@ function build() {
       })),
     },
   ];
-  const fonts = read("privacy.html").match(/( *@font-face \{[\s\S]*?\}\n)+/)[0];
+  const fontsMatch = read("privacy.html").match(/( *@font-face \{[\s\S]*?\}\n)+/);
+  if (!fontsMatch) throw new Error("no @font-face in privacy.html");
+  const fonts = fontsMatch[0];
   return `<!doctype html>
 <html lang="ru">
 <head>
