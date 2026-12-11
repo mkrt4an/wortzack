@@ -171,6 +171,25 @@ test("the other two modes: a choice is graded, a typed answer is checked", { tim
   await context.close();
 });
 
+test("the example button is as wide as the button above it", { timeout: 60000 }, async () => {
+  const { context, page, problems } = await open();
+  await shot(page, "widths", async () => {
+    await page.addInitScript(() => localStorage.setItem("exbtn", "1"));
+    await page.goto(base);
+    await toBlocks(page);
+    await page.locator(".stage > button").nth(1).click();
+    await page.locator(".opts button").first().click();
+    await page.locator("#next").waitFor();
+    const next = await page.locator("#next").boundingBox();
+    const example = await page.locator(".exfoot button").boundingBox();
+    assert.ok(next && example, "both buttons are on the screen");
+    assert.equal(Math.round(example.x), Math.round(next.x), "the same left edge");
+    assert.equal(Math.round(example.width), Math.round(next.width), "the same width");
+    assert.deepEqual(problems, []);
+  });
+  await context.close();
+});
+
 test("after one visit the app works offline", { timeout: 120000 }, async () => {
   const { context, page, problems } = await open({ serviceWorkers: true });
   await shot(page, "offline", async () => {

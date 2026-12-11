@@ -268,7 +268,7 @@ input {
   background: var(--card);
 }
 .exfoot {
-  margin: var(--s-4) calc(-1 * var(--s-1)) 0;
+  margin: var(--s-4) 0 0;
   border-top: 1px solid var(--line);
 }
 .exfoot button {
@@ -291,7 +291,7 @@ input {
   transform: rotate(180deg);
 }
 .exfoot .exbox {
-  margin: var(--s-2) var(--s-1) var(--s-1);
+  margin: var(--s-2) 0 var(--s-1);
 }
 button.link {
   border: none;
