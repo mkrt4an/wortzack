@@ -47,8 +47,7 @@ export const MODE_HINT = {
   type: "напечатай слово сам",
 };
 export const CORE = ["cards", "choice", "type"];
-export const PASSES = 3,
-  FAV_ROUND = 20;
+export const PASSES = 3;
 export const PAIRS = [
   [0, 1],
   [2, 3],
