@@ -1581,10 +1581,9 @@ body.inround #view {
   width: 34px;
   height: 34px;
   padding: 0;
-  border: 1.5px solid var(--accent);
-  border-radius: 50%;
-  background: var(--card);
-  font-size: 1.1rem;
+  border: 0;
+  background: none;
+  font-size: 1.4rem;
 }
 .card.q .corner button.star {
   width: 44px;
@@ -1707,7 +1706,7 @@ body.inround #view {
     bottom: 4px;
     width: 32px;
     height: 32px;
-    font-size: 1rem;
+    font-size: 1.3rem;
   }
   .card.q > .acts {
     margin-top: var(--s-3);
