@@ -97,6 +97,6 @@ test("the site is at the root of its domain: robots.txt names the sitemap, favic
   assert.match(read("robots.txt"), /^Sitemap: https:\/\/wortzack\.github\.io\/sitemap\.xml$/m);
   assert.ok(read("robots.txt").includes("Allow: /"));
   assert.ok(fs.existsSync(path.join(ROOT, "favicon.ico")));
-  for (const f of ["index.html", "sitemap.xml", "llms.txt", "privacy.html", "words.html"])
+  for (const f of ["index.html", "sitemap.xml", "llms.txt", "privacy.html", "licenses.html", "words.html"])
     assert.ok(!read(f).includes("mkrt4an"), f + " has no old address");
 });
