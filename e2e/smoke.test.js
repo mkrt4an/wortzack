@@ -171,7 +171,7 @@ test("the other two modes: a choice is graded, a typed answer is checked", { tim
   await context.close();
 });
 
-test("tapping a block brings its modes into view", { timeout: 60000 }, async () => {
+test("tapping a block brings its modes to the top of the screen", { timeout: 60000 }, async () => {
   const { context, page, problems } = await open({ viewport: { width: 390, height: 640 } });
   await shot(page, "modes-in-view", async () => {
     await page.goto(base);
@@ -179,10 +179,12 @@ test("tapping a block brings its modes into view", { timeout: 60000 }, async () 
     const tiles = page.locator(".blocks button:not(.lockb)");
     await tiles.last().scrollIntoViewIfNeeded();
     await tiles.last().click();
-    // the page scrolls smoothly: wait until it stops, the modes of the tapped block must be on the screen
+    // the page scrolls smoothly: wait until it stops; the heading of the modes is right under the app bar
+    // (64px), and the modes with it
     await page.waitForFunction(() => {
-      const r = document.querySelector(".modes")?.getBoundingClientRect();
-      return !!r && r.top >= 0 && r.bottom <= innerHeight + 1;
+      const h = document.querySelector(".modes-h")?.getBoundingClientRect();
+      const m = document.querySelector(".modes")?.getBoundingClientRect();
+      return !!h && !!m && h.top >= 64 && h.top <= 90 && m.bottom <= innerHeight;
     });
     assert.deepEqual(problems, []);
   });

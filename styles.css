@@ -672,6 +672,10 @@ button.chip[aria-pressed="true"] {
   letter-spacing: 3px;
   color: var(--accent);
 }
+/* the heading of the modes stops under the app bar when the page scrolls to it */
+.modes-h {
+  scroll-margin-top: calc(64px + env(safe-area-inset-top) + var(--s-2));
+}
 /* app bar: always on top, blue under the status bar; logo home, statistics and settings */
 .appbar {
   position: sticky;

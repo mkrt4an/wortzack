@@ -270,14 +270,14 @@ function renderLocked(view, sec) {
 
 // ---- the block screen: tiles, the three modes, the open rounds, the word list, favourites ----
 
-// one tile of the block grid: the range, the fill, the passes done
-// after a tile is tapped its modes are the thing to reach: they lie under the grid, so the page brings them in
+// after a tile is tapped, its heading and modes come to the top of the screen: they lie under the whole grid
 function showModes() {
   const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
   document
-    .querySelector?.(".modes")
-    ?.scrollIntoView?.({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+    .querySelector?.(".modes-h")
+    ?.scrollIntoView?.({ block: "start", behavior: calm ? "auto" : "smooth" });
 }
+// one tile of the block grid: the range, the fill, the passes done
 function blockTile(sec, i, b) {
   const t = total(sec, i),
     all = PASSES * CORE.length,
@@ -540,7 +540,7 @@ function renderBlocks(view, sec) {
     grid,
     el(
       "div",
-      { className: "sec" },
+      { className: "sec modes-h" },
       "Блок " + blockName(sec, b),
       el("i", { textContent: SEC_HINT[sec] ?? "" }),
     ),
