@@ -87,21 +87,26 @@ function speaker(v, rd) {
   if (b && !(rd.mode === "cards" ? rd.open : rd.result)) b.style.setProperty("visibility", "hidden");
   return b;
 }
+// the block of the word card that holds the word and what comes under it (the answer, the transcription)
+const groups = new WeakMap();
 const wordCard = (v, rd) => {
   const sp = speaker(v, rd);
-  return el(
+  const group = el(
+    "div",
+    { className: "wgroup" },
+    el("div", { className: "wline" }, el("div", { className: "ru", textContent: v.q })),
+    subText(v) ? el("div", { className: "mute", textContent: subText(v) }) : null,
+  );
+  const card = el(
     "div",
     { className: "qrow wcard" + (sp ? " spk" : "") },
     corner(v),
     v.pic ? picEl(v) : null,
     sp,
-    el(
-      "div",
-      {},
-      el("div", { className: "wline" }, el("div", { className: "ru", textContent: v.q })),
-      subText(v) ? el("div", { className: "mute", textContent: subText(v) }) : null,
-    ),
+    group,
   );
+  groups.set(card, group);
+  return card;
 };
 /** @returns {[HTMLElement, HTMLElement, HTMLElement, null]} the top, the bar, the question (the answer is added to it), a spare */
 const header = (v, rd) => [
@@ -168,7 +173,7 @@ function toggleEx() {
 const nextBtn = () => Object.assign(btn("Дальше", next, "primary"), { id: "next" });
 function renderCard(view, v, rd) {
   const parts = header(v, rd),
-    group = parts[2];
+    group = groups.get(parts[2]);
   const card = el("div", { className: "card" }, ...parts);
   const answerBox = (cls) =>
     el(
@@ -237,7 +242,7 @@ function renderChoice(view, v, rd) {
   const chip = ipaEl(v);
   if (chip) {
     if (!res) chip.style.setProperty("visibility", "hidden");
-    parts[2].append(chip);
+    groups.get(parts[2]).append(chip);
   }
   const card = el(
     "div",

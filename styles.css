@@ -1544,13 +1544,21 @@ body.inround #view {
   border: 1.5px solid var(--line);
   border-radius: 20px;
 }
-.card.q > .qrow > .fb {
+.card.q > .qrow > .wgroup > .fb {
   align-self: stretch;
   text-align: center;
   margin-top: var(--s-2);
 }
 .card.q > .qrow > div:not(.pic, .corner) {
   width: 100%;
+}
+/* the word (with the invisible room of the answer under it) is centred in the space left under the picture;
+   the picture stays pinned at the top */
+.card.q > .qrow > .wgroup {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 /* the three things in the corners (level, star, speaker) sit on one grid: a 44px box 5px from the edges,
    the glyph centred in it, so every glyph is about 16px from the card's edges, the level included */
