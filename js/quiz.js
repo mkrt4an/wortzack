@@ -276,6 +276,13 @@ function renderLocked(view, sec) {
 // ---- the block screen: tiles, the three modes, the open rounds, the word list, favourites ----
 
 // one tile of the block grid: the range, the fill, the passes done; a cooling block counts down
+// after a tile is tapped its modes are the thing to reach: they lie under the grid, so the page brings them in
+function showModes() {
+  const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  document
+    .querySelector?.(".modes")
+    ?.scrollIntoView?.({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+}
 function blockTile(sec, i, b) {
   const t = total(sec, i),
     all = PASSES * CORE.length,
@@ -287,6 +294,7 @@ function blockTile(sec, i, b) {
     () => {
       selected[sec] = i;
       render();
+      showModes();
     },
     t === all ? "done" : "",
   );
@@ -388,7 +396,7 @@ function stageRow(sec, b, m, i, lead, o) {
   );
 }
 function modesCard(sec, b) {
-  const card = el("div", { className: "card lst" });
+  const card = el("div", { className: "card lst modes" });
   const todo = nextMode(sec, b);
   // one primary button: an unfinished pass of the next mode, else any unfinished one, else the next pass
   const openOf = Object.fromEntries(Object.keys(MODES).map((m) => [m, openFor(sec, b, m)]));

@@ -319,6 +319,12 @@ test("question words: open from Местоимения; synonyms and other forms
   assert.match(q("wem").ex, /Dativ/);
 });
 
+test("the modes of the block are one card, found by the page to scroll to it", async () => {
+  const app = await loadApp();
+  app.scope.go("inf");
+  assert.equal(app.byClass("card lst modes").length, 1);
+});
+
 test("the level of the word is always on its card", async () => {
   const app = await loadApp();
   const s = app.scope;
