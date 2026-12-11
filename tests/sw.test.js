@@ -34,7 +34,7 @@ class MemoryCache {
   }
   async match(req, opts = {}) {
     const hit = this.map.get(opts.ignoreSearch ? key(req).split("?")[0] : key(req));
-    return hit && hit.clone();
+    return hit?.clone();
   }
   async put(req, res) {
     this.map.set(key(req), res);

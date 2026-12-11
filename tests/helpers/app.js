@@ -131,7 +131,7 @@ const brokenStorage = {
 function walk(node, out = []) {
   if (node instanceof FakeElement) {
     out.push(node);
-    node.kids.forEach((k) => walk(k, out));
+    for (const k of node.kids) walk(k, out);
   }
   return out;
 }
@@ -140,14 +140,17 @@ function walk(node, out = []) {
  * Puts the page's globals (a minimal DOM, fetch for data/*.json, localStorage) into globalThis
  * and returns the element with id "view" and the table of elements by id.
  */
-function installGlobals({ storage = new MemoryStorage(), serve = (file, data, cache) => data } = {}) {
+function installGlobals({ storage = new MemoryStorage(), serve = (_file, data) => data } = {}) {
   const ids = {};
   const view = new FakeElement("div");
   ids.view = view;
   globalThis.window = {};
   globalThis.document = {
     createElement: (t) => new FakeElement(t),
-    getElementById: (id) => ids[id] || (ids[id] = new FakeElement("x")),
+    getElementById: (id) => {
+      if (!ids[id]) ids[id] = new FakeElement("x");
+      return ids[id];
+    },
     addEventListener() {},
     querySelectorAll: () => [],
   };
@@ -177,7 +180,7 @@ async function loadApp({
   unlock = true,
   signedIn = true,
   storage = new MemoryStorage(),
-  serve = (file, data, cache) => data,
+  serve = (_file, data) => data,
 } = {}) {
   const { ids, view } = installGlobals({ storage, serve });
 

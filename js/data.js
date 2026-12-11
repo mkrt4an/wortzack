@@ -186,9 +186,9 @@ NOUN_DATA.forEach((d, i) => {
 });
 VERBS.forEach((v) => {
   const f = CONJ[v.de];
-  if (!f || f.length !== 6) throw new Error("no forms for " + v.de);
+  if (f?.length !== 6) throw new Error("no forms for " + v.de);
   const line = f.map((x, i) => PERSONS[i][0] + " " + x).join(" · ");
-  f.forEach((x, p) =>
+  f.forEach((x, p) => {
     ITEMS.per.push({
       sec: "per",
       n: v.n,
@@ -207,8 +207,8 @@ VERBS.forEach((v) => {
       sde: v.ex,
       sru: EXS[v.de].pru,
       alt: [],
-    }),
-  );
+    });
+  });
 });
 // why the verb takes sein in Perfekt (perfekt.reason in the data)
 const SEIN_REASON = {
@@ -260,4 +260,4 @@ VERB_DATA.forEach((d, i) => {
   });
 });
 export const BYKEY = Object.fromEntries(Object.keys(ITEMS).map((k) => [k, {}]));
-for (const s in ITEMS) ITEMS[s].forEach((it) => (BYKEY[s][it.key] = it));
+for (const s in ITEMS) for (const it of ITEMS[s]) BYKEY[s][it.key] = it;

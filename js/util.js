@@ -1,6 +1,25 @@
 // Small helpers: DOM, text normalisation, the status line.
 
-export const $ = (id) => document.getElementById(id);
+/**
+ * An element of the page by its id; `$("x")` is typed as HTMLElement, cast it where more is known.
+ * @param {string} id
+ * @returns {HTMLElement}
+ */
+export const $ = (id) => /** @type {HTMLElement} */ (document.getElementById(id));
+/**
+ * A text field by its id; null when it is not on the screen.
+ * @param {string} id
+ * @returns {HTMLInputElement | null}
+ */
+export const field = (id) => /** @type {HTMLInputElement | null} */ (document.getElementById(id));
+/**
+ * An element with properties (assigned as they are) and children (nothing for null, undefined, false).
+ * @template {keyof HTMLElementTagNameMap} K
+ * @param {K} tag
+ * @param {Record<string, any> | null} [props]
+ * @param {...(Node | string | null | undefined | false)} kids
+ * @returns {HTMLElementTagNameMap[K]}
+ */
 export function el(tag, props, ...kids) {
   const e = document.createElement(tag);
   Object.assign(e, props || {});

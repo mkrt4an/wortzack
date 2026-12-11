@@ -45,9 +45,15 @@ test("pictures made of two emoji get a smaller size", async () => {
 
 test("switches are read back from storage", async () => {
   const storage = new MemoryStorage();
-  Object.entries({ pics: "0", en: "1", num: "1", exbtn: "1", autoNext: "0", coolOn: "0" }).forEach(([k, v]) =>
-    storage.setItem(k, v),
-  );
+  for (const [k, v] of Object.entries({
+    pics: "0",
+    en: "1",
+    num: "1",
+    exbtn: "1",
+    autoNext: "0",
+    coolOn: "0",
+  }))
+    storage.setItem(k, v);
   const { scope: s } = await loadApp({ storage });
   assert.deepEqual(
     [s.pics, s.showEn, s.showNum, s.showExBtn, s.auto, s.cool],
@@ -95,7 +101,7 @@ test("example sentence button in every section and mode", async () => {
   const s = app.scope;
   const box = () => app.byClass("exbox");
   s.showExBtn = true;
-  globalThis.Audio = function () {}; // a browser that can play: the speaker shows
+  globalThis.Audio = () => {}; // a browser that can play: the speaker shows
   for (const sec of ["inf", "per", "perf"])
     for (const mode of ["cards", "choice", "type"]) {
       const where = `${sec} ${mode}`;

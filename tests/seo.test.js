@@ -10,7 +10,7 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const html = read("index.html");
 const meta = (attr, name) => {
   const m = html.match(new RegExp(`<meta\\s+${attr}="${name}"\\s+content="([^"]*)"`));
-  return m && m[1];
+  return m?.[1];
 };
 const URL = "https://wortzack.github.io/";
 

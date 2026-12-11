@@ -26,7 +26,7 @@ export function renderStats(view) {
         setStatSec(k);
         render();
       });
-      x.setAttribute("aria-pressed", k === sec);
+      x.setAttribute("aria-pressed", String(k === sec));
       seg.append(x);
     });
     view.append(seg);
@@ -34,13 +34,6 @@ export function renderStats(view) {
   const seen = all.reduce((a, x) => a + x.seen, 0),
     ok = all.reduce((a, x) => a + x.ok, 0);
   const count = (k) => all.filter((x) => state(x) === k).length;
-  const num = (label, val) =>
-    el(
-      "div",
-      { className: "num" },
-      el("b", { textContent: val }),
-      el("span", { className: "mute", textContent: label }),
-    );
   const N = items.length,
     cg = count("good"),
     cm = count("mid"),
@@ -93,7 +86,10 @@ export function renderStats(view) {
       const name = blockName(sec, b),
         cut = name.indexOf(" · "),
         l = cut > 0 ? name.slice(0, cut) : "";
-      if (l && l !== lvl) grid.append(el("div", { className: "blv", textContent: (lvl = l) }));
+      if (l && l !== lvl) {
+        lvl = l;
+        grid.append(el("div", { className: "blv", textContent: l }));
+      }
       const row = el(
         "div",
         { className: "brow" },
@@ -115,7 +111,7 @@ export function renderStats(view) {
         );
         q.title = about;
         q.setAttribute("aria-label", about);
-        q.setAttribute("aria-pressed", statPick === v.n);
+        q.setAttribute("aria-pressed", String(statPick === v.n));
         row.append(q);
         if (statPick === v.n)
           pick = el(

@@ -44,7 +44,7 @@ test("answers mark what goes to the cloud; nothing is sent without a signed-in u
 function fakeFs() {
   const calls = [];
   const fs = {
-    doc: (store, ...path) => path.join("/"),
+    doc: (_store, ...path) => path.join("/"),
     serverTimestamp: () => "SERVER_TIME",
     setDoc: async (ref, data) => calls.push(["set", ref, data]),
     deleteDoc: async (ref) => calls.push(["delete", ref]),
@@ -198,14 +198,14 @@ test("sync: the server's answer is heard even when it only confirms the cache", 
   s.fb = {
     store: {},
     fs: {
-      collection: (store, ...p) => p.join("/"),
-      onSnapshot: (ref, o, n) => {
+      collection: (_store, ...p) => p.join("/"),
+      onSnapshot: (_ref, o, n) => {
         opts = o;
         next = n;
         return () => {};
       },
-      doc: (store, ...p) => p.join("/"),
-      setDoc: async (ref, data) => sent.push(ref),
+      doc: (_store, ...p) => p.join("/"),
+      setDoc: async (ref) => sent.push(ref),
       serverTimestamp: () => "T",
     },
   };

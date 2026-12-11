@@ -47,7 +47,7 @@ import {
 import { favGuest, favOn, favWords, starBtn } from "./progress.js";
 import { advance, answer, grade, next, save, start } from "./round.js";
 import { loaded, round, setRound, tab } from "./state.js";
-import { $, btn, el, svgEl } from "./util.js";
+import { $, btn, el, field, svgEl } from "./util.js";
 
 function picEl(v) {
   const d = el("div", {
@@ -122,7 +122,7 @@ const header = (v) => [
 ];
 const exBtn = () => {
   const b = btn("Пример предложения", toggleEx, round.ex ? "open" : "");
-  b.setAttribute("aria-expanded", !!round.ex);
+  b.setAttribute("aria-expanded", String(!!round.ex));
   const chevron = svgEl(
     {
       viewBox: "0 0 24 24",
@@ -160,23 +160,14 @@ const exFoot = () => {
   return f;
 };
 function toggleEx() {
-  const a = $("answer"),
+  const a = field("answer"),
     t = a && !round.result ? a.value : "";
   if (!round.ex && !round.result) round.exSeen = true;
   round.ex = !round.ex;
   render();
-  const b = $("answer");
+  const b = field("answer");
   if (b && t) b.value = t;
 }
-const solution = (v, label, ok) =>
-  el(
-    "div",
-    { className: "fb " + (ok ? "good" : "bad") },
-    el("span", { textContent: label }),
-    el("b", { lang: "de", textContent: v.show }),
-    ipaEl(v),
-    v.ex ? el("span", { lang: "de", textContent: v.ex }) : null,
-  );
 const nextBtn = () => Object.assign(btn("Дальше", next, "primary"), { id: "next" });
 function renderCard(view, v) {
   const parts = header(v),
@@ -265,7 +256,9 @@ document.addEventListener("keydown", (e) => {
     e.altKey
   )
     return;
-  const b = document.querySelectorAll(".opts button")[Number(e.key) - 1];
+  const b = /** @type {HTMLButtonElement | undefined} */ (
+    document.querySelectorAll(".opts button")[Number(e.key) - 1]
+  );
   if (b) b.click();
 });
 export function renderQuiz(view) {
@@ -327,7 +320,7 @@ export function renderQuiz(view) {
         });
       }
       x.append(small);
-      x.setAttribute("aria-pressed", i === b);
+      x.setAttribute("aria-pressed", String(i === b));
       grid.append(x);
     }
     // B1 is coming: a closed tile under its own heading, in every topic
@@ -592,7 +585,7 @@ export function renderQuiz(view) {
     if (!miss.length) mid.append(el("div", { className: "cap good", textContent: "Без ошибок" }));
     if (miss.length) {
       const list = el("div", { className: "errs" });
-      miss.forEach((r) =>
+      for (const r of miss)
         list.append(
           el(
             "div",
@@ -605,8 +598,7 @@ export function renderQuiz(view) {
               el("b", { lang: "de", textContent: r.v.show }),
             ),
           ),
-        ),
-      );
+        );
       mid.append(el("div", { className: "sec", textContent: "Ошибки" }), list);
     }
     const again = miss.map((r) => r.v),
@@ -698,7 +690,7 @@ export function renderQuiz(view) {
   );
   if (!res) {
     const keys = el("div", { className: "keys" });
-    ["ä", "ö", "ü", "ß"].forEach((c) =>
+    for (const c of ["ä", "ö", "ü", "ß"])
       keys.append(
         Object.assign(
           btn(c, () => {
@@ -708,8 +700,7 @@ export function renderQuiz(view) {
           // keep the keyboard up: the field does not lose focus on a tap
           { onpointerdown: (e) => e.preventDefault() },
         ),
-      ),
-    );
+      );
     const note = el("div", { id: "note" });
     if (round.hint) {
       note.className = "fb mid";
@@ -725,8 +716,8 @@ export function renderQuiz(view) {
           : "Начинается на «" + v.de.slice(0, 2) + "», букв: " + v.de.length;
     }
     // on a short screen the picture hides while the keyboard is up
-    input.onfocus = () => form.classList && form.classList.add("kb");
-    input.onblur = () => form.classList && form.classList.remove("kb");
+    input.onfocus = () => form.classList?.add("kb");
+    input.onblur = () => form.classList?.remove("kb");
     form.append(
       keys,
       note,
@@ -739,7 +730,7 @@ export function renderQuiz(view) {
             const t = input.value;
             round.hint = true;
             render();
-            $("answer").value = t;
+            field("answer").value = t;
           },
           "link",
         ),

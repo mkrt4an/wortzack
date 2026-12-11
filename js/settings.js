@@ -9,14 +9,10 @@ import { backFromSet, local, round, rounds } from "./state.js";
 import { exportData, importData } from "./store.js";
 import { btn, el } from "./util.js";
 
-let settingsOpen = false;
 // ---- moving progress: clipboard (two taps), a file, or text by hand
 // on the iPhone the home screen app and Safari keep separate storage
 const standalone = () =>
-  !!(
-    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
-    (window.navigator && window.navigator.standalone)
-  );
+  !!(window.matchMedia?.("(display-mode: standalone)").matches || window.navigator?.standalone);
 function importText(text, say) {
   const n = importData(String(text || "").trim());
   if (n < 0) return say("Не похоже на прогресс Wortzack. Скопируйте его ещё раз и повторите.");
@@ -52,17 +48,16 @@ function dataCard() {
     hand.open = true;
     if (text) {
       ta.value = text;
-      ta.select && ta.select();
-    } else ta.focus && ta.focus();
+      ta.select?.();
+    } else ta.focus?.();
     say(note);
   };
-  const clip = window.navigator && window.navigator.clipboard;
+  const clip = window.navigator?.clipboard;
   const copy = btn(
     "Скопировать",
     () => {
       const text = exportData();
-      if (!clip || !clip.writeText)
-        return byHand(text, "Скопируйте текст из поля: браузер не дал скопировать сам.");
+      if (!clip?.writeText) return byHand(text, "Скопируйте текст из поля: браузер не дал скопировать сам.");
       clip.writeText(text).then(
         () =>
           say("Скопировано. Откройте Wortzack там, куда переносите, и нажмите «Вставить» в «Настройках»."),
@@ -72,7 +67,7 @@ function dataCard() {
     "primary",
   );
   const paste = btn("Вставить", () => {
-    if (!clip || !clip.readText) return byHand("", "Вставьте текст в поле и нажмите «Загрузить из поля».");
+    if (!clip?.readText) return byHand("", "Вставьте текст в поле и нажмите «Загрузить из поля».");
     clip.readText().then(
       (t) => importText(t, say),
       () => byHand("", "Вставьте текст в поле и нажмите «Загрузить из поля»."),
@@ -85,14 +80,14 @@ function dataCard() {
       const file = new File([text], name(), { type: "application/json" });
       const nav = window.navigator;
       // phones: the share sheet (Files, AirDrop, messengers); computers: a download
-      if (nav && nav.canShare && nav.canShare({ files: [file] }))
+      if (nav?.canShare?.({ files: [file] }))
         return nav.share({ files: [file], title: "Прогресс Wortzack" }).catch(() => {});
       const a = el("a", { href: URL.createObjectURL(file), download: name() });
       document.body.append(a);
       a.click();
       a.remove();
       say("Файл сохранён. Откройте его в Wortzack там, куда переносите: «Открыть файл».");
-    } catch (e) {
+    } catch {
       byHand(text, "Не получилось сохранить файл. Скопируйте текст из поля.");
     }
   });
@@ -102,9 +97,9 @@ function dataCard() {
     className: "sr",
     tabIndex: -1,
   });
-  pick.setAttribute && pick.setAttribute("aria-hidden", "true");
+  pick.setAttribute?.("aria-hidden", "true");
   pick.onchange = () => {
-    const f = pick.files && pick.files[0];
+    const f = pick.files?.[0];
     if (f)
       f.text().then(
         (t) => importText(t, say),
@@ -136,7 +131,7 @@ export function moveHint() {
   let off = false;
   try {
     off = localStorage.getItem("moveHint") === "off";
-  } catch (e) {}
+  } catch {}
   if (!local || off || !standalone() || Object.keys(rounds).length) return null;
   return el(
     "div",
@@ -156,7 +151,7 @@ export function moveHint() {
         () => {
           try {
             localStorage.setItem("moveHint", "off");
-          } catch (e) {}
+          } catch {}
           render();
         },
         "link",

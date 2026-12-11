@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": { "includes": ["js/**", "tools/**", "tests/**", "sw.js"] },
+  "formatter": { "enabled": false },
+  "assist": { "enabled": false },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        // the code joins strings with + throughout; a rewrite to templates would touch 200 lines for taste only
+        "useTemplate": "off",
+      },
+    },
+  },
+  "overrides": [
+    {
+      // Node scripts and tests are CommonJS files: there "use strict" is not redundant
+      "includes": ["tests/**", "tools/**"],
+      "linter": { "rules": { "suspicious": { "noRedundantUseStrict": "off" } } },
+    },
+  ],
+}

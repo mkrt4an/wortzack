@@ -38,13 +38,13 @@ function guest() {
   if (guestId) return guestId;
   try {
     guestId = localStorage.getItem(GUEST_KEY);
-  } catch (e) {}
+  } catch {}
   if (!GUEST_ID.test(guestId || "")) {
     const abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
     guestId = "g_" + Array.from(crypto.getRandomValues(new Uint8Array(20)), (b) => abc[b % 62]).join("");
     try {
       localStorage.setItem(GUEST_KEY, guestId);
-    } catch (e) {}
+    } catch {}
   }
   return guestId;
 }
@@ -104,7 +104,7 @@ function countOnline() {
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then((a) => {
       const res = (Array.isArray(a) && a[0]) || {},
-        n = Number(res.result && res.result.aggregateFields && res.result.aggregateFields.n.integerValue),
+        n = Number(res.result?.aggregateFields?.n.integerValue),
         at = Date.parse(res.readTime);
       if (!Number.isFinite(n)) return;
       if (Number.isFinite(at)) skew = at - (sent + Date.now()) / 2;
@@ -131,7 +131,7 @@ export function leaveOnline() {
   const { fs, store } = fb;
   return fs.deleteDoc(fs.doc(store, "presence", cloudUser.uid)).catch(() => {});
 }
-if (document && document.addEventListener)
+if (document?.addEventListener)
   document.addEventListener("visibilitychange", () => (pageHidden() ? leaveOnline() : tickOnline()));
 if (window.addEventListener) window.addEventListener("pagehide", () => leaveOnline());
 if (window.addEventListener)

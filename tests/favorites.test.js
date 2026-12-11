@@ -55,7 +55,7 @@ test("the block screen lists favourites and starts rounds from them", async () =
 test("persons: every favourite verb is asked in two random persons", async () => {
   const app = await loadApp();
   const s = app.scope;
-  [1, 2, 3].forEach((n) => s.toggleFav(n));
+  for (const n of [1, 2, 3]) s.toggleFav(n);
   s.go("per");
   s.render();
   favButton(app, "type").click();

@@ -96,7 +96,7 @@ export const TOPIC_SUB = {
 };
 // a part of speech is open while at least one of its topics is
 const posOpen = (p) => !!p.open && !!p.topics && p.topics.some((t) => !LOCKED[t]);
-export const posOf = (sec) => POS.find((p) => p.topics && p.topics.includes(sec)) || POS[0];
+export const posOf = (sec) => POS.find((p) => p.topics?.includes(sec)) || POS[0];
 // "Глаголы · Инфинитив", or just "Предлоги" when the part of speech has one topic
 export const secLabel = (sec) => {
   const p = posOf(sec);

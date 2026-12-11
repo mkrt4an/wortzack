@@ -10,7 +10,7 @@ const path = require("node:path");
 
 const ROOT = path.join(__dirname, "..");
 const ROOT_FILES = ["index.html", "styles.css", "privacy.html", "manifest.webmanifest"];
-// [folder, which files]
+/** @type {[string, RegExp][]} folder, which files */
 const DIRS = [
   ["js", /\.js$/],
   ["data", /\.json$/],

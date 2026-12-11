@@ -18,7 +18,7 @@ export let fb = null,
   updAccount = () => {};
 // the same record as text, whatever the order of its keys
 const canon = (o) =>
-  JSON.stringify(o, (k, v) =>
+  JSON.stringify(o, (_key, v) =>
     v && typeof v === "object" && !Array.isArray(v)
       ? Object.fromEntries(
           Object.keys(v)
@@ -41,21 +41,21 @@ function pickDoc(a, b) {
 export const cloudWanted = () => {
   try {
     return localStorage.getItem(CLOUD_KEY) === "1";
-  } catch (e) {
+  } catch {
     return false;
   }
 };
 const setCloudWanted = (on) => {
   try {
     on ? localStorage.setItem(CLOUD_KEY, "1") : localStorage.removeItem(CLOUD_KEY);
-  } catch (e) {}
+  } catch {}
 };
 function cloudSay(t) {
   cloudNote = t;
   updAccount();
 }
 function authError(e) {
-  const c = (e && e.code) || "";
+  const c = e?.code || "";
   if (c === "auth/unauthorized-domain") return "Этот адрес не разрешён в настройках Firebase.";
   if (c === "auth/network-request-failed") return "Нет связи. Попробуй ещё раз, когда появится интернет.";
   return "Не получилось войти" + (c ? " (" + c + ")" : "") + ".";
@@ -72,7 +72,7 @@ export function loadFirebase() {
           store = fs.initializeFirestore(app, {
             localCache: fs.persistentLocalCache({ tabManager: fs.persistentMultipleTabManager() }),
           });
-        } catch (e) {
+        } catch {
           store = fs.getFirestore(app);
         }
         fb = { au, fs, store, auth: au.getAuth(app) };
@@ -91,7 +91,7 @@ export function startCloud() {
 function saveLocalQuiet() {
   try {
     localStorage.setItem(LSKEY, JSON.stringify(rounds));
-  } catch (e) {}
+  } catch {}
 }
 export function pushCloud() {
   if (!fb || !cloudUser) return;
@@ -104,7 +104,7 @@ export function pushCloud() {
     fs.setDoc(fs.doc(store, "data", "users", uidNow, id), JSON.parse(JSON.stringify(rounds[id]))).catch(
       (e) => {
         cloudDirty.add(id);
-        cloudSay("Не удалось сохранить в облако" + (e && e.code ? " (" + e.code + ")" : "") + ".");
+        cloudSay("Не удалось сохранить в облако" + (e?.code ? " (" + e.code + ")" : "") + ".");
       },
     );
   }
@@ -145,7 +145,7 @@ function onUser(user) {
       if (first && !snap.metadata.fromCache) {
         first = false;
         const there = new Set(snap.docs.map((d) => d.id));
-        Object.keys(rounds).forEach((id) => there.has(id) || cloudDirty.add(id));
+        for (const id of Object.keys(rounds)) if (!there.has(id)) cloudDirty.add(id);
       }
       if (changed) {
         saveLocalQuiet();
@@ -154,7 +154,7 @@ function onUser(user) {
       pushCloud();
       if (!snap.metadata.fromCache) cloudSay("");
     },
-    (e) => cloudSay("Не удалось синхронизировать" + (e && e.code ? " (" + e.code + ")" : "") + "."),
+    (e) => cloudSay("Не удалось синхронизировать" + (e?.code ? " (" + e.code + ")" : "") + "."),
   );
 }
 export function signIn() {
@@ -162,7 +162,7 @@ export function signIn() {
   const p = new fb.au.GoogleAuthProvider();
   // called straight from the tap, so Safari does not block the window
   fb.au.signInWithPopup(fb.auth, p).catch((e) => {
-    const c = (e && e.code) || "";
+    const c = e?.code || "";
     if (c === "auth/popup-blocked" || c === "auth/operation-not-supported-in-this-environment") {
       setCloudWanted(true);
       return fb.au.signInWithRedirect(fb.auth, p).catch((x) => cloudSay(authError(x)));

@@ -9,13 +9,13 @@ function saveLocal() {
     localStorage.setItem(LSKEY, JSON.stringify(rounds));
     dirty.clear();
     setStatus("Статистика сохраняется.");
-  } catch (e) {
+  } catch {
     setStatus("Не удалось сохранить ответ в браузере. Сделайте экспорт данных в настройках.");
   }
 }
 export async function flush() {
   if (local) {
-    dirty.forEach((id) => cloudDirty.add(id));
+    for (const id of dirty) cloudDirty.add(id);
     saveLocal();
     return pushCloud();
   }
@@ -30,7 +30,7 @@ export async function flush() {
         .doc(id)
         .set(JSON.parse(JSON.stringify(rounds[id])));
       setStatus("Статистика сохраняется.");
-    } catch (e) {
+    } catch {
       dirty.add(id);
       setStatus("Не удалось сохранить ответ. Повторю после следующего ответа.");
       break;
@@ -65,7 +65,7 @@ export function importData(text) {
   let o;
   try {
     o = JSON.parse(text);
-  } catch (e) {
+  } catch {
     return -1;
   }
   const src = o && typeof o === "object" ? (o.rounds && typeof o.rounds === "object" ? o.rounds : o) : null;
