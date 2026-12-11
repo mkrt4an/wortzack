@@ -1527,14 +1527,14 @@ body.inround #view {
   margin: 0;
 }
 /* the word card: a framed card in the free space between the bar and the buttons (which are docked at
-   the bottom, in the thumb zone). The picture is pinned at a fixed distance from the card's top and the
-   text grows downwards: a translation takes from one to four lines, and with the group centred the
-   picture jumped up and down from word to word. The level and the star sit in its top right corner */
+   the bottom, in the thumb zone). The picture, the word and the line under it (the transcription, or the
+   room of the answer, invisible until it comes) are one group, centred in the card's height. The level
+   and the star sit in its top right corner */
 .card.q > .qrow {
   position: relative;
   flex: 1;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: center;
   text-align: center;
   gap: var(--s-4);
@@ -1551,14 +1551,6 @@ body.inround #view {
 }
 .card.q > .qrow > div:not(.pic, .corner) {
   width: 100%;
-}
-/* the word (with the invisible room of the answer under it) is centred in the space left under the picture;
-   the picture stays pinned at the top */
-.card.q > .qrow > .wgroup {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
 }
 /* the three things in the corners (level, star, speaker) sit on one grid: a 44px box 5px from the edges,
    the glyph centred in it, so every glyph is about 16px from the card's edges, the level included */
