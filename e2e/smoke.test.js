@@ -1,0 +1,217 @@
+"use strict";
+// The app in a real browser: it loads, a round can be played to its end, and after one visit it works
+// without a network. Run with `npm run e2e` (needs the Playwright browser: `npx playwright install chromium`).
+// Everything outside this server is blocked, so the run does not depend on Google or on the internet.
+const { test, before, after } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const http = require("node:http");
+const path = require("node:path");
+const { chromium } = require("playwright");
+
+const ROOT = path.join(__dirname, "..");
+const SHOTS = path.join(ROOT, "e2e-results");
+const TYPES = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json",
+  ".webmanifest": "application/manifest+json",
+  ".woff2": "font/woff2",
+  ".mp3": "audio/mpeg",
+  ".png": "image/png",
+  ".svg": "image/svg+xml",
+  ".txt": "text/plain",
+  ".xml": "application/xml",
+};
+
+/** @type {import("node:http").Server} */
+let server;
+/** @type {import("playwright").Browser} */
+let browser;
+let base = "";
+
+before(async () => {
+  server = http.createServer((req, res) => {
+    const file = path.join(ROOT, decodeURIComponent((req.url ?? "/").split("?")[0]));
+    const target = file.endsWith(path.sep) || file === ROOT ? path.join(file, "index.html") : file;
+    if (!target.startsWith(ROOT)) return res.writeHead(403).end();
+    fs.readFile(target, (err, data) => {
+      if (err) return res.writeHead(404).end();
+      res.writeHead(200, { "content-type": TYPES[path.extname(target)] ?? "application/octet-stream" });
+      res.end(data);
+    });
+  });
+  await new Promise((done) => server.listen(0, () => done(undefined)));
+  const address = server.address();
+  // "localhost": the app registers its service worker only there or on https
+  base = `http://localhost:${typeof address === "object" && address ? address.port : 0}/`;
+  browser = await chromium.launch();
+});
+after(async () => {
+  await browser?.close();
+  server?.close();
+});
+
+/** a phone-sized page; problems the page reports are collected in `problems` */
+async function open(options = {}) {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 800 },
+    serviceWorkers: options.serviceWorkers ? "allow" : "block",
+  });
+  // nothing leaves the machine: analytics, Firebase and the online counter are cut off
+  await context.route(
+    (url) => !url.href.startsWith(base),
+    (route) => route.abort(),
+  );
+  const page = await context.newPage();
+  /** @type {string[]} */
+  const problems = [];
+  page.on("pageerror", (e) => problems.push("error: " + e.message));
+  page.on("console", (m) => {
+    // a blocked request is expected; a policy violation or a script error is not
+    if (m.type() === "error" && !/net::ERR_FAILED|Failed to load resource/.test(m.text()))
+      problems.push("console: " + m.text());
+  });
+  return { context, page, problems };
+}
+
+/** run a step; if it fails, keep a screenshot where CI can pick it up */
+async function shot(page, name, step) {
+  try {
+    await step();
+  } catch (e) {
+    fs.mkdirSync(SHOTS, { recursive: true });
+    await page.screenshot({ path: path.join(SHOTS, name + ".png"), fullPage: true }).catch(() => {});
+    throw e;
+  }
+}
+
+/** home → Глаголы → the first topic: its blocks, three modes */
+async function toBlocks(page) {
+  await page.locator(".row2.pos").first().click();
+  await page.locator("button.row2").first().click();
+  await page.locator(".stage").first().waitFor();
+}
+/** the card mode of the first block, answered "Знал" to the end */
+async function playCards(page) {
+  await page.locator(".stage > button").first().click();
+  for (let i = 0; i < 40; i++) {
+    if (!(await page.getByRole("button", { name: "Показать ответ" }).count())) break;
+    await page.getByRole("button", { name: "Показать ответ" }).click();
+    await page.getByRole("button", { name: "Знал", exact: true }).click();
+  }
+}
+
+test(
+  "the app loads: the shell, the home screen, no errors, no policy violations",
+  { timeout: 60000 },
+  async () => {
+    const { context, page, problems } = await open();
+    await shot(page, "load", async () => {
+      await page.goto(base);
+      assert.match(await page.title(), /Wortzack/);
+      assert.equal(await page.locator("html").getAttribute("lang"), "ru");
+      await page.locator(".row2.pos").first().waitFor();
+      assert.ok((await page.locator(".row2.pos").count()) >= 1, "the parts of speech are listed");
+      assert.equal(await page.locator("#tab-stats").isVisible(), true);
+      assert.deepEqual(problems, []);
+    });
+    await context.close();
+  },
+);
+
+test(
+  "a round can be played to the end: score, saved progress after a reload",
+  { timeout: 90000 },
+  async () => {
+    const { context, page, problems } = await open();
+    await shot(page, "round", async () => {
+      await page.goto(base);
+      await toBlocks(page);
+      assert.equal(await page.locator(".dots").first().textContent(), "○○○", "nothing is done yet");
+      await playCards(page);
+      const score = (await page.locator(".score").textContent()) ?? "";
+      assert.match(score, /^(\d+) из \1$/, "all answered 'Знал': " + score);
+      assert.equal(await page.locator(".cap.good").textContent(), "Без ошибок");
+      await page.locator(".acts button", { hasText: "К блокам" }).click();
+      assert.equal(await page.locator(".dots").first().textContent(), "●○○", "one pass of the cards");
+      // the progress is in the browser: it is still there after a reload
+      await page.reload();
+      await toBlocks(page);
+      assert.equal(await page.locator(".dots").first().textContent(), "●○○", "after a reload");
+      assert.deepEqual(problems, []);
+    });
+    await context.close();
+  },
+);
+
+test("the other two modes: a choice is graded, a typed answer is checked", { timeout: 90000 }, async () => {
+  const { context, page, problems } = await open();
+  await shot(page, "modes", async () => {
+    await page.goto(base);
+    await toBlocks(page);
+    // choice: any option is answered, the result shows, "Дальше" goes on
+    await page.locator(".stage > button").nth(1).click();
+    await page.locator(".opts button").first().click();
+    await page.locator("#next").waitFor();
+    assert.ok((await page.locator(".opts button:disabled").count()) > 0, "the options are locked");
+    await page.locator("#next").click();
+    await page.locator(".opts button").first().waitFor();
+    await page.locator(".top .back").click();
+    // spelling: "Не знаю" shows the right answer, then "Дальше"
+    await page.locator(".stage > button").nth(2).click();
+    await page.locator("#answer").fill("xx");
+    await page.getByRole("button", { name: "Проверить" }).click();
+    assert.match((await page.locator(".fb.bad").textContent()) ?? "", /Неверно/);
+    await page.locator("#next").click();
+    await page.locator("#answer").waitFor();
+    assert.deepEqual(problems, []);
+  });
+  await context.close();
+});
+
+test("after one visit the app works offline", { timeout: 120000 }, async () => {
+  const { context, page, problems } = await open({ serviceWorkers: true });
+  await shot(page, "offline", async () => {
+    await page.goto(base);
+    // the worker is installed, has taken the page over, and the files are in its cache
+    // (functions, not strings: the page's policy forbids eval, and a string would be one)
+    await page.waitForFunction(() => navigator.serviceWorker.controller !== null, undefined, {
+      timeout: 30000,
+    });
+    await page.waitForFunction(
+      async () => {
+        let n = 0;
+        for (const name of await caches.keys()) n += (await (await caches.open(name)).keys()).length;
+        return n > 30;
+      },
+      undefined,
+      { timeout: 30000 },
+    );
+    // a round in progress, so the recordings of its words are fetched and kept
+    await toBlocks(page);
+    await page.locator(".stage > button").first().click();
+    await page.getByRole("button", { name: "Показать ответ" }).waitFor();
+    await page.waitForFunction(
+      async () => (await (await caches.open("wortzack-audio-v1")).keys()).length > 0,
+      undefined,
+      { timeout: 30000 },
+    );
+
+    // one answer, so there is a round to come back to (a round with none is not kept)
+    await page.getByRole("button", { name: "Показать ответ" }).click();
+    await page.getByRole("button", { name: "Знал", exact: true }).click();
+
+    await context.setOffline(true);
+    await page.reload();
+    await page.locator(".row2.pos").first().waitFor();
+    // and it still works: the round is there to be carried on
+    await toBlocks(page);
+    await page.getByRole("button", { name: "Продолжить" }).first().click();
+    await page.getByRole("button", { name: "Показать ответ" }).click();
+    await page.getByRole("button", { name: "Знал", exact: true }).click();
+    assert.deepEqual(problems, []);
+  });
+  await context.close();
+});
