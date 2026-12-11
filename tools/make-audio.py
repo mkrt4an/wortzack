@@ -10,7 +10,7 @@ Set up once (any folder outside the repo):
 Run from the repo root (needs ffmpeg):
   ./pv/bin/python tools/make-audio.py path/to/de_DE-thorsten-medium.onnx [--only-new]
 
-The file name comes from the word: lower case, ä ö ü ß as ae oe ue ss, anything else as _ (see audioName in index.html).
+The file name comes from the word: lower case, ä ö ü ß as ae oe ue ss, anything else as _ (see audioName in js/audio.js).
 """
 import json, os, re, subprocess, sys, tempfile, wave
 

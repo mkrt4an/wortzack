@@ -1,10 +1,30 @@
 // Wortzack service worker: the app works offline.
 // The page and its files: network first, so a new version arrives as soon as there is a connection;
 // the cache answers when offline. The Firebase SDK: from the cache, refreshed in the background.
-const CACHE = "wortzack-v11";
+const CACHE = "wortzack-v12";
 const FILES = [
   "./",
   "index.html",
+  "styles.css",
+  "js/analytics.js",
+  "js/audio.js",
+  "js/blocks.js",
+  "js/cloud.js",
+  "js/config.js",
+  "js/data.js",
+  "js/home.js",
+  "js/main.js",
+  "js/online.js",
+  "js/options.js",
+  "js/prefs.js",
+  "js/progress.js",
+  "js/quiz.js",
+  "js/round.js",
+  "js/settings.js",
+  "js/state.js",
+  "js/stats-view.js",
+  "js/store.js",
+  "js/util.js",
   "privacy.html",
   "fonts/inter-latin.woff2",
   "fonts/inter-latin-ext.woff2",

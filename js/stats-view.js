@@ -1,0 +1,198 @@
+// The statistics screen.
+
+import { blockName, blockWords, nBlocks } from "./blocks.js";
+import { LOCKED, PERSONS, SECS } from "./config.js";
+import { BYKEY, ITEMS, VERBS } from "./data.js";
+import { pageTop, secLabel } from "./home.js";
+import { render } from "./main.js";
+import { favOn, favSet, state, stats } from "./progress.js";
+import { backName } from "./settings.js";
+import { backFromStats, setStatPick, setStatSec, statPick, statSec } from "./state.js";
+import { btn, el } from "./util.js";
+
+export function renderStats(view) {
+  if (LOCKED[statSec]) setStatSec("inf");
+  view.append(pageTop("Статистика", "", backFromStats, backName(backFromStats)));
+  const sec = statSec,
+    s = stats(sec),
+    all = Object.values(s),
+    items = ITEMS[sec];
+  // only the open topics; with one of them there is nothing to switch
+  const open = Object.keys(SECS).filter((k) => !LOCKED[k]);
+  if (open.length > 1) {
+    const seg = el("div", { className: "segc" });
+    open.forEach((k) => {
+      const x = btn(SECS[k], () => {
+        setStatSec(k);
+        render();
+      });
+      x.setAttribute("aria-pressed", k === sec);
+      seg.append(x);
+    });
+    view.append(seg);
+  } else view.append(el("div", { className: "mute sub", textContent: secLabel(sec) }));
+  const seen = all.reduce((a, x) => a + x.seen, 0),
+    ok = all.reduce((a, x) => a + x.ok, 0);
+  const count = (k) => all.filter((x) => state(x) === k).length;
+  const num = (label, val) =>
+    el(
+      "div",
+      { className: "num" },
+      el("b", { textContent: val }),
+      el("span", { className: "mute", textContent: label }),
+    );
+  const N = items.length,
+    cg = count("good"),
+    cm = count("mid"),
+    cb = count("bad"),
+    cn = count("new");
+  const num3 = (label, val) =>
+    el(
+      "div",
+      { className: "num" },
+      el("b", {}, ...val),
+      el("span", { className: "mute", textContent: label }),
+    );
+  view.append(
+    el(
+      "div",
+      { className: "nums3" },
+      num3("выучено", [String(cg), el("small", { textContent: " из " + N })]),
+      num3("верных", [seen ? Math.round((ok / seen) * 100) + "%" : "—"]),
+      num3("ответов", [String(seen)]),
+    ),
+  );
+  const seg1 = (n, c) => el("i", { style: "width:" + (n / N) * 100 + "%;background:var(--st-" + c + ")" });
+  view.append(
+    el("div", { className: "pb split" }, seg1(cg, "good"), seg1(cm, "mid-line"), seg1(cb, "bad")),
+    el(
+      "div",
+      { className: "legend" },
+      el("span", { style: "--c:var(--st-good)", textContent: "выучено " + cg }),
+      el("span", { style: "--c:var(--st-mid-line)", textContent: "в процессе " + cm }),
+      el("span", { style: "--c:var(--st-bad)", textContent: "ошибки " + cb }),
+      el("span", { style: "--c:var(--line)", textContent: "новые " + cn }),
+    ),
+  );
+  view.append(el("div", { className: "sec", textContent: sec === "per" ? "Все формы" : "Все глаголы" }));
+  if (sec !== "per") {
+    // one row per block, one square per word; a tap shows the word under its row
+    const WORD = {
+      good: "выучено",
+      mid: "в процессе",
+      bad: "последний ответ неверный",
+      new: "ещё не было",
+    };
+    // one column a word, as many as the biggest block: a short block keeps its squares' size
+    let most = 0;
+    for (let b = 0; b < nBlocks(sec); b++) most = Math.max(most, blockWords(sec, b).length);
+    const grid = el("div", { className: "card lst bgrid", style: "--n:" + most });
+    let lvl = null;
+    for (let b = 0; b < nBlocks(sec); b++) {
+      // "A1 · 11–20": the level once as a heading, the numbers on the row
+      const name = blockName(sec, b),
+        cut = name.indexOf(" · "),
+        l = cut > 0 ? name.slice(0, cut) : "";
+      if (l && l !== lvl) grid.append(el("div", { className: "blv", textContent: (lvl = l) }));
+      const row = el(
+        "div",
+        { className: "brow" },
+        el("span", { className: "bl", textContent: cut > 0 ? name.slice(cut + 3) : name }),
+      );
+      let pick = null;
+      blockWords(sec, b).forEach((v) => {
+        const x = s[v.n],
+          k = state(x),
+          fav = favOn() && favSet(sec).has(v.n),
+          about = v.de + " — " + v.ru + ": " + WORD[k] + (x.seen ? ", верно " + x.ok + " из " + x.seen : "");
+        const q = btn(
+          fav ? "★" : "",
+          () => {
+            setStatPick(statPick === v.n ? null : v.n);
+            render();
+          },
+          "sq " + k + (fav ? " fav" : ""),
+        );
+        q.title = about;
+        q.setAttribute("aria-label", about);
+        q.setAttribute("aria-pressed", statPick === v.n);
+        row.append(q);
+        if (statPick === v.n)
+          pick = el(
+            "div",
+            { className: "pick" },
+            el("b", { lang: "de", textContent: v.de }),
+            " — " + v.ru,
+            el("small", {
+              textContent: WORD[k] + (x.seen ? " · верно " + x.ok + " из " + x.seen : ""),
+            }),
+          );
+      });
+      grid.append(row);
+      if (pick) grid.append(pick);
+    }
+    view.append(grid);
+  } else {
+    const g = el("div", { className: "pers" });
+    g.append(
+      el("div", { className: "mute", textContent: "глагол" }),
+      ...PERSONS.map((p) => el("div", { className: "mute", textContent: p[0] })),
+    );
+    VERBS.forEach((v) => {
+      g.append(
+        el("div", {
+          className: "cell",
+          textContent: (favOn() && favSet(sec).has(v.n) ? "★ " : "") + v.de,
+        }),
+      );
+      for (let p = 0; p < 6; p++) {
+        const it = BYKEY.per[v.n * 10 + p],
+          x = s[it.key],
+          k = state(x);
+        g.append(
+          el("div", {
+            className: "cell " + k,
+            title: it.q + ": верно " + x.ok + " из " + x.seen,
+            textContent: k === "new" ? "?" : it.de,
+          }),
+        );
+      }
+    });
+    view.append(el("div", { className: "scroll" }, g));
+  }
+  view.append(
+    el("p", {
+      className: "mute foot",
+      textContent:
+        "Синий: 3 верных подряд в режиме «Написание» без подсказки. Светло-синий: в процессе. Красная рамка: последний ответ неверный. Пустые: ещё не было.",
+    }),
+    el("div", { className: "sec", textContent: "Ошибки" }),
+  );
+  const errs = items
+    .filter((v) => s[v.key].wrong.length)
+    .sort((a, b) => s[b.key].wrong.length - s[a.key].wrong.length);
+  if (!errs.length) {
+    view.append(el("p", { className: "mute", textContent: "Пока ошибок нет." }));
+    return;
+  }
+  // same list as the mistakes on the round result: prompt on the left, wrong → right on the right
+  const list = el("div", { className: "errs" });
+  errs.forEach((v) => {
+    const w = s[v.key].wrong,
+      typed = [...new Set(w.filter((x) => x !== "—"))].slice(-3);
+    list.append(
+      el(
+        "div",
+        { className: "err" },
+        el("span", {}, v.q, el("small", { textContent: "ошибок: " + w.length })),
+        el(
+          "span",
+          {},
+          el("s", { lang: "de", textContent: typed.length ? typed.join(", ") : "—" }),
+          el("b", { lang: "de", textContent: v.show }),
+        ),
+      ),
+    );
+  });
+  view.append(el("div", { className: "card lst" }, list));
+}

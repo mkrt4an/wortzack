@@ -17,13 +17,41 @@ function readData(file) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, "data", file), "utf8"));
 }
 
-function appSource(html, { unlock }) {
-  const match = html.match(/<script type="module">([\s\S]*?)<\/script>/);
-  if (!match) throw new Error("index.html: inline <script> not found");
-  let js = match[1];
+const JS_DIR = path.join(ROOT, "js");
+const IMPORT = /^import\s*\{[^}]*\}\s*from\s*"\.\/([\w-]+)\.js";?[ \t]*$/gm;
+
+/** the modules reachable from js/main.js, in the order a browser runs them (dependencies first) */
+function moduleOrder(entry = "main") {
+  const seen = new Set(),
+    order = [];
+  const visit = (name) => {
+    if (seen.has(name)) return;
+    seen.add(name);
+    const text = fs.readFileSync(path.join(JS_DIR, name + ".js"), "utf8");
+    for (const m of text.matchAll(IMPORT)) visit(m[1]);
+    order.push(name);
+  };
+  visit(entry);
+  return order;
+}
+
+/**
+ * The app as one script: the modules of js/ joined in running order, imports dropped, `export` removed.
+ * Every name is unique across the modules (they used to be one script), so one scope is enough
+ * and the tests can read and set the app's variables from outside.
+ */
+function appSource({ unlock }) {
+  let js = moduleOrder()
+    .map((name) =>
+      fs
+        .readFileSync(path.join(JS_DIR, name + ".js"), "utf8")
+        .replace(IMPORT, "")
+        .replace(/^export (?=(async function|function|const|let|var)\b)/gm, ""),
+    )
+    .join("\n");
   if (unlock) {
     const locked = /const LOCKED\s*=\s*\{[^}]*\};?/;
-    if (!locked.test(js)) throw new Error("index.html: LOCKED declaration not found");
+    if (!locked.test(js)) throw new Error("js/config.js: LOCKED declaration not found");
     js = js.replace(locked, "const LOCKED = {};");
   }
   return js;
@@ -103,18 +131,10 @@ function walk(node, out = []) {
 }
 
 /**
- * @param {object} [opts]
- * @param {boolean} [opts.unlock=true]  open the sections hidden behind LOCKED
- * @param {object|null} [opts.storage]  localStorage stand-in; null = no storage at all
- * @param {boolean} [opts.signedIn=true]  act as a signed-in user (favourites are only for them)
+ * Puts the page's globals (a minimal DOM, fetch for data/*.json, localStorage) into globalThis
+ * and returns the element with id "view" and the table of elements by id.
  */
-async function loadApp({
-  unlock = true,
-  signedIn = true,
-  storage = new MemoryStorage(),
-  serve = (file, data, cache) => data,
-} = {}) {
-  const html = readHtml();
+function installGlobals({ storage = new MemoryStorage(), serve = (file, data, cache) => data } = {}) {
   const ids = {};
   const view = new FakeElement("div");
   ids.view = view;
@@ -138,12 +158,28 @@ async function loadApp({
   };
   if (storage) globalThis.localStorage = storage;
   else delete globalThis.localStorage;
+  return { ids, view };
+}
+
+/**
+ * @param {object} [opts]
+ * @param {boolean} [opts.unlock=true]  open the sections hidden behind LOCKED
+ * @param {object|null} [opts.storage]  localStorage stand-in; null = no storage at all
+ * @param {boolean} [opts.signedIn=true]  act as a signed-in user (favourites are only for them)
+ */
+async function loadApp({
+  unlock = true,
+  signedIn = true,
+  storage = new MemoryStorage(),
+  serve = (file, data, cache) => data,
+} = {}) {
+  const { ids, view } = installGlobals({ storage, serve });
 
   // eval inside the function body sees the app's top-level const/let
   // the page is a module that waits for its data at the top level: run it as an async function
   const AsyncFunction = (async () => {}).constructor;
   const run = await new AsyncFunction(
-    '"use strict";\n' + appSource(html, { unlock }) + "\n;return (code) => eval(code);",
+    '"use strict";\n' + appSource({ unlock }) + "\n;return (code) => eval(code);",
   )();
   const scope = new Proxy(
     {},
@@ -205,4 +241,14 @@ function playRound(app, { typed = (item) => item.de, limit = Infinity } = {}) {
   }
 }
 
-module.exports = { readHtml, readData, loadApp, playRound, MemoryStorage, brokenStorage, walk };
+module.exports = {
+  readHtml,
+  readData,
+  moduleOrder,
+  installGlobals,
+  loadApp,
+  playRound,
+  MemoryStorage,
+  brokenStorage,
+  walk,
+};
