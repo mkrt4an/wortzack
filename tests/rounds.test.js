@@ -159,7 +159,7 @@ for (const [sec, mode] of [
     assert.ok(app.text().includes(`Не закончен: 4 из ${keys.length}`));
     assert.match(
       JSON.stringify(app.nodes().map((e) => e.attrs.style)),
-      /--fill:[1-9]\d*%/,
+      /--fill: [1-9]\d*%/,
       "block shows progress",
     );
     assert.equal(JSON.parse(JSON.stringify(s.rounds[id])).list.length, keys.length, "question list saved");

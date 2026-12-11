@@ -1,0 +1,154 @@
+// Drawing the current screen, navigation, start of the app.
+
+import { renderConsent, trackScreen } from "./analytics.js";
+import { setCdList } from "./blocks.js";
+import { cloudWanted, startCloud } from "./cloud.js";
+import { lockIcon, renderHome, renderTopics } from "./home.js";
+import { startOnline } from "./online.js";
+import { renderQuiz } from "./quiz.js";
+import { renderSettings } from "./settings.js";
+import {
+  LSKEY,
+  backFromSet,
+  backFromStats,
+  db,
+  dirty,
+  loaded,
+  round,
+  rounds,
+  setBackFromSet,
+  setBackFromStats,
+  setDb,
+  setLoaded,
+  setLocal,
+  setRound,
+  setRounds,
+  setTab,
+  setUid,
+  tab,
+  uid,
+} from "./state.js";
+import { renderStats } from "./stats-view.js";
+import { $, setStatus } from "./util.js";
+
+export function render() {
+  const view = $("view");
+  view.textContent = "";
+  setCdList([]);
+  const learnPage = tab === "home" || String(tab).startsWith("pos:");
+  const inRound = !!round && tab !== "stats" && tab !== "set" && !learnPage;
+  document.body && document.body.classList && document.body.classList.toggle("inround", inRound);
+  const cur = tab === "stats" ? "stats" : tab === "set" ? "set" : "learn";
+  for (const k of ["learn", "stats", "set"]) {
+    const b = $("tab-" + k);
+    b.setAttribute("aria-current", k === cur ? "page" : "false");
+    if (k !== "learn") b.className = k === cur ? "ib on" : "ib";
+  }
+  if (tab === "stats") renderStats(view);
+  else if (tab === "set") renderSettings(view);
+  else if (tab === "home") renderHome(view);
+  else if (learnPage) renderTopics(view, tab.slice(4));
+  else renderQuiz(view);
+  if (inRound) dockActions(view);
+  renderConsent(inRound);
+  trackScreen();
+}
+// round screens: the word in the middle of the free space, answers and buttons at the bottom (thumb zone)
+function dockActions(view) {
+  if (!view.querySelector) return;
+  const card = view.querySelector(".card");
+  if (card && card.classList) card.classList.add("q");
+}
+export function go(t) {
+  // one over the other, both lead back to where you came from, not to each other
+  if (t === "set" && tab !== "set") setBackFromSet(tab === "stats" ? backFromStats : tab);
+  if (t === "stats" && tab !== "stats") setBackFromStats(tab === "set" ? backFromSet : tab);
+  // settings and statistics keep a round open, so you come back into it
+  if (round && round.sec !== t && t !== "set" && t !== "stats") setRound(null);
+  setTab(t);
+  render();
+  window.scrollTo && window.scrollTo(0, 0);
+}
+$("tab-learn").onclick = () => go("home");
+// statistics is closed for now: the button stays, dimmed, with a lock
+const STATS_LOCKED = false;
+const statsTab = $("tab-stats");
+// like settings: opens on top of where you are; the arrow or the same button returns there
+statsTab.onclick = () => (tab === "stats" ? go(backFromStats) : go("stats"));
+if (STATS_LOCKED) {
+  statsTab.disabled = true;
+  statsTab.title = "Статистика — в разработке";
+  statsTab.setAttribute("aria-label", "Статистика, в разработке");
+  const lock = lockIcon();
+  if (lock) statsTab.append(lock);
+}
+// settings open on top of where you are; the back arrow or the same button returns there
+$("tab-set").onclick = () => (tab === "set" ? go(backFromSet) : go("set"));
+function ready(msg) {
+  const first = !loaded;
+  setLoaded(true);
+  if (msg) setStatus(msg);
+  if (first || tab === "stats" || !round) render();
+}
+async function init() {
+  render();
+  const none = "Статистика здесь не сохраняется: после закрытия страницы ответы пропадут.";
+  try {
+    if (window.claude) {
+      setDb(await window.claude.use("db"));
+      const user = await window.claude.use("user");
+      setUid(user ? await user.id() : null);
+    }
+    if (!db || !uid) {
+      // outside Claude (or no database): keep the statistics in this browser
+      try {
+        localStorage.setItem(LSKEY + ".test", "1");
+        localStorage.removeItem(LSKEY + ".test");
+        let saved = {};
+        try {
+          saved = JSON.parse(localStorage.getItem(LSKEY) || "{}") || {};
+        } catch (e) {}
+        if (saved && typeof saved === "object") setRounds(saved);
+        setLocal(true);
+        if (cloudWanted()) startCloud();
+        startOnline();
+        return ready("Статистика сохраняется.");
+      } catch (e) {
+        return ready(none);
+      }
+    }
+    const timer = setTimeout(
+      () => ready("Не получается загрузить статистику. Она может быть неполной."),
+      10000,
+    );
+    db.collection("data/users/" + uid).onSnapshot(
+      (snap) => {
+        snap.docs.forEach((d) => {
+          if (!rounds[d.id] || !round || d.id !== round.id)
+            if (!dirty.has(d.id)) rounds[d.id] = JSON.parse(JSON.stringify(d.data()));
+        });
+        if (!snap.metadata.fromCache) {
+          clearTimeout(timer);
+          ready("Статистика сохраняется.");
+        }
+      },
+      () => {
+        clearTimeout(timer);
+        ready("Не удалось загрузить статистику.");
+      },
+    );
+  } catch (e) {
+    ready(none);
+  }
+}
+init();
+// offline and installable: only on a real site (https or localhost), not inside Claude or from a file
+const sw = window.navigator && window.navigator.serviceWorker,
+  loc = window.location;
+// the page waits for its word lists at the top level, so "load" has usually fired by now:
+// a listener added after it would never run, and the app would not work offline
+if (sw && loc && !window.claude && (loc.protocol === "https:" || loc.hostname === "localhost")) {
+  const reg = () => sw.register("sw.js").catch((e) => console.warn("service worker:", e));
+  if (document.readyState === "complete") reg();
+  else window.addEventListener("load", reg);
+}

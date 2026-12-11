@@ -1,0 +1,219 @@
+// Google sign-in and Firestore (Firebase). The browser copy stays the main one.
+
+import { FB_CONFIG, FB_VER } from "./config.js";
+import { render } from "./main.js";
+import { leaveOnline, onlineTimer, tickOnline } from "./online.js";
+import { LSKEY, dirty, round, rounds } from "./state.js";
+import { btn, el } from "./util.js";
+
+// ---- cloud: Google sign-in and Firestore (Firebase). The browser copy stays the main one;
+// the cloud copy follows it and brings in what other devices saved. The SDK loads only when needed.
+const CLOUD_KEY = "wortzack.cloud";
+export const cloudDirty = new Set();
+export let fb = null,
+  fbLoading = null,
+  cloudUser = null,
+  cloudOff = null,
+  cloudNote = "",
+  updAccount = () => {};
+// the same record as text, whatever the order of its keys
+const canon = (o) =>
+  JSON.stringify(o, (k, v) =>
+    v && typeof v === "object" && !Array.isArray(v)
+      ? Object.fromEntries(
+          Object.keys(v)
+            .sort()
+            .map((x) => [x, v[x]]),
+        )
+      : v,
+  );
+// two copies of one record: the later edit wins; without a time, the one with more answers;
+// favourites without a time: both lists together
+function pickDoc(a, b) {
+  if (!a) return b;
+  if (!b) return a;
+  if (a.u || b.u) return (a.u || 0) >= (b.u || 0) ? a : b;
+  if (a.section === "fav" && b.section === "fav" && Array.isArray(a.list) && Array.isArray(b.list))
+    return { ...a, list: [...new Set([...a.list, ...b.list])].sort((x, y) => x - y) };
+  const n = (r) => (Array.isArray(r.answers) ? r.answers.length : 0);
+  return n(a) > n(b) ? a : n(b) > n(a) ? b : b.abandoned ? b : a;
+}
+export const cloudWanted = () => {
+  try {
+    return localStorage.getItem(CLOUD_KEY) === "1";
+  } catch (e) {
+    return false;
+  }
+};
+const setCloudWanted = (on) => {
+  try {
+    on ? localStorage.setItem(CLOUD_KEY, "1") : localStorage.removeItem(CLOUD_KEY);
+  } catch (e) {}
+};
+function cloudSay(t) {
+  cloudNote = t;
+  updAccount();
+}
+function authError(e) {
+  const c = (e && e.code) || "";
+  if (c === "auth/unauthorized-domain") return "Этот адрес не разрешён в настройках Firebase.";
+  if (c === "auth/network-request-failed") return "Нет связи. Попробуй ещё раз, когда появится интернет.";
+  return "Не получилось войти" + (c ? " (" + c + ")" : "") + ".";
+}
+export function loadFirebase() {
+  if (!fbLoading) {
+    const base = "https://www.gstatic.com/firebasejs/" + FB_VER + "/firebase-";
+    fbLoading = Promise.all(["app", "auth", "firestore"].map((m) => import(base + m + ".js"))).then(
+      ([a, au, fs]) => {
+        const app = a.initializeApp(FB_CONFIG);
+        let store;
+        try {
+          // Firestore keeps its own copy on the device: writes made offline are sent later
+          store = fs.initializeFirestore(app, {
+            localCache: fs.persistentLocalCache({ tabManager: fs.persistentMultipleTabManager() }),
+          });
+        } catch (e) {
+          store = fs.getFirestore(app);
+        }
+        fb = { au, fs, store, auth: au.getAuth(app) };
+        au.onAuthStateChanged(fb.auth, onUser);
+        au.getRedirectResult(fb.auth).catch((e) => cloudSay(authError(e)));
+        return fb;
+      },
+    );
+    fbLoading.catch(() => (fbLoading = null));
+  }
+  return fbLoading;
+}
+export function startCloud() {
+  loadFirebase().catch(() => cloudSay("Нет связи с облаком. Синхронизирую, когда появится интернет."));
+}
+function saveLocalQuiet() {
+  try {
+    localStorage.setItem(LSKEY, JSON.stringify(rounds));
+  } catch (e) {}
+}
+export function pushCloud() {
+  if (!fb || !cloudUser) return;
+  const { fs, store } = fb,
+    uidNow = cloudUser.uid;
+  for (const id of [...cloudDirty]) {
+    cloudDirty.delete(id);
+    if (!rounds[id]) continue;
+    // queued by Firestore when offline; sent when the connection is back
+    fs.setDoc(fs.doc(store, "data", "users", uidNow, id), JSON.parse(JSON.stringify(rounds[id]))).catch(
+      (e) => {
+        cloudDirty.add(id);
+        cloudSay("Не удалось сохранить в облако" + (e && e.code ? " (" + e.code + ")" : "") + ".");
+      },
+    );
+  }
+}
+function onUser(user) {
+  if (cloudOff) cloudOff();
+  cloudOff = null;
+  cloudUser = user ? { uid: user.uid, name: user.displayName || "", email: user.email || "" } : null;
+  if (onlineTimer) tickOnline();
+  if (!round) render();
+  if (!user) return cloudSay("");
+  setCloudWanted(true);
+  cloudSay("Синхронизирую…");
+  const { fs, store } = fb;
+  let first = true;
+  // with the local cache the first answer comes from it; when the server then agrees, only the
+  // metadata changes, and without includeMetadataChanges that answer never comes: "Синхронизирую…"
+  // would stay, and what only this device has would never go up
+  cloudOff = fs.onSnapshot(
+    fs.collection(store, "data", "users", user.uid),
+    { includeMetadataChanges: true },
+    (snap) => {
+      let changed = false;
+      snap.docs.forEach((d) => {
+        const id = d.id,
+          c = d.data(),
+          l = rounds[id];
+        // the record being answered right now, or not yet sent: this device knows better
+        if (cloudDirty.has(id) || dirty.has(id) || (round && round.id === id)) return;
+        const w = pickDoc(l, c);
+        if (canon(w) !== canon(c)) cloudDirty.add(id);
+        if (!l || canon(w) !== canon(l)) {
+          rounds[id] = JSON.parse(JSON.stringify(w));
+          changed = true;
+        }
+      });
+      // first answer from the server: what only this device has goes up
+      if (first && !snap.metadata.fromCache) {
+        first = false;
+        const there = new Set(snap.docs.map((d) => d.id));
+        Object.keys(rounds).forEach((id) => there.has(id) || cloudDirty.add(id));
+      }
+      if (changed) {
+        saveLocalQuiet();
+        if (!round) render();
+      }
+      pushCloud();
+      if (!snap.metadata.fromCache) cloudSay("");
+    },
+    (e) => cloudSay("Не удалось синхронизировать" + (e && e.code ? " (" + e.code + ")" : "") + "."),
+  );
+}
+export function signIn() {
+  if (!fb) return;
+  const p = new fb.au.GoogleAuthProvider();
+  // called straight from the tap, so Safari does not block the window
+  fb.au.signInWithPopup(fb.auth, p).catch((e) => {
+    const c = (e && e.code) || "";
+    if (c === "auth/popup-blocked" || c === "auth/operation-not-supported-in-this-environment") {
+      setCloudWanted(true);
+      return fb.au.signInWithRedirect(fb.auth, p).catch((x) => cloudSay(authError(x)));
+    }
+    if (c !== "auth/popup-closed-by-user" && c !== "auth/cancelled-popup-request") cloudSay(authError(e));
+  });
+}
+function signOut() {
+  setCloudWanted(false);
+  if (!fb) return;
+  // the mark "online" goes first, while the rules still know who it is; offline it may not
+  const f = fb;
+  Promise.race([leaveOnline(), new Promise((r) => setTimeout(r, 2000))]).then(() => f.au.signOut(f.auth));
+}
+export function accountCard() {
+  const box = el("div", { className: "card dcard acct" });
+  const fill = () => {
+    box.textContent = "";
+    if (cloudUser) {
+      box.append(
+        el("div", {
+          className: "m",
+          textContent: "Вход выполнен: " + [cloudUser.name, cloudUser.email].filter(Boolean).join(", "),
+        }),
+        el("div", {
+          className: "m",
+          textContent: cloudNote || "Прогресс сохраняется в облаке и есть на всех устройствах, где ты вошёл.",
+        }),
+        el("div", { className: "acts" }, btn("Выйти", signOut)),
+      );
+      return;
+    }
+    const b = btn(fb ? "Войти через Google" : "Загружаю…", signIn, "primary");
+    b.disabled = !fb;
+    box.append(
+      el("div", {
+        className: "m",
+        textContent:
+          "Войди, чтобы прогресс сохранялся в облаке и был на всех твоих устройствах. Без входа он хранится только в этом браузере.",
+      }),
+      el("div", { className: "acts" }, b),
+    );
+    if (cloudNote) box.append(el("div", { className: "m", textContent: cloudNote }));
+  };
+  fill();
+  updAccount = fill;
+  // load the SDK now, so the tap on "Войти" can open Google's window at once
+  if (!fb)
+    loadFirebase().then(
+      () => updAccount(),
+      () => cloudSay("Нет связи: войти можно, когда появится интернет."),
+    );
+  return box;
+}

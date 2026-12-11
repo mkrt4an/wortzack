@@ -1,0 +1,263 @@
+// The word lists (data/*.json) and the items every section asks about.
+
+import { PERSONS, PREP_CASE } from "./config.js";
+
+// ---- word lists: data/*.json, loaded before anything else (a module may wait at the top level)
+// no-cache: always ask the server whether the file changed, so new words never meet an old page
+// every word must have its level: a list without them is an old copy, so it is fetched once more past every cache
+const LEVEL_OK = (l) => Array.isArray(l) && l.every((d) => ["A1", "A2", "B1"].includes(d.level));
+const getJson = (f, cache) =>
+  fetch(f, { cache }).then((r) => {
+    if (!r.ok) throw new Error(f + ": " + r.status);
+    return r.json();
+  });
+const loadJson = (f) =>
+  getJson(f, "no-cache")
+    .then((l) => (LEVEL_OK(l) ? l : getJson(f, "reload")))
+    .then((l) => {
+      if (!LEVEL_OK(l)) throw new Error(f + ": a word without a level");
+      return l;
+    });
+let VERB_DATA, PREP_DATA, NOUN_DATA, ADJ_DATA, Q_DATA;
+try {
+  [VERB_DATA, PREP_DATA, NOUN_DATA, ADJ_DATA, Q_DATA] = await Promise.all(
+    ["data/verbs.json", "data/preps.json", "data/nouns.json", "data/adjs.json", "data/questions.json"].map(
+      loadJson,
+    ),
+  );
+} catch (e) {
+  document.getElementById("view").textContent =
+    "Не удалось загрузить слова. Проверь подключение к интернету и обнови страницу.";
+  throw e;
+}
+// a verb's number n is its position in the list (1-based); statistics are stored by it
+export const VERBS = VERB_DATA.map((d, i) => ({
+  n: i + 1,
+  de: d.de,
+  level: d.level,
+  ru: d.ru,
+  en: d.en,
+  ex: d.example.de,
+  ipa: d.ipa || "",
+}));
+const byVerb = (f) => Object.fromEntries(VERB_DATA.map((d) => [d.de, f(d)]));
+export const CONJ = byVerb((d) => d.present);
+const PIC = byVerb((d) => d.pic);
+const EXS = byVerb((d) => ({
+  pru: d.example.ru,
+  fde: d.perfekt.example.de,
+  fru: d.perfekt.example.ru,
+}));
+// close synonyms: typing one of them is not counted as a mistake
+const ALT = Object.fromEntries(VERB_DATA.filter((d) => d.synonyms).map((d) => [d.de, d.synonyms]));
+// every question is an item: key (stats), vn (verb number), q/sub (prompt), de (answer), show (answer with pronoun), ex (line under the answer)
+export const ITEMS = {
+  inf: VERBS.map((v) => ({
+    ...v,
+    sec: "inf",
+    key: v.n,
+    vn: v.n,
+    q: v.ru,
+    sub: v.en,
+    show: v.de,
+    ex: "",
+    sde: v.ex,
+    sru: EXS[v.de].pru,
+    pic: PIC[v.de] || "🙂",
+    alt: ALT[v.de] || [],
+  })),
+  per: [],
+  perf: [],
+  // prepositions: the Russian meaning asks for the German word; the case comes with the answer
+  prep: PREP_DATA.map((d, i) => ({
+    sec: "prep",
+    n: i + 1,
+    key: i + 1,
+    de: d.de,
+    level: d.level,
+    ru: d.ru,
+    en: d.en,
+    q: d.ru,
+    sub: "",
+    show: d.de,
+    ex: PREP_CASE[d.case],
+    sde: d.example.de,
+    sru: d.example.ru,
+    pic: d.pic,
+    alt: [],
+    also: d.also || [],
+  })),
+  noun: [],
+  plur: [],
+  adj: [],
+  comp: [],
+  // planned topics, no words yet
+  modal: [],
+  ppers: [],
+  pposs: [],
+  // question words: the Russian question asks for the German word; a note on its use comes with the answer
+  wfrag: Q_DATA.map((d, i) => ({
+    sec: "wfrag",
+    n: i + 1,
+    key: i + 1,
+    de: d.de,
+    level: d.level,
+    ru: d.ru,
+    en: d.en,
+    q: d.ru,
+    sub: "",
+    show: d.de,
+    ex: d.note || "",
+    sde: d.example.de,
+    sru: d.example.ru,
+    pic: d.pic,
+    alt: [],
+    also: d.also || [],
+  })),
+};
+// adjectives: "Слова" asks for the German word, "Сравнение" for the comparative (not every adjective has one)
+ADJ_DATA.forEach((d, i) => {
+  const base = { n: i + 1, key: i + 1, word: d.de, level: d.level, ru: d.ru, en: d.en, pic: d.pic };
+  const ex = { sde: d.example.de, sru: d.example.ru, alt: [] };
+  const forms = d.comp ? d.comp + " · am " + d.sup : "";
+  ITEMS.adj.push({
+    ...base,
+    ...ex,
+    sec: "adj",
+    de: d.de,
+    show: d.de,
+    q: d.ru,
+    sub: "",
+    ex: forms,
+    also: [],
+  });
+  if (d.comp)
+    ITEMS.comp.push({
+      ...base,
+      ...ex,
+      sec: "comp",
+      de: d.comp,
+      show: d.comp,
+      sup: d.sup,
+      q: d.de,
+      sub: d.ru + " (" + d.en + ")",
+      ex: "превосходная: am " + d.sup,
+      also: d.compAlso || [],
+    });
+});
+// nouns: "С артиклем" asks for der/die/das + the word, "Множественное число" for the plural
+NOUN_DATA.forEach((d, i) => {
+  const one = d.art + " " + d.de,
+    many = "die " + d.pl,
+    base = {
+      n: i + 1,
+      key: i + 1,
+      word: d.de,
+      level: d.level,
+      art: d.art,
+      pl: d.pl,
+      ru: d.ru,
+      en: d.en,
+      pic: d.pic,
+    };
+  const ex = { sde: d.example.de, sru: d.example.ru, alt: [] };
+  ITEMS.noun.push({
+    ...base,
+    ...ex,
+    sec: "noun",
+    de: one,
+    show: one,
+    q: d.ru,
+    sub: "",
+    ex: "мн. ч.: " + many,
+    also: [],
+  });
+  ITEMS.plur.push({
+    ...base,
+    ...ex,
+    sec: "plur",
+    de: many,
+    show: many,
+    q: one,
+    sub: d.ru + " (" + d.en + ")",
+    ex: "ед. ч.: " + one,
+    also: (d.plAlso || []).map((x) => "die " + x),
+  });
+});
+VERBS.forEach((v) => {
+  const f = CONJ[v.de];
+  if (!f || f.length !== 6) throw new Error("no forms for " + v.de);
+  const line = f.map((x, i) => PERSONS[i][0] + " " + x).join(" · ");
+  f.forEach((x, p) =>
+    ITEMS.per.push({
+      sec: "per",
+      n: v.n,
+      vn: v.n,
+      level: v.level,
+      p,
+      key: v.n * 10 + p,
+      de: x,
+      show: PERSONS[p][0] + " " + x,
+      pic: PIC[v.de] || "🙂",
+      ru: v.ru,
+      en: v.en,
+      q: PERSONS[p][0] + " · " + v.de,
+      sub: PERSONS[p][1] + " · " + v.ru + " (" + v.en + ")",
+      ex: line,
+      sde: v.ex,
+      sru: EXS[v.de].pru,
+      alt: [],
+    }),
+  );
+});
+// why the verb takes sein in Perfekt (perfekt.reason in the data)
+const SEIN_REASON = {
+  motion: "движение, поэтому sein",
+  change: "изменение состояния, поэтому sein",
+  exception: "исключение: всегда sein",
+  event: "происшествие, поэтому sein",
+};
+VERB_DATA.forEach((d, i) => {
+  const v = VERBS[i];
+  const { aux, participle: part, reason, alsoAux, note } = d.perfekt;
+  const refl = d.de.startsWith("sich ");
+  const mid = refl ? "sich " : "";
+  const why =
+    (aux === "ist"
+      ? SEIN_REASON[reason]
+      : alsoAux === "ist" && !note
+        ? "haben; на юге и в Австрии часто sein"
+        : "haben, как у большинства глаголов") + (note ? "; " + note : "");
+  ITEMS.perf.push({
+    sec: "perf",
+    n: v.n,
+    vn: v.n,
+    level: v.level,
+    key: v.n,
+    aux,
+    part,
+    mid,
+    de: aux + " " + mid + part,
+    show: "er " + aux + " " + mid + part,
+    ru: v.ru,
+    en: v.en,
+    q: "Perfekt: " + v.de,
+    sub: v.ru + " (" + v.en + ") · er/sie/es",
+    ex:
+      "Hilfsverb: " +
+      aux +
+      " (" +
+      why +
+      "). Partizip II: " +
+      part +
+      "." +
+      (refl ? " Возвратное: нужно sich." : ""),
+    sde: EXS[v.de].fde,
+    sru: EXS[v.de].fru,
+    pic: PIC[v.de] || "🙂",
+    alt: [],
+    also: alsoAux ? [alsoAux + " " + mid + part] : [],
+  });
+});
+export const BYKEY = Object.fromEntries(Object.keys(ITEMS).map((k) => [k, {}]));
+for (const s in ITEMS) ITEMS[s].forEach((it) => (BYKEY[s][it.key] = it));
