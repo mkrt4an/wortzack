@@ -260,4 +260,4 @@ VERB_DATA.forEach((d, i) => {
   });
 });
 export const BYKEY = Object.fromEntries(Object.keys(ITEMS).map((k) => [k, {}]));
-for (const s in ITEMS) for (const it of ITEMS[s]) BYKEY[s][it.key] = it;
+for (const [s, items] of Object.entries(ITEMS)) for (const it of items) BYKEY[s][it.key] = it;

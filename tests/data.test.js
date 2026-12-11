@@ -2,7 +2,7 @@
 // Built-in word data: every item is complete and every question gets 4 distinct options.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadApp, readData } = require("./helpers/app");
+const { loadApp, readData } = require("./helpers/app.js");
 
 const SECTIONS = ["inf", "per", "perf", "prep", "noun", "plur", "adj", "comp", "wfrag"];
 

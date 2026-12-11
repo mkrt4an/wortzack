@@ -2,7 +2,7 @@
 // Progress in localStorage when the app runs outside Claude; export and import.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadApp, MemoryStorage, brokenStorage } = require("./helpers/app");
+const { loadApp, MemoryStorage, brokenStorage } = require("./helpers/app.js");
 
 test("progress survives a page reload", async () => {
   const storage = new MemoryStorage();
@@ -50,7 +50,13 @@ test("progress moves through the clipboard in two taps", async () => {
   from.scope.start("inf", from.scope.blockItems("inf", 0, "choice").slice(0, 2), "choice", 0);
   for (const v of from.scope.round.list) from.scope.save(v, true, v.de);
   let clipboard = "";
-  window.navigator = { clipboard: { writeText: async (t) => (clipboard = t) } };
+  window.navigator = {
+    clipboard: {
+      writeText: async (t) => {
+        clipboard = t;
+      },
+    },
+  };
   from.scope.go("set");
   from.button("Скопировать").click();
   await new Promise((r) => setTimeout(r, 0));

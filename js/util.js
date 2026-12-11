@@ -23,7 +23,7 @@ export const field = (id) => /** @type {HTMLInputElement | null} */ (document.ge
 export function el(tag, props, ...kids) {
   const e = document.createElement(tag);
   Object.assign(e, props || {});
-  for (const k of kids) if (k != null && k !== false) e.append(k);
+  for (const k of kids) if (k !== null && k !== undefined && k !== false) e.append(k);
   return e;
 }
 export const btn = (text, fn, cls) =>
@@ -51,7 +51,7 @@ export function svgEl(attrs, shapes) {
   if (!document.createElementNS) return null;
   const node = (tag, a) => {
     const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
-    for (const k in a) n.setAttribute(k, a[k]);
+    for (const [k, v] of Object.entries(a)) n.setAttribute(k, v);
     return n;
   };
   const svg = node("svg", attrs);

@@ -60,7 +60,7 @@ export function save(v, ok, text) {
       kind: round.kind,
       lv: round.kind === "block" ? BLOCK_V : undefined,
       size: round.list.length,
-      list: round.list.map((v) => v.key),
+      list: round.list.map((w) => w.key),
       at: round.at,
       answers: [],
     };

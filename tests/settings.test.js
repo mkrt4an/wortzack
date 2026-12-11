@@ -2,7 +2,7 @@
 // Display settings: pictures, English line, option numbers, example sentences.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadApp, MemoryStorage } = require("./helpers/app");
+const { loadApp, MemoryStorage } = require("./helpers/app.js");
 
 const checkbox = (app, id) => app.nodes().find((e) => e.tag === "input" && e.id === id);
 const pictures = (app) => app.nodes().filter((e) => /(^| )pic( |$)/.test(e.className));

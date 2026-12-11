@@ -2,7 +2,7 @@
 // Favourite words and rounds made of them.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadApp, playRound } = require("./helpers/app");
+const { loadApp, playRound } = require("./helpers/app.js");
 
 const MODES = { cards: "Карточки", choice: "Выбор", type: "Написание" };
 // the mode buttons of the favourites card, under the block

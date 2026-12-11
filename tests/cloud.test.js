@@ -2,7 +2,7 @@
 // Syncing with the cloud: which copy of a record is kept. Firebase itself is not loaded here.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadApp } = require("./helpers/app");
+const { loadApp } = require("./helpers/app.js");
 
 test("pickDoc: the later edit wins, then more answers, favourites are joined", async () => {
   const { scope: s } = await loadApp();

@@ -47,7 +47,8 @@ export const cloudWanted = () => {
 };
 const setCloudWanted = (on) => {
   try {
-    on ? localStorage.setItem(CLOUD_KEY, "1") : localStorage.removeItem(CLOUD_KEY);
+    if (on) localStorage.setItem(CLOUD_KEY, "1");
+    else localStorage.removeItem(CLOUD_KEY);
   } catch {}
 };
 function cloudSay(t) {
@@ -81,7 +82,9 @@ export function loadFirebase() {
         return fb;
       },
     );
-    fbLoading.catch(() => (fbLoading = null));
+    fbLoading.catch(() => {
+      fbLoading = null;
+    });
   }
   return fbLoading;
 }

@@ -74,11 +74,23 @@ function boot({ network = () => new Response("from the network"), caches: stored
     location: new URL(SCOPE),
     registration: {
       scope: SCOPE,
-      navigationPreload: { enable: async () => (calls.preloadOn = true) },
+      navigationPreload: {
+        enable: async () => {
+          calls.preloadOn = true;
+        },
+      },
     },
-    clients: { claim: async () => (calls.claimed = true) },
-    skipWaiting: () => (calls.skipped = true),
-    addEventListener: (type, fn) => (handlers[type] = fn),
+    clients: {
+      claim: async () => {
+        calls.claimed = true;
+      },
+    },
+    skipWaiting: () => {
+      calls.skipped = true;
+    },
+    addEventListener: (type, fn) => {
+      handlers[type] = fn;
+    },
   };
   const fetchStub = (req) => {
     calls.fetched.push(typeof req === "string" ? req : req.url);
@@ -99,7 +111,13 @@ function boot({ network = () => new Response("from the network"), caches: stored
   const get = (url, init = {}) => {
     // a page load has mode "navigate", which a Request cannot be built with
     const request = init.mode === "navigate" ? navigation(url) : new Request(new URL(url, SCOPE), init);
-    const e = event({ request, preloadResponse: Promise.resolve(), respondWith: (p) => (e.answer = p) });
+    const e = event({
+      request,
+      preloadResponse: Promise.resolve(),
+      respondWith: (p) => {
+        e.answer = p;
+      },
+    });
     handlers.fetch(e);
     return e;
   };
@@ -160,7 +178,12 @@ const tick = () => new Promise((r) => setImmediate(r));
 
 test("a slow network: after the wait the cached copy answers, the request goes on and refreshes the cache", async () => {
   let finish;
-  const w = boot({ network: () => new Promise((r) => (finish = r)) });
+  const w = boot({
+    network: () =>
+      new Promise((r) => {
+        finish = r;
+      }),
+  });
   const c = await w.caches.open(CACHE_NAME);
   await c.put("styles.css", new Response("old css"));
   const e = w.get("styles.css");
@@ -176,7 +199,12 @@ test("a slow network: after the wait the cached copy answers, the request goes o
 
 test("a slow network and nothing cached: the page keeps waiting for the network", async () => {
   let finish;
-  const w = boot({ network: () => new Promise((r) => (finish = r)) });
+  const w = boot({
+    network: () =>
+      new Promise((r) => {
+        finish = r;
+      }),
+  });
   const e = w.get("js/main.js");
   await tick();
   w.timers[0]();
@@ -216,7 +244,12 @@ test("the Firebase SDK: the cached copy at once, a fresh one fetched for next ti
   const url = "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
   const c = await w.caches.open(CACHE_NAME);
   await c.put(url, new Response("sdk v1"));
-  const e = w.event({ request: new Request(url), respondWith: (p) => (e.answer = p) });
+  const e = w.event({
+    request: new Request(url),
+    respondWith: (p) => {
+      e.answer = p;
+    },
+  });
   w.handlers.fetch(e);
   assert.equal(await text(e), "sdk v1");
 });

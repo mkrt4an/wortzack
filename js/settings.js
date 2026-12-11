@@ -22,7 +22,9 @@ function importText(text, say) {
 }
 function dataCard() {
   const msg = el("div", { className: "m", role: "status" });
-  const say = (t) => (msg.textContent = t);
+  const say = (t) => {
+    msg.textContent = t;
+  };
   const ta = el("textarea", {
     className: "dbox",
     rows: 5,

@@ -2,7 +2,7 @@
 // Playing rounds: modes, passes, answers checking, resuming an unfinished round.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadApp, playRound } = require("./helpers/app");
+const { loadApp, playRound } = require("./helpers/app.js");
 
 const CORE = ["cards", "choice", "type"];
 

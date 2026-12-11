@@ -90,7 +90,7 @@ npm run format        # отформатировать (Prettier)
 npm run check         # всё, что запускает CI: формат, lint, типы, тесты
 ```
 
-Линтер — Biome (`biome.jsonc`), формат — Prettier, типы — `tsc --checkJs` без сборки: код остаётся обычным JavaScript, типы лежат в JSDoc-комментариях и в `js/globals.d.ts`. Правила проверки типов пока мягкие (`strictNullChecks` и `noImplicitAny` выключены: сейчас это около 180 и 420 замечаний); включать их можно по одному файлу за раз. Если линтер ругается на осознанное место, пишите `// biome-ignore lint/…: причина`, не отключайте правило целиком.
+Линтер — Biome (`biome.jsonc`): набор `recommended` плюс строгие правила (`noShadow`, `noReturnAssign`, `useAwait`, `noConsole`, `noExplicitAny`, `useImportExtensions`, сложность функции не больше 25 и др.), формат — Prettier, типы — `tsc --checkJs` без сборки: код остаётся обычным JavaScript, типы лежат в JSDoc-комментариях и в `js/globals.d.ts`. Правила проверки типов пока мягкие (`strictNullChecks` и `noImplicitAny` выключены: сейчас это около 180 и 420 замечаний); включать их можно по одному файлу за раз. Если линтер ругается на осознанное место, пишите `// biome-ignore lint/…: причина`, не отключайте правило целиком.
 
 Запуск: `python3 -m http.server` в папке проекта и `http://localhost:8000` (из `file://` браузер не загрузит `data/*.json`). Офлайн-режим работает только по https или на localhost.
 

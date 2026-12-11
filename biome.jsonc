@@ -11,13 +11,45 @@
         // the code joins strings with + throughout; a rewrite to templates would touch 200 lines for taste only
         "useTemplate": "off",
       },
+      "correctness": {
+        "noUndeclaredVariables": "error",
+        "noUnusedPrivateClassMembers": "error",
+        "useImportExtensions": "error",
+      },
+      "suspicious": {
+        // a leftover console.log is a bug; console.warn and console.error are meant
+        "noConsole": { "level": "error", "options": { "allow": ["warn", "error"] } },
+        "noReturnAssign": "error",
+        "noShadow": "error",
+        "useAwait": "error",
+        "noUnusedExpressions": "error",
+        "noForIn": "error",
+        "noEqualsToNull": "error",
+        "noExplicitAny": "error",
+        "noConditionalExpect": "error",
+      },
+      "complexity": {
+        // a ceiling, not a goal: set just above the most complex function there is, so no new one is worse
+        "noExcessiveCognitiveComplexity": { "level": "error", "options": { "maxAllowedComplexity": 25 } },
+      },
     },
   },
   "overrides": [
     {
-      // Node scripts and tests are CommonJS files: there "use strict" is not redundant
+      // Node scripts and tests are CommonJS files: there "use strict" is not redundant;
+      // a command line tool prints; test stand-ins are async to return promises, whether or not they await;
+      // a test that loops over the data asserts inside its ifs on purpose
       "includes": ["tests/**", "tools/**"],
-      "linter": { "rules": { "suspicious": { "noRedundantUseStrict": "off" } } },
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noRedundantUseStrict": "off",
+            "noConsole": "off",
+            "useAwait": "off",
+            "noConditionalExpect": "off",
+          },
+        },
+      },
     },
   ],
 }

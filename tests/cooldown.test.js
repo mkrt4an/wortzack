@@ -2,7 +2,7 @@
 // Rest between passes of one block ("Охлаждение блоков").
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadApp } = require("./helpers/app");
+const { loadApp } = require("./helpers/app.js");
 
 const finishPass = (s, block, mode) => {
   s.start("inf", s.blockItems("inf", block, mode), mode, block);

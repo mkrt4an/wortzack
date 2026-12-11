@@ -261,6 +261,7 @@ document.addEventListener("keydown", (e) => {
   );
   if (b) b.click();
 });
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: the one big function, to be split into the card, choice and spelling screens; no new one may be this long
 export function renderQuiz(view) {
   const sec = tab;
   if (LOCKED[sec]) {
@@ -467,19 +468,19 @@ export function renderQuiz(view) {
       el(
         "div",
         { className: "wlist" },
-        ...words.map((v) =>
+        ...words.map((w) =>
           el(
             "div",
             { className: "wrow" },
             el(
               "span",
               { className: "wde", lang: "de" },
-              v.de,
-              ipaOf(v) ? el("small", { className: "ipa", textContent: ipaOf(v) }) : null,
+              w.de,
+              ipaOf(w) ? el("small", { className: "ipa", textContent: ipaOf(w) }) : null,
             ),
-            el("span", { className: "wru", textContent: v.ru }),
-            wordSpeak(sec, v),
-            favOn() ? starBtn({ sec, n: v.n }, () => updFavCard()) : null,
+            el("span", { className: "wru", textContent: w.ru }),
+            wordSpeak(sec, w),
+            favOn() ? starBtn({ sec, n: w.n }, () => updFavCard()) : null,
           ),
         ),
       ),
@@ -487,7 +488,7 @@ export function renderQuiz(view) {
     more.append(det);
     // the whole list as a page of its own (words.html, for search too)
     if (sec === "inf") {
-      const n = VERBS.filter((v) => v.level === "A1" || v.level === "A2").length;
+      const n = VERBS.filter((w) => w.level === "A1" || w.level === "A2").length;
       more.append(
         el(
           "a",
@@ -523,7 +524,7 @@ export function renderQuiz(view) {
         el(
           "div",
           { className: "chips" },
-          ...fw.map((v) => el("span", { className: "fchip", lang: "de", textContent: "★ " + v.de })),
+          ...fw.map((w) => el("span", { className: "fchip", lang: "de", textContent: "★ " + w.de })),
         ),
         el("p", {
           className: "mute",
@@ -682,7 +683,8 @@ export function renderQuiz(view) {
       className: "card",
       onsubmit: (e) => {
         e.preventDefault();
-        res ? next() : answer(input.value);
+        if (res) next();
+        else answer(input.value);
       },
     },
     ...header(v),
