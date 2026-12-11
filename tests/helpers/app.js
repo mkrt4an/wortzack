@@ -250,7 +250,10 @@ function playRound(app, { typed = (item) => item.de, limit = Infinity } = {}) {
   }
 }
 
+// the order of .sort() without an argument, said out loud
+const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 module.exports = {
+  cmp,
   readHtml,
   readData,
   moduleOrder,

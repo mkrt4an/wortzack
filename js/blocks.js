@@ -177,21 +177,18 @@ export function setCdList(v) {
   cdList = v;
 }
 
+function tickCooldowns() {
+  for (const c of cdList) {
+    const l = cdLeft(c.sec, c.b);
+    if (l > 0) c.el.textContent = c.text(l);
+    else if (!c.done) {
+      c.done = true;
+      c.restore();
+    }
+  }
+}
 // any: in Node (the tests) a timer has unref, in the browser it is a number
-const cdTimer = /** @type {any} */ (
-  setInterval(
-    () =>
-      cdList.forEach((c) => {
-        const l = cdLeft(c.sec, c.b);
-        if (l > 0) c.el.textContent = c.text(l);
-        else if (!c.done) {
-          c.done = true;
-          c.restore();
-        }
-      }),
-    1000,
-  )
-);
+const cdTimer = /** @type {any} */ (setInterval(tickCooldowns, 1000));
 if (cdTimer?.unref) cdTimer.unref();
 export function guard(button, sec, b) {
   const left = cdLeft(sec, b);

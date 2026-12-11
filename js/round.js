@@ -23,11 +23,10 @@ export function advance() {
 export function start(sec, list, mode, block, kind) {
   if (!list.length) return;
   const at = Date.now();
-  openRounds(sec)
-    .filter((r) => r.mode === mode && r.block === block && r.kind === (kind || "block"))
-    .forEach((r) => {
-      abandon(r.id);
-    });
+  const same = openRounds(sec).filter(
+    (x) => x.mode === mode && x.block === block && x.kind === (kind || "block"),
+  );
+  for (const r of same) abandon(r.id);
   let rid = "r_" + at,
     k = 0;
   while (rounds[rid]) rid = "r_" + at + "_" + ++k;

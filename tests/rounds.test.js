@@ -2,7 +2,7 @@
 // Playing rounds: modes, passes, answers checking, resuming an unfinished round.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadApp, playRound } = require("./helpers/app.js");
+const { cmp, loadApp, playRound } = require("./helpers/app.js");
 
 const CORE = ["cards", "choice", "type"];
 
@@ -30,7 +30,7 @@ test("persons: first pass asks ich and du", async () => {
   s.start("per", s.blockItems("per", 0, "type"), "type", 0);
   playRound(app);
   const persons = new Set(s.rounds[s.round.id].answers.map((a) => a.p));
-  assert.deepEqual([...persons].sort(), [0, 1]);
+  assert.deepEqual([...persons].sort(cmp), [0, 1]);
 });
 
 test("record without list still counts as a pass; one from before the levels does not", async () => {

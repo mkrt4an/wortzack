@@ -2,7 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { installGlobals, moduleOrder } = require("./helpers/app.js");
+const { cmp, installGlobals, moduleOrder } = require("./helpers/app.js");
 
 const root = path.join(__dirname, "..");
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
@@ -20,7 +20,7 @@ test("the page is only a shell: styles and script come from files", () => {
 });
 
 test("every module is reached from js/main.js", () => {
-  assert.deepEqual([...moduleOrder()].sort(), [...modules].sort());
+  assert.deepEqual([...moduleOrder()].sort(cmp), [...modules].sort(cmp));
 });
 
 test("no name is declared in two modules (the other tests run them as one scope)", () => {

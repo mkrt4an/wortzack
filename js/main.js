@@ -123,10 +123,10 @@ async function init() {
     );
     db.collection("data/users/" + uid).onSnapshot(
       (snap) => {
-        snap.docs.forEach((d) => {
+        for (const d of snap.docs) {
           if (!rounds[d.id] || !round || d.id !== round.id)
             if (!dirty.has(d.id)) rounds[d.id] = JSON.parse(JSON.stringify(d.data()));
-        });
+        }
         if (!snap.metadata.fromCache) {
           clearTimeout(timer);
           ready("Статистика сохраняется.");

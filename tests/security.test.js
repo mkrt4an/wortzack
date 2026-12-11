@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { loadApp } = require("./helpers/app.js");
+const { cmp, loadApp } = require("./helpers/app.js");
 
 const root = path.join(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
@@ -107,7 +107,7 @@ test("import: only records of the shape the app writes are taken", async () => {
     r_e: { section: "inf" },
   };
   assert.equal(s.importData(JSON.stringify({ rounds: bad })), 0);
-  assert.deepEqual(Object.keys(s.rounds).sort(), ["fav", "r_1", "r_2_1"], "nothing else got in");
+  assert.deepEqual(Object.keys(s.rounds).sort(cmp), ["fav", "r_1", "r_2_1"], "nothing else got in");
 });
 
 test("import: a __proto__ key does not touch the prototype of the records", async () => {

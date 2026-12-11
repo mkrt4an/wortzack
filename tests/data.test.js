@@ -2,14 +2,14 @@
 // Built-in word data: every item is complete and every question gets 4 distinct options.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadApp, readData } = require("./helpers/app.js");
+const { cmp, loadApp, readData } = require("./helpers/app.js");
 
 const SECTIONS = ["inf", "per", "perf", "prep", "noun", "plur", "adj", "comp", "wfrag"];
 
 // ---- the verbs-data block itself
 const VERB_DATA = readData("verbs.json");
 const nonEmpty = (x) => typeof x === "string" && x.trim() === x && x.length > 0;
-const keysOf = (o) => Object.keys(o).sort();
+const keysOf = (o) => Object.keys(o).sort(cmp);
 
 test("verbs-data: every record has the expected shape", () => {
   for (const v of VERB_DATA) {

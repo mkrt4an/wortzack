@@ -2,7 +2,7 @@
 // Favourite words and rounds made of them.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadApp, playRound } = require("./helpers/app.js");
+const { cmp, loadApp, playRound } = require("./helpers/app.js");
 
 const MODES = { cards: "Карточки", choice: "Выбор", type: "Написание" };
 // the mode buttons of the favourites card, under the block
@@ -60,7 +60,7 @@ test("persons: every favourite verb is asked in two random persons", async () =>
   s.render();
   favButton(app, "type").click();
   assert.equal(s.round.list.length, 6);
-  assert.deepEqual([...new Set(s.round.list.map((v) => v.vn))].sort(), [1, 2, 3]);
+  assert.deepEqual([...new Set(s.round.list.map((v) => v.vn))].sort(cmp), [1, 2, 3]);
 });
 
 test("unfinished favourite round is listed under «Ещё»", async () => {

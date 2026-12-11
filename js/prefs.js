@@ -222,14 +222,14 @@ function coolSetting() {
   );
   if (coolOn) {
     const row = el("div", { className: "segc cools" });
-    COOLS.forEach(([m, t]) => {
+    for (const [m, t] of COOLS) {
       const x = btn(t, () => {
         coolMin = m;
         save();
       });
       x.setAttribute("aria-pressed", String(coolMin === m));
       row.append(x);
-    });
+    }
     wrap.append(row);
   }
   return wrap;

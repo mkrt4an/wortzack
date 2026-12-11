@@ -65,17 +65,16 @@ function setConsent(yes) {
     window["ga-disable-" + GA_ID] = true;
     // the cookies GA has set: _ga, _ga_<id>
     const host = window.location.hostname;
-    String(document.cookie || "")
+    for (const n of String(document.cookie || "")
       .split(";")
       .map((c) => c.split("=")[0].trim())
-      .filter((n) => n === "_ga" || n.startsWith("_ga_"))
-      .forEach((n) => {
-        const gone = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
-        // biome-ignore lint/suspicious/noDocumentCookie: the Cookie Store API is not in Firefox and old Safari
-        document.cookie = gone;
-        // biome-ignore lint/suspicious/noDocumentCookie: the same
-        document.cookie = gone + "; domain=" + host;
-      });
+      .filter((name) => name === "_ga" || name.startsWith("_ga_"))) {
+      const gone = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+      // biome-ignore lint/suspicious/noDocumentCookie: the Cookie Store API is not in Firefox and old Safari
+      document.cookie = gone;
+      // biome-ignore lint/suspicious/noDocumentCookie: the same
+      document.cookie = gone + "; domain=" + host;
+    }
     gaLoaded = false;
   }
   gaLast = null;

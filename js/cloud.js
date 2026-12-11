@@ -4,7 +4,7 @@ import { FB_CONFIG, FB_VER } from "./config.js";
 import { render } from "./main.js";
 import { leaveOnline, onlineTimer, tickOnline } from "./online.js";
 import { LSKEY, dirty, round, rounds } from "./state.js";
-import { btn, el } from "./util.js";
+import { btn, cmp, el } from "./util.js";
 
 // ---- cloud: Google sign-in and Firestore (Firebase). The browser copy stays the main one;
 // the cloud copy follows it and brings in what other devices saved. The SDK loads only when needed.
@@ -22,7 +22,7 @@ const canon = (o) =>
     v && typeof v === "object" && !Array.isArray(v)
       ? Object.fromEntries(
           Object.keys(v)
-            .sort()
+            .sort(cmp)
             .map((x) => [x, v[x]]),
         )
       : v,
@@ -112,6 +112,24 @@ export function pushCloud() {
     );
   }
 }
+// what the cloud has comes in, unless this device knows the record better; true if anything changed
+function mergeDocs(docs) {
+  let changed = false;
+  for (const d of docs) {
+    const id = d.id,
+      c = d.data(),
+      l = rounds[id];
+    // the record being answered right now, or not yet sent: this device knows better
+    if (cloudDirty.has(id) || dirty.has(id) || (round && round.id === id)) continue;
+    const w = pickDoc(l, c);
+    if (canon(w) !== canon(c)) cloudDirty.add(id);
+    if (!l || canon(w) !== canon(l)) {
+      rounds[id] = JSON.parse(JSON.stringify(w));
+      changed = true;
+    }
+  }
+  return changed;
+}
 function onUser(user) {
   if (cloudOff) cloudOff();
   cloudOff = null;
@@ -130,20 +148,7 @@ function onUser(user) {
     fs.collection(store, "data", "users", user.uid),
     { includeMetadataChanges: true },
     (snap) => {
-      let changed = false;
-      snap.docs.forEach((d) => {
-        const id = d.id,
-          c = d.data(),
-          l = rounds[id];
-        // the record being answered right now, or not yet sent: this device knows better
-        if (cloudDirty.has(id) || dirty.has(id) || (round && round.id === id)) return;
-        const w = pickDoc(l, c);
-        if (canon(w) !== canon(c)) cloudDirty.add(id);
-        if (!l || canon(w) !== canon(l)) {
-          rounds[id] = JSON.parse(JSON.stringify(w));
-          changed = true;
-        }
-      });
+      const changed = mergeDocs(snap.docs);
       // first answer from the server: what only this device has goes up
       if (first && !snap.metadata.fromCache) {
         first = false;

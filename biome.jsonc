@@ -3,6 +3,13 @@
   "files": { "includes": ["js/**", "tools/**", "tests/**", "sw.js"] },
   "formatter": { "enabled": false },
   "assist": { "enabled": false },
+  // Left out on purpose (tried, then dropped):
+  //  - the "all" preset: mostly taste, hundreds of hits;
+  //  - useBlockStatements (297) and noMagicNumbers (195): taste; the formatter already indents a body,
+  //    so the "goto fail" mistake braces guard against cannot hide;
+  //  - noUnnecessaryConditions: wrong while strictNullChecks is off (a loop counter is "always 0");
+  //    worth another try once that flag is on;
+  //  - noImportCycles: screens and main.js call each other on purpose (see README, the part about modules).
   "linter": {
     "enabled": true,
     "rules": {
@@ -27,10 +34,14 @@
         "noEqualsToNull": "error",
         "noExplicitAny": "error",
         "noConditionalExpect": "error",
+        // the default order is by UTF-16 code and turns numbers into strings: say which order is meant
+        "useArraySortCompare": "error",
       },
       "complexity": {
+        // for...of can break, continue and await; forEach cannot
+        "noForEach": "error",
         // a ceiling, not a goal: set just above the most complex function there is, so no new one is worse
-        "noExcessiveCognitiveComplexity": { "level": "error", "options": { "maxAllowedComplexity": 25 } },
+        "noExcessiveCognitiveComplexity": { "level": "error", "options": { "maxAllowedComplexity": 20 } },
       },
     },
   },

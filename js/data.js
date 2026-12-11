@@ -184,7 +184,7 @@ NOUN_DATA.forEach((d, i) => {
     also: (d.plAlso || []).map((x) => "die " + x),
   });
 });
-VERBS.forEach((v) => {
+for (const v of VERBS) {
   const f = CONJ[v.de];
   if (f?.length !== 6) throw new Error("no forms for " + v.de);
   const line = f.map((x, i) => PERSONS[i][0] + " " + x).join(" · ");
@@ -209,7 +209,7 @@ VERBS.forEach((v) => {
       alt: [],
     });
   });
-});
+}
 // why the verb takes sein in Perfekt (perfekt.reason in the data)
 const SEIN_REASON = {
   motion: "движение, поэтому sein",
