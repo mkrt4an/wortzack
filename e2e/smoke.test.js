@@ -281,17 +281,18 @@ test("showing the answer of a card moves nothing", { timeout: 90000 }, async () 
 });
 
 test(
-  "the picture stays where it is from word to word, whatever the length of the translation",
+  "the picture and the word are centred in the card, whatever the length of the translation",
   { timeout: 120000 },
   async () => {
-    // on a phone a translation takes from one to four lines; with the group centred, the picture jumped
+    // on a phone a translation takes from one to four lines; the group of the picture and the word stays
+    // centred in the card, so the picture moves a little from word to word, the centre does not
     for (const viewport of [
       { width: 360, height: 640 },
       { width: 390, height: 800 },
     ]) {
       for (const mode of [0, 1]) {
         const { context, page, problems } = await open({ viewport });
-        await shot(page, `pinned-${viewport.width}-${mode}`, async () => {
+        await shot(page, `centred-${viewport.width}-${mode}`, async () => {
           // a fixed shuffle, so the run is the same every time
           await page.addInitScript(() => {
             let a = 12345;
@@ -305,16 +306,20 @@ test(
           await page.goto(base);
           await toBlocks(page);
           await page.locator(".stage > button").nth(mode).click();
-          const tops = new Set();
+          const offsets = [];
           const heights = new Set();
           for (let i = 0; i < 10; i++) {
-            const top = await page.evaluate(() =>
-              Math.round((document.querySelector(".pic")?.getBoundingClientRect().top ?? 0) + window.scrollY),
-            );
+            // the space above the picture minus the space under the word's group: the same for every word
+            const offset = await page.evaluate(() => {
+              const card = document.querySelector(".qrow")?.getBoundingClientRect();
+              const pic = document.querySelector(".pic")?.getBoundingClientRect();
+              const group = document.querySelector(".wgroup")?.getBoundingClientRect();
+              return card && pic && group ? pic.top - card.top - (card.bottom - group.bottom) : 0;
+            });
             const height = await page.evaluate(() =>
               Math.round(document.querySelector(".ru")?.getBoundingClientRect().height ?? 0),
             );
-            tops.add(top);
+            offsets.push(offset);
             heights.add(height);
             if (mode === 0) {
               await page.getByRole("button", { name: "Показать ответ" }).click();
@@ -325,7 +330,10 @@ test(
             }
           }
           assert.ok(heights.size >= 2, "the words differ in length: " + [...heights]);
-          assert.equal(tops.size, 1, "the picture moved: " + [...tops]);
+          assert.ok(
+            Math.max(...offsets) - Math.min(...offsets) <= 1,
+            "the group is off the centre: " + offsets,
+          );
           assert.deepEqual(problems, []);
         });
         await context.close();
