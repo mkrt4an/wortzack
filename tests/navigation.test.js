@@ -153,8 +153,19 @@ test("settings open over a round and the back arrow returns into it; text size i
   const sizeBtn = (name) => app.buttons().find((b) => b.getAttribute("aria-label") === name);
   assert.deepEqual(
     s.SIZES.map((z) => z[1]),
-    ["Мелкий", "Мельче", "Обычный", "Крупнее", "Крупный"],
+    ["Крошечный", "Очень мелкий", "Мелкий", "Мельче", "Обычный", "Крупнее", "Крупный"],
   );
+  assert.deepEqual(
+    s.SIZES.slice(0, 3).map((z) => z.slice(2)),
+    [
+      [18, 12],
+      [20, 14],
+      [22, 16],
+    ],
+    "two more steps below the smallest one, 2 px each, for the word and for the answers",
+  );
+  sizeBtn("Крошечный").click();
+  assert.equal(s.size, "xxs");
   sizeBtn("Мелкий").click();
   assert.equal(s.size, "xs");
   sizeBtn("Крупнее").click();
