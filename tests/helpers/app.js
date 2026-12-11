@@ -67,6 +67,12 @@ class FakeElement {
     this.hidden = false;
     this.value = "";
     this._t = "";
+    // like the CSSOM: custom properties are kept as the style attribute reads them
+    this.style = {
+      setProperty: (k, v) => {
+        this.attrs.style = (this.attrs.style || "") + `${k}: ${v};`;
+      },
+    };
   }
   append(...kids) {
     for (const k of kids) this.kids.push(typeof k === "string" ? FakeElement.text(k) : k);

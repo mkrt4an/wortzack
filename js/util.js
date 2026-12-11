@@ -26,3 +26,16 @@ export function setStatus(t) {
   e.hidden = !msg;
   e.className = "fb mid";
 }
+// An SVG drawn with DOM calls, not parsed from text: no HTML is ever built from strings.
+// `shapes` are [tag, attributes] pairs. Without createElementNS (the stand-in DOM of the tests): null.
+export function svgEl(attrs, shapes) {
+  if (!document.createElementNS) return null;
+  const node = (tag, a) => {
+    const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const k in a) n.setAttribute(k, a[k]);
+    return n;
+  };
+  const svg = node("svg", attrs);
+  for (const [tag, a] of shapes) svg.append(node(tag, a));
+  return svg;
+}

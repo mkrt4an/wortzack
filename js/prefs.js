@@ -269,7 +269,7 @@ function sizeSetting() {
     x.setAttribute("aria-pressed", size === k);
     x.setAttribute("aria-label", t);
     x.title = t;
-    x.setAttribute("style", "font-size:" + (13 + i * 3) + "px");
+    x.style.fontSize = 13 + i * 3 + "px";
     row.append(x);
   });
   const z = SIZES.find((x) => x[0] === size) || SIZES[2];

@@ -21,9 +21,8 @@ import { selected } from "./prefs.js";
 import { state, stats } from "./progress.js";
 import { start } from "./round.js";
 import { moveHint } from "./settings.js";
-import { dirty, loaded, rounds, setTab } from "./state.js";
-import { flush } from "./store.js";
-import { btn, el } from "./util.js";
+import { loaded, rounds, setTab } from "./state.js";
+import { btn, el, svgEl } from "./util.js";
 
 // ---- navigation: home (parts of speech) -> topics -> blocks
 export const POS = [
@@ -103,15 +102,32 @@ export const secLabel = (sec) => {
   const p = posOf(sec);
   return p.topics.length > 1 ? p.name + " · " + SECS[sec] : p.name;
 };
-export const lockSvg =
-  '<svg class="lk" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+// the padlock of what is not open yet
+export const lockIcon = () =>
+  svgEl(
+    {
+      class: "lk",
+      viewBox: "0 0 24 24",
+      width: "14",
+      height: "14",
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-width": "1.8",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+    },
+    [
+      ["rect", { x: "5", y: "11", width: "14", height: "9", rx: "2" }],
+      ["path", { d: "M8 11V8a4 4 0 0 1 8 0v3" }],
+    ],
+  );
 function lockNote(text) {
   const m = el(
     "div",
     { className: "m", style: "display:flex;align-items:center;gap:4px" },
+    lockIcon(),
     el("span", { textContent: text }),
   );
-  if (m.insertAdjacentHTML) m.insertAdjacentHTML("afterbegin", lockSvg);
   return m;
 }
 // a share as percent with tenths, a comma, no ",0": 0%, 0,4%, 12,7%, 50%
@@ -308,26 +324,4 @@ export function renderTopics(view, id) {
       ),
     );
   });
-}
-export function exportData() {
-  return JSON.stringify({ app: "wortzack", v: 1, rounds }, null, 0);
-}
-export function importData(text) {
-  let o;
-  try {
-    o = JSON.parse(text);
-  } catch (e) {
-    return -1;
-  }
-  const src = o && typeof o === "object" ? (o.rounds && typeof o.rounds === "object" ? o.rounds : o) : null;
-  if (!src) return -1;
-  let n = 0;
-  for (const [id, r] of Object.entries(src)) {
-    if (!r || typeof r !== "object" || !(Array.isArray(r.answers) || r.section === "fav")) continue;
-    rounds[id] = r;
-    dirty.add(id);
-    n++;
-  }
-  if (n) flush();
-  return n;
 }

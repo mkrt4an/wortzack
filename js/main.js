@@ -3,7 +3,7 @@
 import { renderConsent, trackScreen } from "./analytics.js";
 import { setCdList } from "./blocks.js";
 import { cloudWanted, startCloud } from "./cloud.js";
-import { lockSvg, renderHome, renderTopics } from "./home.js";
+import { lockIcon, renderHome, renderTopics } from "./home.js";
 import { startOnline } from "./online.js";
 import { renderQuiz } from "./quiz.js";
 import { renderSettings } from "./settings.js";
@@ -79,7 +79,8 @@ if (STATS_LOCKED) {
   statsTab.disabled = true;
   statsTab.title = "Статистика — в разработке";
   statsTab.setAttribute("aria-label", "Статистика, в разработке");
-  if (statsTab.insertAdjacentHTML) statsTab.insertAdjacentHTML("beforeend", lockSvg);
+  const lock = lockIcon();
+  if (lock) statsTab.append(lock);
 }
 // settings open on top of where you are; the back arrow or the same button returns there
 $("tab-set").onclick = () => (tab === "set" ? go(backFromSet) : go("set"));

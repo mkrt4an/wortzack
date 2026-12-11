@@ -3,6 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- what the page may load and run. Inline script and style are not allowed at all.
+         Google: sign-in (apis.google.com, the auth frame, identitytoolkit/securetoken/firestore),
+         the Firebase SDK (gstatic.com), Analytics after consent. Everything else is the site itself.
+         A meta tag cannot carry frame-ancestors; GitHub Pages sets no headers. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none';
+        script-src 'self' https://www.gstatic.com https://apis.google.com https://www.googletagmanager.com;
+        style-src 'self';
+        img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com;
+        font-src 'self';
+        media-src 'self' blob:;
+        connect-src 'self' https://*.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;
+        frame-src https://wortzack.firebaseapp.com https://accounts.google.com https://*.googleapis.com;
+        manifest-src 'self';
+        worker-src 'self';
+        object-src 'none';
+        base-uri 'none';
+        form-action 'self'"
+    />
     <title>Немецкие слова A1–A2 к экзаменам Goethe и telc — Wortzack</title>
     <meta
       name="description"

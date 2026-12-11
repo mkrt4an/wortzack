@@ -2,10 +2,11 @@
 
 import { gaOn, statsToggle } from "./analytics.js";
 import { accountCard, cloudUser } from "./cloud.js";
-import { POS, exportData, importData, pageTop } from "./home.js";
+import { POS, pageTop } from "./home.js";
 import { go, render } from "./main.js";
 import { toggles } from "./prefs.js";
 import { backFromSet, local, round, rounds } from "./state.js";
+import { exportData, importData } from "./store.js";
 import { btn, el } from "./util.js";
 
 let settingsOpen = false;

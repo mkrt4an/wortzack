@@ -29,7 +29,7 @@ import {
 } from "./blocks.js";
 import { CORE, FAV_ROUND, LOCKED, MODES, MODE_HINT, PAIRS, PASSES, PERSONS, ROUND, SECS } from "./config.js";
 import { VERBS } from "./data.js";
-import { TOPIC_SUB, lockSvg, pageTop, posOf, ruNum } from "./home.js";
+import { TOPIC_SUB, lockIcon, pageTop, posOf, ruNum } from "./home.js";
 import { render } from "./main.js";
 import { options } from "./options.js";
 import {
@@ -47,7 +47,7 @@ import {
 import { favGuest, favOn, favWords, starBtn } from "./progress.js";
 import { advance, answer, grade, next, save, start } from "./round.js";
 import { loaded, round, setRound, tab } from "./state.js";
-import { $, btn, el } from "./util.js";
+import { $, btn, el, svgEl } from "./util.js";
 
 function picEl(v) {
   const d = el("div", {
@@ -123,11 +123,20 @@ const header = (v) => [
 const exBtn = () => {
   const b = btn("Пример предложения", toggleEx, round.ex ? "open" : "");
   b.setAttribute("aria-expanded", !!round.ex);
-  b.insertAdjacentHTML &&
-    b.insertAdjacentHTML(
-      "beforeend",
-      '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
-    );
+  const chevron = svgEl(
+    {
+      viewBox: "0 0 24 24",
+      width: "18",
+      height: "18",
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-width": "2",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+    },
+    [["path", { d: "M6 9l6 6 6-6" }]],
+  );
+  if (chevron) b.append(chevron);
   return b;
 };
 const exFoot = () => {
@@ -294,7 +303,7 @@ export function renderQuiz(view) {
         },
         total(sec, i) === PASSES * CORE.length ? "done" : "",
       );
-      x.setAttribute("style", "--fill:" + Math.round(fill(sec, i) * 100) + "%");
+      x.style.setProperty("--fill", Math.round(fill(sec, i) * 100) + "%");
       const t = total(sec, i),
         all = PASSES * CORE.length,
         cnt = t === all ? "✓" : "\u00a0",
@@ -325,10 +334,10 @@ export function renderQuiz(view) {
     const b1 = el(
       "button",
       { type: "button", className: "lockb", disabled: true, title: "B1 — в разработке" },
+      lockIcon(),
       el("small", { textContent: "скоро" }),
     );
     b1.setAttribute("aria-label", "Уровень B1 в разработке");
-    if (b1.insertAdjacentHTML) b1.insertAdjacentHTML("afterbegin", lockSvg);
     grid.append(el("div", { className: "blv", textContent: "B1" }), b1);
     const hint =
       sec === "per"

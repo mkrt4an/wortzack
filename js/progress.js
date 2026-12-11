@@ -3,7 +3,7 @@
 import { pool } from "./blocks.js";
 import { cloudUser, fb, loadFirebase, signIn } from "./cloud.js";
 import { ITEMS } from "./data.js";
-import { lockSvg } from "./home.js";
+import { lockIcon } from "./home.js";
 import { dirty, local, rounds } from "./state.js";
 import { flush } from "./store.js";
 import { btn, el } from "./util.js";
@@ -77,9 +77,12 @@ export function favGuest() {
       },
       () => (b.textContent = "Нет связи"),
     );
-  const h = el("div", { className: "lockh" });
-  h.innerHTML = lockSvg;
-  h.append(el("b", { textContent: "Избранное — после входа" }));
+  const h = el(
+    "div",
+    { className: "lockh" },
+    lockIcon(),
+    el("b", { textContent: "Избранное — после входа" }),
+  );
   return [
     h,
     el("p", {
