@@ -260,6 +260,60 @@ test("showing the answer of a card moves nothing", { timeout: 90000 }, async () 
   }
 });
 
+test(
+  "the picture stays where it is from word to word, whatever the length of the translation",
+  { timeout: 120000 },
+  async () => {
+    // on a phone a translation takes from one to four lines; with the group centred, the picture jumped
+    for (const viewport of [
+      { width: 360, height: 640 },
+      { width: 390, height: 800 },
+    ]) {
+      for (const mode of [0, 1]) {
+        const { context, page, problems } = await open({ viewport });
+        await shot(page, `pinned-${viewport.width}-${mode}`, async () => {
+          // a fixed shuffle, so the run is the same every time
+          await page.addInitScript(() => {
+            let a = 12345;
+            Math.random = () => {
+              a = (a + 0x6d2b79f5) | 0;
+              let t = Math.imul(a ^ (a >>> 15), 1 | a);
+              t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+              return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+          });
+          await page.goto(base);
+          await toBlocks(page);
+          await page.locator(".stage > button").nth(mode).click();
+          const tops = new Set();
+          const heights = new Set();
+          for (let i = 0; i < 10; i++) {
+            const top = await page.evaluate(() =>
+              Math.round((document.querySelector(".pic")?.getBoundingClientRect().top ?? 0) + window.scrollY),
+            );
+            const height = await page.evaluate(() =>
+              Math.round(document.querySelector(".ru")?.getBoundingClientRect().height ?? 0),
+            );
+            tops.add(top);
+            heights.add(height);
+            if (mode === 0) {
+              await page.getByRole("button", { name: "Показать ответ" }).click();
+              await page.getByRole("button", { name: "Знал", exact: true }).click();
+            } else {
+              await page.locator(".opts button").first().click();
+              await page.locator("#next").click();
+            }
+          }
+          assert.ok(heights.size >= 2, "the words differ in length: " + [...heights]);
+          assert.equal(tops.size, 1, "the picture moved: " + [...tops]);
+          assert.deepEqual(problems, []);
+        });
+        await context.close();
+      }
+    }
+  },
+);
+
 test("after one visit the app works offline", { timeout: 120000 }, async () => {
   const { context, page, problems } = await open({ serviceWorkers: true });
   await shot(page, "offline", async () => {
