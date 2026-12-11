@@ -31,8 +31,19 @@ import {
 import { renderStats } from "./stats-view.js";
 import { $, setStatus } from "./util.js";
 
+// a round redrawn in place (an answer, the next question) stays where the page was scrolled: emptying the
+// view shrinks the page, and the browser would throw the scroll back to the top
+function scrollKeeper() {
+  const at = document.body?.classList?.contains("inround") ? window.scrollY : 0;
+  const id = round?.id;
+  // only the same round: a new one (after the result, or from another block) starts at the top
+  return (inRound) => {
+    if (inRound && at && round?.id === id) window.scrollTo?.(0, at);
+  };
+}
 export function render() {
   const view = $("view");
+  const restoreScroll = scrollKeeper();
   view.textContent = "";
   setCdList([]);
   const learnPage = tab === "home" || String(tab).startsWith("pos:");
@@ -50,6 +61,7 @@ export function render() {
   else if (learnPage) renderTopics(view, tab.slice(4));
   else renderQuiz(view);
   if (inRound) dockActions(view);
+  restoreScroll(inRound);
   renderConsent(inRound);
   trackScreen();
 }

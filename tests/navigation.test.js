@@ -543,3 +543,20 @@ test("home: the part of speech shows how many words are learned, and the share i
   assert.equal(s.pct(0.5), "50%");
   assert.equal(s.pct(35 / 275), "12,7%");
 });
+
+test("choice round: the line of the transcription is there before the answer (hidden), so nothing jumps after it", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  s.go("inf");
+  s.start("inf", s.blockItems("inf", 0, "choice"), "choice", 0);
+  const word = s.round.list[s.round.i];
+  assert.ok(word.ipa, "the first word has a transcription");
+  const before = app.byClass("ipa");
+  assert.equal(before.length, 1, "the line is on the screen before the answer");
+  assert.match(before[0].attrs.style ?? "", /visibility:\s*hidden/);
+  app.firstOption().click();
+  const after = app.byClass("ipa");
+  assert.equal(after.length, 1);
+  assert.doesNotMatch(after[0].attrs.style ?? "", /visibility/, "visible once answered");
+  assert.equal(after[0]._t, "[" + word.ipa + "]");
+});

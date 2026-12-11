@@ -194,7 +194,7 @@ function renderCard(view, v, rd) {
     );
     card.append(el("div", { className: "acts" }, show), exFoot(rd));
     view.append(card);
-    show.focus();
+    show.focus({ preventScroll: true });
     return;
   }
   // the answer appears under the word; the pair stays in the middle
@@ -233,9 +233,13 @@ function renderChoice(view, v, rd) {
     box.append(b);
   });
   const parts = header(v, rd);
-  // after the answer, how the word sounds, under the Russian word
-  const chip = res ? ipaEl(v) : null;
-  if (chip) parts[2].append(chip);
+  // how the word sounds, under the Russian word: shown after the answer, but its line is there from the
+  // start (invisible), so the picture and the word do not jump when it appears
+  const chip = ipaEl(v);
+  if (chip) {
+    if (!res) chip.style.setProperty("visibility", "hidden");
+    parts[2].append(chip);
+  }
   const card = el(
     "div",
     { className: "card" },
@@ -246,7 +250,7 @@ function renderChoice(view, v, rd) {
   );
   card.append(exFoot(rd));
   view.append(card);
-  if (res) $("next").focus();
+  if (res) $("next").focus({ preventScroll: true });
 }
 document.addEventListener("keydown", (e) => {
   if (
@@ -788,7 +792,8 @@ function renderSpelling(view, v, rd) {
   else spellTools(form, input, v, rd);
   form.append(exFoot(rd));
   view.append(form);
-  (res ? $("next") : input).focus();
+  if (res) $("next").focus({ preventScroll: true });
+  else input.focus();
 }
 
 export function renderQuiz(view) {
