@@ -204,7 +204,7 @@ async function withSound(run) {
     delete globalThis.Audio;
   }
 }
-const pillOf = (app) => app.nodes().find((e) => e.tag === "button" && /(^| )ipachip( |$)/.test(e.className));
+const pillOf = (app) => app.byClass("cspeak")[0];
 const openAnswer = (app, de) => {
   const s = app.scope;
   s.go("inf");
@@ -221,16 +221,16 @@ test("pronunciation: taps alternate between normal and slow, the icon shows the 
     };
     openAnswer(app, "wollen");
     const pill = pillOf(app);
-    assert.ok(pill, "the pill is a button");
-    assert.equal(pill.textContent, "🔊 [ˈvɔlən]");
+    assert.ok(pill, "the speaker in the corner of the card is a button");
+    assert.equal(pill.textContent, "🔊");
     pill.click();
     await settle();
     assert.deepEqual(played, ["blob:audio/wollen.mp3"], "first tap: normal");
-    assert.equal(pill.textContent, "🐢 [ˈvɔlən]", "next tap: slow");
+    assert.equal(pill.textContent, "🐢", "next tap: slow");
     pill.click();
     await settle();
     assert.deepEqual(played.slice(1), ["blob:audio/slow/wollen.mp3"], "second tap: slow");
-    assert.equal(pill.textContent, "🔊 [ˈvɔlən]");
+    assert.equal(pill.textContent, "🔊");
     pill.click();
     await settle();
     assert.equal(played[2], "blob:audio/wollen.mp3", "third tap: normal again");
@@ -243,6 +243,30 @@ test("pronunciation: taps alternate between normal and slow, the icon shows the 
   });
 });
 
+test("the speaker in the corner of the card comes with the answer, in every mode", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  globalThis.Audio = () => {};
+  try {
+    s.go("inf");
+    const word = s.ITEMS.inf.find((x) => x.de === "wollen");
+    s.start("inf", [word], "cards", 0);
+    const hidden = () => /visibility:\s*hidden/.test(app.byClass("cspeak")[0].attrs.style ?? "");
+    assert.equal(app.byClass("cspeak").length, 1, "its room is there from the start");
+    assert.ok(hidden(), "cards: invisible before the answer is shown");
+    app.button("Показать ответ").click();
+    assert.ok(!hidden(), "cards: visible after it");
+    for (const mode of ["choice", "type"]) {
+      s.start("inf", [word], mode, 0);
+      assert.ok(hidden(), mode + ": invisible before the answer");
+      s.round.result = { ok: true, text: "wollen" };
+      s.render();
+      assert.ok(!hidden(), mode + ": visible after it");
+    }
+  } finally {
+    delete globalThis.Audio;
+  }
+});
 test("pronunciation: no recording means the device's own voice", async () => {
   await withSound(async (app, { played, spoken }) => {
     globalThis.fetch = async () => ({ ok: false, status: 404 });

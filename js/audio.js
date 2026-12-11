@@ -1,6 +1,5 @@
 // Speaking a word or an example: the recording, or the device's own voice as a fallback.
 
-import { ipaOf } from "./prefs.js";
 import { el } from "./util.js";
 
 // the German word read aloud by the device's own voice, where there is one
@@ -93,12 +92,11 @@ function speedBtn(className, label, play, text) {
   paint();
   return b;
 }
-// the pronunciation as a pill: 🔊 normal, 🐢 slow, and so on
-export function ipaChip(v) {
-  if (!ipaOf(v)) return null;
-  if (!canSpeak()) return el("div", { className: "ipa", textContent: ipaOf(v) });
-  return speedBtn("ipachip", "Произнести: " + v.de, (slow) => speak(v.de, slow, false), ipaOf(v));
-}
+// the speaker in the corner of the word card: a tap plays the German word (verbs only: they have the recordings)
+export const cardSpeak = (v) =>
+  canSpeak() && v.sec === "inf"
+    ? speedBtn("cspeak", "Произнести: " + v.de, (slow) => speak(v.de, slow, false))
+    : null;
 // the word read aloud in the list of a block (verbs only: they have the recordings)
 export const wordSpeak = (sec, v) =>
   canSpeak() && sec === "inf"

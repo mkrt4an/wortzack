@@ -1,6 +1,6 @@
 // The round screen: card, choice and spelling.
 
-import { exSpeak, ipaChip, wordSpeak } from "./audio.js";
+import { cardSpeak, exSpeak, wordSpeak } from "./audio.js";
 import {
   abandon,
   badItems,
@@ -81,6 +81,29 @@ const corner = (v) => {
   const star = starBtn(v);
   return lvl || star ? el("div", { className: "corner" }, lvl, star) : null;
 };
+// the speaker of the German word, in the bottom right corner of the word card. The word would give the answer
+// away, so the speaker is there from the start (its room is kept) but invisible until the answer comes
+function speaker(v, rd) {
+  const b = cardSpeak(v);
+  if (b && !(rd.mode === "cards" ? rd.open : rd.result)) b.style.setProperty("visibility", "hidden");
+  return b;
+}
+const wordCard = (v, rd) => {
+  const sp = speaker(v, rd);
+  return el(
+    "div",
+    { className: "qrow wcard" + (sp ? " spk" : "") },
+    corner(v),
+    v.pic ? picEl(v) : null,
+    sp,
+    el(
+      "div",
+      {},
+      el("div", { className: "wline" }, el("div", { className: "ru", textContent: v.q })),
+      subText(v) ? el("div", { className: "mute", textContent: subText(v) }) : null,
+    ),
+  );
+};
 /** @returns {[HTMLElement, HTMLElement, HTMLElement, null]} the top, the bar, the question (the answer is added to it), a spare */
 const header = (v, rd) => [
   roundTop(v, rd),
@@ -91,18 +114,7 @@ const header = (v, rd) => [
       style: "width:" + ((rd.i + (rd.result ? 1 : 0)) / rd.list.length) * 100 + "%",
     }),
   ),
-  el(
-    "div",
-    { className: "qrow wcard" },
-    corner(v),
-    v.pic ? picEl(v) : null,
-    el(
-      "div",
-      {},
-      el("div", { className: "wline" }, el("div", { className: "ru", textContent: v.q })),
-      subText(v) ? el("div", { className: "mute", textContent: subText(v) }) : null,
-    ),
-  ),
+  wordCard(v, rd),
   null,
 ];
 const exBtn = (rd) => {
@@ -164,7 +176,7 @@ function renderCard(view, v, rd) {
       "div",
       { className: cls },
       el("b", { lang: "de", textContent: v.show }),
-      ipaChip(v),
+      ipaEl(v),
       v.ex ? el("span", { lang: "de", textContent: v.ex }) : null,
     );
   if (!rd.open) {

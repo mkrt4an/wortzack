@@ -1397,20 +1397,6 @@ a.lrow::after {
 .fb.ans .ipa {
   margin-top: 2px;
 }
-.ipachip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-2);
-  height: 36px;
-  margin-top: var(--s-2);
-  padding: 0 14px;
-  border: 1.5px solid var(--accent);
-  border-radius: 18px;
-  background: var(--card);
-  color: var(--accent);
-  font-size: var(--fs-sm);
-  font-weight: 500;
-}
 .wrow .wspeak {
   flex: none;
   width: 40px;
@@ -1553,7 +1539,7 @@ body.inround #view {
   text-align: center;
   gap: var(--s-4);
   margin: var(--s-3) 0;
-  padding: clamp(40px, 6dvh, 56px) var(--s-4) var(--s-3);
+  padding: clamp(24px, 3dvh, 32px) var(--s-4) var(--s-3);
   background: var(--card);
   border: 1.5px solid var(--line);
   border-radius: 20px;
@@ -1581,6 +1567,22 @@ body.inround #view {
   background: var(--bg);
   color: var(--mute);
   font-size: var(--fs-sm);
+}
+/* the room of the speaker is kept from the start (it comes with the answer), so the text never runs under it */
+.card.q > .qrow.spk {
+  padding-bottom: 40px;
+}
+.card.q button.cspeak {
+  position: absolute;
+  right: var(--s-3);
+  bottom: 5px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  background: var(--card);
+  font-size: 1.1rem;
 }
 .card.q .corner button.star {
   width: 44px;
@@ -1688,16 +1690,25 @@ body.inround #view {
   .card.q > .qrow {
     margin: var(--s-2) 0;
     gap: var(--s-2);
-    padding: 28px var(--s-3) var(--s-2);
+    padding: 20px var(--s-3) var(--s-2);
   }
   .card.q .opts {
     gap: var(--s-2);
   }
   .card.q .opts button {
-    min-height: 50px;
+    min-height: 46px;
+  }
+  .card.q > .qrow.spk {
+    padding-bottom: 38px;
+  }
+  .card.q button.cspeak {
+    bottom: 4px;
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
   }
   .card.q > .acts {
-    margin-top: var(--s-4);
+    margin-top: var(--s-3);
   }
   .card.q > .acts button {
     min-height: 52px;
