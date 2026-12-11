@@ -1052,7 +1052,7 @@ button.row2.off {
   color: var(--accent);
   font-size: var(--fs-xs);
 }
-.srcs a {
+.srcs > a {
   display: flex;
   align-items: center;
   gap: var(--s-3);
@@ -1062,18 +1062,18 @@ button.row2.off {
   text-decoration: none;
   font-size: var(--fs-md);
 }
-.srcs a:first-child {
+.srcs > a:first-child {
   border-top: 0;
 }
-.srcs a span {
+.srcs > a span {
   flex: 1;
 }
-.srcs a small {
+.srcs > a small {
   display: block;
   color: var(--mute);
   font-size: var(--fs-xs);
 }
-.srcs a i {
+.srcs > a i {
   font-style: normal;
   color: var(--accent);
 }
@@ -1083,6 +1083,10 @@ button.row2.off {
   border-top: 1px solid var(--line);
   color: var(--mute);
   font-size: var(--fs-xs);
+}
+/* a link inside the note stays a link in the text */
+.srcs > p.hint a {
+  color: var(--accent);
 }
 .auto .hint {
   display: block;
@@ -1734,4 +1738,16 @@ button.link,
 }
 .exfoot svg {
   color: var(--accent);
+}
+/* whoever asked their system for less motion gets none: the few short transitions (the chevron, the
+   switch) become instant */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

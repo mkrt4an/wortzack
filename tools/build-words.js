@@ -161,7 +161,7 @@ ${levels
 ${faq.map(([q, a], i) => `<details${i ? "" : " open"}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n")}
 </div>
 <div class="cta"><b>Выучить эти слова: карточки, выбор, написание</b><a href="./">Начать бесплатно</a></div>
-<p class="src">Источники: ${SOURCES.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join(", ")}. Транскрипция (IPA) — <a href="https://de.wiktionary.org/">Викисловарь</a>, лицензия CC BY-SA 4.0.</p>
+<p class="src">Источники: ${SOURCES.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join(", ")}. Транскрипция (IPA) — <a href="https://de.wiktionary.org/">Викисловарь</a>, лицензия <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru">CC BY-SA 4.0</a>. <a href="licenses.html">Все источники и лицензии</a>.</p>
 </main>
 </body>
 </html>

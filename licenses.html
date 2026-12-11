@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Источники и лицензии · Wortzack</title>
+    <meta
+      name="description"
+      content="Откуда в Wortzack слова, транскрипция, озвучка и шрифт, и на каких лицензиях они использованы."
+    />
+    <link rel="canonical" href="https://wortzack.github.io/licenses.html" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+    <meta name="theme-color" content="#2f4bb5" />
+    <style>
+      /* Inter from the site itself (fonts/, SIL OFL), not from Google Fonts: no request to Google on a visit.
+         One variable file a script, every weight from 400 to 700. */
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url(fonts/inter-cyrillic.woff2) format("woff2");
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url(fonts/inter-latin-ext.woff2) format("woff2");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+          U+A720-A7FF;
+      }
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url(fonts/inter-latin.woff2) format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+          U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      body {
+        margin: 0;
+        background: #eef0f4;
+        color: #1b2340;
+        font:
+          16px/1.55 "Inter",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      header {
+        background: #2f4bb5;
+        padding: env(safe-area-inset-top) 16px 0;
+      }
+      header a {
+        display: inline-block;
+        padding: 18px 0;
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 24px 16px 48px;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: 26px;
+        line-height: 1.25;
+      }
+      h2 {
+        margin: 24px 0 6px;
+        font-size: 17px;
+      }
+      p,
+      ul {
+        margin: 0 0 10px;
+      }
+      a {
+        color: #2f4bb5;
+      }
+      .mute {
+        color: #5d6580;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <header><a href="./">← Wortzack</a></header>
+    <main>
+      <h1>Источники и лицензии</h1>
+      <p>Откуда в Wortzack слова, транскрипция, озвучка и шрифт, и на каких условиях они использованы.</p>
+
+      <h2>Транскрипция (IPA) — Викисловарь</h2>
+      <p>
+        Транскрипция произношения (поле <code>ipa</code> в <code>data/verbs.json</code>, на экранах приложения
+        и в списке слов) взята из статей немецкого Викисловаря,
+        <a href="https://de.wiktionary.org/">de.wiktionary.org</a>. Страница каждого слова — по адресу
+        <code>https://de.wiktionary.org/wiki/&lt;слово&gt;</code>, например
+        <a href="https://de.wiktionary.org/wiki/gehen">gehen</a>; авторы статьи перечислены в истории её
+        правок.
+      </p>
+      <ul>
+        <li>
+          Лицензия:
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru"
+            >Creative Commons «Attribution-ShareAlike» 4.0 (CC BY-SA 4.0)</a
+          >.
+        </li>
+        <li>
+          Изменения: из статей взята только транскрипция; у возвратных глаголов в начало добавлено «zɪç».
+        </li>
+        <li>
+          Эти данные распространяются дальше на тех же условиях, CC BY-SA 4.0, и предоставляются «как есть»,
+          без гарантий.
+        </li>
+      </ul>
+
+      <h2>Озвучка</h2>
+      <p>
+        Слова и примеры озвучены синтезом голоса Thorsten в проекте
+        <a href="https://github.com/rhasspy/piper">Piper</a>. Голос выпущен под
+        <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ru">CC0</a>
+        (<a href="https://www.thorsten-voice.de/">thorsten-voice.de</a>).
+      </p>
+
+      <h2>Шрифт</h2>
+      <p>
+        <a href="https://github.com/rsms/inter">Inter</a>, © The Inter Project Authors, лицензия
+        <a href="fonts/OFL.txt">SIL Open Font License 1.1</a>. Шрифт лежит на самом сайте, к Google Fonts
+        запросов нет.
+      </p>
+
+      <h2>Слова и уровни</h2>
+      <p>
+        Слова и уровни сверены с официальными списками Goethe-Institut и telc (ссылки — в «Настройки» →
+        «Источники» и под списком слов на странице
+        <a href="words.html">Немецкие слова A1–A2</a>). Переводы, примеры и картинки составлены для
+        приложения. Wortzack не связан с Goethe-Institut и telc; их названия принадлежат их владельцам.
+      </p>
+
+      <h2>Авторские права</h2>
+      <p>
+        © 2026 Wortzack. Все права защищены: код, переводы, примеры и картинки нельзя копировать, изменять и
+        распространять без разрешения автора. Исключение — материалы третьих лиц, описанные выше: они остаются
+        на своих лицензиях.
+      </p>
+      <p>
+        Исходный код доступен для просмотра на
+        <a href="https://github.com/wortzack/wortzack.github.io">GitHub</a>: бесплатный хостинг сайта требует
+        публичного репозитория. Это не лицензия на использование кода.
+      </p>
+
+      <p class="mute">Обновлено: декабрь 2026.</p>
+    </main>
+  </body>
+</html>

@@ -226,7 +226,15 @@ function sourcesCard() {
       { className: "hint" },
       "Слова и уровни сверены с этими списками. Переводы, примеры и картинки составлены для приложения. Транскрипция (IPA) — из ",
       el("a", { href: "https://de.wiktionary.org/", target: "_blank", rel: "noopener" }, "Викисловаря"),
-      ", лицензия CC BY-SA 4.0. Озвучка — синтез голоса Thorsten (проект Piper, CC0).",
+      ", лицензия ",
+      el(
+        "a",
+        { href: "https://creativecommons.org/licenses/by-sa/4.0/deed.ru", target: "_blank", rel: "noopener" },
+        "CC BY-SA 4.0",
+      ),
+      ". Озвучка — синтез голоса Thorsten (проект Piper, CC0). ",
+      el("a", { href: "licenses.html" }, "Все источники и лицензии"),
+      ".",
     ),
   );
 }
