@@ -149,9 +149,11 @@ test("pronunciation (IPA): on by default, under the answer, switch is saved", as
   assert.equal(s.showIpa, true);
   s.go("inf");
   s.start("inf", [v], "cards", 0);
-  assert.ok(!app.text().includes("[ˈvɔlən]"), "not before the answer");
+  // before the answer its place is kept, but it cannot be seen
+  assert.match(app.byClass("fb ans")[0].attrs.style ?? "", /visibility:\s*hidden/, "not before the answer");
   app.button("Показать ответ").click();
   assert.ok(app.text().includes("[ˈvɔlən]"), "under the answer");
+  assert.doesNotMatch(app.byClass("fb ans")[0].attrs.style ?? "", /visibility/, "visible once shown");
   s.showIpa = false;
   s.render();
   assert.ok(!app.text().includes("[ˈvɔlən]"), "switched off");

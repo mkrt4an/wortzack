@@ -228,6 +228,38 @@ test(
   },
 );
 
+test("showing the answer of a card moves nothing", { timeout: 90000 }, async () => {
+  for (const viewport of [
+    { width: 390, height: 600 },
+    { width: 390, height: 800 },
+    { width: 654, height: 896 },
+  ]) {
+    const { context, page, problems } = await open({ viewport });
+    await shot(page, "cards-jump-" + viewport.height, async () => {
+      await page.addInitScript(() => localStorage.setItem("exbtn", "1"));
+      await page.goto(base);
+      await toBlocks(page);
+      await page.locator(".stage > button").first().click();
+      await page.getByRole("button", { name: "Показать ответ" }).waitFor();
+      const places = async () => {
+        const out = [];
+        for (const sel of [".pic", ".ru", ".card > .acts", ".exfoot"]) {
+          const box = await page.locator(sel).first().boundingBox();
+          out.push([sel, box && [Math.round(box.x), Math.round(box.y), Math.round(box.height)]]);
+        }
+        out.push(["scrollY", await page.evaluate(() => Math.round(window.scrollY))]);
+        return out;
+      };
+      const was = await places();
+      await page.getByRole("button", { name: "Показать ответ" }).click();
+      await page.getByRole("button", { name: "Знал", exact: true }).waitFor();
+      assert.deepEqual(await places(), was, "at " + viewport.height + "px high");
+      assert.deepEqual(problems, []);
+    });
+    await context.close();
+  }
+});
+
 test("after one visit the app works offline", { timeout: 120000 }, async () => {
   const { context, page, problems } = await open({ serviceWorkers: true });
   await shot(page, "offline", async () => {

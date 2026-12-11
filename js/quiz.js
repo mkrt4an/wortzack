@@ -184,6 +184,10 @@ function renderCard(view, v, rd) {
       v.ex ? el("span", { lang: "de", textContent: v.ex }) : null,
     );
   if (!rd.open) {
+    // the place of the answer is kept (invisible), so the picture and the word do not jump when it appears
+    const room = answerBox("fb ans");
+    room.style.setProperty("visibility", "hidden");
+    group.append(room);
     const show = btn(
       "Показать ответ",
       () => {
