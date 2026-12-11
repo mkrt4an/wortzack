@@ -26,9 +26,9 @@ export function stats(sec) {
   for (const v of ITEMS[sec]) s[v.key] = { seen: 0, ok: 0, streak: 0, last: 0, lastOk: false, wrong: [] };
   const played = Object.values(rounds)
     .filter((r) => r.section === sec && Array.isArray(r.answers))
-    .sort((a, b) => a.at - b.at);
+    .sort((a, b) => (a.at ?? 0) - (b.at ?? 0));
   for (const r of played)
-    for (const a of r.answers) {
+    for (const a of r.answers ?? []) {
       if (a.m === "spell") continue; // the old spelling mode, removed
       if (s[a.n]) tally(s[a.n], a, r.at);
     }
@@ -106,7 +106,7 @@ export function starBtn(v, after) {
     b.textContent = on ? "★" : "☆";
     b.setAttribute("aria-pressed", String(on));
     b.setAttribute("aria-label", on ? "Убрать из избранного" : "Добавить в избранное");
-    b.title = b.getAttribute("aria-label");
+    b.title = b.getAttribute("aria-label") ?? "";
   };
   upd();
   b.onclick = () => {

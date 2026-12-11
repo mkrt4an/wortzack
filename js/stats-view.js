@@ -105,6 +105,7 @@ function statBlocks(sec, s) {
   let most = 0;
   for (let b = 0; b < nBlocks(sec); b++) most = Math.max(most, blockWords(sec, b).length);
   const grid = el("div", { className: "card lst bgrid", style: "--n:" + most });
+  /** @type {string | null} */
   let lvl = null;
   for (let b = 0; b < nBlocks(sec); b++) {
     // "A1 · 11–20": the level once as a heading, the numbers on the row

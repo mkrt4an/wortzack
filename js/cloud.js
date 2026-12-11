@@ -10,12 +10,16 @@ import { btn, cmp, el } from "./util.js";
 // the cloud copy follows it and brings in what other devices saved. The SDK loads only when needed.
 const CLOUD_KEY = "wortzack.cloud";
 export const cloudDirty = new Set();
-export let fb = null,
-  fbLoading = null,
-  cloudUser = null,
-  cloudOff = null,
-  cloudNote = "",
-  updAccount = () => {};
+/** @type {Firebase | null} */
+export let fb = null;
+/** @type {Promise<Firebase> | null} */
+export let fbLoading = null;
+/** @type {{ uid: string, name: string, email: string } | null} */
+export let cloudUser = null;
+/** @type {(() => void) | null} stops listening to the cloud */
+export let cloudOff = null;
+export let cloudNote = "";
+export let updAccount = () => {};
 // the same record as text, whatever the order of its keys
 const canon = (o) =>
   JSON.stringify(o, (_key, v) =>
@@ -139,6 +143,7 @@ function onUser(user) {
   if (!user) return cloudSay("");
   setCloudWanted(true);
   cloudSay("Синхронизирую…");
+  if (!fb) return;
   const { fs, store } = fb;
   let first = true;
   // with the local cache the first answer comes from it; when the server then agrees, only the
@@ -169,11 +174,12 @@ export function signIn() {
   if (!fb) return;
   const p = new fb.au.GoogleAuthProvider();
   // called straight from the tap, so Safari does not block the window
-  fb.au.signInWithPopup(fb.auth, p).catch((e) => {
+  const f = fb;
+  f.au.signInWithPopup(f.auth, p).catch((e) => {
     const c = e?.code || "";
     if (c === "auth/popup-blocked" || c === "auth/operation-not-supported-in-this-environment") {
       setCloudWanted(true);
-      return fb.au.signInWithRedirect(fb.auth, p).catch((x) => cloudSay(authError(x)));
+      return f.au.signInWithRedirect(f.auth, p).catch((x) => cloudSay(authError(x)));
     }
     if (c !== "auth/popup-closed-by-user" && c !== "auth/cancelled-popup-request") cloudSay(authError(e));
   });

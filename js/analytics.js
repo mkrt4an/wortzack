@@ -19,8 +19,9 @@ export let gaOn = (() => {
   const l = window.location;
   return !!GA_ID && !!l && l.protocol === "https:" && !window.claude;
 })();
-let gaLoaded = false,
-  gaLast = null;
+let gaLoaded = false;
+/** @type {string | null} */
+let gaLast = null;
 const consent = () => {
   try {
     return localStorage.getItem(CONSENT_KEY);
@@ -36,7 +37,7 @@ function loadGA() {
   // gtag.js reads an arguments object, not an array: `...args` would not be understood
   window.gtag = function () {
     // biome-ignore lint/complexity/noArguments: the form gtag.js requires
-    window.dataLayer.push(arguments);
+    window.dataLayer?.push(arguments);
   };
   // statistics only: nothing for ads, no Google signals
   window.gtag("consent", "default", {
@@ -61,7 +62,7 @@ function setConsent(yes) {
     localStorage.setItem(CONSENT_KEY, yes ? "1" : "0");
   } catch {}
   if (!yes && gaLoaded) {
-    window.gtag("consent", "update", { analytics_storage: "denied" });
+    window.gtag?.("consent", "update", { analytics_storage: "denied" });
     window["ga-disable-" + GA_ID] = true;
     // the cookies GA has set: _ga, _ga_<id>
     const host = window.location.hostname;
@@ -142,7 +143,7 @@ export function trackScreen() {
   gaLast = sc.path;
   const l = window.location;
   // the site's own address, then the screen's path
-  window.gtag("event", "page_view", {
+  window.gtag?.("event", "page_view", {
     page_location: l.origin + l.pathname.replace(/\/[^/]*$/, "") + sc.path,
     page_title: sc.title,
   });

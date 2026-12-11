@@ -17,12 +17,15 @@ const ONLINE_BEAT = 60000,
   COUNT_URL = FS_REST + ":runAggregationQuery" + FS_KEY,
   GUEST_KEY = "wortzack.guest",
   GUEST_ID = /^g_[A-Za-z0-9]{20}$/;
-export let online = null,
-  onlineTimer = null,
-  guestId = null,
-  guestMarked = false,
-  // server time minus this device's time, learnt from the last answer: a wrong clock does not skew the count
-  skew = 0;
+/** @type {number | null} how many are online, once known */
+export let online = null;
+/** @type {ReturnType<typeof setInterval> | null} */
+export let onlineTimer = null;
+/** @type {string | null} */
+export let guestId = null;
+export let guestMarked = false;
+// server time minus this device's time, learnt from the last answer: a wrong clock does not skew the count
+export let skew = 0;
 const pageHidden = () => !!document && document.visibilityState === "hidden";
 function onlineText() {
   return online ? "Сейчас онлайн: " + online : "";
@@ -36,17 +39,20 @@ function showOnline() {
 }
 function guest() {
   if (guestId) return guestId;
+  /** @type {string | null} */
+  let id = null;
   try {
-    guestId = localStorage.getItem(GUEST_KEY);
+    id = localStorage.getItem(GUEST_KEY);
   } catch {}
-  if (!GUEST_ID.test(guestId || "")) {
+  if (!id || !GUEST_ID.test(id)) {
     const abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-    guestId = "g_" + Array.from(crypto.getRandomValues(new Uint8Array(20)), (b) => abc[b % 62]).join("");
+    id = "g_" + Array.from(crypto.getRandomValues(new Uint8Array(20)), (b) => abc[b % 62]).join("");
     try {
-      localStorage.setItem(GUEST_KEY, guestId);
+      localStorage.setItem(GUEST_KEY, id);
     } catch {}
   }
-  return guestId;
+  guestId = id;
+  return id;
 }
 function beat() {
   if (pageHidden()) return;

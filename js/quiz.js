@@ -58,7 +58,7 @@ function picEl(v) {
   return d;
 }
 // round header: back to the blocks, where you are and the count; the progress bar under it
-function roundTop(v) {
+function roundTop(v, rd) {
   const back = Object.assign(
     btn(
       "←",
@@ -72,11 +72,11 @@ function roundTop(v) {
   );
   back.setAttribute("aria-label", "К блокам");
   const what =
-    round.kind === "fav"
+    rd.kind === "fav"
       ? "Избранное"
-      : round.kind === "err"
+      : rd.kind === "err"
         ? "Повторение ошибок"
-        : "Блок " + blockName(round.sec, round.block);
+        : "Блок " + blockName(rd.sec, rd.block);
   return el(
     "div",
     { className: "top" },
@@ -86,18 +86,19 @@ function roundTop(v) {
       { className: "rtitle" },
       // the block on the first line (it fits a phone with its level), the mode and the topic under it
       el("b", { textContent: what }),
-      el("small", { textContent: MODES[round.mode] + " · " + SECS[round.sec] }),
+      el("small", { textContent: MODES[rd.mode] + " · " + SECS[rd.sec] }),
     ),
-    v ? el("span", { className: "mute cnt", textContent: round.i + 1 + "/" + round.list.length }) : null,
+    v ? el("span", { className: "mute cnt", textContent: rd.i + 1 + "/" + rd.list.length }) : null,
   );
 }
-const header = (v) => [
-  roundTop(v),
+/** @returns {[HTMLElement, HTMLElement, HTMLElement, null]} the top, the bar, the question (the answer is added to it), a spare */
+const header = (v, rd) => [
+  roundTop(v, rd),
   el(
     "div",
     { className: "pb acc rbar" },
     el("i", {
-      style: "width:" + ((round.i + (round.result ? 1 : 0)) / round.list.length) * 100 + "%",
+      style: "width:" + ((rd.i + (rd.result ? 1 : 0)) / rd.list.length) * 100 + "%",
     }),
   ),
   el(
@@ -120,9 +121,9 @@ const header = (v) => [
   ),
   null,
 ];
-const exBtn = () => {
-  const b = btn("Пример предложения", toggleEx, round.ex ? "open" : "");
-  b.setAttribute("aria-expanded", String(!!round.ex));
+const exBtn = (rd) => {
+  const b = btn("Пример предложения", toggleEx, rd.ex ? "open" : "");
+  b.setAttribute("aria-expanded", String(!!rd.ex));
   const chevron = svgEl(
     {
       viewBox: "0 0 24 24",
@@ -139,11 +140,11 @@ const exBtn = () => {
   if (chevron) b.append(chevron);
   return b;
 };
-const exFoot = () => {
+const exFoot = (rd) => {
   if (!showExBtn) return el("span");
-  const f = el("div", { className: "exfoot" }, exBtn());
-  const v = round.list[round.i];
-  if (round.ex && v.sde)
+  const f = el("div", { className: "exfoot" }, exBtn(rd));
+  const v = rd.list[rd.i];
+  if (rd.ex && v.sde)
     f.append(
       el(
         "div",
@@ -160,6 +161,7 @@ const exFoot = () => {
   return f;
 };
 function toggleEx() {
+  if (!round) return;
   const a = field("answer"),
     t = a && !round.result ? a.value : "";
   if (!round.ex && !round.result) round.exSeen = true;
@@ -169,8 +171,8 @@ function toggleEx() {
   if (b && t) b.value = t;
 }
 const nextBtn = () => Object.assign(btn("Дальше", next, "primary"), { id: "next" });
-function renderCard(view, v) {
-  const parts = header(v),
+function renderCard(view, v, rd) {
+  const parts = header(v, rd),
     group = parts[2];
   const card = el("div", { className: "card" }, ...parts);
   const answerBox = (cls) =>
@@ -181,16 +183,16 @@ function renderCard(view, v) {
       ipaChip(v),
       v.ex ? el("span", { lang: "de", textContent: v.ex }) : null,
     );
-  if (!round.open) {
+  if (!rd.open) {
     const show = btn(
       "Показать ответ",
       () => {
-        round.open = true;
+        rd.open = true;
         render();
       },
       "primary",
     );
-    card.append(el("div", { className: "acts" }, show), exFoot());
+    card.append(el("div", { className: "acts" }, show), exFoot(rd));
     view.append(card);
     show.focus();
     return;
@@ -204,23 +206,23 @@ function renderCard(view, v) {
       btn("Знал", () => grade(true), "primary"),
       btn("Не знал", () => grade(false)),
     ),
-    exFoot(),
+    exFoot(rd),
   );
   view.append(card);
 }
-function renderChoice(view, v) {
-  const res = round.result;
-  round.options = round.options || options(v);
+function renderChoice(view, v, rd) {
+  const res = rd.result;
+  rd.options = rd.options || options(v);
   const box = el("div", { className: "opts" });
-  round.options.forEach((o, i) => {
+  rd.options.forEach((o, i) => {
     const right = o.key === v.key || o.de === v.de;
     const mark = !res ? "" : right ? "good" : o.de === res.text ? "bad" : "";
     const b = btn(
       (showNum ? i + 1 + ". " : "") + o.de,
       () => {
-        if (round.result) return;
+        if (rd.result) return;
         const ok = right;
-        round.result = { ok, text: o.de };
+        rd.result = { ok, text: o.de };
         save(v, ok, o.de);
         render();
         advance();
@@ -230,9 +232,10 @@ function renderChoice(view, v) {
     b.disabled = !!res;
     box.append(b);
   });
-  const parts = header(v);
+  const parts = header(v, rd);
   // after the answer, how the word sounds, under the Russian word
-  if (res && ipaOf(v)) parts[2].append(ipaEl(v));
+  const chip = res ? ipaEl(v) : null;
+  if (chip) parts[2].append(chip);
   const card = el(
     "div",
     { className: "card" },
@@ -241,7 +244,7 @@ function renderChoice(view, v) {
     // the slot of "Дальше" is kept empty before the answer, so the options do not move
     res ? el("div", { className: "acts" }, nextBtn()) : el("div", { className: "acts slot" }),
   );
-  card.append(exFoot());
+  card.append(exFoot(rd));
   view.append(card);
   if (res) $("next").focus();
 }
@@ -392,7 +395,7 @@ function modesCard(sec, b) {
   const todo = nextMode(sec, b);
   // one primary button: an unfinished pass of the next mode, else any unfinished one, else the next pass
   const openOf = Object.fromEntries(Object.keys(MODES).map((m) => [m, openFor(sec, b, m)]));
-  const lead = openOf[todo] ? todo : Object.keys(MODES).find((m) => openOf[m]) || todo;
+  const lead = todo && openOf[todo] ? todo : Object.keys(MODES).find((m) => openOf[m]) || todo;
   for (const [i, m] of Object.keys(MODES).entries()) card.append(stageRow(sec, b, m, i, lead, openOf[m]));
   return card;
 }
@@ -571,16 +574,16 @@ function renderBlocks(view, sec) {
 
 // ---- the end of a round: the score, the mistakes, where to go next ----
 
-function resultLabel(rs) {
-  if (round.kind === "fav") return "Избранное, " + MODES[round.mode];
-  if (round.block === null) return "Повторение ошибок";
+function resultLabel(rs, rd) {
+  if (rd.kind === "fav") return "Избранное, " + MODES[rd.mode];
+  if (rd.block === null) return "Повторение ошибок";
   return (
     "Блок " +
-    blockName(rs, round.block) +
+    blockName(rs, rd.block) +
     ", " +
-    MODES[round.mode] +
+    MODES[rd.mode] +
     ": пройдено " +
-    passes(rs, round.block, round.mode) +
+    passes(rs, rd.block, rd.mode) +
     " из " +
     PASSES
   );
@@ -630,25 +633,25 @@ function nextRun(rs, b, row, mid) {
   if (target !== b) go.append(el("small", { textContent: "блок " + blockName(rs, target) }));
   row.append(go);
 }
-function renderResults(view) {
-  const good = round.results.filter((r) => r.ok).length,
-    miss = round.results.filter((r) => !r.ok),
-    rs = round.sec;
+function renderResults(view, rd) {
+  const good = rd.results.filter((r) => r.ok).length,
+    miss = rd.results.filter((r) => !r.ok),
+    rs = rd.sec;
   // the score, the note and the mistakes sit in the middle of the free space, the buttons at the bottom
   const mid = el(
     "div",
     { className: "ctr" },
-    el("div", { className: "score", textContent: good + " из " + round.results.length }),
-    el("div", { className: "mute cap", textContent: SECS[rs] + " · " + resultLabel(rs) }),
+    el("div", { className: "score", textContent: good + " из " + rd.results.length }),
+    el("div", { className: "mute cap", textContent: SECS[rs] + " · " + resultLabel(rs, rd) }),
   );
-  const card = el("div", { className: "card" }, roundTop(null), mid);
+  const card = el("div", { className: "card" }, roundTop(null, rd), mid);
   if (miss.length) mid.append(el("div", { className: "sec", textContent: "Ошибки" }), missList(miss));
   else mid.append(el("div", { className: "cap good", textContent: "Без ошибок" }));
   const again = miss.map((r) => r.v),
-    mode = round.mode,
-    kind = round.kind;
+    mode = rd.mode,
+    kind = rd.kind;
   const row = el("div", { className: "acts col" });
-  if (round.block !== null) nextRun(rs, round.block, row, mid);
+  if (rd.block !== null) nextRun(rs, rd.block, row, mid);
   if (kind === "fav") row.append(btn("Ещё раз", () => start(rs, favList(rs), mode, null, "fav"), "primary"));
   if (again.length)
     row.append(btn("Повторить ошибки", () => start(rs, again, mode, null, kind === "fav" ? "fav" : "err")));
@@ -699,7 +702,7 @@ function hintText(v) {
   );
 }
 // before the answer: the umlaut keys, the hint, "Не знаю", "Проверить"
-function spellTools(form, input, v) {
+function spellTools(form, input, v, rd) {
   const keys = el("div", { className: "keys" });
   for (const c of ["ä", "ö", "ü", "ß"])
     keys.append(
@@ -713,7 +716,7 @@ function spellTools(form, input, v) {
       ),
     );
   const note = el("div", { id: "note" });
-  if (round.hint) {
+  if (rd.hint) {
     note.className = "fb mid";
     note.textContent = hintText(v);
   }
@@ -730,9 +733,10 @@ function spellTools(form, input, v) {
         "Подсказка",
         () => {
           const t = input.value;
-          round.hint = true;
+          rd.hint = true;
           render();
-          field("answer").value = t;
+          const a = field("answer");
+          if (a) a.value = t;
         },
         "link",
       ),
@@ -764,8 +768,8 @@ function spellVerdict(form, v, res) {
     ),
   );
 }
-function renderSpelling(view, v) {
-  const res = round.result;
+function renderSpelling(view, v, rd) {
+  const res = rd.result;
   const input = spellInput(v, res);
   const form = el(
     "form",
@@ -777,12 +781,12 @@ function renderSpelling(view, v) {
         else answer(input.value);
       },
     },
-    ...header(v),
+    ...header(v, rd),
     input,
   );
   if (res) spellVerdict(form, v, res);
-  else spellTools(form, input, v);
-  form.append(exFoot());
+  else spellTools(form, input, v, rd);
+  form.append(exFoot(rd));
   view.append(form);
   (res ? $("next") : input).focus();
 }
@@ -791,9 +795,9 @@ export function renderQuiz(view) {
   const sec = tab;
   if (LOCKED[sec]) return renderLocked(view, sec);
   if (!round) return renderBlocks(view, sec);
-  if (round.i >= round.list.length) return renderResults(view);
+  if (round.i >= round.list.length) return renderResults(view, round);
   const v = round.list[round.i];
-  if (round.mode === "cards") return renderCard(view, v);
-  if (round.mode === "choice") return renderChoice(view, v);
-  return renderSpelling(view, v);
+  if (round.mode === "cards") return renderCard(view, v, round);
+  if (round.mode === "choice") return renderChoice(view, v, round);
+  return renderSpelling(view, v, round);
 }

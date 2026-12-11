@@ -26,8 +26,9 @@ try {
     ),
   );
 } catch (e) {
-  document.getElementById("view").textContent =
-    "Не удалось загрузить слова. Проверь подключение к интернету и обнови страницу.";
+  const view = document.getElementById("view");
+  if (view)
+    view.textContent = "Не удалось загрузить слова. Проверь подключение к интернету и обнови страницу.";
   throw e;
 }
 // a verb's number n is its position in the list (1-based); statistics are stored by it
@@ -51,6 +52,7 @@ const EXS = byVerb((d) => ({
 // close synonyms: typing one of them is not counted as a mistake
 const ALT = Object.fromEntries(VERB_DATA.filter((d) => d.synonyms).map((d) => [d.de, d.synonyms]));
 // every question is an item: key (stats), vn (verb number), q/sub (prompt), de (answer), show (answer with pronoun), ex (line under the answer)
+/** @type {Record<string, Item[]>} */
 export const ITEMS = {
   inf: VERBS.map((v) => ({
     ...v,

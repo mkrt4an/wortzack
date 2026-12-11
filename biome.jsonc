@@ -7,8 +7,9 @@
   //  - the "all" preset: mostly taste, hundreds of hits;
   //  - useBlockStatements (297) and noMagicNumbers (195): taste; the formatter already indents a body,
   //    so the "goto fail" mistake braces guard against cannot hide;
-  //  - noUnnecessaryConditions: wrong while strictNullChecks is off (a loop counter is "always 0");
-  //    worth another try once that flag is on;
+  //  - noUnnecessaryConditions: 7 hits, 6 wrong (Biome reads a loop counter `let i = 0` as always 0
+  //    and our on/off switches GA_ID and STATS_LOCKED as constants); it infers types itself, so tsc's
+  //    strictNullChecks does not help it;
   //  - noImportCycles: screens and main.js call each other on purpose (see README, the part about modules).
   "linter": {
     "enabled": true,

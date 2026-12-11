@@ -1,17 +1,22 @@
 // The state shared by the screens; other modules change it through the setters.
 
-export let db = null,
-  uid = null,
-  rounds = {},
-  round = null,
-  tab = "home",
-  backFromSet = "home",
-  backFromStats = "home",
-  statSec = "inf",
-  statPick = null,
-  loaded = false,
-  saving = false,
-  local = false;
+/** @type {any} the Claude artifact database, when the page runs inside Claude */
+export let db = null;
+/** @type {string | null} */
+export let uid = null;
+/** @type {Record<string, StoredRound>} */
+export let rounds = {};
+/** @type {Round | null} */
+export let round = null;
+export let tab = "home";
+export let backFromSet = "home";
+export let backFromStats = "home";
+export let statSec = "inf";
+/** @type {number | null} */
+export let statPick = null;
+export let loaded = false;
+export let saving = false;
+export let local = false;
 export function setDb(v) {
   db = v;
 }

@@ -25,6 +25,7 @@ import { loaded, rounds, setTab } from "./state.js";
 import { btn, el, svgEl } from "./util.js";
 
 // ---- navigation: home (parts of speech) -> topics -> blocks
+/** @type {{ id: string, name: string, pic: string, topics: string[], open?: boolean, unit?: string }[]} */
 export const POS = [
   {
     id: "verb",
@@ -53,9 +54,9 @@ export const POS = [
     open: true,
     unit: "слов",
   },
-  { id: "num", name: "Числительные", pic: "🔢" },
-  { id: "adv", name: "Наречия", pic: "⏱️" },
-  { id: "conj", name: "Союзы", pic: "🔗" },
+  { id: "num", name: "Числительные", pic: "🔢", topics: [] },
+  { id: "adv", name: "Наречия", pic: "⏱️", topics: [] },
+  { id: "conj", name: "Союзы", pic: "🔗", topics: [] },
 ];
 const TOPIC_PIC = {
   inf: "🔤",
@@ -96,7 +97,7 @@ export const TOPIC_SUB = {
 };
 // a part of speech is open while at least one of its topics is
 const posOpen = (p) => !!p.open && !!p.topics && p.topics.some((t) => !LOCKED[t]);
-export const posOf = (sec) => POS.find((p) => p.topics?.includes(sec)) || POS[0];
+export const posOf = (sec) => POS.find((p) => p.topics.includes(sec)) || POS[0];
 // "Глаголы · Инфинитив", or just "Предлоги" when the part of speech has one topic
 export const secLabel = (sec) => {
   const p = posOf(sec);
@@ -153,6 +154,7 @@ export function pageTop(title, sub, to, toName) {
   );
 }
 function resumeInfo() {
+  /** @type {StoredRound | null} */
   let best = null,
     bt = 0;
   for (const r of Object.values(rounds)) {

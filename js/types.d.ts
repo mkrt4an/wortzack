@@ -1,0 +1,106 @@
+// The shapes the modules pass around. Ambient, so any file can name them in JSDoc.
+
+/** one question (data.js builds them all): what is asked, the answer, the line under it */
+interface Item {
+  sec: string;
+  /** the word's number in its list (1-based) */
+  n: number;
+  /** the number statistics are kept under */
+  key: number;
+  /** a verb's number, for the sections made of verbs */
+  vn?: number;
+  level: string;
+  de: string;
+  ru: string;
+  en: string;
+  /** what is asked */
+  q: string;
+  sub: string;
+  /** the answer, with its pronoun or article */
+  show: string;
+  /** the line under the answer */
+  ex: string;
+  sde: string;
+  sru: string;
+  pic: string;
+  /** synonyms: typing one of them is not a mistake, but not the answer either */
+  alt: string[];
+  /** other forms that are also right */
+  also?: string[];
+  /** the person, in the conjugation section */
+  p?: number;
+  aux?: string;
+  part?: string;
+  mid?: string;
+  word?: string;
+  ipa?: string;
+  /** adjectives: the superlative */
+  sup?: string;
+  /** nouns: the article and the plural */
+  art?: string;
+  pl?: string;
+}
+
+interface RoundResult {
+  ok: boolean;
+  exact?: boolean;
+  text: string;
+}
+
+/** the round on the screen */
+interface Round {
+  id: string;
+  at: number;
+  sec: string;
+  list: Item[];
+  mode: string;
+  block: number | null;
+  kind: string;
+  i: number;
+  result: RoundResult | null;
+  hint: boolean;
+  ex: boolean;
+  exSeen: boolean;
+  open: boolean;
+  options: Item[] | null;
+  results: { v: Item; ok: boolean; text: string }[];
+}
+
+interface StoredAnswer {
+  n: number;
+  vn?: number;
+  p?: number;
+  de: string;
+  m: string;
+  a: string;
+  ok: boolean;
+  hint: boolean;
+  t: number;
+}
+
+/** a record as it is kept and sent to the cloud: a round, or the favourites (section "fav": only a list) */
+interface StoredRound {
+  section: string;
+  list: number[];
+  /** when the last answer came */
+  u?: number;
+  mode?: string;
+  block?: number | null;
+  kind?: string;
+  lv?: number;
+  size?: number;
+  at?: number;
+  answers?: StoredAnswer[];
+  /** set when the round was dropped before its end */
+  abandoned?: boolean;
+}
+
+// biome-ignore lint/suspicious/noExplicitAny: the Firebase SDK is loaded from a CDN, without types
+type FirebaseModule = any;
+/** the Firebase SDK once it has loaded: its modules, the Firestore and the sign-in */
+interface Firebase {
+  au: FirebaseModule;
+  fs: FirebaseModule;
+  store: FirebaseModule;
+  auth: FirebaseModule;
+}
