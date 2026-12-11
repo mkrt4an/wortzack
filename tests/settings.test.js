@@ -331,3 +331,27 @@ test("pronunciation: every verb has a recording and the file names agree with th
       dir + ": no stray files",
     );
 });
+
+test("pronunciation: the word list of a block has a speaker for each word, alternating the speed", async () => {
+  await withSound(async (app, { played, fetched }) => {
+    globalThis.fetch = async (url) => {
+      fetched.push(String(url));
+      return { ok: true, status: 200, blob: async () => ({ tag: String(url) }) };
+    };
+    const s = app.scope;
+    s.go("inf");
+    s.render();
+    const rows = app.byClass("wrow");
+    assert.ok(rows.length >= 5);
+    const speakers = app.byClass("wspeak");
+    assert.equal(speakers.length, rows.length, "one speaker per word");
+    const first = s.blockWords("inf", s.selected.inf ?? s.firstOpen("inf"))[0];
+    speakers[0].click();
+    await settle();
+    assert.equal(speakers[0].textContent, "🐢");
+    speakers[0].click();
+    await settle();
+    const name = s.audioName(first.de);
+    assert.deepEqual(played, [`blob:audio/${name}.mp3`, `blob:audio/slow/${name}.mp3`]);
+  });
+});

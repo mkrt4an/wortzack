@@ -1449,7 +1449,7 @@
         border-top: 0;
       }
       .wrow .wde {
-        flex: 0 0 40%;
+        flex: 0 0 38%;
         font-weight: 500;
       }
       .ipa {
@@ -1477,9 +1477,20 @@
         font-size: var(--fs-sm);
         font-weight: 500;
       }
+      .wrow .wspeak {
+        flex: none;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 1.5px solid var(--accent);
+        border-radius: 50%;
+        background: var(--card);
+        font-size: 1.1rem;
+      }
       .wrow .wru {
         flex: 1;
         min-width: 0;
+        overflow-wrap: anywhere;
         color: var(--mute);
         font-size: var(--fs-sm);
       }
@@ -2348,6 +2359,11 @@
         if (!canSpeak()) return el("div", { className: "ipa", textContent: ipaOf(v) });
         return speedBtn("ipachip", "Произнести: " + v.de, (slow) => speak(v.de, slow, false), ipaOf(v));
       }
+      // the word read aloud in the list of a block (verbs only: they have the recordings)
+      const wordSpeak = (sec, v) =>
+        canSpeak() && sec === "inf"
+          ? speedBtn("wspeak", "Произнести: " + v.de, (slow) => speak(v.de, slow, false))
+          : null;
       // the example sentence read aloud (verbs only: they have the recordings)
       const exSpeak = (v) =>
         canSpeak() && v.sec === "inf"
@@ -4032,6 +4048,7 @@
                     ipaOf(v) ? el("small", { className: "ipa", textContent: ipaOf(v) }) : null,
                   ),
                   el("span", { className: "wru", textContent: v.ru }),
+                  wordSpeak(sec, v),
                   favOn() ? starBtn({ sec, n: v.n }, () => updFavCard()) : null,
                 ),
               ),
