@@ -333,6 +333,25 @@ test("the level badge on the card follows its setting", async () => {
   );
 });
 
+test("the level and the star sit in the corner of the word card", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  s.go("inf");
+  s.start("inf", s.blockItems("inf", 0, "choice"), "choice", 0);
+  const card = app.byClass("qrow wcard")[0];
+  assert.ok(card, "the word has a card of its own");
+  assert.equal(app.byClass("corner").length, 1, "the star alone, the level is off by default");
+  s.showLvl = true;
+  s.render();
+  const corner = app.byClass("corner")[0];
+  assert.deepEqual(
+    corner.kids.map((c) => c.className),
+    ["lvl", "star"],
+    "the level and the star, in the corner",
+  );
+  assert.ok(app.byClass("qrow wcard")[0].kids.includes(corner), "the corner is inside the card");
+});
+
 test("B1 comes under a lock in every open topic", async () => {
   const app = await loadApp({ unlock: false });
   const s = app.scope;
