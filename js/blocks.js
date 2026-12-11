@@ -1,6 +1,6 @@
 // Blocks of words, passes, which rounds can be continued.
 
-import { CORE, FAV_ROUND, MODES, PAIRS, PASSES, ROUND } from "./config.js";
+import { CORE, MODES, PAIRS, PASSES, ROUND } from "./config.js";
 import { BYKEY, ITEMS, VERBS } from "./data.js";
 import { render } from "./main.js";
 import { favWords, state, stats } from "./progress.js";
@@ -198,4 +198,5 @@ function favItems(sec) {
       .map((p) => BYKEY.per[v.n * 10 + p]),
   );
 }
-export const favList = (sec) => shuffle(favItems(sec)).slice(0, FAV_ROUND);
+// the round of the favourites asks all of them, in a random order
+export const favList = (sec) => shuffle(favItems(sec));

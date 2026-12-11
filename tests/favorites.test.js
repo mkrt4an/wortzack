@@ -63,6 +63,26 @@ test("persons: every favourite verb is asked in two random persons", async () =>
   assert.deepEqual([...new Set(s.round.list.map((v) => v.vn))].sort(cmp), [1, 2, 3]);
 });
 
+test("the favourites round asks all of them, not a part, in a random order", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  const marked = Array.from({ length: 30 }, (_, i) => i + 1);
+  for (const n of marked) s.toggleFav(n);
+  const list = s.favList("inf");
+  assert.equal(list.length, 30, "all thirty, not twenty");
+  assert.deepEqual(list.map((v) => v.n).sort(cmp), marked, "each of them once");
+  assert.notDeepEqual(
+    list.map((v) => v.n),
+    marked,
+    "not in the order they were marked",
+  );
+  assert.equal(
+    s.favList("per").length,
+    60,
+    "conjugation (the same favourites): every verb twice, all of them",
+  );
+});
+
 test("unfinished favourite round is listed under «Ещё»", async () => {
   const app = await loadApp();
   const s = app.scope;

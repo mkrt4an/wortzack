@@ -22,7 +22,7 @@ import {
   shuffle,
   total,
 } from "./blocks.js";
-import { CORE, FAV_ROUND, LOCKED, MODES, MODE_HINT, PAIRS, PASSES, PERSONS, ROUND, SECS } from "./config.js";
+import { CORE, LOCKED, MODES, MODE_HINT, PAIRS, PASSES, PERSONS, ROUND, SECS } from "./config.js";
 import { TOPIC_SUB, lockIcon, pageTop, posOf, ruNum } from "./home.js";
 import { render } from "./main.js";
 import { options } from "./options.js";
@@ -493,8 +493,8 @@ function favSection(sec) {
       className: "mute",
       textContent:
         sec === "per"
-          ? "Раунд: до " + FAV_ROUND + " вопросов, каждый глагол в двух случайных лицах."
-          : "Раунд берёт до " + FAV_ROUND + " слов вперемешку.",
+          ? "В раунде все избранные глаголы вперемешку, каждый в двух случайных лицах."
+          : "В раунде все избранные слова вперемешку.",
     }),
     el(
       "div",
