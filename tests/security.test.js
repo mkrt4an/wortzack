@@ -76,6 +76,8 @@ test("CSP: every site the code loads from or connects to is allowed", () => {
   for (const h of ["identitytoolkit.googleapis.com", "securetoken.googleapis.com"])
     assert.ok(covers(policy["connect-src"], h), h);
   assert.ok(covers(policy["connect-src"], "region1.google-analytics.com"), "Analytics");
+  // found with the real sign-in: its script sends a small beacon to apis.google.com
+  assert.ok(covers(policy["connect-src"], "apis.google.com"), "the sign-in script's beacon");
   assert.ok(covers(policy["frame-src"], "wortzack.firebaseapp.com"), "the sign-in frame");
   assert.ok(policy["media-src"].includes("blob:"), "recordings are played from blob: addresses");
   assert.ok(policy["img-src"].includes("data:"), "the tab icon in the page is a data: address");

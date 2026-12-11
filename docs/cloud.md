@@ -4,7 +4,12 @@
 
 Статистика хранится в `localStorage` (в Claude-артефакте в его базе). После входа через Google («Настройки» → «Аккаунт») прогресс синхронизируется через Firebase: проект `wortzack`, Firestore, коллекция `data/users/{uid}`; правила пускают только владельца. У каждой записи есть время изменения `u`, при расхождении побеждает более поздняя. Firebase SDK грузится с `gstatic.com` только после входа или при открытии настроек.
 
-Чтобы вход работал на новом домене, его нужно добавить в Firebase → Authentication → Settings → Authorized domains. Если у браузерного ключа Firebase в Google Cloud стоит ограничение по сайтам, добавьте туда и адрес сайта.
+Чтобы вход работал на новом домене, его нужно добавить в Firebase → Authentication → Settings → Authorized domains. Если у браузерного ключа Firebase в Google Cloud (APIs & Services → Credentials → Application restrictions → HTTP referrers) стоит ограничение по сайтам, в списке должны быть оба адреса:
+
+- `https://wortzack.github.io/*` — сам сайт;
+- `https://wortzack.firebaseapp.com/*` — страница входа `/__/auth/handler` и её iframe лежат на домене Firebase и обращаются к Google с этим же ключом со своим referrer. Без этого адреса окно входа открывается, но показывает «The requested action is invalid», а запрос `identitytoolkit…/getProjectConfig` отвечает 403.
+
+Для разработки на своём компьютере добавьте ещё `http://localhost:*` (и список разрешённых доменов в Firebase → Authentication → Settings уже содержит `localhost`).
 
 Перенос между браузером и установленным приложением (на iPhone у них разное хранилище) и между устройствами: «Настройки» → «Данные», «Скопировать» / «Вставить» или «Сохранить файл» / «Открыть файл».
 
