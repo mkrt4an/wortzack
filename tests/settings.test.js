@@ -10,8 +10,8 @@ const pictures = (app) => app.nodes().filter((e) => /(^| )pic( |$)/.test(e.class
 test("settings screen has all switches", async () => {
   const app = await loadApp();
   app.scope.go("set");
-  for (const id of ["auto", "en", "ipa", "exbtn", "coolOn"]) assert.ok(checkbox(app, id), id);
-  for (const id of ["pics", "num", "lvl"])
+  for (const id of ["auto", "en", "ipa", "exbtn"]) assert.ok(checkbox(app, id), id);
+  for (const id of ["pics", "num", "lvl", "coolOn"])
     assert.ok(!checkbox(app, id), id + ": always on or gone, no switch");
   assert.ok(app.text().includes("Показывать английский перевод"));
   assert.ok(!checkbox(app, "lvl"), "the level of a word is always shown, there is no switch for it");
@@ -43,11 +43,10 @@ test("switches are read back from storage", async () => {
     en: "1",
     exbtn: "1",
     autoNext: "0",
-    coolOn: "0",
   }))
     storage.setItem(k, v);
   const { scope: s } = await loadApp({ storage });
-  assert.deepEqual([s.showEn, s.showExBtn, s.auto, s.cool], [true, true, false, 0]);
+  assert.deepEqual([s.showEn, s.showExBtn, s.auto], [true, true, false]);
 });
 
 test("English line only when switched on", async () => {

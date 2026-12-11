@@ -54,7 +54,6 @@ test("record without list still counts as a pass; one from before the levels doe
 test("typed answers in every block and section are accepted", async () => {
   const app = await loadApp();
   const s = app.scope;
-  s.cool = 0;
   for (const sec of ["inf", "per", "perf", "prep", "noun", "plur", "adj", "comp", "wfrag"])
     for (let b = 0; b < s.nBlocks(sec); b++) {
       s.go(sec);
