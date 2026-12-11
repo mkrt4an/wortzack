@@ -1,7 +1,6 @@
 // Drawing the current screen, navigation, start of the app.
 
 import { renderConsent, trackScreen } from "./analytics.js";
-import { setCdList } from "./blocks.js";
 import { cloudWanted, startCloud } from "./cloud.js";
 import { lockIcon, renderHome, renderTopics } from "./home.js";
 import { startOnline } from "./online.js";
@@ -45,7 +44,6 @@ export function render() {
   const view = $("view");
   const restoreScroll = scrollKeeper();
   view.textContent = "";
-  setCdList([]);
   const learnPage = tab === "home" || String(tab).startsWith("pos:");
   const inRound = !!round && tab !== "stats" && tab !== "set" && !learnPage;
   document.body?.classList?.toggle("inround", inRound);

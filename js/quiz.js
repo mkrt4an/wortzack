@@ -9,15 +9,10 @@ import {
   blockRange,
   blockWords,
   blocksOf,
-  cdLeft,
-  cdList,
   done,
   favList,
   fill,
   firstOpen,
-  fmtLeft,
-  fmtShort,
-  guard,
   nBlocks,
   nextMode,
   openFor,
@@ -275,7 +270,7 @@ function renderLocked(view, sec) {
 
 // ---- the block screen: tiles, the three modes, the open rounds, the word list, favourites ----
 
-// one tile of the block grid: the range, the fill, the passes done; a cooling block counts down
+// one tile of the block grid: the range, the fill, the passes done
 // after a tile is tapped its modes are the thing to reach: they lie under the grid, so the page brings them in
 function showModes() {
   const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
@@ -287,8 +282,7 @@ function blockTile(sec, i, b) {
   const t = total(sec, i),
     all = PASSES * CORE.length,
     cnt = t === all ? "✓" : " ",
-    small = el("small", { textContent: cnt }),
-    left = cdLeft(sec, i);
+    small = el("small", { textContent: cnt });
   const x = btn(
     blockRange(sec, i),
     () => {
@@ -299,24 +293,7 @@ function blockTile(sec, i, b) {
     t === all ? "done" : "",
   );
   x.style.setProperty("--fill", Math.round(fill(sec, i) * 100) + "%");
-  const idle = "Блок " + blockName(sec, i) + ", прогонов " + t + " из " + all;
-  x.setAttribute("aria-label", idle);
-  if (left > 0) {
-    x.className = (x.className + " cooling").trim();
-    small.textContent = "❄ " + fmtShort(left);
-    x.setAttribute("aria-label", "Блок " + blockName(sec, i) + " отдыхает");
-    cdList.push({
-      el: small,
-      sec,
-      b: i,
-      text: (l) => "❄ " + fmtShort(l),
-      restore: () => {
-        x.className = x.className.replace(/\s*cooling/, "");
-        small.textContent = cnt;
-        x.setAttribute("aria-label", idle);
-      },
-    });
-  }
+  x.setAttribute("aria-label", "Блок " + blockName(sec, i) + ", прогонов " + t + " из " + all);
   x.append(small);
   x.setAttribute("aria-pressed", String(i === b));
   return x;
@@ -382,7 +359,7 @@ function stageRow(sec, b, m, i, lead, o) {
         },
         kind,
       )
-    : guard(btn(n >= PASSES ? "Ещё раз" : "Прогон " + (n + 1) + extra, fresh, kind), sec, b);
+    : btn(n >= PASSES ? "Ещё раз" : "Прогон " + (n + 1) + extra, fresh, kind);
   return el(
     "div",
     { className: "stage" },
@@ -611,20 +588,11 @@ function missList(miss) {
     );
   return list;
 }
-// "Дальше": the next pass in this or another block that is not resting; else say when it opens
-function nextRun(rs, b, row, mid) {
+// "Дальше": the next pass in this block, else in another one
+function nextRun(rs, b, row) {
   const order = [b, ...Array.from({ length: nBlocks(rs) }, (_, i) => i).filter((i) => i !== b)];
-  const target = order.find((i) => nextMode(rs, i) && cdLeft(rs, i) <= 0);
-  if (target === undefined) {
-    if (nextMode(rs, b) && cdLeft(rs, b) > 0)
-      mid.append(
-        el("div", {
-          className: "mute",
-          textContent: "Следующий прогон этого блока через " + fmtLeft(cdLeft(rs, b)) + ".",
-        }),
-      );
-    return;
-  }
+  const target = order.find((i) => nextMode(rs, i));
+  if (target === undefined) return;
   const m = nextMode(rs, target);
   const go = btn(
     "Дальше: " + MODES[m] + " · прогон " + (passes(rs, target, m) + 1),
@@ -656,7 +624,7 @@ function renderResults(view, rd) {
     mode = rd.mode,
     kind = rd.kind;
   const row = el("div", { className: "acts col" });
-  if (rd.block !== null) nextRun(rs, rd.block, row, mid);
+  if (rd.block !== null) nextRun(rs, rd.block, row);
   if (kind === "fav") row.append(btn("Ещё раз", () => start(rs, favList(rs), mode, null, "fav"), "primary"));
   if (again.length)
     row.append(btn("Повторить ошибки", () => start(rs, again, mode, null, kind === "fav" ? "fav" : "err")));

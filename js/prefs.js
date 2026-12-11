@@ -188,5 +188,3 @@ export const toggles = () =>
     el("div", { className: "sec", textContent: "Примеры" }),
     el("div", { className: "card lst" }, exToggle()),
   );
-// rest between passes of one block, in minutes: a block is not repeated at once, the words settle in between
-export const cool = 5;

@@ -1,9 +1,8 @@
-// Blocks of words, passes, the rest between passes, which rounds can be continued.
+// Blocks of words, passes, which rounds can be continued.
 
 import { CORE, FAV_ROUND, MODES, PAIRS, PASSES, ROUND } from "./config.js";
 import { BYKEY, ITEMS, VERBS } from "./data.js";
 import { render } from "./main.js";
-import { cool } from "./prefs.js";
 import { favWords, state, stats } from "./progress.js";
 import { dirty, rounds, setRound } from "./state.js";
 import { flush } from "./store.js";
@@ -141,73 +140,6 @@ export function fill(sec, b) {
     }, 0) /
     (PASSES * CORE.length)
   );
-}
-function lastDone(sec, b) {
-  let t = 0;
-  for (const r of Object.values(rounds))
-    if (
-      r &&
-      r.section === sec &&
-      r.kind === "block" &&
-      MODES[r.mode] &&
-      roundBlock(r) === b &&
-      Array.isArray(r.answers) &&
-      r.answers.length &&
-      done(r) >= (r.size ?? Number.POSITIVE_INFINITY)
-    )
-      t = Math.max(t, ...r.answers.map((a) => a.t || 0));
-  return t;
-}
-export const cdLeft = (sec, b) => (cool ? Math.max(0, lastDone(sec, b) + cool * 60000 - Date.now()) : 0);
-export function fmtLeft(ms) {
-  const s = Math.ceil(ms / 1000);
-  if (s < 3600) return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
-  let h = Math.floor(s / 3600),
-    m = Math.floor((s % 3600) / 60) + (s % 60 ? 1 : 0);
-  if (m === 60) {
-    h++;
-    m = 0;
-  }
-  return h + " ч " + m + " мин";
-}
-export const fmtShort = (ms) => fmtLeft(ms).replace(" ч ", "ч ").replace(" мин", "м");
-// live countdown on elements that show a rest; restore() runs when it ends
-export let cdList = [];
-export function setCdList(v) {
-  cdList = v;
-}
-
-function tickCooldowns() {
-  for (const c of cdList) {
-    const l = cdLeft(c.sec, c.b);
-    if (l > 0) c.el.textContent = c.text(l);
-    else if (!c.done) {
-      c.done = true;
-      c.restore();
-    }
-  }
-}
-// any: in Node (the tests) a timer has unref, in the browser it is a number
-const cdTimer = /** @type {any} */ (setInterval(tickCooldowns, 1000));
-if (cdTimer?.unref) cdTimer.unref();
-export function guard(button, sec, b) {
-  const left = cdLeft(sec, b);
-  if (left > 0) {
-    const label = button.textContent;
-    button.disabled = true;
-    button.textContent = "Через " + fmtLeft(left);
-    cdList.push({
-      el: button,
-      sec,
-      b,
-      text: (l) => "Через " + fmtLeft(l),
-      restore: () => {
-        button.disabled = false;
-        button.textContent = label;
-      },
-    });
-  }
-  return button;
 }
 export function abandon(id) {
   const r = rounds[id];

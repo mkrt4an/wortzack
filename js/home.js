@@ -3,7 +3,6 @@
 import {
   blockItems,
   blockName,
-  cdLeft,
   done,
   fill,
   firstOpen,
@@ -204,8 +203,7 @@ function goResume(ri) {
   setTab(ri.sec);
   selected[ri.sec] = ri.b;
   if (ri.run) return resume(ri.run.id);
-  if (ri.m && cdLeft(ri.sec, ri.b) <= 0)
-    return start(ri.sec, shuffle(blockItems(ri.sec, ri.b, ri.m)), ri.m, ri.b);
+  if (ri.m) return start(ri.sec, shuffle(blockItems(ri.sec, ri.b, ri.m)), ri.m, ri.b);
   render();
 }
 // "Следующий шаг": where to go on
