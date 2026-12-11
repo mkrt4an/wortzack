@@ -319,14 +319,11 @@ test("question words: open from Местоимения; synonyms and other forms
   assert.match(q("wem").ex, /Dativ/);
 });
 
-test("the level badge on the card follows its setting", async () => {
+test("the level of the word is always on its card", async () => {
   const app = await loadApp();
   const s = app.scope;
   s.go("inf");
   s.start("inf", s.blockItems("inf", 0, "choice"), "choice", 0);
-  assert.equal(app.byClass("lvl").length, 0, "off by default");
-  s.showLvl = true;
-  s.render();
   assert.deepEqual(
     app.byClass("lvl").map((x) => x.textContent),
     [s.round.list[0].level],
@@ -340,9 +337,6 @@ test("the level and the star sit in the corner of the word card", async () => {
   s.start("inf", s.blockItems("inf", 0, "choice"), "choice", 0);
   const card = app.byClass("qrow wcard")[0];
   assert.ok(card, "the word has a card of its own");
-  assert.equal(app.byClass("corner").length, 1, "the star alone, the level is off by default");
-  s.showLvl = true;
-  s.render();
   const corner = app.byClass("corner")[0];
   assert.deepEqual(
     corner.kids.map((c) => c.className),

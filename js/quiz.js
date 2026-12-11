@@ -39,7 +39,6 @@ import {
   selected,
   setUpdFavCard,
   showExBtn,
-  showLvl,
   showNum,
   subText,
   updFavCard,
@@ -93,7 +92,7 @@ function roundTop(v, rd) {
 }
 // the level of the word and its star, in the top right corner of the word card
 const corner = (v) => {
-  const lvl = showLvl && v.level ? el("span", { className: "lvl", textContent: v.level }) : null;
+  const lvl = v.level ? el("span", { className: "lvl", textContent: v.level }) : null;
   const star = starBtn(v);
   return lvl || star ? el("div", { className: "corner" }, lvl, star) : null;
 };
