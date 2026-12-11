@@ -42,25 +42,6 @@ function autoToggle() {
     el("span", { textContent: "Сразу дальше, если ответ верный" }),
   );
 }
-export let pics = true;
-try {
-  pics = localStorage.getItem("pics") !== "0";
-} catch {}
-function picToggle() {
-  const box = el("input", { type: "checkbox", id: "pics", checked: pics });
-  box.onchange = () => {
-    pics = box.checked;
-    try {
-      localStorage.setItem("pics", pics ? "1" : "0");
-    } catch {}
-    const a = field("answer"),
-      t = a ? a.value : "";
-    render();
-    const b = field("answer");
-    if (b && t && !round?.result) b.value = t;
-  };
-  return el("label", { className: "auto" }, box, el("span", { textContent: "Показывать картинки" }));
-}
 let showEn = false;
 try {
   showEn = localStorage.getItem("en") === "1";
@@ -139,31 +120,6 @@ function exToggle() {
     if (b && t) b.value = t;
   };
   return el("label", { className: "auto" }, box, el("span", { textContent: "Кнопка «Пример предложения»" }));
-}
-export let showNum = false;
-try {
-  showNum = localStorage.getItem("num") === "1";
-} catch {}
-function numToggle() {
-  const box = el("input", { type: "checkbox", id: "num", checked: showNum });
-  box.onchange = () => {
-    showNum = box.checked;
-    try {
-      localStorage.setItem("num", showNum ? "1" : "0");
-    } catch {}
-    render();
-  };
-  return el(
-    "label",
-    { className: "auto" },
-    box,
-    el(
-      "span",
-      {},
-      "Нумерация вариантов",
-      el("small", { className: "mute", textContent: "Клавиши 1–4 работают всегда" }),
-    ),
-  );
 }
 function coolSetting() {
   const keep = () => {
@@ -278,9 +234,9 @@ export const toggles = () =>
     el("div", { className: "sec", textContent: "Текст" }),
     el("div", { className: "card lst" }, sizeSetting()),
     el("div", { className: "sec", textContent: "Тренировка" }),
-    el("div", { className: "card lst" }, autoToggle(), picToggle(), enToggle(), ipaToggle()),
-    el("div", { className: "sec", textContent: "Выбор и примеры" }),
-    el("div", { className: "card lst" }, numToggle(), exToggle()),
+    el("div", { className: "card lst" }, autoToggle(), enToggle(), ipaToggle()),
+    el("div", { className: "sec", textContent: "Примеры" }),
+    el("div", { className: "card lst" }, exToggle()),
     el("div", { className: "sec", textContent: "Блоки" }),
     el("div", { className: "card lst" }, coolSetting()),
   );
