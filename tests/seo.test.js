@@ -85,12 +85,15 @@ test("llms.txt names the real number of verbs and the pages", () => {
   for (const p of ["", "words.html", "privacy.html"]) assert.ok(llms.includes("(" + URL + p + ")"), p);
 });
 
-test("the app links the word list from the static text and from the Infinitiv topic", async () => {
+test("the app links the word list from the static text and from the page of the verbs", async () => {
   assert.ok(html.includes('<a href="words.html">'));
   const { loadApp } = require("./helpers/app.js");
   const app = await loadApp();
+  const link = () => app.nodes().some((e) => e.tag === "a" && e.href === "words.html#verbs");
+  app.scope.go("pos:verb");
+  assert.ok(link(), "on the page of the verbs");
   app.scope.go("inf");
-  assert.ok(app.nodes().some((e) => e.tag === "a" && e.href === "words.html#verbs"));
+  assert.ok(!link(), "not on the page of one topic");
 });
 
 test("the site is at the root of its domain: robots.txt names the sitemap, favicon.ico is there", () => {

@@ -280,6 +280,21 @@ export function renderHome(view) {
   );
   for (const p of POS.filter((x) => !posOpen(x))) view.append(plannedRow(p));
 }
+// the whole list of the verbs as a page of its own (words.html, for search too): it belongs to the part of
+// speech, not to one of its topics
+function allVerbs() {
+  const n = VERBS.filter((w) => w.level === "A1" || w.level === "A2").length;
+  return el(
+    "div",
+    { className: "card lst" },
+    el(
+      "a",
+      { className: "lrow", href: "words.html#verbs" },
+      el("span", { textContent: "Все глаголы A1–A2 списком" }),
+      el("span", { className: "mute", textContent: String(n) }),
+    ),
+  );
+}
 export function renderTopics(view, id) {
   const p = POS.find((x) => x.id === id) || POS[0];
   view.append(pageTop(p.name, "", "home", "Учить"));
@@ -322,4 +337,5 @@ export function renderTopics(view, id) {
       ),
     );
   }
+  if (p.id === "verb") view.append(allVerbs());
 }
