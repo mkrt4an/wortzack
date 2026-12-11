@@ -56,7 +56,7 @@ after(async () => {
 /** a phone-sized page; problems the page reports are collected in `problems` */
 async function open(options = {}) {
   const context = await browser.newContext({
-    viewport: { width: 390, height: 800 },
+    viewport: options.viewport ?? { width: 390, height: 800 },
     serviceWorkers: options.serviceWorkers ? "allow" : "block",
   });
   // nothing leaves the machine: analytics, Firebase and the online counter are cut off
@@ -189,6 +189,44 @@ test("the example button is as wide as the button above it", { timeout: 60000 },
   });
   await context.close();
 });
+
+test(
+  "answering a choice moves nothing: not the picture, the options or the buttons, not the scroll",
+  { timeout: 90000 },
+  async () => {
+    // a short screen: the page scrolls, which is where the jump used to show
+    for (const viewport of [
+      { width: 390, height: 600 },
+      { width: 390, height: 800 },
+      { width: 654, height: 896 },
+    ]) {
+      const { context, page, problems } = await open({ viewport });
+      await shot(page, "jump-" + viewport.height, async () => {
+        await page.addInitScript(() => localStorage.setItem("exbtn", "1"));
+        await page.goto(base);
+        await toBlocks(page);
+        await page.locator(".stage > button").nth(1).click();
+        await page.locator(".opts button").first().waitFor();
+        await page.evaluate(() => window.scrollTo(0, 40));
+        const places = async () => {
+          const out = [];
+          for (const sel of [".pic", ".ru", ".opts", ".card > .acts", ".exfoot"]) {
+            const box = await page.locator(sel).first().boundingBox();
+            out.push([sel, box && [Math.round(box.x), Math.round(box.y), Math.round(box.height)]]);
+          }
+          out.push(["scrollY", await page.evaluate(() => Math.round(window.scrollY))]);
+          return out;
+        };
+        const was = await places();
+        await page.locator(".opts button").first().click();
+        await page.locator("#next").waitFor();
+        assert.deepEqual(await places(), was, "at " + viewport.height + "px high");
+        assert.deepEqual(problems, []);
+      });
+      await context.close();
+    }
+  },
+);
 
 test("after one visit the app works offline", { timeout: 120000 }, async () => {
   const { context, page, problems } = await open({ serviceWorkers: true });
