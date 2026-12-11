@@ -124,6 +124,8 @@ function exToggle() {
 // text size in rounds: the word and the answers (options, field, umlaut keys) together
 /** @type {[string, string, number, number][]} key, name, size of the word, size of the answer */
 const SIZES = [
+  ["xxs", "Крошечный", 18, 12],
+  ["xxs2", "Очень мелкий", 20, 14],
   ["xs", "Мелкий", 22, 16],
   ["sm", "Мельче", 25, 18],
   ["s", "Обычный", 28, 20],
@@ -135,8 +137,10 @@ let size = "s";
 try {
   size = localStorage.getItem("size") || "s";
 } catch {}
+// the chosen size; the usual one when nothing (or something unknown) is saved
+const sizeOf = () => SIZES.find((x) => x[0] === size) || SIZES.find((x) => x[0] === "s") || SIZES[0];
 function applySize() {
-  const z = SIZES.find((x) => x[0] === size) || SIZES[2];
+  const z = sizeOf();
   const st = document.documentElement?.style;
   if (!st?.setProperty) return;
   st.setProperty("--fs-word", z[2] + "px");
@@ -145,7 +149,7 @@ function applySize() {
 applySize();
 function sizeSetting() {
   const row = el("div", { className: "segc" });
-  // five steps do not fit as words on a phone: each button is "Аа" in its own size
+  // seven steps do not fit as words on a phone: each button is "Аа" in its own size
   SIZES.forEach(([k, t], i) => {
     const x = btn("Аа", () => {
       size = k;
@@ -158,10 +162,10 @@ function sizeSetting() {
     x.setAttribute("aria-pressed", String(size === k));
     x.setAttribute("aria-label", t);
     x.title = t;
-    x.style.fontSize = 13 + i * 3 + "px";
+    x.style.fontSize = 12 + i * 2 + "px";
     row.append(x);
   });
-  const z = SIZES.find((x) => x[0] === size) || SIZES[2];
+  const z = sizeOf();
   return el(
     "div",
     { className: "sizes" },
