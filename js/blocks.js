@@ -66,15 +66,14 @@ function roundBlock(r) {
   let m = blockByWords[sec];
   if (!m || m.list !== list) {
     m = blockByWords[sec] = { list, at: {} };
-    list.forEach(
-      (x, i) =>
-        (m.at[
-          wordsOf(
-            sec,
-            x.words.map((v) => v.n),
-          )
-        ] = i),
-    );
+    list.forEach((x, i) => {
+      m.at[
+        wordsOf(
+          sec,
+          x.words.map((v) => v.n),
+        )
+      ] = i;
+    });
   }
   const b = m.at[wordsOf(sec, keys)];
   return b === undefined ? -1 : b;
@@ -115,7 +114,7 @@ export const done = (r) => new Set(r.answers.map((a) => a.n)).size;
 export function openRounds(sec) {
   return Object.entries(rounds)
     .filter(
-      ([id, r]) =>
+      ([, r]) =>
         r &&
         r.section === sec &&
         Array.isArray(r.answers) &&
@@ -178,19 +177,22 @@ export function setCdList(v) {
   cdList = v;
 }
 
-const cdTimer = setInterval(
-  () =>
-    cdList.forEach((c) => {
-      const l = cdLeft(c.sec, c.b);
-      if (l > 0) c.el.textContent = c.text(l);
-      else if (!c.done) {
-        c.done = true;
-        c.restore();
-      }
-    }),
-  1000,
+// any: in Node (the tests) a timer has unref, in the browser it is a number
+const cdTimer = /** @type {any} */ (
+  setInterval(
+    () =>
+      cdList.forEach((c) => {
+        const l = cdLeft(c.sec, c.b);
+        if (l > 0) c.el.textContent = c.text(l);
+        else if (!c.done) {
+          c.done = true;
+          c.restore();
+        }
+      }),
+    1000,
+  )
 );
-if (cdTimer && cdTimer.unref) cdTimer.unref();
+if (cdTimer?.unref) cdTimer.unref();
 export function guard(button, sec, b) {
   const left = cdLeft(sec, b);
   if (left > 0) {

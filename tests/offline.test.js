@@ -2,7 +2,7 @@
 // A round's recordings are fetched when it starts, so the service worker keeps them for offline.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadApp } = require("./helpers/app");
+const { loadApp } = require("./helpers/app.js");
 
 async function startBlock(nav) {
   const app = await loadApp();

@@ -30,8 +30,8 @@ const warmed = new Set();
 // Not on a metered connection, and not without the worker: nothing would keep them.
 export function warmAudio(items) {
   const nav = window.navigator;
-  if (!nav || !nav.serviceWorker || !nav.serviceWorker.controller) return;
-  if (nav.onLine === false || (nav.connection && nav.connection.saveData)) return;
+  if (!nav?.serviceWorker?.controller) return;
+  if (nav.onLine === false || nav.connection?.saveData) return;
   for (const v of items)
     if (v.sec === "inf")
       for (const [slow, ex] of [
@@ -70,7 +70,7 @@ function speakSynth(text, slow) {
     if (voice) u.voice = voice;
     synth.cancel();
     synth.speak(u);
-  } catch (e) {}
+  } catch {}
 }
 // `de` names the word; `text` is what the device's voice reads when there is no recording
 function speak(de, slow, ex, text) {

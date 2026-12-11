@@ -2,11 +2,11 @@
 // Rest between passes of one block ("Охлаждение блоков").
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadApp } = require("./helpers/app");
+const { loadApp } = require("./helpers/app.js");
 
 const finishPass = (s, block, mode) => {
   s.start("inf", s.blockItems("inf", block, mode), mode, block);
-  s.round.list.forEach((v) => s.save(v, true, ""));
+  for (const v of s.round.list) s.save(v, true, "");
 };
 const restingButtons = (app) => app.buttons().filter((b) => b.disabled && b.textContent.startsWith("Через"));
 
@@ -48,7 +48,7 @@ test("rest ends after the time has passed", async () => {
   s.go("inf");
   finishPass(s, 0, "cards");
   s.round = null;
-  for (const r of Object.values(s.rounds)) r.answers.forEach((a) => (a.t -= 6 * 60000));
+  for (const r of Object.values(s.rounds)) for (const a of r.answers) a.t -= 6 * 60000;
   s.render();
   assert.equal(s.cdLeft("inf", 0), 0);
   assert.equal(restingButtons(app).length, 0);

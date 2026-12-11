@@ -2,7 +2,7 @@
 
 import { render } from "./main.js";
 import { round } from "./state.js";
-import { $, btn, el } from "./util.js";
+import { btn, el, field } from "./util.js";
 
 export let updFavCard = () => {};
 export function setUpdFavCard(v) {
@@ -26,14 +26,14 @@ export const selected = {
 export let auto = true;
 try {
   auto = localStorage.getItem("autoNext") !== "0";
-} catch (e) {}
+} catch {}
 function autoToggle() {
   const box = el("input", { type: "checkbox", id: "auto", checked: auto });
   box.onchange = () => {
     auto = box.checked;
     try {
       localStorage.setItem("autoNext", auto ? "1" : "0");
-    } catch (e) {}
+    } catch {}
   };
   return el(
     "label",
@@ -45,38 +45,38 @@ function autoToggle() {
 export let pics = true;
 try {
   pics = localStorage.getItem("pics") !== "0";
-} catch (e) {}
+} catch {}
 function picToggle() {
   const box = el("input", { type: "checkbox", id: "pics", checked: pics });
   box.onchange = () => {
     pics = box.checked;
     try {
       localStorage.setItem("pics", pics ? "1" : "0");
-    } catch (e) {}
-    const a = $("answer"),
+    } catch {}
+    const a = field("answer"),
       t = a ? a.value : "";
     render();
-    const b = $("answer");
-    if (b && t && !(round && round.result)) b.value = t;
+    const b = field("answer");
+    if (b && t && !round?.result) b.value = t;
   };
   return el("label", { className: "auto" }, box, el("span", { textContent: "Показывать картинки" }));
 }
 let showEn = false;
 try {
   showEn = localStorage.getItem("en") === "1";
-} catch (e) {}
+} catch {}
 function enToggle() {
   const box = el("input", { type: "checkbox", id: "en", checked: showEn });
   box.onchange = () => {
     showEn = box.checked;
     try {
       localStorage.setItem("en", showEn ? "1" : "0");
-    } catch (e) {}
-    const a = $("answer"),
+    } catch {}
+    const a = field("answer"),
       t = a ? a.value : "";
     render();
-    const b = $("answer");
-    if (b && t && !(round && round.result)) b.value = t;
+    const b = field("answer");
+    if (b && t && !round?.result) b.value = t;
   };
   return el(
     "label",
@@ -89,19 +89,19 @@ function enToggle() {
 let showIpa = true;
 try {
   showIpa = localStorage.getItem("ipa") !== "0";
-} catch (e) {}
+} catch {}
 function ipaToggle() {
   const box = el("input", { type: "checkbox", id: "ipa", checked: showIpa });
   box.onchange = () => {
     showIpa = box.checked;
     try {
       localStorage.setItem("ipa", showIpa ? "1" : "0");
-    } catch (e) {}
-    const a = $("answer"),
+    } catch {}
+    const a = field("answer"),
       t = a ? a.value : "";
     render();
-    const b = $("answer");
-    if (b && t && !(round && round.result)) b.value = t;
+    const b = field("answer");
+    if (b && t && !round?.result) b.value = t;
   };
   return el(
     "label",
@@ -115,19 +115,19 @@ export const ipaEl = (v) => (ipaOf(v) ? el("div", { className: "ipa", textConten
 export let showLvl = false;
 try {
   showLvl = localStorage.getItem("lvl") === "1";
-} catch (e) {}
+} catch {}
 function lvlToggle() {
   const box = el("input", { type: "checkbox", id: "lvl", checked: showLvl });
   box.onchange = () => {
     showLvl = box.checked;
     try {
       localStorage.setItem("lvl", showLvl ? "1" : "0");
-    } catch (e) {}
-    const a = $("answer"),
+    } catch {}
+    const a = field("answer"),
       t = a ? a.value : "";
     render();
-    const b = $("answer");
-    if (b && t && !(round && round.result)) b.value = t;
+    const b = field("answer");
+    if (b && t && !round?.result) b.value = t;
   };
   return el("label", { className: "auto" }, box, el("span", { textContent: "Показывать уровень слова" }));
 }
@@ -143,18 +143,18 @@ export const subText = (v) =>
 export let showExBtn = false;
 try {
   showExBtn = localStorage.getItem("exbtn") === "1";
-} catch (e) {}
+} catch {}
 function exToggle() {
   const box = el("input", { type: "checkbox", id: "exbtn", checked: showExBtn });
   box.onchange = () => {
     showExBtn = box.checked;
     try {
       localStorage.setItem("exbtn", showExBtn ? "1" : "0");
-    } catch (e) {}
-    const a = $("answer"),
+    } catch {}
+    const a = field("answer"),
       t = a && round && !round.result ? a.value : "";
     render();
-    const b = $("answer");
+    const b = field("answer");
     if (b && t) b.value = t;
   };
   return el("label", { className: "auto" }, box, el("span", { textContent: "Кнопка «Пример предложения»" }));
@@ -162,14 +162,14 @@ function exToggle() {
 export let showNum = false;
 try {
   showNum = localStorage.getItem("num") === "1";
-} catch (e) {}
+} catch {}
 function numToggle() {
   const box = el("input", { type: "checkbox", id: "num", checked: showNum });
   box.onchange = () => {
     showNum = box.checked;
     try {
       localStorage.setItem("num", showNum ? "1" : "0");
-    } catch (e) {}
+    } catch {}
     render();
   };
   return el(
@@ -186,10 +186,10 @@ function numToggle() {
 }
 function coolSetting() {
   const keep = () => {
-    const a = $("answer"),
+    const a = field("answer"),
       v = a && round && !round.result ? a.value : "";
     render();
-    const x = $("answer");
+    const x = field("answer");
     if (x && v) x.value = v;
   };
   const save = () => {
@@ -197,7 +197,7 @@ function coolSetting() {
     try {
       localStorage.setItem("coolOn", coolOn ? "1" : "0");
       localStorage.setItem("cool", String(coolMin));
-    } catch (e) {}
+    } catch {}
     keep();
   };
   const box = el("input", { type: "checkbox", id: "coolOn", checked: coolOn });
@@ -227,7 +227,7 @@ function coolSetting() {
         coolMin = m;
         save();
       });
-      x.setAttribute("aria-pressed", coolMin === m);
+      x.setAttribute("aria-pressed", String(coolMin === m));
       row.append(x);
     });
     wrap.append(row);
@@ -235,6 +235,7 @@ function coolSetting() {
   return wrap;
 }
 // text size in rounds: the word and the answers (options, field, umlaut keys) together
+/** @type {[string, string, number, number][]} key, name, size of the word, size of the answer */
 const SIZES = [
   ["xs", "Мелкий", 22, 16],
   ["sm", "Мельче", 25, 18],
@@ -242,14 +243,15 @@ const SIZES = [
   ["m", "Крупнее", 32, 24],
   ["l", "Крупный", 36, 28],
 ];
+/** @type {string} */
 let size = "s";
 try {
   size = localStorage.getItem("size") || "s";
-} catch (e) {}
+} catch {}
 function applySize() {
   const z = SIZES.find((x) => x[0] === size) || SIZES[2];
-  const st = document.documentElement && document.documentElement.style;
-  if (!st || !st.setProperty) return;
+  const st = document.documentElement?.style;
+  if (!st?.setProperty) return;
   st.setProperty("--fs-word", z[2] + "px");
   st.setProperty("--fs-answer", z[3] + "px");
 }
@@ -262,11 +264,11 @@ function sizeSetting() {
       size = k;
       try {
         localStorage.setItem("size", k);
-      } catch (e) {}
+      } catch {}
       applySize();
       render();
     });
-    x.setAttribute("aria-pressed", size === k);
+    x.setAttribute("aria-pressed", String(size === k));
     x.setAttribute("aria-label", t);
     x.title = t;
     x.style.fontSize = 13 + i * 3 + "px";
@@ -308,14 +310,15 @@ export let coolOn = true,
 try {
   const c = localStorage.getItem("cool"),
     o = localStorage.getItem("coolOn");
-  if (c !== null && c !== "" && !isNaN(+c)) {
+  if (c !== null && c !== "" && !Number.isNaN(+c)) {
     if (+c === 0) coolOn = false;
     else coolMin = +c;
   }
   if (o === "0") coolOn = false;
   if (o === "1") coolOn = true;
-} catch (e) {}
+} catch {}
 cool = coolOn ? coolMin : 0;
+/** @type {[number, string][]} minutes, label */
 const COOLS = [
   [5, "5 мин"],
   [60, "1 ч"],

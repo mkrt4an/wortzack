@@ -25,7 +25,9 @@ export function start(sec, list, mode, block, kind) {
   const at = Date.now();
   openRounds(sec)
     .filter((r) => r.mode === mode && r.block === block && r.kind === (kind || "block"))
-    .forEach((r) => abandon(r.id));
+    .forEach((r) => {
+      abandon(r.id);
+    });
   let rid = "r_" + at,
     k = 0;
   while (rounds[rid]) rid = "r_" + at + "_" + ++k;
@@ -50,19 +52,19 @@ export function start(sec, list, mode, block, kind) {
   warmAudio(list);
 }
 export function save(v, ok, text) {
-  const rec =
-    rounds[round.id] ||
-    (rounds[round.id] = {
+  if (!rounds[round.id])
+    rounds[round.id] = {
       section: round.sec,
       mode: round.mode,
       block: round.block,
       kind: round.kind,
       lv: round.kind === "block" ? BLOCK_V : undefined,
       size: round.list.length,
-      list: round.list.map((v) => v.key),
+      list: round.list.map((w) => w.key),
       at: round.at,
       answers: [],
-    });
+    };
+  const rec = rounds[round.id];
   rec.answers.push({
     n: v.key,
     vn: v.vn,

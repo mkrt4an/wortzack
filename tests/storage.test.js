@@ -2,7 +2,7 @@
 // Progress in localStorage when the app runs outside Claude; export and import.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadApp, MemoryStorage, brokenStorage } = require("./helpers/app");
+const { loadApp, MemoryStorage, brokenStorage } = require("./helpers/app.js");
 
 test("progress survives a page reload", async () => {
   const storage = new MemoryStorage();
@@ -11,7 +11,7 @@ test("progress survives a page reload", async () => {
   assert.equal(s.local, true);
   s.go("inf");
   s.start("inf", s.blockItems("inf", 0, "choice").slice(0, 4), "choice", 0);
-  s.round.list.forEach((v, i) => s.save(v, i % 2 === 0, i % 2 === 0 ? v.de : "x"));
+  for (const [i, v] of s.round.list.entries()) s.save(v, i % 2 === 0, i % 2 === 0 ? v.de : "x");
   const saved = Object.values(JSON.parse(storage.getItem(s.LSKEY)));
   assert.equal(saved.length, 1);
   assert.equal(saved[0].answers.length, 4);
@@ -28,7 +28,7 @@ test("export and import", async () => {
   const s = app.scope;
   s.go("inf");
   s.start("inf", s.blockItems("inf", 0, "choice").slice(0, 2), "choice", 0);
-  s.round.list.forEach((v) => s.save(v, true, v.de));
+  for (const v of s.round.list) s.save(v, true, v.de);
   s.go("set");
   assert.ok(
     app.nodes().some((e) => e.tag === "textarea"),
@@ -48,9 +48,15 @@ test("export and import", async () => {
 test("progress moves through the clipboard in two taps", async () => {
   const from = await loadApp();
   from.scope.start("inf", from.scope.blockItems("inf", 0, "choice").slice(0, 2), "choice", 0);
-  from.scope.round.list.forEach((v) => from.scope.save(v, true, v.de));
+  for (const v of from.scope.round.list) from.scope.save(v, true, v.de);
   let clipboard = "";
-  window.navigator = { clipboard: { writeText: async (t) => (clipboard = t) } };
+  window.navigator = {
+    clipboard: {
+      writeText: async (t) => {
+        clipboard = t;
+      },
+    },
+  };
   from.scope.go("set");
   from.button("Скопировать").click();
   await new Promise((r) => setTimeout(r, 0));

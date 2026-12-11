@@ -13,6 +13,8 @@ import { $, btn, el } from "./util.js";
 // /, /pos/verb, /topic/inf, /round/inf/choice, /done/inf/choice …
 const GA_ID = "G-VW0WXZRD6B"; // from analytics.google.com: the web stream of wortzack.github.io
 const CONSENT_KEY = "wortzack.stats"; // "1" allowed, "0" refused, nothing: not asked yet
+// not const: the tests switch it on
+// biome-ignore lint/style/useConst: assigned from outside by the tests
 export let gaOn = (() => {
   const l = window.location;
   return !!GA_ID && !!l && l.protocol === "https:" && !window.claude;
@@ -22,7 +24,7 @@ let gaLoaded = false,
 const consent = () => {
   try {
     return localStorage.getItem(CONSENT_KEY);
-  } catch (e) {
+  } catch {
     return null;
   }
 };
@@ -31,7 +33,9 @@ function loadGA() {
   gaLoaded = true;
   window["ga-disable-" + GA_ID] = false;
   window.dataLayer = window.dataLayer || [];
+  // gtag.js reads an arguments object, not an array: `...args` would not be understood
   window.gtag = function () {
+    // biome-ignore lint/complexity/noArguments: the form gtag.js requires
     window.dataLayer.push(arguments);
   };
   // statistics only: nothing for ads, no Google signals
@@ -55,7 +59,7 @@ function loadGA() {
 function setConsent(yes) {
   try {
     localStorage.setItem(CONSENT_KEY, yes ? "1" : "0");
-  } catch (e) {}
+  } catch {}
   if (!yes && gaLoaded) {
     window.gtag("consent", "update", { analytics_storage: "denied" });
     window["ga-disable-" + GA_ID] = true;
@@ -67,7 +71,9 @@ function setConsent(yes) {
       .filter((n) => n === "_ga" || n.startsWith("_ga_"))
       .forEach((n) => {
         const gone = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+        // biome-ignore lint/suspicious/noDocumentCookie: the Cookie Store API is not in Firefox and old Safari
         document.cookie = gone;
+        // biome-ignore lint/suspicious/noDocumentCookie: the same
         document.cookie = gone + "; domain=" + host;
       });
     gaLoaded = false;

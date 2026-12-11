@@ -37,7 +37,7 @@ export function render() {
   setCdList([]);
   const learnPage = tab === "home" || String(tab).startsWith("pos:");
   const inRound = !!round && tab !== "stats" && tab !== "set" && !learnPage;
-  document.body && document.body.classList && document.body.classList.toggle("inround", inRound);
+  document.body?.classList?.toggle("inround", inRound);
   const cur = tab === "stats" ? "stats" : tab === "set" ? "set" : "learn";
   for (const k of ["learn", "stats", "set"]) {
     const b = $("tab-" + k);
@@ -57,7 +57,7 @@ export function render() {
 function dockActions(view) {
   if (!view.querySelector) return;
   const card = view.querySelector(".card");
-  if (card && card.classList) card.classList.add("q");
+  if (card?.classList) card.classList.add("q");
 }
 export function go(t) {
   // one over the other, both lead back to where you came from, not to each other
@@ -67,12 +67,12 @@ export function go(t) {
   if (round && round.sec !== t && t !== "set" && t !== "stats") setRound(null);
   setTab(t);
   render();
-  window.scrollTo && window.scrollTo(0, 0);
+  window.scrollTo?.(0, 0);
 }
 $("tab-learn").onclick = () => go("home");
 // statistics is closed for now: the button stays, dimmed, with a lock
 const STATS_LOCKED = false;
-const statsTab = $("tab-stats");
+const statsTab = /** @type {HTMLButtonElement} */ ($("tab-stats"));
 // like settings: opens on top of where you are; the arrow or the same button returns there
 statsTab.onclick = () => (tab === "stats" ? go(backFromStats) : go("stats"));
 if (STATS_LOCKED) {
@@ -107,13 +107,13 @@ async function init() {
         let saved = {};
         try {
           saved = JSON.parse(localStorage.getItem(LSKEY) || "{}") || {};
-        } catch (e) {}
+        } catch {}
         if (saved && typeof saved === "object") setRounds(saved);
         setLocal(true);
         if (cloudWanted()) startCloud();
         startOnline();
         return ready("Статистика сохраняется.");
-      } catch (e) {
+      } catch {
         return ready(none);
       }
     }
@@ -137,13 +137,13 @@ async function init() {
         ready("Не удалось загрузить статистику.");
       },
     );
-  } catch (e) {
+  } catch {
     ready(none);
   }
 }
 init();
 // offline and installable: only on a real site (https or localhost), not inside Claude or from a file
-const sw = window.navigator && window.navigator.serviceWorker,
+const sw = window.navigator?.serviceWorker,
   loc = window.location;
 // the page waits for its word lists at the top level, so "load" has usually fired by now:
 // a listener added after it would never run, and the app would not work offline

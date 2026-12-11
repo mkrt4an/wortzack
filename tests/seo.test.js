@@ -10,7 +10,7 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const html = read("index.html");
 const meta = (attr, name) => {
   const m = html.match(new RegExp(`<meta\\s+${attr}="${name}"\\s+content="([^"]*)"`));
-  return m && m[1];
+  return m?.[1];
 };
 const URL = "https://wortzack.github.io/";
 
@@ -87,7 +87,7 @@ test("llms.txt names the real number of verbs and the pages", () => {
 
 test("the app links the word list from the static text and from the Infinitiv topic", async () => {
   assert.ok(html.includes('<a href="words.html">'));
-  const { loadApp } = require("./helpers/app");
+  const { loadApp } = require("./helpers/app.js");
   const app = await loadApp();
   app.scope.go("inf");
   assert.ok(app.nodes().some((e) => e.tag === "a" && e.href === "words.html#verbs"));

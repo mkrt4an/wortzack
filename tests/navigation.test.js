@@ -2,7 +2,7 @@
 // Home → part of speech → topic → blocks, with the sections still locked as in production.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadApp, playRound } = require("./helpers/app");
+const { loadApp, playRound } = require("./helpers/app.js");
 
 test("from home to a round and back, with the shipped LOCKED flags", async () => {
   const app = await loadApp({ unlock: false });
@@ -472,6 +472,7 @@ test("statistics: Не надо is remembered; the switch in the settings turns 
   assert.equal(app.storage.getItem("wortzack.stats"), "1");
   assert.equal(added.length, 1, "loaded after turning it on");
 
+  // biome-ignore lint/suspicious/noDocumentCookie: the test page is a stand-in, not a browser
   globalThis.document.cookie = "";
   const sw2 = app.nodes().find((e) => e.id === "gastats");
   sw2.checked = false;

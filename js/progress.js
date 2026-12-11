@@ -8,29 +8,30 @@ import { dirty, local, rounds } from "./state.js";
 import { flush } from "./store.js";
 import { btn, el } from "./util.js";
 
+// what one answer does to the numbers of its word
+function tally(x, a, roundAt) {
+  x.seen++;
+  x.last = a.t || roundAt;
+  x.lastOk = !!a.ok;
+  if (a.ok) {
+    x.ok++;
+    if ((a.m || "type") === "type") x.streak = a.hint ? 0 : x.streak + 1;
+  } else {
+    x.streak = 0;
+    x.wrong.push(String(a.a || "—"));
+  }
+}
 export function stats(sec) {
   const s = {};
-  ITEMS[sec].forEach((v) => (s[v.key] = { seen: 0, ok: 0, streak: 0, last: 0, lastOk: false, wrong: [] }));
-  Object.values(rounds)
+  for (const v of ITEMS[sec]) s[v.key] = { seen: 0, ok: 0, streak: 0, last: 0, lastOk: false, wrong: [] };
+  const played = Object.values(rounds)
     .filter((r) => r.section === sec && Array.isArray(r.answers))
-    .sort((a, b) => a.at - b.at)
-    .forEach((r) =>
-      r.answers.forEach((a) => {
-        if (a.m === "spell") return; // the old spelling mode, removed
-        const x = s[a.n];
-        if (!x) return;
-        x.seen++;
-        x.last = a.t || r.at;
-        x.lastOk = !!a.ok;
-        if (a.ok) {
-          x.ok++;
-          if ((a.m || "type") === "type") x.streak = a.hint ? 0 : x.streak + 1;
-        } else {
-          x.streak = 0;
-          x.wrong.push(String(a.a || "—"));
-        }
-      }),
-    );
+    .sort((a, b) => a.at - b.at);
+  for (const r of played)
+    for (const a of r.answers) {
+      if (a.m === "spell") continue; // the old spelling mode, removed
+      if (s[a.n]) tally(s[a.n], a, r.at);
+    }
   return s;
 }
 // good: 3 correct in a row without hint; bad: last answer wrong
@@ -58,7 +59,8 @@ export const favWords = (sec = "inf") => {
 function toggleFav(n, sec = "inf") {
   const f = favSet(sec),
     id = favDoc(sec);
-  f.has(n) ? f.delete(n) : f.add(n);
+  if (f.has(n)) f.delete(n);
+  else f.add(n);
   rounds[id] = { section: "fav", list: [...f].sort((a, b) => a - b), u: Date.now() };
   dirty.add(id);
   flush();
@@ -75,7 +77,9 @@ export function favGuest() {
         b.textContent = "Войти через Google";
         b.disabled = false;
       },
-      () => (b.textContent = "Нет связи"),
+      () => {
+        b.textContent = "Нет связи";
+      },
     );
   const h = el(
     "div",
@@ -100,7 +104,7 @@ export function starBtn(v, after) {
   const upd = () => {
     const on = favSet(v.sec).has(n);
     b.textContent = on ? "★" : "☆";
-    b.setAttribute("aria-pressed", on);
+    b.setAttribute("aria-pressed", String(on));
     b.setAttribute("aria-label", on ? "Убрать из избранного" : "Добавить в избранное");
     b.title = b.getAttribute("aria-label");
   };
