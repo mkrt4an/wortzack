@@ -32,17 +32,7 @@ import { VERBS } from "./data.js";
 import { TOPIC_SUB, lockIcon, pageTop, posOf, ruNum } from "./home.js";
 import { render } from "./main.js";
 import { options } from "./options.js";
-import {
-  ipaEl,
-  ipaOf,
-  pics,
-  selected,
-  setUpdFavCard,
-  showExBtn,
-  showNum,
-  subText,
-  updFavCard,
-} from "./prefs.js";
+import { ipaEl, ipaOf, selected, setUpdFavCard, showExBtn, subText, updFavCard } from "./prefs.js";
 import { favGuest, favOn, favWords, starBtn } from "./progress.js";
 import { advance, answer, grade, next, save, start } from "./round.js";
 import { loaded, round, setRound, tab } from "./state.js";
@@ -110,7 +100,7 @@ const header = (v, rd) => [
     "div",
     { className: "qrow wcard" },
     corner(v),
-    pics && v.pic ? picEl(v) : null,
+    v.pic ? picEl(v) : null,
     el(
       "div",
       {},
@@ -217,11 +207,11 @@ function renderChoice(view, v, rd) {
   const res = rd.result;
   rd.options = rd.options || options(v);
   const box = el("div", { className: "opts" });
-  rd.options.forEach((o, i) => {
+  for (const o of rd.options) {
     const right = o.key === v.key || o.de === v.de;
     const mark = !res ? "" : right ? "good" : o.de === res.text ? "bad" : "";
     const b = btn(
-      (showNum ? i + 1 + ". " : "") + o.de,
+      o.de,
       () => {
         if (rd.result) return;
         const ok = right;
@@ -234,7 +224,7 @@ function renderChoice(view, v, rd) {
     );
     b.disabled = !!res;
     box.append(b);
-  });
+  }
   const parts = header(v, rd);
   // how the word sounds, under the Russian word: shown after the answer, but its line is there from the
   // start (invisible), so the picture and the word do not jump when it appears

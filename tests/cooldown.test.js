@@ -1,8 +1,8 @@
 "use strict";
-// Rest between passes of one block ("Охлаждение блоков").
+// Rest between passes of one block (5 minutes, no setting).
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadApp } = require("./helpers/app.js");
+const { loadApp, MemoryStorage } = require("./helpers/app.js");
 
 const finishPass = (s, block, mode) => {
   s.start("inf", s.blockItems("inf", block, mode), mode, block);
@@ -68,24 +68,20 @@ test("an unfinished round can be continued while its block rests", async () => {
   assert.equal(app.button("Продолжить").disabled, false);
 });
 
-test("settings: switch and durations", async () => {
+test("there is no setting for the rest: it is always 5 minutes", async () => {
   const app = await loadApp();
   const s = app.scope;
   s.tab = "set";
   s.render();
-  assert.ok(app.text().includes("Охлаждение блоков") && app.text().includes("24 ч"));
-  const box = () => app.nodes().find((e) => e.id === "coolOn");
-  assert.equal(box().checked, true);
+  assert.ok(!app.text().includes("Охлаждение блоков"));
+  assert.ok(!app.nodes().some((e) => e.id === "coolOn"));
+  assert.equal(s.cool, 5);
+});
 
-  box().checked = false;
-  box().onchange();
-  assert.equal(s.cool, 0);
-  assert.ok(!app.text().includes("24 ч"), "durations hidden when off");
-  assert.equal(app.storage.getItem("coolOn"), "0");
-
-  box().checked = true;
-  box().onchange();
-  app.button("1 ч").click();
-  assert.equal(s.cool, 60);
-  assert.equal(app.storage.getItem("cool"), "60");
+test("an old saved choice of the rest is ignored", async () => {
+  const storage = new MemoryStorage();
+  storage.setItem("coolOn", "0");
+  storage.setItem("cool", "1440");
+  const { scope: s } = await loadApp({ storage });
+  assert.equal(s.cool, 5);
 });

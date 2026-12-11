@@ -10,29 +10,22 @@ const pictures = (app) => app.nodes().filter((e) => /(^| )pic( |$)/.test(e.class
 test("settings screen has all switches", async () => {
   const app = await loadApp();
   app.scope.go("set");
-  for (const id of ["auto", "pics", "en", "ipa", "num", "exbtn", "coolOn"]) assert.ok(checkbox(app, id), id);
-  assert.ok(app.text().includes("Нумерация вариантов"));
+  for (const id of ["auto", "en", "ipa", "exbtn"]) assert.ok(checkbox(app, id), id);
+  for (const id of ["pics", "num", "lvl", "coolOn"])
+    assert.ok(!checkbox(app, id), id + ": always on or gone, no switch");
   assert.ok(app.text().includes("Показывать английский перевод"));
   assert.ok(!checkbox(app, "lvl"), "the level of a word is always shown, there is no switch for it");
 });
 
-test("pictures: on by default in every mode, switch is saved", async () => {
+test("pictures are shown in every mode", async () => {
   const app = await loadApp();
   const s = app.scope;
-  assert.equal(s.pics, true);
   for (const sec of ["inf", "per"])
     for (const mode of ["cards", "choice", "type"]) {
       s.go(sec);
       s.start(sec, s.blockItems(sec, 0, mode), mode, 0);
       assert.equal(pictures(app).length, 1, `${sec} ${mode}`);
     }
-  s.round = null;
-  s.go("set");
-  const box = checkbox(app, "pics");
-  box.checked = false;
-  box.onchange();
-  assert.equal(s.pics, false);
-  assert.equal(app.storage.getItem("pics"), "0");
 });
 
 test("pictures made of two emoji get a smaller size", async () => {
@@ -47,19 +40,13 @@ test("pictures made of two emoji get a smaller size", async () => {
 test("switches are read back from storage", async () => {
   const storage = new MemoryStorage();
   for (const [k, v] of Object.entries({
-    pics: "0",
     en: "1",
-    num: "1",
     exbtn: "1",
     autoNext: "0",
-    coolOn: "0",
   }))
     storage.setItem(k, v);
   const { scope: s } = await loadApp({ storage });
-  assert.deepEqual(
-    [s.pics, s.showEn, s.showNum, s.showExBtn, s.auto, s.cool],
-    [false, true, true, true, false, 0],
-  );
+  assert.deepEqual([s.showEn, s.showExBtn, s.auto], [true, true, false]);
 });
 
 test("English line only when switched on", async () => {
@@ -82,19 +69,12 @@ test("English line only when switched on", async () => {
   }
 });
 
-test("option numbers only when switched on", async () => {
+test("options are not numbered", async () => {
   const app = await loadApp();
   const s = app.scope;
-  const options = () => app.byClass("opts")[0].kids.map((b) => b.textContent);
   s.go("inf");
   s.start("inf", [s.ITEMS.inf[10]], "choice", 0);
-  assert.ok(options().every((t) => !/^\d\. /.test(t)));
-  s.showNum = true;
-  s.render();
-  assert.deepEqual(
-    options().map((t) => t.slice(0, 3)),
-    ["1. ", "2. ", "3. ", "4. "],
-  );
+  assert.ok(app.byClass("opts")[0].kids.every((b) => !/^\d\. /.test(b.textContent)));
 });
 
 test("example sentence button in every section and mode", async () => {
