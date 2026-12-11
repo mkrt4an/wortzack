@@ -1552,21 +1552,30 @@ body.inround #view {
 .card.q > .qrow > div:not(.pic, .corner) {
   width: 100%;
 }
+/* the three things in the corners (level, star, speaker) sit on one grid: a 44px box 5px from the edges,
+   the glyph centred in it, so every glyph is about 16px from the card's edges, the level included */
 .card.q .corner {
   position: absolute;
-  top: var(--s-3);
-  right: var(--s-3);
+  top: 5px;
+  right: 5px;
   display: flex;
   align-items: center;
+  min-height: 44px;
   gap: var(--s-2);
 }
+/* the level is just a letter and a digit, no pill around it */
 .card.q .corner .lvl {
   margin: 0;
-  padding: 3px 10px;
-  border-color: transparent;
-  background: var(--bg);
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--mute);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-md);
+  font-weight: 700;
+}
+/* alone (not signed in: no star), the level keeps the distance from the edge the star's glyph has */
+.card.q .corner .lvl:last-child {
+  padding-right: 11px;
 }
 /* the room of the speaker is kept from the start (it comes with the answer), so the text never runs under it */
 .card.q > .qrow.spk {
@@ -1574,15 +1583,14 @@ body.inround #view {
 }
 .card.q button.cspeak {
   position: absolute;
-  right: var(--s-3);
-  bottom: 5px;
-  width: 34px;
-  height: 34px;
+  right: 0;
+  bottom: 6px;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border: 1.5px solid var(--accent);
-  border-radius: 50%;
-  background: var(--card);
-  font-size: 1.1rem;
+  border: 0;
+  background: none;
+  font-size: 1.4rem;
 }
 .card.q .corner button.star {
   width: 44px;
@@ -1702,10 +1710,7 @@ body.inround #view {
     padding-bottom: 38px;
   }
   .card.q button.cspeak {
-    bottom: 4px;
-    width: 32px;
-    height: 32px;
-    font-size: 1rem;
+    font-size: 1.3rem;
   }
   .card.q > .acts {
     margin-top: var(--s-3);
