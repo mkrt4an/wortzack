@@ -23,7 +23,6 @@ import {
   total,
 } from "./blocks.js";
 import { CORE, FAV_ROUND, LOCKED, MODES, MODE_HINT, PAIRS, PASSES, PERSONS, ROUND, SECS } from "./config.js";
-import { VERBS } from "./data.js";
 import { TOPIC_SUB, lockIcon, pageTop, posOf, ruNum } from "./home.js";
 import { render } from "./main.js";
 import { options } from "./options.js";
@@ -471,18 +470,6 @@ function moreCard(sec, b) {
   more.append(...otherRounds(sec));
   if (bad.length) more.append(badRow(sec, bad));
   more.append(wordsDetails(sec, b));
-  // the whole list as a page of its own (words.html, for search too)
-  if (sec === "inf") {
-    const n = VERBS.filter((w) => w.level === "A1" || w.level === "A2").length;
-    more.append(
-      el(
-        "a",
-        { className: "lrow", href: "words.html#verbs" },
-        el("span", { textContent: "Все глаголы A1–A2 списком" }),
-        el("span", { className: "mute", textContent: String(n) }),
-      ),
-    );
-  }
   return more;
 }
 
