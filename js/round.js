@@ -1,5 +1,6 @@
 // A round in progress: start, answer, next, grade.
 
+import { warmAudio } from "./audio.js";
 import { BLOCK_V, abandon, openRounds } from "./blocks.js";
 import { render } from "./main.js";
 import { auto } from "./prefs.js";
@@ -46,6 +47,7 @@ export function start(sec, list, mode, block, kind) {
     results: [],
   });
   render();
+  warmAudio(list);
 }
 export function save(v, ok, text) {
   const rec =

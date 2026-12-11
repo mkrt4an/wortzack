@@ -22,8 +22,32 @@ const canSpeak = () =>
 const audioCache = new Map();
 let playing = null;
 // audio/<word>.mp3, audio/slow/…; the example sentence of the word: audio/ex/<word>.mp3, audio/ex/slow/…
+const audioUrl = (de, slow, ex) =>
+  "audio/" + (ex ? "ex/" : "") + (slow ? "slow/" : "") + audioName(de) + ".mp3";
+const warmed = new Set();
+// The recordings of a round's words are fetched when it starts: the service worker keeps them,
+// so the round can be heard without a network too (about 30 KB a word, in four files).
+// Not on a metered connection, and not without the worker: nothing would keep them.
+export function warmAudio(items) {
+  const nav = window.navigator;
+  if (!nav || !nav.serviceWorker || !nav.serviceWorker.controller) return;
+  if (nav.onLine === false || (nav.connection && nav.connection.saveData)) return;
+  for (const v of items)
+    if (v.sec === "inf")
+      for (const [slow, ex] of [
+        [false, false],
+        [false, true],
+        [true, false],
+        [true, true],
+      ]) {
+        const url = audioUrl(v.de, slow, ex);
+        if (warmed.has(url)) continue;
+        warmed.add(url);
+        fetch(url).catch(() => warmed.delete(url));
+      }
+}
 async function playWord(de, slow, ex) {
-  const url = "audio/" + (ex ? "ex/" : "") + (slow ? "slow/" : "") + audioName(de) + ".mp3";
+  const url = audioUrl(de, slow, ex);
   let src = audioCache.get(url);
   if (!src) {
     // fetched as a whole (not as a media stream): the service worker answers it offline too
