@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "files": { "includes": ["js/**", "tools/**", "tests/**", "sw.js"] },
+  "files": { "includes": ["js/**", "tools/**", "tests/**", "e2e/**", "sw.js"] },
   "formatter": { "enabled": false },
   "assist": { "enabled": false },
   // Left out on purpose (tried, then dropped):
@@ -51,7 +51,7 @@
       // Node scripts and tests are CommonJS files: there "use strict" is not redundant;
       // a command line tool prints; test stand-ins are async to return promises, whether or not they await;
       // a test that loops over the data asserts inside its ifs on purpose
-      "includes": ["tests/**", "tools/**"],
+      "includes": ["tests/**", "tools/**", "e2e/**"],
       "linter": {
         "rules": {
           "suspicious": {
