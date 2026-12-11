@@ -434,6 +434,25 @@ test("statistics: asked once with two equal buttons; nothing loads before Раз
   assert.equal(last.page_location, "https://example.github.io/wortzack/topic/inf");
 });
 
+test("analytics: a site at the root of its domain reports its screens by their full address", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  onSite(app);
+  globalThis.window.location = {
+    protocol: "https:",
+    origin: "https://wortzack.github.io",
+    pathname: "/",
+    hostname: "wortzack.github.io",
+  };
+  s.go("home");
+  app.ids.consent.kids.find((k) => k.className === "acts").kids[1].click();
+  const views = () =>
+    globalThis.window.dataLayer.map((a) => [...a]).filter((c) => c[0] === "event" && c[1] === "page_view");
+  assert.equal(views().at(-1)[2].page_location, "https://wortzack.github.io/");
+  s.go("inf");
+  assert.equal(views().at(-1)[2].page_location, "https://wortzack.github.io/topic/inf");
+});
+
 test("statistics: Не надо is remembered; the switch in the settings turns it on and off", async () => {
   const app = await loadApp();
   const s = app.scope;

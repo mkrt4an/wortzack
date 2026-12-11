@@ -12,7 +12,7 @@ const meta = (attr, name) => {
   const m = html.match(new RegExp(`<meta\\s+${attr}="${name}"\\s+content="([^"]*)"`));
   return m && m[1];
 };
-const URL = "https://mkrt4an.github.io/wortzack/";
+const URL = "https://wortzack.github.io/";
 
 test("title, description and canonical address", () => {
   const title = html.match(/<title>([^<]*)<\/title>/)[1];
@@ -91,4 +91,12 @@ test("the app links the word list from the static text and from the Infinitiv to
   const app = await loadApp();
   app.scope.go("inf");
   assert.ok(app.nodes().some((e) => e.tag === "a" && e.href === "words.html#verbs"));
+});
+
+test("the site is at the root of its domain: robots.txt names the sitemap, favicon.ico is there", () => {
+  assert.match(read("robots.txt"), /^Sitemap: https:\/\/wortzack\.github\.io\/sitemap\.xml$/m);
+  assert.ok(read("robots.txt").includes("Allow: /"));
+  assert.ok(fs.existsSync(path.join(ROOT, "favicon.ico")));
+  for (const f of ["index.html", "sitemap.xml", "llms.txt", "privacy.html", "words.html"])
+    assert.ok(!read(f).includes("mkrt4an"), f + " has no old address");
 });

@@ -6,7 +6,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const ROOT = path.join(__dirname, "..");
-const URL = "https://mkrt4an.github.io/wortzack/";
+const URL = "https://wortzack.github.io/";
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const esc = (s) =>
   String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);

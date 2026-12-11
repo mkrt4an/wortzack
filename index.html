@@ -8,18 +8,18 @@
       name="description"
       content="Бесплатный тренажёр немецких слов A1–A2 по официальным спискам Goethe и telc: 275 глаголов с переводом, карточки, выбор и написание. К экзамену на визу и гражданство."
     />
-    <link rel="canonical" href="https://mkrt4an.github.io/wortzack/" />
+    <link rel="canonical" href="https://wortzack.github.io/" />
     <!-- link previews (Telegram, WhatsApp, VK, Facebook) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Wortzack" />
     <meta property="og:locale" content="ru_RU" />
-    <meta property="og:url" content="https://mkrt4an.github.io/wortzack/" />
+    <meta property="og:url" content="https://wortzack.github.io/" />
     <meta property="og:title" content="Немецкие слова A1–A2 к экзаменам Goethe и telc — Wortzack" />
     <meta
       property="og:description"
       content="Бесплатный тренажёр немецких слов A1–A2 по официальным спискам Goethe и telc: 275 глаголов с переводом, карточки, выбор и написание. К экзамену на визу и гражданство."
     />
-    <meta property="og:image" content="https://mkrt4an.github.io/wortzack/icons/og-image.png" />
+    <meta property="og:image" content="https://wortzack.github.io/icons/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -32,7 +32,7 @@
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Wortzack",
-        "url": "https://mkrt4an.github.io/wortzack/",
+        "url": "https://wortzack.github.io/",
         "description": "Бесплатный тренажёр немецких слов A1–A2 по официальным спискам Goethe и telc: 275 глаголов с переводом, карточки, выбор и написание. К экзамену на визу и гражданство.",
         "inLanguage": "ru",
         "applicationCategory": "EducationalApplication",
@@ -41,7 +41,7 @@
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
         "educationalLevel": ["A1", "A2"],
         "teaches": "Немецкая лексика уровней A1–A2",
-        "image": "https://mkrt4an.github.io/wortzack/icons/icon-512.png"
+        "image": "https://wortzack.github.io/icons/icon-512.png"
       }
     </script>
     <!-- logo: speech bubble with "wz" drawn as one zigzag and an umlaut over the w -->
@@ -5068,7 +5068,7 @@
       // nothing of Google loads and no cookie is set; "Не надо" or the switch in the settings stops it.
       // The page is one screen that redraws itself, so each screen is sent as a page of its own:
       // /, /pos/verb, /topic/inf, /round/inf/choice, /done/inf/choice …
-      const GA_ID = "G-VW0WXZRD6B"; // from analytics.google.com: the web stream of mkrt4an.github.io/wortzack
+      const GA_ID = "G-VW0WXZRD6B"; // from analytics.google.com: the web stream of wortzack.github.io
       const CONSENT_KEY = "wortzack.stats"; // "1" allowed, "0" refused, nothing: not asked yet
       let gaOn = (() => {
         const l = window.location;
@@ -5198,7 +5198,7 @@
         if (sc.path === gaLast) return;
         gaLast = sc.path;
         const l = window.location;
-        // the site lives in /wortzack/: a screen's path goes after it
+        // the site's own address, then the screen's path
         window.gtag("event", "page_view", {
           page_location: l.origin + l.pathname.replace(/\/[^/]*$/, "") + sc.path,
           page_title: sc.title,
