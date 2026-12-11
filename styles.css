@@ -1614,6 +1614,7 @@ body.inround #view {
 .card.q .ru {
   font-size: var(--fs-word);
   font-weight: 700;
+  white-space: pre-line;
 }
 .card.q .fb b,
 .card.q .opts button,

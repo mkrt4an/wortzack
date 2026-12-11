@@ -89,12 +89,15 @@ function speaker(v, rd) {
 }
 // the block of the word card that holds the word and what comes under it (the answer, the transcription)
 const groups = new WeakMap();
+// two words with a comma between them go on two lines ("прекращать," / "переставать"); a comma inside
+// the brackets stays where it is
+const onLines = (q) => q.replace(/,\s+(?![^(]*\))/g, ",\n");
 const wordCard = (v, rd) => {
   const sp = speaker(v, rd);
   const group = el(
     "div",
     { className: "wgroup" },
-    el("div", { className: "wline" }, el("div", { className: "ru", textContent: v.q })),
+    el("div", { className: "wline" }, el("div", { className: "ru", textContent: onLines(v.q) })),
     subText(v) ? el("div", { className: "mute", textContent: subText(v) }) : null,
   );
   const card = el(
