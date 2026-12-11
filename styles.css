@@ -263,10 +263,6 @@ input {
   gap: var(--s-3);
   margin: var(--s-1) 0 var(--s-3);
 }
-.blocks button.cooling {
-  color: var(--mute);
-  background: var(--card);
-}
 .exfoot {
   margin: var(--s-4) 0 0;
   border-top: 1px solid var(--line);
