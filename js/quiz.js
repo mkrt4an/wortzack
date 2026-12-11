@@ -39,7 +39,6 @@ import {
   selected,
   setUpdFavCard,
   showExBtn,
-  showLvl,
   showNum,
   subText,
   updFavCard,
@@ -91,6 +90,12 @@ function roundTop(v, rd) {
     v ? el("span", { className: "mute cnt", textContent: rd.i + 1 + "/" + rd.list.length }) : null,
   );
 }
+// the level of the word and its star, in the top right corner of the word card
+const corner = (v) => {
+  const lvl = v.level ? el("span", { className: "lvl", textContent: v.level }) : null;
+  const star = starBtn(v);
+  return lvl || star ? el("div", { className: "corner" }, lvl, star) : null;
+};
 /** @returns {[HTMLElement, HTMLElement, HTMLElement, null]} the top, the bar, the question (the answer is added to it), a spare */
 const header = (v, rd) => [
   roundTop(v, rd),
@@ -103,20 +108,14 @@ const header = (v, rd) => [
   ),
   el(
     "div",
-    { className: "qrow" },
+    { className: "qrow wcard" },
+    corner(v),
     pics && v.pic ? picEl(v) : null,
     el(
       "div",
       {},
-      el("div", { className: "wline" }, el("div", { className: "ru", textContent: v.q }), starBtn(v)),
-      subText(v) || (showLvl && v.level)
-        ? el(
-            "div",
-            { className: "mute" },
-            showLvl && v.level ? el("span", { className: "lvl", textContent: v.level }) : null,
-            subText(v) || null,
-          )
-        : null,
+      el("div", { className: "wline" }, el("div", { className: "ru", textContent: v.q })),
+      subText(v) ? el("div", { className: "mute", textContent: subText(v) }) : null,
     ),
   ),
   null,

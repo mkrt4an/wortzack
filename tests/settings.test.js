@@ -13,6 +13,7 @@ test("settings screen has all switches", async () => {
   for (const id of ["auto", "pics", "en", "ipa", "num", "exbtn", "coolOn"]) assert.ok(checkbox(app, id), id);
   assert.ok(app.text().includes("Нумерация вариантов"));
   assert.ok(app.text().includes("Показывать английский перевод"));
+  assert.ok(!checkbox(app, "lvl"), "the level of a word is always shown, there is no switch for it");
 });
 
 test("pictures: on by default in every mode, switch is saved", async () => {

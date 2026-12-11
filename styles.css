@@ -1540,27 +1540,53 @@ body.inround #view {
   height: 14px;
   margin: 0;
 }
-/* the picture and the word (in cards, the answer too) sit in the free space between the bar and the
-   buttons, which are docked at the bottom (thumb zone). The picture is pinned at a fixed distance from
-   the bar and the text grows downwards: a translation takes from one to four lines, and with the group
-   centred the picture jumped up and down from word to word */
+/* the word card: a framed card in the free space between the bar and the buttons (which are docked at
+   the bottom, in the thumb zone). The picture is pinned at a fixed distance from the card's top and the
+   text grows downwards: a translation takes from one to four lines, and with the group centred the
+   picture jumped up and down from word to word. The level and the star sit in its top right corner */
 .card.q > .qrow {
+  position: relative;
   flex: 1;
   flex-direction: column;
   justify-content: flex-start;
-  padding-top: clamp(var(--s-2), 6dvh, 56px);
   align-items: center;
   text-align: center;
   gap: var(--s-4);
-  margin: var(--s-4) 0;
+  margin: var(--s-3) 0;
+  padding: clamp(40px, 6dvh, 56px) var(--s-4) var(--s-3);
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
 }
 .card.q > .qrow > .fb {
   align-self: stretch;
   text-align: center;
   margin-top: var(--s-2);
 }
-.card.q > .qrow > div:not(.pic) {
+.card.q > .qrow > div:not(.pic, .corner) {
   width: 100%;
+}
+.card.q .corner {
+  position: absolute;
+  top: var(--s-3);
+  right: var(--s-3);
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.card.q .corner .lvl {
+  margin: 0;
+  padding: 3px 10px;
+  border-color: transparent;
+  background: var(--bg);
+  color: var(--mute);
+  font-size: var(--fs-sm);
+}
+.card.q .corner button.star {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 1.6rem;
 }
 .card.q .pic {
   width: 96px;
@@ -1573,20 +1599,6 @@ body.inround #view {
   width: auto;
   padding: 0 var(--s-4);
   font-size: 2.6rem;
-}
-.card.q .wline {
-  position: relative;
-  padding: 0 60px;
-}
-.card.q .wline button.star {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 52px;
-  height: 52px;
-  padding: 0;
-  font-size: 1.75rem;
 }
 /* the word leads; the answer, the options, the field and the umlaut keys share one smaller size */
 .card.q .ru {
@@ -1676,6 +1688,7 @@ body.inround #view {
   .card.q > .qrow {
     margin: var(--s-2) 0;
     gap: var(--s-2);
+    padding: 28px var(--s-3) var(--s-2);
   }
   .card.q .opts {
     gap: var(--s-2);
