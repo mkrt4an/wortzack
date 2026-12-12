@@ -2296,3 +2296,54 @@ body.inround .card.q {
 .anim .ring .score {
   animation: q-fade 0.5s ease-out;
 }
+
+/* ---- home, simplified: the next step leads; the open parts of speech; what is coming as one quiet card ---- */
+.cont .cap {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--fs-sm);
+}
+.cont .t {
+  font: 700 var(--fs-xl) / 1.25 var(--font);
+}
+.hsec {
+  margin: var(--s-6) var(--s-1) var(--s-3);
+  font: 700 var(--fs-lg) var(--font);
+}
+.soonc {
+  margin-top: var(--s-3);
+  background: none;
+}
+.soonh {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--mute);
+}
+.soonh b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.soonh span {
+  font-size: var(--fs-sm);
+}
+.soonc .chips {
+  margin: var(--s-3) 0 0;
+}
+.soonc .chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--s-3);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--off-bg);
+  color: var(--mute);
+  font: 500 var(--fs-sm) var(--font);
+}
+.soonc button.chip {
+  cursor: pointer;
+}
+.soonc button.chip:hover {
+  color: var(--ink);
+}

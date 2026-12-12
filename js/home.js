@@ -132,7 +132,11 @@ function lockNote(text) {
 }
 // a share as percent with tenths, a comma, no ",0": 0%, 0,4%, 12,7%, 50%
 const pct = (f) => String(Math.round(f * 1000) / 10).replace(".", ",") + "%";
-const bar = (f) => el("div", { className: "pb" }, el("i", { style: "width:" + Math.round(f * 100) + "%" }));
+// a progress bar; none while nothing is done (an empty bar says nothing: the line above says "ещё не начато")
+const bar = (f) =>
+  f > 0
+    ? el("div", { className: "pb" }, el("i", { style: "width:" + Math.max(1, Math.round(f * 100)) + "%" }))
+    : null;
 // page header for nested screens: back like in a round, a big title, where you are under it
 export function pageTop(title, sub, to, toName) {
   const back = Object.assign(
@@ -236,32 +240,38 @@ function posRow(p) {
       el("div", { className: "n", textContent: p.name }),
       el("div", {
         className: "m",
-        textContent: all + " " + p.unit + " · выучено " + learned + " (" + pct(learned / all) + ")",
+        textContent:
+          all +
+          " " +
+          p.unit +
+          " · " +
+          (learned ? "выучено " + learned + " (" + pct(learned / all) + ")" : "ещё не начато"),
       }),
       bar(learned / all),
     ),
     el("span", { className: "chv", textContent: "›" }),
   );
 }
-// a part still in the works: a dimmed row with a lock, like a locked topic;
-// one with planned topics opens to show them
-function plannedRow(p) {
-  const n = p.topics ? p.topics.length : 0;
+// what is still in the works: one quiet card, the parts of speech as small tags; one with planned topics
+// opens to show them, the others are just named
+function soonCard(parts) {
+  const tags = parts.map((p) => {
+    const n = p.topics ? p.topics.length : 0;
+    return n
+      ? el("button", { type: "button", className: "chip soon", onclick: () => go("pos:" + p.id) }, p.name)
+      : el("span", { className: "chip soon" }, p.name);
+  });
   return el(
-    n ? "button" : "div",
-    n
-      ? { type: "button", className: "row2 pos off", onclick: () => go("pos:" + p.id) }
-      : { className: "row2 pos off" },
-    el("div", { className: "ico", textContent: p.pic }),
+    "div",
+    { className: "card soonc" },
     el(
       "div",
-      { className: "b" },
-      el("div", { className: "n", textContent: p.name }),
-      lockNote(
-        n ? "в разработке · " + n + " " + (n === 1 ? "тема" : n < 5 ? "темы" : "тем") : "в разработке",
-      ),
+      { className: "soonh" },
+      lockIcon(),
+      el("b", { textContent: "Скоро" }),
+      el("span", { className: "mute", textContent: "в разработке" }),
     ),
-    n ? el("span", { className: "chv", textContent: "›" }) : null,
+    el("div", { className: "chips" }, ...tags),
   );
 }
 export function renderHome(view) {
@@ -270,15 +280,16 @@ export function renderHome(view) {
     if (h) view.append(h);
     view.append(resumeCard(resumeInfo()));
   } else view.append(el("div", { className: "card", textContent: "Загружаю прогресс…" }));
-  view.append(el("div", { className: "sec", textContent: "Части речи" }));
+  view.append(el("h2", { className: "hsec", textContent: "Части речи" }));
   for (const p of POS.filter(posOpen)) view.append(posRow(p));
+  const soon = POS.filter((x) => !posOpen(x));
+  if (soon.length) view.append(soonCard(soon));
   view.append(
     el("p", {
       className: "foot mute",
       textContent: "Выучено — 3 верных ответа подряд в режиме «Написание» без подсказки.",
     }),
   );
-  for (const p of POS.filter((x) => !posOpen(x))) view.append(plannedRow(p));
 }
 // the whole list of the verbs as a page of its own (words.html, for search too): it belongs to the part of
 // speech, not to one of its topics
