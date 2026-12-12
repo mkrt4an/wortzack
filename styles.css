@@ -1789,3 +1789,510 @@ button.link,
     scroll-behavior: auto !important;
   }
 }
+
+/* ---- the round in focus mode: no app bar, no frames; a verdict panel at the bottom; the end of a round ----
+   The round is a screen of its own: the app bar goes, the page turns the card's colour, the frames of the
+   round card and the word card go. Nothing moves when an answer comes: the verdict panel's room is kept
+   (invisible) from the start, like the room of the answer on a card. */
+body.inround {
+  background: var(--card);
+}
+body.inround .appbar {
+  display: none;
+}
+body.inround main {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: 0;
+}
+body.inround .card.q {
+  padding: var(--s-2) var(--s-1) 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+/* top: a round cross, where you are (small) over the progress bar, the count */
+.card.q .top {
+  gap: var(--s-3);
+  margin: 0 0 var(--s-2);
+}
+.card.q button.back {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--off-bg);
+  color: var(--mute);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+.card.q .rtitle {
+  flex: 1;
+  min-width: 0;
+}
+.card.q .rtitle small {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--mute);
+}
+.card.q .pb.rbar {
+  height: 10px;
+  margin: var(--s-1) 0 0;
+}
+.card.q .top .cnt {
+  min-width: 36px;
+  text-align: right;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mute);
+}
+/* the word card has no frame: the picture and the word stand on the page */
+.card.q > .qrow {
+  border: 0;
+  background: none;
+}
+.card.q .corner .lvl {
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  background: var(--off-bg);
+  font-size: var(--fs-xs);
+}
+.card.q .corner .lvl:last-child {
+  padding-right: 10px;
+}
+.card.q .pic {
+  border-radius: 50%;
+}
+/* cards: once the answer is shown the German word leads, its speaker beside it; the Russian word steps back */
+.card.q.seen .ru {
+  color: var(--mute);
+}
+.card.q .fb.ans {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.card.q .fb.ans .dline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+}
+/* an empty box as wide as the speaker on the other side keeps the word in the middle */
+.card.q .fb.ans .dline:has(.cspeak)::before {
+  content: "";
+  width: 48px;
+  flex: none;
+}
+.card.q .fb.ans .dline b {
+  font-size: calc(var(--fs-answer) * 2);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.card.q .fb.ans .ipa {
+  margin-top: var(--s-1);
+  font-size: var(--fs-md);
+}
+.card.q .fb.ans .dline button.cspeak,
+.card.q button.cspeak {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--st-wash);
+  font-size: 1.25rem;
+}
+.card.q .fb.ans .dline button.cspeak {
+  position: static;
+}
+.card.q button.cspeak {
+  right: 4px;
+  bottom: 4px;
+}
+/* "Не знал" and "Знал": the same size and weight, a cross and a tick, red and green tints */
+.card.q > .acts.grade {
+  gap: var(--s-3);
+}
+.card.q > .acts.grade button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  border: 0;
+  border-radius: 16px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.card.q > .acts.grade button.no {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+.card.q > .acts.grade button.yes {
+  background: var(--good-bg);
+  color: var(--good);
+}
+/* choice: four options in two columns, in the thumb zone; the right one gets a tick, a wrong pick a cross */
+.card.q .opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.card.q .opts button {
+  position: relative;
+  text-align: center;
+  /* one border width before and after the answer: a thicker one would make the row taller */
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+.card.q .opts button:disabled:not(.good):not(.bad) {
+  color: var(--mute);
+  border-color: var(--off-bg);
+}
+.card.q .opts button.good,
+.card.q .opts button.bad {
+  font-weight: 600;
+}
+.card.q .opts button.good::after,
+.card.q .opts button.bad::after {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--card);
+  font: 700 15px/26px var(--font);
+  text-align: center;
+}
+.card.q .opts button.good::after {
+  content: "✓";
+  background: var(--good);
+}
+.card.q .opts button.bad::after {
+  content: "✕";
+  background: var(--bad);
+}
+/* the verdict panel: edge to edge at the bottom, the verdict over "Дальше". Its room is kept before the
+   answer (.slot, invisible); its height is fixed, its lines cut with an ellipsis */
+.card.q > .verdict {
+  height: 80px;
+  margin: var(--s-4) -16px 0;
+  padding: var(--s-4) var(--s-4) 0;
+  border-radius: 24px 24px 0 0;
+  overflow: hidden;
+}
+.card.q > .verdict.slot {
+  visibility: hidden;
+}
+.card.q > .verdict + .acts {
+  margin: 0 -16px;
+  padding: var(--s-3) var(--s-4) max(var(--s-4), env(safe-area-inset-bottom));
+}
+.card.q > .verdict + .acts.slot {
+  height: calc(var(--h-btn-lg) + var(--s-3) + max(var(--s-4), env(safe-area-inset-bottom)));
+}
+/* on a short screen the buttons are 52px high (see the media rule above): the kept room follows */
+@media (max-height: 720px) {
+  .card.q > .verdict + .acts.slot {
+    height: calc(52px + var(--s-3) + max(var(--s-4), env(safe-area-inset-bottom)));
+  }
+}
+.vhead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vhead b,
+.vhead > span:not(.vic) {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+}
+.vic {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--card);
+}
+.vstreak {
+  margin-left: auto;
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  background: var(--card);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+.vline {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.verdict.good,
+.verdict.good + .acts,
+.card.q > .fb.good,
+.card.q > .fb.good + .acts {
+  background: var(--good-bg);
+  color: var(--good);
+}
+.verdict.bad,
+.verdict.bad + .acts,
+.card.q > .fb.bad,
+.card.q > .fb.bad + .acts {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+.good .vic {
+  background: var(--good);
+}
+.bad .vic {
+  background: var(--bad);
+}
+.card.q > .acts.good button.primary {
+  background: var(--good);
+  border-color: var(--good);
+  color: var(--card);
+}
+.card.q > .acts.bad button.primary {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: var(--card);
+}
+/* typing: the field says right or wrong; the verdict is the same panel, the right word big, the letters
+   the answer missed marked */
+.card.q input.good {
+  border-color: var(--good);
+  color: var(--good);
+}
+.card.q input.bad {
+  border-color: var(--bad);
+  color: var(--bad);
+  text-decoration: line-through;
+}
+.card.q > .fb.good,
+.card.q > .fb.bad {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  margin: var(--s-4) -16px 0;
+  padding: var(--s-4) var(--s-4) var(--s-1);
+  border-radius: 24px 24px 0 0;
+}
+.card.q > .fb.good + .acts,
+.card.q > .fb.bad + .acts {
+  margin: 0 -16px;
+  padding: var(--s-3) var(--s-4) max(var(--s-4), env(safe-area-inset-bottom));
+}
+.card.q > .fb.good > b,
+.card.q > .fb.bad > b {
+  font-size: calc(var(--fs-answer) * 1.6);
+  font-weight: 800;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.card.q > .fb > b mark {
+  padding: 0 2px;
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--bad);
+}
+.card.q > .fb > span[lang] {
+  font-size: 15px;
+  color: var(--ink);
+}
+.card.q > .fb > small {
+  font-size: var(--fs-xs);
+}
+/* the end of a round: the ring, the praise, the passes; the words to go over; the buttons */
+.card.q.res > .ctr {
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+  margin: var(--s-2) 0 0;
+}
+.ring {
+  position: relative;
+  width: 128px;
+  height: 128px;
+}
+.ring svg {
+  display: block;
+}
+.ring .rtrack,
+.ring .rfill {
+  fill: none;
+  stroke-width: 12;
+}
+.ring .rtrack {
+  stroke: var(--off-bg);
+}
+.ring .rfill {
+  stroke: var(--accent);
+  stroke-linecap: round;
+}
+.ring .score {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+}
+.card.q.res .cap {
+  margin-top: var(--s-3);
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  color: var(--ink);
+}
+.card.q.res .cap.good {
+  color: var(--good);
+}
+.card.q.res .sub {
+  margin: var(--s-1) 0 0;
+  font-size: var(--fs-sm);
+}
+.pass {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-1);
+  margin-top: var(--s-3);
+}
+.pass small {
+  font-size: var(--fs-xs);
+}
+.pbars {
+  display: flex;
+  gap: 6px;
+  width: 140px;
+}
+.pbars i {
+  flex: 1;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--off-bg);
+}
+.pbars i.on {
+  background: var(--accent);
+}
+.card.q.res .sec {
+  align-self: stretch;
+  text-align: left;
+  margin: var(--s-6) var(--s-1) var(--s-1);
+}
+.card.q.res .errs {
+  align-self: stretch;
+  text-align: left;
+}
+.card.q.res .err {
+  align-items: center;
+}
+.card.q.res .err span:first-child {
+  color: var(--ink);
+  font-size: var(--fs-md);
+}
+.card.q.res .err b {
+  display: block;
+  font-size: 17px;
+}
+.card.q.res .err small {
+  font-size: var(--fs-sm);
+  color: var(--mute);
+}
+.card.q.res .err s {
+  margin: 0 0 0 var(--s-2);
+}
+.card.q.res .err .wspeak {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--st-wash);
+}
+.card.q.res > .acts.col {
+  padding-bottom: max(var(--s-4), env(safe-area-inset-bottom));
+}
+.card.q.res > .acts.col button {
+  border-radius: 16px;
+  min-height: var(--h-btn-lg);
+}
+.card.q.res > .acts.col button:not(.primary) {
+  border: 0;
+  background: var(--off-bg);
+  color: var(--ink);
+}
+.card.q.res > .acts.col button.link {
+  min-height: var(--h-btn);
+  background: none;
+  color: var(--mute);
+}
+/* motion, once, on the screen drawn right after an answer: the right option pops, a wrong pick shakes,
+   the panel fades in (no movement that would shift what the eye follows); the ring fills */
+@keyframes q-pop {
+  50% {
+    transform: scale(1.05);
+  }
+}
+@keyframes q-shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+@keyframes q-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes q-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+/* 327: the length of the ring's circle (2π × 52), so it starts empty */
+@keyframes q-ring {
+  from {
+    stroke-dashoffset: 327;
+  }
+}
+.anim .opts button.good {
+  animation: q-pop 0.22s ease-out;
+}
+.anim .opts button.bad,
+.anim input.bad {
+  animation: q-shake 0.32s ease-in-out;
+}
+.anim > .verdict,
+.anim > .fb.good,
+.anim > .fb.bad {
+  animation: q-rise 0.22s ease-out;
+}
+.anim > .verdict + .acts,
+.anim > .fb + .acts {
+  animation: q-fade 0.22s ease-out;
+}
+.anim .ring .rfill {
+  animation: q-ring 0.7s ease-out;
+}
+.anim .ring .score {
+  animation: q-fade 0.5s ease-out;
+}

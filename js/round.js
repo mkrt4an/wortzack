@@ -105,6 +105,11 @@ export function answer(text, skip) {
   const ok = !skip && (plain(t) === plain(v.de) || (v.also || []).some((a) => plain(t) === plain(a)));
   const exact = ok && [v.de, ...(v.also || [])].some((a) => t === norm(a));
   round.result = { ok, exact, text: skip ? "" : text.trim() };
+  // the panel's motion plays once, on the screen drawn now; a short buzz on a phone
+  round.anim = true;
+  try {
+    window.navigator?.vibrate?.(ok ? 12 : [20, 60, 20]);
+  } catch {}
   save(v, ok, round.result.text);
   render();
   advance();

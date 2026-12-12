@@ -64,6 +64,8 @@ interface Round {
   open: boolean;
   options: Item[] | null;
   results: { v: Item; ok: boolean; text: string }[];
+  /** set by an answer: the next screen plays the answer's motion once */
+  anim?: boolean;
 }
 
 interface StoredAnswer {

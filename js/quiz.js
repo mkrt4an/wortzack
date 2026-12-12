@@ -32,6 +32,47 @@ import { advance, answer, grade, next, save, start } from "./round.js";
 import { loaded, round, setRound, tab } from "./state.js";
 import { $, btn, el, field, focusLater, svgEl } from "./util.js";
 
+// line icons of the round: a cross (leave), a tick (right), a cross (wrong); null in the test DOM
+const ICON = { x: "M6 6l12 12M18 6 6 18", ok: "M5 12.5l4.5 4.5L19 7.5" };
+const icon = (name, size = 20) =>
+  svgEl(
+    {
+      viewBox: "0 0 24 24",
+      width: String(size),
+      height: String(size),
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-width": "2.6",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "aria-hidden": "true",
+    },
+    [["path", { d: ICON[name] }]],
+  );
+// a button with an icon before its label
+const iconBtn = (text, name, fn, cls) => {
+  const b = btn(text, fn, cls);
+  const i = icon(name);
+  if (i) b.prepend(i);
+  return b;
+};
+// right answers in a row at the end of the round so far
+const streak = (rd) => {
+  let n = 0;
+  for (let i = rd.results.length - 1; i >= 0 && rd.results[i].ok; i--) n++;
+  return n;
+};
+// a short buzz on a phone: one tap for right, two for wrong (nothing where there is no vibration)
+const buzz = (ok) => {
+  try {
+    window.navigator?.vibrate?.(ok ? 12 : [20, 60, 20]);
+  } catch {}
+};
+// the answer's motion plays once, on the screen drawn right after it (not when the screen is redrawn)
+const animOnce = (rd, node) => {
+  if (rd.anim) node.className += " anim";
+  rd.anim = false;
+};
 function picEl(v) {
   const d = el("div", {
     className: "pic" + (Array.from(v.pic).filter((c) => c !== "\uFE0F").length > 1 ? " two" : ""),
@@ -40,11 +81,12 @@ function picEl(v) {
   d.setAttribute("aria-hidden", "true");
   return d;
 }
-// round header: back to the blocks, where you are and the count; the progress bar under it
+// round header (focus mode, no app bar): a cross back to the blocks; where you are, small, over the
+// progress bar; the count
 function roundTop(v, rd) {
   const back = Object.assign(
     btn(
-      "←",
+      icon("x", 20) ? "" : "×",
       () => {
         setRound(null);
         render();
@@ -53,6 +95,8 @@ function roundTop(v, rd) {
     ),
     { title: "К блокам" },
   );
+  const x = icon("x", 20);
+  if (x) back.append(x);
   back.setAttribute("aria-label", "К блокам");
   const what =
     rd.kind === "fav"
@@ -60,17 +104,24 @@ function roundTop(v, rd) {
       : rd.kind === "err"
         ? "Повторение ошибок"
         : "Блок " + blockName(rd.sec, rd.block);
+  const mid = el(
+    "div",
+    { className: "rtitle" },
+    el("small", { textContent: what + " · " + MODES[rd.mode] + " · " + SECS[rd.sec] }),
+  );
+  if (v)
+    mid.append(
+      el(
+        "div",
+        { className: "pb acc rbar" },
+        el("i", { style: "width:" + ((rd.i + (rd.result ? 1 : 0)) / rd.list.length) * 100 + "%" }),
+      ),
+    );
   return el(
     "div",
     { className: "top" },
     back,
-    el(
-      "div",
-      { className: "rtitle" },
-      // the block on the first line (it fits a phone with its level), the mode and the topic under it
-      el("b", { textContent: what }),
-      el("small", { textContent: MODES[rd.mode] + " · " + SECS[rd.sec] }),
-    ),
+    mid,
     v ? el("span", { className: "mute cnt", textContent: rd.i + 1 + "/" + rd.list.length }) : null,
   );
 }
@@ -92,8 +143,11 @@ const groups = new WeakMap();
 // two words with a comma between them go on two lines ("прекращать," / "переставать"); a comma inside
 // the brackets stays where it is
 const onLines = (q) => q.replace(/,\s+(?![^(]*\))/g, ",\n");
+const answerSpeakers = new WeakMap();
 const wordCard = (v, rd) => {
   const sp = speaker(v, rd);
+  // cards: the speaker sits beside the German answer (wordCard leaves it out of the corner)
+  const inCorner = rd.mode !== "cards";
   const group = el(
     "div",
     { className: "wgroup" },
@@ -102,28 +156,18 @@ const wordCard = (v, rd) => {
   );
   const card = el(
     "div",
-    { className: "qrow wcard" + (sp ? " spk" : "") },
+    { className: "qrow wcard" + (sp && inCorner ? " spk" : "") },
     corner(v),
     v.pic ? picEl(v) : null,
-    sp,
+    inCorner ? sp : null,
     group,
   );
   groups.set(card, group);
+  if (!inCorner && sp) answerSpeakers.set(card, sp);
   return card;
 };
-/** @returns {[HTMLElement, HTMLElement, HTMLElement, null]} the top, the bar, the question (the answer is added to it), a spare */
-const header = (v, rd) => [
-  roundTop(v, rd),
-  el(
-    "div",
-    { className: "pb acc rbar" },
-    el("i", {
-      style: "width:" + ((rd.i + (rd.result ? 1 : 0)) / rd.list.length) * 100 + "%",
-    }),
-  ),
-  wordCard(v, rd),
-  null,
-];
+/** @returns {[HTMLElement, HTMLElement]} the top (with the progress bar), the question (the answer is added to it) */
+const header = (v, rd) => [roundTop(v, rd), wordCard(v, rd)];
 const exBtn = (rd) => {
   const b = btn("Пример предложения", toggleEx, rd.ex ? "open" : "");
   b.setAttribute("aria-expanded", String(!!rd.ex));
@@ -176,13 +220,15 @@ function toggleEx() {
 const nextBtn = () => Object.assign(btn("Дальше", next, "primary"), { id: "next" });
 function renderCard(view, v, rd) {
   const parts = header(v, rd),
-    group = groups.get(parts[2]);
-  const card = el("div", { className: "card q" }, ...parts);
+    group = groups.get(parts[1]),
+    sp = answerSpeakers.get(parts[1]);
+  const card = el("div", { className: "card q" + (rd.open ? " seen" : "") }, ...parts);
+  // the German word big, its speaker beside it; the transcription and the example under it
   const answerBox = (cls) =>
     el(
       "div",
       { className: cls },
-      el("b", { lang: "de", textContent: v.show }),
+      el("div", { className: "dline" }, el("b", { lang: "de", textContent: v.show }), sp || null),
       ipaEl(v),
       v.ex ? el("span", { lang: "de", textContent: v.ex }) : null,
     );
@@ -206,16 +252,34 @@ function renderCard(view, v, rd) {
   }
   // the answer appears under the word; the pair stays in the middle
   group.append(answerBox("fb ans"));
+  // two equal buttons: "Не знал" on the left, "Знал" on the right, as the arrow keys and a swipe go
   card.append(
     el(
       "div",
-      { className: "acts" },
-      btn("Знал", () => grade(true), "primary"),
-      btn("Не знал", () => grade(false)),
+      { className: "acts grade" },
+      iconBtn("Не знал", "x", () => grade(false), "no"),
+      iconBtn("Знал", "ok", () => grade(true), "yes"),
     ),
     exFoot(rd),
   );
+  swipe(parts[1]);
   view.append(card);
+}
+// a swipe of the word card, once the answer is shown: to the right "Знал", to the left "Не знал"
+function swipe(node) {
+  let x0 = null;
+  node.onpointerdown = (e) => {
+    if (e.pointerType !== "mouse") x0 = e.clientX;
+  };
+  node.onpointerup = (e) => {
+    if (x0 === null || !round?.open) return;
+    const dx = e.clientX - x0;
+    x0 = null;
+    if (Math.abs(dx) > 70) grade(dx > 0);
+  };
+  node.onpointercancel = () => {
+    x0 = null;
+  };
 }
 function renderChoice(view, v, rd) {
   const res = rd.result;
@@ -230,6 +294,8 @@ function renderChoice(view, v, rd) {
         if (rd.result) return;
         const ok = right;
         rd.result = { ok, text: o.de };
+        rd.anim = true;
+        buzz(ok);
         save(v, ok, o.de);
         render();
         advance();
@@ -245,31 +311,57 @@ function renderChoice(view, v, rd) {
   const chip = ipaEl(v);
   if (chip) {
     if (!res) chip.style.setProperty("visibility", "hidden");
-    groups.get(parts[2]).append(chip);
+    groups.get(parts[1]).append(chip);
   }
+  // the verdict and "Дальше" make one panel at the bottom; their room is kept (invisible) before the
+  // answer, so nothing moves when it comes
+  const panel = verdict(v, rd, res);
   const card = el(
     "div",
     { className: "card q" },
     ...parts,
     box,
-    // the slot of "Дальше" is kept empty before the answer, so the options do not move
-    res ? el("div", { className: "acts" }, nextBtn()) : el("div", { className: "acts slot" }),
+    panel,
+    res
+      ? el("div", { className: "acts " + (res.ok ? "good" : "bad") }, nextBtn())
+      : el("div", { className: "acts slot" }),
   );
+  if (res) animOnce(rd, card);
   card.append(exFoot(rd));
   view.append(card);
   if (res) focusLater($("next"), { preventScroll: true });
 }
+// the verdict of a choice: a tick or a cross, "Верно!" or "Неверно", the word with its sound and meaning
+function verdict(v, rd, res) {
+  const ok = !!res?.ok,
+    n = streak(rd);
+  const head = el(
+    "div",
+    { className: "vhead" },
+    el("span", { className: "vic" }, icon(ok ? "ok" : "x", 18) || (ok ? "✓" : "✗")),
+    el("b", { textContent: ok ? "Верно!" : "Неверно" }),
+    ok && n >= 3 ? el("span", { className: "vstreak", textContent: n + " подряд" }) : null,
+  );
+  const line = el(
+    "div",
+    { className: "vline" },
+    el("b", { lang: "de", textContent: v.show }),
+    " — " + v.q.replace(/\n/g, " "),
+  );
+  const p = el("div", { className: "verdict " + (res ? (ok ? "good" : "bad") : "slot") }, head, line);
+  return p;
+}
 document.addEventListener("keydown", (e) => {
-  if (
-    tab === "stats" ||
-    !round ||
-    round.mode !== "choice" ||
-    round.result ||
-    e.ctrlKey ||
-    e.metaKey ||
-    e.altKey
-  )
+  if (tab === "stats" || tab === "set" || !round || e.ctrlKey || e.metaKey || e.altKey) return;
+  // a shown card: the right arrow is "Знал", the left one "Не знал"
+  if (round.mode === "cards" && round.open && round.i < round.list.length) {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      grade(e.key === "ArrowRight");
+    }
     return;
+  }
+  if (round.mode !== "choice" || round.result) return;
   const b = /** @type {HTMLButtonElement | undefined} */ (
     document.querySelectorAll(".opts button")[Number(e.key) - 1]
   );
@@ -564,39 +656,68 @@ function renderBlocks(view, sec) {
 // ---- the end of a round: the score, the mistakes, where to go next ----
 
 function resultLabel(rs, rd) {
-  if (rd.kind === "fav") return "Избранное, " + MODES[rd.mode];
-  if (rd.block === null) return "Повторение ошибок";
-  return (
-    "Блок " +
-    blockName(rs, rd.block) +
-    ", " +
-    MODES[rd.mode] +
-    ": пройдено " +
-    passes(rs, rd.block, rd.mode) +
-    " из " +
-    PASSES
-  );
+  const where =
+    rd.kind === "fav"
+      ? "Избранное"
+      : rd.block === null
+        ? "Повторение ошибок"
+        : "Блок " + blockName(rs, rd.block);
+  return where + " · " + MODES[rd.mode] + " · " + SECS[rs];
 }
-function missList(miss) {
+// the words to go over: the German word big, the meaning under it, the speaker; what was answered, struck
+function missList(rs, miss) {
   const list = el("div", { className: "errs" });
   for (const r of miss)
     list.append(
       el(
         "div",
         { className: "err" },
-        el("span", { textContent: r.v.q }),
         el(
           "span",
           {},
-          r.text ? el("s", { textContent: r.text }) : el("s", { textContent: "—" }),
           el("b", { lang: "de", textContent: r.v.show }),
+          el("small", {}, r.v.q, r.text ? el("s", { lang: "de", textContent: r.text }) : null),
         ),
+        wordSpeak(rs, r.v),
       ),
     );
   return list;
 }
+// the share of right answers as a ring, the score in its middle
+function scoreRing(good, all) {
+  const r = 52,
+    c = 2 * Math.PI * r;
+  const ring = svgEl({ viewBox: "0 0 128 128", width: "128", height: "128", "aria-hidden": "true" }, [
+    ["circle", { cx: "64", cy: "64", r: String(r), class: "rtrack" }],
+    [
+      "circle",
+      {
+        cx: "64",
+        cy: "64",
+        r: String(r),
+        class: "rfill",
+        "stroke-dasharray": (all ? (good / all) * c : 0).toFixed(1) + " " + c.toFixed(1),
+        transform: "rotate(-90 64 64)",
+      },
+    ],
+  ]);
+  return el(
+    "div",
+    { className: "ring" },
+    ring,
+    el("div", { className: "score", textContent: good + " из " + all }),
+  );
+}
+const praise = (good, all) =>
+  good === all
+    ? "Без ошибок"
+    : good / all >= 0.7
+      ? "Хороший прогон"
+      : good / all >= 0.4
+        ? "Неплохо"
+        : "Стоит повторить";
 // "Дальше": the next pass in this block, else in another one
-function nextRun(rs, b, row) {
+function nextRun(rs, b, row, kind = "primary") {
   const order = [b, ...Array.from({ length: nBlocks(rs) }, (_, i) => i).filter((i) => i !== b)];
   const target = order.find((i) => nextMode(rs, i));
   if (target === undefined) return;
@@ -607,34 +728,69 @@ function nextRun(rs, b, row) {
       selected[rs] = target;
       start(rs, shuffle(blockItems(rs, target, m)), m, target);
     },
-    "primary",
+    kind,
   );
   // another block: said under the label, so the button stays one line
   if (target !== b) go.append(el("small", { textContent: "блок " + blockName(rs, target) }));
   row.append(go);
 }
+// the passes of a block's mode as short bars: done ones filled
+function passBars(rs, rd) {
+  if (rd.kind !== "block" || rd.block === null) return null;
+  const n = passes(rs, rd.block, rd.mode);
+  return el(
+    "div",
+    { className: "pass" },
+    el(
+      "div",
+      { className: "pbars", "aria-hidden": "true" },
+      ...Array.from({ length: PASSES }, (_, i) => el("i", { className: i < n ? "on" : "" })),
+    ),
+    el("small", { className: "mute", textContent: "прогон " + Math.min(n, PASSES) + " из " + PASSES }),
+  );
+}
 function renderResults(view, rd) {
   const good = rd.results.filter((r) => r.ok).length,
     miss = rd.results.filter((r) => !r.ok),
-    rs = rd.sec;
-  // the score, the note and the mistakes sit in the middle of the free space, the buttons at the bottom
+    rs = rd.sec,
+    all = rd.results.length;
+  // the ring, the praise and where you are at the top; the words to go over under it; the buttons at the bottom
   const mid = el(
     "div",
     { className: "ctr" },
-    el("div", { className: "score", textContent: good + " из " + rd.results.length }),
-    el("div", { className: "mute cap", textContent: SECS[rs] + " · " + resultLabel(rs, rd) }),
+    scoreRing(good, all),
+    el("div", { className: "cap" + (miss.length ? "" : " good"), textContent: praise(good, all) }),
+    el("div", { className: "mute sub", textContent: resultLabel(rs, rd) }),
+    passBars(rs, rd),
   );
-  const card = el("div", { className: "card q" }, roundTop(null, rd), mid);
-  if (miss.length) mid.append(el("div", { className: "sec", textContent: "Ошибки" }), missList(miss));
-  else mid.append(el("div", { className: "cap good", textContent: "Без ошибок" }));
+  const card = el("div", { className: "card q res" }, roundTop(null, rd), mid);
+  animOnce({ anim: true }, card);
+  if (miss.length)
+    mid.append(
+      el("div", {
+        className: "sec",
+        textContent: ruNum(miss.length, "слово", "слова", "слов") + " на повтор",
+      }),
+      missList(rs, miss),
+    );
   const again = miss.map((r) => r.v),
     mode = rd.mode,
     kind = rd.kind;
   const row = el("div", { className: "acts col" });
-  if (rd.block !== null) nextRun(rs, rd.block, row);
-  if (kind === "fav") row.append(btn("Ещё раз", () => start(rs, favList(rs), mode, null, "fav"), "primary"));
+  // mistakes first: going over them now is what helps most; the next pass right after
   if (again.length)
-    row.append(btn("Повторить ошибки", () => start(rs, again, mode, null, kind === "fav" ? "fav" : "err")));
+    row.append(
+      btn(
+        "Повторить " + ruNum(again.length, "слово", "слова", "слов"),
+        () => start(rs, again, mode, null, kind === "fav" ? "fav" : "err"),
+        "primary",
+      ),
+    );
+  if (rd.block !== null) nextRun(rs, rd.block, row, again.length ? "" : "primary");
+  if (kind === "fav")
+    row.append(
+      btn("Ещё раз", () => start(rs, favList(rs), mode, null, "fav"), again.length ? "" : "primary"),
+    );
   row.append(
     btn(
       "К блокам",
@@ -663,6 +819,7 @@ function spellInput(v, res) {
     placeholder: SPELL_HOLD[v.sec] ?? "hat/ist + Partizip II",
     value: res ? res.text : "",
     readOnly: !!res,
+    className: res ? (res.ok ? "good" : "bad") : "",
   });
   input.setAttribute("autocapitalize", "off");
   input.setAttribute("autocorrect", "off");
@@ -729,21 +886,61 @@ function spellTools(form, input, v, rd) {
     ),
   );
 }
-// after the answer: right or wrong, the correct form, "Дальше"
+// the right word with the letters the answer missed or got wrong marked (a longest common subsequence)
+function marked(right, typed) {
+  const a = Array.from(right),
+    b = Array.from(typed.toLowerCase());
+  const lo = a.map((ch) => ch.toLowerCase());
+  const L = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--)
+    for (let j = b.length - 1; j >= 0; j--)
+      L[i][j] = lo[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  // nothing in common worth showing: the word as it is
+  if (L[0][0] < Math.ceil(a.length / 2)) return [right];
+  const out = [];
+  let i = 0,
+    j = 0,
+    run = "";
+  while (i < a.length) {
+    if (j < b.length && lo[i] === b[j]) {
+      run += a[i];
+      i++;
+      j++;
+    } else if (j < b.length && L[i][j + 1] >= L[i + 1][j]) j++;
+    else {
+      if (run) out.push(run);
+      run = "";
+      out.push(el("mark", { textContent: a[i] }));
+      i++;
+    }
+  }
+  if (run) out.push(run);
+  return out;
+}
+// after the answer: a panel at the bottom with right or wrong, the correct form, "Дальше"
 function spellVerdict(form, v, res) {
   let head = "Неверно. Правильно:";
-  if (res.ok) head = res.exact ? "Верно" : "Верно, но обрати внимание на написание";
+  if (res.ok) head = res.exact ? "Верно!" : "Верно, но обрати внимание на написание";
+  const word = !res.ok && res.text ? marked(v.show, res.text) : [v.show];
   form.append(
     el(
       "div",
       { className: "fb " + (res.ok ? "good" : "bad") },
-      el("span", { textContent: head }),
-      el("b", { textContent: v.show }),
+      el(
+        "div",
+        { className: "vhead" },
+        el("span", { className: "vic" }, icon(res.ok ? "ok" : "x", 18) || ""),
+        el("span", { textContent: head }),
+      ),
+      el("b", { lang: "de" }, ...word),
       v.ex ? el("span", { lang: "de", textContent: v.ex }) : null,
+      !res.ok && res.text && word.length > 1
+        ? el("small", { textContent: "Выделены буквы, которых не хватило или которые написаны иначе." })
+        : null,
     ),
     el(
       "div",
-      { className: "acts" },
+      { className: "acts " + (res.ok ? "good" : "bad") },
       el("button", { type: "submit", id: "next", className: "primary", textContent: "Дальше" }),
     ),
   );
@@ -764,8 +961,10 @@ function renderSpelling(view, v, rd) {
     ...header(v, rd),
     input,
   );
-  if (res) spellVerdict(form, v, res);
-  else spellTools(form, input, v, rd);
+  if (res) {
+    spellVerdict(form, v, res);
+    animOnce(rd, form);
+  } else spellTools(form, input, v, rd);
   form.append(exFoot(rd));
   view.append(form);
   if (res) focusLater($("next"), { preventScroll: true });
