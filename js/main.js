@@ -28,7 +28,7 @@ import {
   uid,
 } from "./state.js";
 import { renderStats } from "./stats-view.js";
-import { $, setStatus } from "./util.js";
+import { $, focusLater, setStatus, takeFocus } from "./util.js";
 
 // a round redrawn in place (an answer, the next question) stays where the page was scrolled: emptying the
 // view shrinks the page, and the browser would throw the scroll back to the top
@@ -43,6 +43,7 @@ function scrollKeeper() {
 export function render() {
   const view = $("view");
   const restoreScroll = scrollKeeper();
+  focusLater(null);
   view.textContent = "";
   const learnPage = tab === "home" || String(tab).startsWith("pos:");
   const inRound = !!round && tab !== "stats" && tab !== "set" && !learnPage;
@@ -60,6 +61,7 @@ export function render() {
   else renderQuiz(view);
   if (inRound) dockActions(view);
   restoreScroll(inRound);
+  takeFocus();
   renderConsent(inRound);
   trackScreen();
 }

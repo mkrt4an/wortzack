@@ -30,7 +30,7 @@ import { ipaEl, ipaOf, selected, setUpdFavCard, showExBtn, subText, updFavCard }
 import { favGuest, favOn, favWords, starBtn } from "./progress.js";
 import { advance, answer, grade, next, save, start } from "./round.js";
 import { loaded, round, setRound, tab } from "./state.js";
-import { $, btn, el, field, svgEl } from "./util.js";
+import { $, btn, el, field, focusLater, svgEl } from "./util.js";
 
 function picEl(v) {
   const d = el("div", {
@@ -201,7 +201,7 @@ function renderCard(view, v, rd) {
     );
     card.append(el("div", { className: "acts" }, show), exFoot(rd));
     view.append(card);
-    show.focus({ preventScroll: true });
+    focusLater(show, { preventScroll: true });
     return;
   }
   // the answer appears under the word; the pair stays in the middle
@@ -257,7 +257,7 @@ function renderChoice(view, v, rd) {
   );
   card.append(exFoot(rd));
   view.append(card);
-  if (res) $("next").focus({ preventScroll: true });
+  if (res) focusLater($("next"), { preventScroll: true });
 }
 document.addEventListener("keydown", (e) => {
   if (
@@ -768,8 +768,8 @@ function renderSpelling(view, v, rd) {
   else spellTools(form, input, v, rd);
   form.append(exFoot(rd));
   view.append(form);
-  if (res) $("next").focus({ preventScroll: true });
-  else input.focus();
+  if (res) focusLater($("next"), { preventScroll: true });
+  else focusLater(input);
 }
 
 export function renderQuiz(view) {

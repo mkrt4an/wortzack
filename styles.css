@@ -128,6 +128,11 @@
   --off-bg: #262a38;
   color-scheme: dark;
 }
+/* the room of the scrollbar is kept: where scrollbars take room (a Mac with a mouse, Windows), the page
+   growing past the window and shrinking back would move everything sideways by the scrollbar's width */
+html {
+  scrollbar-gutter: stable;
+}
 * {
   box-sizing: border-box;
 }

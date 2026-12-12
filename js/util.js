@@ -26,6 +26,18 @@ export function el(tag, props, ...kids) {
   for (const k of kids) if (k !== null && k !== undefined && k !== false) e.append(k);
   return e;
 }
+// focus on the redrawn screen, given only once it is finished (classes, scroll): a focus() while it is
+// being built can make the browser paint it half-done, and it did, as a blink on every answer
+/** @type {[HTMLElement, FocusOptions | undefined] | null} */
+let focusNext = null;
+export const focusLater = (e, opts) => {
+  focusNext = e ? [e, opts] : null;
+};
+export function takeFocus() {
+  const f = focusNext;
+  focusNext = null;
+  f?.[0].focus?.(f[1]);
+}
 export const btn = (text, fn, cls) =>
   el("button", { type: "button", textContent: text, onclick: fn, className: cls || "" });
 export const norm = (s) => s.trim().toLowerCase().replace(/\s+/g, " ");
