@@ -177,7 +177,7 @@ const nextBtn = () => Object.assign(btn("Дальше", next, "primary"), { id: 
 function renderCard(view, v, rd) {
   const parts = header(v, rd),
     group = groups.get(parts[2]);
-  const card = el("div", { className: "card" }, ...parts);
+  const card = el("div", { className: "card q" }, ...parts);
   const answerBox = (cls) =>
     el(
       "div",
@@ -249,7 +249,7 @@ function renderChoice(view, v, rd) {
   }
   const card = el(
     "div",
-    { className: "card" },
+    { className: "card q" },
     ...parts,
     box,
     // the slot of "Дальше" is kept empty before the answer, so the options do not move
@@ -624,7 +624,7 @@ function renderResults(view, rd) {
     el("div", { className: "score", textContent: good + " из " + rd.results.length }),
     el("div", { className: "mute cap", textContent: SECS[rs] + " · " + resultLabel(rs, rd) }),
   );
-  const card = el("div", { className: "card" }, roundTop(null, rd), mid);
+  const card = el("div", { className: "card q" }, roundTop(null, rd), mid);
   if (miss.length) mid.append(el("div", { className: "sec", textContent: "Ошибки" }), missList(miss));
   else mid.append(el("div", { className: "cap good", textContent: "Без ошибок" }));
   const again = miss.map((r) => r.v),
@@ -754,7 +754,7 @@ function renderSpelling(view, v, rd) {
   const form = el(
     "form",
     {
-      className: "card",
+      className: "card q",
       onsubmit: (e) => {
         e.preventDefault();
         if (res) next();

@@ -63,7 +63,9 @@ export function render() {
   renderConsent(inRound);
   trackScreen();
 }
-// round screens: the word in the middle of the free space, answers and buttons at the bottom (thumb zone)
+// round screens: the word in the middle of the free space, answers and buttons at the bottom (thumb zone).
+// The round cards come with the "q" class from the start (a frame painted between building the screen
+// and this call showed them squashed: that was the blink on every answer); this is for any other card
 function dockActions(view) {
   if (!view.querySelector) return;
   const card = view.querySelector(".card");
